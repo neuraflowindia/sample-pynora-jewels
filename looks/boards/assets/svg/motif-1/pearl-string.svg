@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 8" width="72" height="8">
+  
+  <defs>
+    <linearGradient id="thread-l" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="thread-r" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="0.5" cy="0.5" r="0.5" fx="0.36" fy="0.32">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="currentColor" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0.95"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="3.65" width="27.1" height="0.7" fill="url(#thread-l)"/>
+  <rect x="43.9" y="3.65" width="27.1" height="0.7" fill="url(#thread-r)"/>
+  <rect x="31.9" y="3.65" width="2.2" height="0.7" fill="currentColor" fill-opacity="0.85"/>
+  <rect x="37.9" y="3.65" width="2.2" height="0.7" fill="currentColor" fill-opacity="0.85"/>
+  <g fill="url(#pearl)" stroke="currentColor" stroke-width="0.45" stroke-opacity="0.9">
+    <circle cx="30" cy="4" r="1.85"/>
+    <circle cx="36" cy="4" r="1.85"/>
+    <circle cx="42" cy="4" r="1.85"/>
+  </g>
+</svg>

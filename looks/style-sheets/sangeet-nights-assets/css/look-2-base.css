@@ -1,0 +1,80 @@
+
+
+
+.stage, .sh-screen {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+}
+.stage { padding: 28px 24px; }
+.stage :where(h3, h4, p, ul, ol, figure, blockquote) { margin: 0; }
+.stage :where(button, input, select) { font: inherit; color: inherit; }
+.stage :where(:focus-visible), .sh-screen :where(:focus-visible) {
+  outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px;
+}
+
+
+.l2-display {
+  font-family: var(--f-display); font-weight: var(--display-w); letter-spacing: var(--display-track);
+  font-size: calc(34px * var(--display-scale)); line-height: 1.12; color: var(--ink); text-wrap: balance;
+}
+.l2-display em, .l2-name em { font-style: var(--display-italic); }
+.l2-name {
+  font-family: var(--f-display); font-weight: var(--display-w); letter-spacing: var(--display-track);
+  font-size: calc(19px * var(--display-scale)); line-height: 1.2; color: var(--ink); text-wrap: balance;
+}
+.l2-body { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.l2-price {
+  font-family: var(--f-ui); font-weight: 500; font-size: 16.5px; letter-spacing: 0.01em; color: var(--gold);
+  white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
+}
+.l2-price small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 6px; letter-spacing: 0; }
+.l2-cap {
+  font-family: var(--f-ui); font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+
+.l2-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 22px; border: 0; border-radius: var(--r-pill);
+  background: var(--btn); color: var(--on-btn);
+  font-family: var(--f-ui); font-weight: 600; font-size: 15px; letter-spacing: 0.01em; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px -14px var(--shadow);
+  transition: filter 120ms var(--ease-arrive), transform 120ms var(--ease-arrive);
+}
+.l2-btn:active { filter: brightness(0.92); transform: scale(0.98); }    
+@media (hover: hover) and (pointer: fine) { .l2-btn:hover { filter: brightness(1.06); } }
+.l2-btn.is-quiet {
+  min-height: 44px; padding: 0 4px; background: none; box-shadow: none; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px;
+  text-underline-offset: 4px; font-weight: 500;
+}
+
+
+.l2-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
+  border-radius: var(--r-pill); border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font-family: var(--f-ui); font-size: 14px; font-weight: 500;
+}
+.l2-chip[aria-pressed="true"], .l2-chip.is-on { background: var(--ground-3); border-color: var(--gold); }
+.l2-hair { height: 1px; border: 0; background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent); opacity: 0.6; }
+.l2-card {
+  background: var(--ground-2); border-radius: var(--r-card); padding: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--lift);
+}
+
+
+.l2-pic { position: relative; margin: 0; padding: var(--frame-pad); border-radius: calc(var(--r-pic) + var(--frame-pad)); }
+.l2-pic > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-pic); }
+.l2-pic.is-small { padding: 5px; border-radius: calc(var(--r-pic) + 5px); }
+
+
+.l2-icon {
+  width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}

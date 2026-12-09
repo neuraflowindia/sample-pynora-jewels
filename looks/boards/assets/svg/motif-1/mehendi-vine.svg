@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="16" viewBox="0 0 132 16">
+<defs>
+  <path id="almond" d="M0 0Q.95 -3.38 5.6 -3.04Q4.34 .21 0 0Z"/>
+  <g id="dots"><circle cx="-2.55" cy=".55" r=".8"/><circle r=".8"/><circle cx="2.55" cy="-.24" r=".8"/></g>
+</defs>
+<path d="M6.4 10.1C4.6 9.6 4.3 7.4 5.9 6.8C7.2 6.3 8.4 7.5 7.7 8.6M6.4 10.1C8.5 11.3 9.9 12 12 11.5C17.11 8.78 20.12 6.33 27.6 6.83C39.8 7.65 44.9 10.1 56 8.96S74.4 5.93 86.15 7.64S105.83 11.04 113.7 8.47C116.58 7.53 118.25 5.96 120.56 4.75C123.2 3.4 126.4 4.4 126 6.6C125.7 8 123.9 8.3 123.2 7.2" fill="none" stroke="#000" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#000">
+  <use href="#almond" transform="translate(26.2 6.77) rotate(-16) scale(.92)"/>
+  <use href="#almond" transform="translate(46.7 9.14) scale(.92 -.92) rotate(-13)"/>
+  <use href="#almond" transform="translate(64.2 7.99) rotate(-17) scale(.94)"/>
+  <use href="#almond" transform="translate(83.6 7.34) scale(.91 -.91) rotate(-14)"/>
+  <use href="#almond" transform="translate(101.2 9.59) rotate(-14) scale(.93)"/>
+  <use href="#dots" transform="translate(37.8 12.3) rotate(8)"/>
+  <use href="#dots" transform="translate(73.4 3.06)"/>
+  <use href="#dots" transform="translate(111.3 12.9) rotate(-8)"/>
+</g>
+</svg>

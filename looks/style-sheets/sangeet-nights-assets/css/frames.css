@@ -1,0 +1,65 @@
+
+
+.l2-pic { isolation: isolate; }
+.l2-pic > svg.l2-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  pointer-events: none; overflow: visible; z-index: 1;
+}
+
+
+:root, .pal-a, .pal-b { --l2f-pearl: var(--ink); --l2f-velvet: var(--ground-2); --l2f-glint: var(--mirror); --l2f-inner: var(--shadow); }
+.pal-c { --l2f-pearl: var(--ground-2); --l2f-velvet: var(--ground-3); --l2f-glint: var(--ground-2); --l2f-inner: var(--line); }
+
+
+.l2-frame .l2f-s-hi { stop-color: var(--gold-hi); }
+.l2-frame .l2f-s-gold { stop-color: var(--gold); }
+.l2-frame .l2f-s-lo { stop-color: var(--gold-lo); }
+.l2-frame .l2f-s-mirror { stop-color: var(--mirror); }
+.l2-frame .l2f-s-mirror-hi { stop-color: var(--mirror); }
+.l2-frame .l2f-s-mirror-mid { stop-color: var(--mirror); }
+.l2-frame .l2f-s-mirror-lo { stop-color: color-mix(in srgb, var(--mirror) 62%, var(--ground-3)); }
+.l2-frame .l2f-s-pearl-hi { stop-color: var(--l2f-pearl); }
+.l2-frame .l2f-s-pearl-lo { stop-color: var(--gold-lo); }
+.l2-frame .l2f-s-sheen { stop-color: var(--nap); stop-opacity: 1; }
+.l2-frame .l2f-s-clear { stop-color: var(--ground-2); stop-opacity: 0; }
+.l2-frame .l2f-s-shade { stop-color: var(--shadow); stop-opacity: 0.45; }
+
+
+.l2-frame .l2f-lo { stroke: var(--gold-lo); }
+.l2-frame .l2f-chain { stroke: var(--gold-lo); stroke-width: 0.7; opacity: 0.9; }
+.l2-frame .l2f-faint { stroke: var(--gold); stroke-width: 1; opacity: 0.42; }
+.l2-frame .l2f-hair { stroke: var(--gold); stroke-width: 1; opacity: 0.7; }
+.l2-frame .l2f-twist { stroke: var(--gold-hi); stroke-width: 0.6; stroke-dasharray: 1.2 2.2; stroke-linecap: round; opacity: 0.95; }
+.l2-frame .l2f-inner { stroke: color-mix(in srgb, var(--gold-lo) 60%, var(--gold)); }
+
+.l2-frame .l2f-tie { fill: none; stroke: var(--gold-lo); stroke-width: 0.9; stroke-linecap: round; }
+.l2-frame .l2f-tie-hi { fill: none; stroke: var(--gold-hi); stroke-width: 0.5; stroke-linecap: round; }
+
+.l2-frame .l2f-ring { fill: none; stroke-width: 0.9; }
+.l2-frame .l2f-bh { fill: none; stroke: var(--gold); stroke-width: 0.55; stroke-linecap: round; }
+.l2-frame .l2f-shade { fill: var(--ground-3); opacity: 0.55; }
+.l2-frame .l2f-fly { fill: none; stroke: var(--gold); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.l2-frame .l2f-disc { stroke: var(--gold-lo); stroke-width: 0.35; }
+.l2-frame .l2f-crescent { fill: none; stroke: var(--gold-hi); stroke-width: 0.55; stroke-linecap: round; }
+.l2-frame .l2f-stitch { fill: none; stroke: var(--gold-lo); stroke-width: 0.45; stroke-linecap: round; }
+.l2-frame .l2f-hole { fill: var(--gold-lo); }
+.l2-frame .l2f-glint { fill: none; stroke: rgba(255, 255, 255, 0.95); stroke-width: 0.8; stroke-linecap: round; }
+.l2-frame .l2f-pearl { stroke: var(--gold-lo); stroke-width: 0.35; }
+.l2-frame .l2f-velvet { fill: var(--l2f-velvet); }
+.l2-frame .l2f-nap { opacity: 0.9; }
+.l2-frame .l2f-bevel { stroke: var(--shadow); stroke-width: 1; opacity: 0.9; }
+
+.l2-frame .l2f-inner-s { stroke-width: 0.75; }
+.l2-frame .l2f-tie-s { stroke-width: 1.05; }
+.l2-frame .l2f-bh-s { stroke-width: 0.5; }
+
+
+.l2-pic[data-l2-frame="d"]:not(.is-small):not(.is-scene)::after,
+.l2-pic[data-l2-frame="c"]:not(.is-small):not(.is-scene)::after {
+  content: ""; position: absolute; inset: var(--frame-pad); border-radius: var(--r-pic); pointer-events: none; z-index: 1;
+  box-shadow: inset 0 2px 7px var(--shadow), inset 0 0 0 1px var(--l2f-inner);
+}
+
+
+.l2-pic.is-scene { padding: 0; border-radius: inherit; width: 100%; height: 100%; }
+.l2-pic.is-scene > img { border-radius: inherit; }

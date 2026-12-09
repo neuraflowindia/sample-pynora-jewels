@@ -1,0 +1,5 @@
+Fonts in this folder
+
+figtree-400-600.woff2, figtree-rupee.woff2
+  Figtree by Erik Kennedy, from Google Fonts, SIL Open Font License 1.1
+  (https://fonts.google.com/specimen/Figtree/license). The rupee file holds only U+20B9 (₹).

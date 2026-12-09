@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="80" viewBox="0 0 160 80" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+  
+  <defs>
+    <path id="a" d="M0 5C6.7 3.4 13.3 3.4 20 5S33.3 6.6 40 5 53.3 3.4 60 5 73.3 6.6 80 5 93.3 3.4 100 5 113.3 6.6 120 5 133.3 3.4 140 5 153.3 6.6 160 5"/>
+    <path id="b" d="M0 15C6.7 16.6 13.3 16.6 20 15S33.3 13.4 40 15 53.3 16.6 60 15 73.3 13.4 80 15 93.3 16.6 100 15 113.3 13.4 120 15 133.3 16.6 140 15 153.3 13.4 160 15"/>
+    <g id="p">
+      
+      <path d="M-2.6-1.8C-4.9-5.8-3.1-9.2 0-7.5C3.1-9.2 4.9-5.8 2.6-1.8"/>
+      <path d="M-2.6-1.8C-4.6-4-8.6-3.4-8.8-0.4C-9 2.4-6.4 3.2-4.4 1.8"/>
+      <path d="M2.6-1.8C4.6-4 8.6-3.4 8.8-0.4C9 2.4 6.4 3.2 4.4 1.8"/>
+      <path d="M-4.4 1.8C-6.6 5.2-4.2 9.2-1.4 8.8C-0.6 9.4 0.6 9.4 1.4 8.8C4.2 9.2 6.6 5.2 4.4 1.8"/>
+      <circle cx="0" cy="0.6" r="1.2"/>
+      <path d="M-2-3.4C-2.8-5.4-2.1-6.8-0.8-6.7M2-3.4C2.8-5.4 2.1-6.8 0.8-6.7M-0.9 2.5-1.5 5.3M0 2.7V6M0.9 2.5 1.5 5.3M-2.1 1-4.4 1.6M2.1 1 4.4 1.6" stroke-width="0.6"/>
+    </g>
+    <mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="80">
+      <rect width="160" height="80" fill="#fff" stroke="none"/>
+      <circle cx="40" cy="20" r="11.5" fill="#000" stroke="none"/>
+      <circle cx="120" cy="60" r="11.5" fill="#000" stroke="none"/>
+    </mask>
+  </defs>
+  <g mask="url(#k)">
+    <use href="#a"/><use href="#b"/>
+    <use href="#a" y="20"/><use href="#b" y="20"/>
+    <use href="#a" y="40"/><use href="#b" y="40"/>
+    <use href="#a" y="60"/><use href="#b" y="60"/>
+  </g>
+  <use href="#p" transform="translate(40 20) rotate(-8)"/>
+  <use href="#p" transform="translate(120 60) rotate(10)"/>
+</svg>

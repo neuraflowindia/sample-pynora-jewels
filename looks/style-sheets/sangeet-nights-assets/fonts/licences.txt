@@ -1,0 +1,8 @@
+Fonts in this folder (all free licences; downloaded 9 Dec 2026 from Google Fonts, served from these files so the sheet works offline):
+- Bodoni Moda (roman and italic, variable opsz 6–96, weights 400–700) — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Bodoni+Moda/license
+- Albert Sans (variable 400–700) — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Albert+Sans/license
+- Rozha One (400; Latin, Latin Extended, Devanagari) — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Rozha+One/license
+- Mukta (400, 500, 600) — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Mukta/license
+- Italiana (400) — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Italiana/license
+- Anek Latin (variable 400–700) — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Anek+Latin/license
+- figtree-rupee.woff2: the ₹ sign only, cut from Figtree — SIL Open Font License 1.1 — https://fonts.google.com/specimen/Figtree/license
