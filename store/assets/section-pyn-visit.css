@@ -1,0 +1,65 @@
+/* Section 8 · Visit us in Karnal (chunk 23 §7): Band A, her shop drawn in gold light (one 1.25 px stroke, straight
+   lines and true arcs, no fills except the framed piece), the address, "Book a try-on", the way there. Timeline K. */
+/* Band A's ground: the crimson and its light, with Pattern A drawn here at its approved measure (128 px apart, a third
+   lighter than the shared tile) and faded almost away behind the drawing and behind the words. */
+.pyn-section.pyn-visit[data-ground="crimson"] {
+  background: radial-gradient(110% 90% at 15% 0%, rgb(255 214 200 / .16), rgb(255 214 200 / 0) 60%), linear-gradient(170deg, rgb(0 0 0 / 0) 50%, rgb(63 10 22 / .18)), var(--crimson);
+  background-size: auto; --vh-art: calc(50% - 330px); --vh-text: calc(50% + 330px); }
+.pyn-visit::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22128%22 height=%22128%22 viewBox=%220 0 128 128%22%3E%3Cg transform=%22translate(64 64) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(0 0) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(128 0) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(0 128) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(128 128) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 50% / 128px 128px;
+  -webkit-mask-image: radial-gradient(400px 330px at var(--vh-art) 50%, rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(380px 300px at var(--vh-text) 50%, rgb(0 0 0 / .05) 40%, #000 100%);
+  mask-image: radial-gradient(400px 330px at var(--vh-art) 50%, rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(380px 300px at var(--vh-text) 50%, rgb(0 0 0 / .05) 40%, #000 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* The art box is exactly as wide as the drawn lines (they start 18 px inside the 560-wide drawing, which overhangs the
+   box by that much), the text column as wide as its widest line, so the visible group stands centred */
+.pyn-visit__group { display: grid; grid-template-columns: 524px max-content; column-gap: 120px; justify-content: center; align-items: center; }
+.pyn-visit__art { position: relative; width: 524px; aspect-ratio: 524 / 400; }
+.pyn-visit__draw { position: absolute; top: 0; left: calc(-18 / 524 * 100%); width: calc(560 / 524 * 100%); max-width: none; height: 100%; overflow: visible; }
+.pyn-visit__lines path { fill: none; stroke: var(--gold-light); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pyn-visit__brand { fill: var(--gold-light); font: 400 23px/1 var(--f-display); letter-spacing: .16em; }
+.pyn-visit__sub { fill: var(--gold-light); font: 600 8.5px/1 var(--f-text); letter-spacing: .26em; opacity: .9; }
+/* The draw states by class as well: Chrome does not restyle SVG paths matched only by the [pathLength] attribute when
+   the drawing's class changes (the attribute's camel case), so the shared rule alone left the lines hidden. */
+html.js .pyn-visit__draw:not(.is-in):not(.is-done) .pyn-visit__lines path { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+.pyn-visit__draw.is-in .pyn-visit__lines path { stroke-dasharray: 100 100; animation: pyn-draw var(--pt, 800ms) var(--ease-travel) var(--pd, 0ms) both; }
+.pyn-visit__draw.is-done .pyn-visit__lines path { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+html.js .pyn-visit__draw[data-arrive="draw"]:not(.is-in):not(.is-done) text { opacity: 0; }
+.pyn-visit__draw.is-in text { animation: pyn-visit-name 600ms var(--ease) 800ms both; }
+@keyframes pyn-visit-name { from { opacity: 0; translate: 0 4px; } }
+/* I5 along the arch: a short highlight with a pre-drawn soft halo travels the line (no filters) */
+.pyn-visit__glint, .pyn-visit__glint-h { fill: none; stroke-linecap: round; stroke-dasharray: 9 91; stroke-dashoffset: 9; opacity: 0; vector-effect: non-scaling-stroke; pointer-events: none; }
+.pyn-visit__glint { stroke: #FFF4D2; stroke-width: 2; }
+.pyn-visit__glint-h { stroke: #FFE4A0; stroke-width: 7; stroke-opacity: .28; }
+/* The framed piece in the left niche (Frame A, 120 × 150 at full size) */
+.pyn-visit__piece { position: absolute; left: calc(32 / 524 * 100%); top: calc(164 / 400 * 100%); width: calc(120 / 524 * 100%); display: block; border-radius: var(--r-pic); }
+.pyn-visit__piece .pn-pic { --fm-mount: 4px; }
+@media (hover: hover) and (pointer: fine) { .pyn-visit__piece .pn-pic { transition: translate .32s var(--ease-out); } .pyn-visit__piece:hover .pn-pic { translate: 0 -2px; } }
+
+.pyn-visit__text { display: grid; justify-items: center; text-align: center; }
+.pyn-visit__head { margin-bottom: 20px; }
+.pyn-visit__line { color: #FBF2E6; font-size: 19px; line-height: 1.5; }
+.pyn-visit__dot { color: var(--gold-light); margin-inline: .5em; }
+.pyn-visit__btns { display: flex; gap: 16px; justify-content: center; margin-top: 32px; }
+.pyn-visit__btns .pyn-btn { min-width: 200px; }
+.pyn-visit__facts { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 56px; color: var(--gold-light); }
+.pyn-visit__facts a { color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.pyn-visit__facts a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pyn-visit__sep { --motif-size: 12px; }
+
+@media (max-width: 1299px) and (min-width: 900px) {
+  .pyn-section.pyn-visit[data-ground="crimson"] { --vh-art: 30%; --vh-text: 72%; }
+  .pyn-visit__group { grid-template-columns: minmax(0, 524px) minmax(0, max-content); column-gap: 5vw; }
+  .pyn-visit__art { width: 100%; }
+}
+@media (max-width: 899px) {
+  .pyn-visit::before { -webkit-mask-image: radial-gradient(240px 200px at 50% var(--vh-art), rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(260px 240px at 50% var(--vh-text), rgb(0 0 0 / .05) 40%, #000 100%);
+    mask-image: radial-gradient(240px 200px at 50% var(--vh-art), rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(260px 240px at 50% var(--vh-text), rgb(0 0 0 / .05) 40%, #000 100%); }
+  .pyn-section.pyn-visit[data-ground="crimson"] { --vh-art: 140px; --vh-text: calc(100% - 210px); }
+  .pyn-visit__group { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .pyn-visit__art { width: min(100% - 24px, 328px); justify-self: center; }
+  .pyn-visit__line { font-size: 17px; }
+  .pyn-visit__btns { width: 100%; gap: 16px; margin-top: 24px; }
+  .pyn-visit__btns .pyn-btn { flex: 1 1 0; min-width: 0; padding: 0 12px; font-size: 16px; }
+  .pyn-visit__facts { flex-direction: column; gap: 2px; margin-top: 40px; }
+  .pyn-visit__sep { display: none; }
+}

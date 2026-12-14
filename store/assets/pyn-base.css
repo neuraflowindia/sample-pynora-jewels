@@ -1,0 +1,207 @@
+/* Pynora store · base: reset, sections and grounds, type, frames (Frame A), cards (Card A), tiles, buttons and links,
+   hearts, fields, chips, sheets. Sizes follow chunk 23 §9 (laptop 1920 / phone 393). */
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--ivory); color: var(--ink); font: 400 18px/1.6 var(--f-text); text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.pyn-vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pyn-skip { position: fixed; left: 16px; top: 12px; z-index: 100; padding: 12px 18px; background: var(--pearl); color: var(--crimson); font-weight: 600;
+  border-radius: 999px; box-shadow: var(--sh-card); translate: 0 -200%; text-decoration: none; }
+.pyn-skip:focus-visible { translate: 0 0; }
+@media (max-width: 899px) { body { font-size: 17px; } }
+
+/* Icons from the sprite (<svg class="pyn-ico"><use href="#i-…"/></svg>): line icons, 1.5 px */
+.pyn-ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Sections and grounds ---------- */
+.pyn-section { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 128px var(--side);
+  background: var(--wash), var(--ground, var(--ivory)); overflow: clip; scroll-margin-top: 64px; }
+@media (min-width: 900px) { .pyn-section { min-height: calc(100svh - 64px); } }
+@media (max-width: 899px) { .pyn-section { padding: 72px var(--side); } }
+.pyn-section[data-ground="ivory"] { --ground: var(--ivory); }
+.pyn-section[data-ground="parchment"] { --ground: var(--parchment); }
+.pyn-section[data-ground="pearl"] { --ground: var(--pearl); }
+.pyn-section[data-ground="sage"] { --ground: var(--sage-mist);
+  background: radial-gradient(90% 70% at 10% 0%, rgb(250 252 246 / .7), rgb(250 252 246 / 0) 60%), var(--pat-lattice-sagedeep), var(--sage-mist);
+  background-size: auto, var(--pat-size), auto; }
+.pyn-section[data-ground="crimson"] { --ground: var(--crimson); color: #FBF2E6;
+  background: radial-gradient(110% 90% at 15% 0%, rgb(255 214 200 / .16), rgb(255 214 200 / 0) 60%), linear-gradient(170deg, rgb(0 0 0 / 0) 50%, rgb(63 10 22 / .18)),
+    var(--pat-lattice-crimson), var(--crimson);
+  background-size: auto, auto, var(--pat-size), auto; }
+.pyn-wrap { width: 100%; max-width: var(--content); margin-inline: auto; }
+
+/* ---------- Type ---------- */
+.pyn-head { display: grid; justify-items: center; text-align: center; margin-bottom: 56px; }
+@media (max-width: 899px) { .pyn-head { margin-bottom: 32px; } }
+.pyn-h1 { font: 400 54px/1.12 var(--f-display); letter-spacing: 0; text-wrap: balance; }
+.pyn-h2 { font: 400 42px/1.15 var(--f-display); letter-spacing: 0; text-wrap: balance; }
+.pyn-name { font: 400 21px/1.3 var(--f-display); color: var(--ink); text-wrap: balance; }
+.pyn-name--feature { font-size: 24px; line-height: 1.25; }
+.pyn-price { font: 600 19px/1.3 var(--f-text); color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; }
+.pyn-caps { font: 600 13.5px/1.3 var(--f-text); letter-spacing: .08em; text-transform: uppercase; }
+.pyn-small { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.pyn-mto { color: var(--navy); }
+[data-ground="crimson"] .pyn-h2, [data-ground="crimson"] .pyn-name { color: var(--gold-light); }
+[data-ground="sage"] .pyn-h2 { color: var(--ink); }
+@media (max-width: 899px) {
+  .pyn-h1 { font-size: 34px; } .pyn-h2 { font-size: 31px; } .pyn-name { font-size: 18px; } .pyn-name--feature { font-size: 21px; }
+  .pyn-price { font-size: 17.5px; } .pyn-caps { font-size: 13px; }
+}
+
+/* ---------- Motifs and the heading rule (A3) ---------- */
+.pn-motif { width: var(--motif-size, 18px); height: var(--motif-size, 18px); overflow: visible; stroke: url(#g-gold); color: var(--gold); flex: none; display: block; }
+.pn-motif * { vector-effect: non-scaling-stroke; }
+[data-ground="crimson"] .pn-motif, [data-ground="sage"] .pn-motif.is-plain { stroke: currentColor; }
+[data-ground="crimson"] .pn-motif { color: var(--gold-light); }
+.pn-rule { display: flex; align-items: center; gap: 10px; width: min(220px, 70%); margin: 0 auto 14px; color: var(--gold); }
+.pn-rule::before, .pn-rule::after { content: ""; flex: 1; height: 1px; }
+.pn-rule::before { background: linear-gradient(90deg, rgb(180 142 82 / 0), #B48E52 55%, #E2C78E); transform-origin: 100% 50%; }
+.pn-rule::after { background: linear-gradient(90deg, #E2C78E, #B48E52 45%, rgb(180 142 82 / 0)); transform-origin: 0 50%; }
+[data-ground="crimson"] .pn-rule::before { background: linear-gradient(90deg, rgb(230 211 166 / 0), rgb(230 211 166 / .85)); }
+[data-ground="crimson"] .pn-rule::after { background: linear-gradient(90deg, rgb(230 211 166 / .85), rgb(230 211 166 / 0)); }
+.pn-sep { display: inline-flex; vertical-align: middle; margin: 0 .55em; --motif-size: 10px; }
+
+/* ---------- Pictures and Frame A (drawn by pyn-frame.js as one SVG over each .pn-pic) ---------- */
+.pn-pic { position: relative; display: block; padding: var(--fm-mount); background: var(--mount-bg); border-radius: var(--r-pic);
+  box-shadow: var(--sh-pic); isolation: isolate; }
+.pn-pic .pn-img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio, 4 / 5); object-fit: cover;
+  border-radius: calc(var(--r-pic) - 4px); background: var(--parchment); }
+.pn-pic.is-wide { --ratio: 3 / 2; }
+.pn-pic .pn-img2 { position: absolute; inset: var(--fm-mount); width: calc(100% - 2 * var(--fm-mount)); height: calc(100% - 2 * var(--fm-mount));
+  object-fit: cover; border-radius: calc(var(--r-pic) - 4px); opacity: 0; transition: opacity .42s var(--ease-out); }
+.pn-fsvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.pn-fsvg path { fill: none; vector-effect: non-scaling-stroke; }
+.pn-fsvg .fo { stroke-width: 1; opacity: var(--fo-o); }
+.pn-fsvg .fi { stroke-width: 1; opacity: var(--fi-o); }
+.pn-fsvg .fb, .pn-fsvg .fx { display: none; }
+.pn-fsvg .fc { fill: none; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: var(--fc-o); }
+.pn-fsvg .fc .fcb { fill: var(--pearl); }
+/* The glint: a short highlight with a pre-drawn soft halo (no filters) */
+.pn-fsvg .fg, .pn-fsvg .fgh { stroke-linecap: round; stroke-dasharray: 11 89; stroke-dashoffset: 11; opacity: 0; }
+.pn-fsvg .fg { stroke: #FFF4D2; stroke-width: 2.2; }
+.pn-fsvg .fgh { stroke: #FFE4A0; stroke-width: 7; stroke-opacity: .32; }
+[data-ground="crimson"] .pn-pic { box-shadow: 0 1px 1px rgb(0 0 0 / .2), 0 14px 24px -16px rgb(0 0 0 / .55); }
+
+/* ---------- Card A (pearl card, fine gold edge; no sub-line) ---------- */
+.pyn-card { position: relative; background: var(--pearl); border-radius: var(--r-card); padding: 14px 14px 16px; text-align: start;
+  box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); transition: box-shadow .32s var(--ease-out), translate .32s var(--ease-out); }
+.pyn-card .pn-pic { box-shadow: none; }
+.pyn-card__link { display: block; text-decoration: none; color: inherit; border-radius: 10px; }
+.pyn-card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); z-index: 1; }
+.pyn-card__name { display: block; margin-top: 12px; min-height: calc(2 * 1.3em); }
+.pyn-card__line { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; min-height: 40px; }
+.pyn-card__note { display: block; margin-top: 2px; }
+.pyn-card .pn-heart { position: absolute; top: 24px; right: 24px; z-index: 4; }
+.pyn-bagbtn { position: relative; z-index: 4; appearance: none; border: 0; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: var(--pearl); color: var(--crimson);
+  box-shadow: 0 0 0 1px rgb(176 144 90 / .6), 0 2px 6px -2px rgb(var(--oxblood) / .25); transition: scale .12s var(--ease-out), opacity .22s var(--ease-out), translate .22s var(--ease-out); }
+.pyn-bagbtn svg { width: 19px; height: 19px; }
+.pyn-bagbtn:active { scale: .97; }
+.pyn-bagbtn.is-shake { animation: pyn-shake .24s linear 1; }
+@keyframes pyn-shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+.pyn-card__fail { position: absolute; left: 14px; right: 14px; bottom: -30px; font-size: 14px; color: var(--crimson); text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  .pyn-card:hover { translate: 0 -3px; box-shadow: 0 0 0 1px rgb(176 144 90 / .62), var(--sh-hover); }
+  .pyn-card[data-second]:hover .pn-img2 { opacity: 1; }
+  /* laptop: the bag button sits on the picture's lower right and appears on hover or focus */
+  .pyn-card .pyn-bagbtn.is-onpic { position: absolute; right: 24px; top: calc(14px + var(--pic-h, 300px) - 52px); opacity: 0; translate: 0 4px; }
+  .pyn-card:hover .pyn-bagbtn.is-onpic, .pyn-card:focus-within .pyn-bagbtn.is-onpic { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 899px) { .pyn-card { padding: 8px 8px 10px; } .pyn-card .pn-heart { top: 14px; right: 14px; width: 36px; height: 36px; }
+  .pyn-card__name { margin-top: 8px; } .pyn-bagbtn { width: 36px; height: 36px; } }
+
+/* ---------- Heart (I2) ---------- */
+.pn-heart { appearance: none; border: 0; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--crimson);
+  background: rgb(255 253 248 / .94); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 2px 6px -2px rgb(var(--oxblood) / .3); transition: scale .12s var(--ease-out); }
+.pn-heart:active { scale: .92; }
+.pn-heart svg { width: 19px; height: 19px; position: relative; z-index: 1; }
+.pn-heart svg.pyn-ico { fill: transparent; transition: fill .25s var(--ease-out); }
+.pn-heart[aria-pressed="true"] svg.pyn-ico { fill: var(--crimson); }
+.pn-heart .pn-bloom { position: absolute; inset: -6px; width: auto; height: auto; color: var(--gold); opacity: 0; scale: .5; pointer-events: none; stroke: currentColor; }
+.pn-heart.is-blooming .pn-bloom { animation: pn-bloom .7s var(--ease) both; }
+@keyframes pn-bloom { 0% { opacity: 0; scale: .5; rotate: -20deg; } 40% { opacity: 1; } 100% { opacity: 0; scale: 1.25; rotate: 10deg; } }
+
+/* ---------- Tiles (Tile A's frame, the name below as in Tile B) ---------- */
+.pyn-tile { display: grid; justify-items: center; gap: 16px; text-align: center; text-decoration: none; color: var(--ink); }
+.pyn-tile .pn-pic { width: 100%; transition: translate .32s var(--ease-out), box-shadow .32s var(--ease-out); }
+.pyn-tile__name { font: 400 22px/1.25 var(--f-display); }
+.pyn-tile:active .pn-pic { scale: .98; }
+@media (hover: hover) and (pointer: fine) { .pyn-tile:hover .pn-pic { translate: 0 -3px; box-shadow: var(--sh-hover); } }
+@media (max-width: 899px) { .pyn-tile { gap: 12px; } .pyn-tile__name { font-size: 18px; } }
+
+/* ---------- Buttons (Controls A: pills) and text links ---------- */
+.pyn-btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--btn-h); padding: 0 28px; border-radius: var(--r-btn); font: 600 16.5px/1 var(--f-text); letter-spacing: .01em; text-decoration: none;
+  transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), scale .12s var(--ease-out), color .2s; }
+.pyn-btn:active { scale: .97; }
+.pyn-btn svg { width: 19px; height: 19px; flex: none; }
+.pyn-btn--crimson { background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); color: #FFF8EE;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 1px 1px rgb(var(--oxblood) / .2), 0 8px 16px -10px rgb(158 27 50 / .9); }
+.pyn-btn--crimson:hover { background: linear-gradient(180deg, #96192F, var(--crimson-deep) 60%); }
+.pyn-btn--ivory { background: var(--pearl); color: var(--crimson); box-shadow: 0 1px 1px rgb(0 0 0 / .2), 0 8px 16px -10px rgb(0 0 0 / .6); }
+.pyn-btn--ivory:hover { background: #FFF5E8; }
+.pyn-btn--line { background: transparent; color: #FFF8EE; box-shadow: inset 0 0 0 1px rgb(255 248 238 / .85); }
+.pyn-btn--line:hover { background: rgb(255 248 238 / .08); box-shadow: inset 0 0 0 1.5px #FFF8EE; }
+.pyn-btn[aria-disabled="true"] { opacity: .55; }
+.pyn-link { display: inline-flex; align-items: center; gap: 8px; color: var(--crimson); font: 600 16.5px/1.4 var(--f-text); text-decoration: none;
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size .22s var(--ease-out); min-height: 44px; }
+.pyn-link svg { width: 16px; height: 16px; transition: translate .22s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .pyn-link { background-size: 0 1px; }
+  .pyn-link:hover { background-size: 100% 1px; } .pyn-link:hover svg { translate: 3px 0; }
+  .pyn-link { box-shadow: inset 0 -1px 0 rgb(158 27 50 / .25); }
+}
+.pyn-link--on-dark { color: var(--gold-light); }
+
+/* ---------- Fields and chips ---------- */
+.pyn-field { display: grid; gap: 8px; text-align: start; }
+.pyn-field__label { font: 600 15px/1.3 var(--f-text); color: var(--ink); }
+.pyn-field__label .req { color: var(--crimson); margin-left: 2px; }
+.pyn-input { width: 100%; min-height: 48px; padding: 12px 18px; border: 0; border-radius: 14px; background: var(--pearl); font: 400 16px/1.4 var(--f-text);
+  color: var(--ink); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); }
+.pyn-input:hover { box-shadow: inset 0 0 0 1px var(--gold-text); }
+.pyn-input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--navy), 0 0 0 4px rgb(30 42 68 / .1); }
+.pyn-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--crimson); }
+.pyn-field__msg { font-size: 14px; color: var(--crimson); min-height: 0; }
+.pyn-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pyn-chip { appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--pearl);
+  font: 400 15.5px/1 var(--f-text); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); transition: background-color .18s, color .18s, box-shadow .18s; }
+.pyn-chip:hover { box-shadow: inset 0 0 0 1px var(--gold-text); }
+.pyn-chip[aria-pressed="true"] { background: var(--ivory); color: var(--crimson); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--crimson); }
+
+/* ---------- Sheets (menu, search, saved, bag, try-on) ---------- */
+.pyn-veil { position: fixed; inset: 0; z-index: 60; background: rgb(42 28 31 / .3); opacity: 0; pointer-events: none; transition: opacity .28s var(--ease-travel); }
+.pyn-veil.is-on { opacity: 1; pointer-events: auto; }
+.pyn-sheet { position: fixed; z-index: 70; background: var(--pearl); color: var(--ink); display: flex; flex-direction: column; visibility: hidden;
+  box-shadow: 0 0 0 1px rgb(176 144 90 / .4), 0 30px 60px -20px rgb(var(--oxblood) / .45); transition: transform .22s cubic-bezier(.4, 0, 1, 1), visibility 0s .22s; }
+.pyn-sheet.is-open { visibility: visible; transform: none !important; transition: transform .28s var(--ease-travel), visibility 0s; }
+.pyn-sheet--right { top: 0; right: 0; bottom: 0; width: min(440px, 92vw); transform: translateX(104%); }
+.pyn-sheet--left { top: 0; left: 0; bottom: 0; width: 86vw; max-width: 420px; transform: translateX(-104%); }
+.pyn-sheet--top { top: 0; left: 0; right: 0; max-height: 86svh; transform: translateY(-104%); }
+@media (max-width: 899px) { .pyn-sheet--right.is-bottom-on-phone { top: auto; left: 0; width: 100%; max-height: 92svh; border-radius: 20px 20px 0 0; transform: translateY(104%); } }
+.pyn-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px 24px;
+  border-bottom: 1px solid rgb(176 144 90 / .3); }
+.pyn-sheet__title { font: 400 26px/1.2 var(--f-display); }
+.pyn-sheet__body { flex: 1; overflow: auto; padding: 20px 24px; overscroll-behavior: contain; }
+.pyn-sheet__foot { padding: 16px 24px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(176 144 90 / .3); display: grid; gap: 10px; }
+.pyn-iconbtn { appearance: none; border: 0; background: none; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); position: relative; }
+.pyn-iconbtn svg { width: 24px; height: 24px; }
+.pyn-iconbtn:hover { background: rgb(176 144 90 / .12); }
+.pyn-thumb { width: 64px; flex: none; border-radius: 10px; padding: 2px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .7); }
+.pyn-thumb img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+.pyn-empty { color: var(--ink-2); text-align: center; padding: 32px 0; }
+html.is-locked { overflow: hidden; }
+
+/* ---------- Reduced motion: end states at once ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

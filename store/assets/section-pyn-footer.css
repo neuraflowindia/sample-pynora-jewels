@@ -1,0 +1,62 @@
+/* Pynora store · the footer (chunk 23 §8): crimson deep, below the crimson band of section 8, a 1 px gold-light hairline
+   between them. Laptop: four columns in a centred 1240 px row. Phone: the logo,
+   Shop and Help side by side, the email field, the bottom line. */
+.pyn-footer { position: relative; background: var(--crimson-deep); color: #FBF2E6; padding: 88px var(--side) 0;
+  box-shadow: inset 0 1px 0 rgb(230 211 166 / .55); }
+.pyn-footer__in { max-width: 1240px; margin-inline: auto; display: grid; grid-template-columns: 1.15fr .85fr .85fr 1.35fr; gap: 48px; align-items: start; }
+.pyn-footer__logo { display: inline-block; line-height: 0; border-radius: 6px; }
+.pyn-footer__logo img { width: 200px; height: auto; }
+.pyn-footer__h { font: 400 22px/1.25 var(--f-display); color: var(--gold-light); margin: 0 0 16px; }
+.pyn-footer__links { margin: 0; padding: 0; list-style: none; display: grid; }
+.pyn-footer__links a, .pyn-footer__base a { color: #FBF2E6; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font: 400 16px/1.5 var(--f-text);
+  background: linear-gradient(var(--gold-light), var(--gold-light)) 0 calc(50% + 13px) / 0 1px no-repeat; transition: background-size .22s var(--ease-out), color .2s; }
+@media (hover: hover) and (pointer: fine) {
+  .pyn-footer__links a:hover, .pyn-footer__base a:hover { background-size: 100% 1px; color: #FFF8EE; }
+}
+.pyn-footer :focus-visible { outline-color: var(--gold-light); }
+
+.pyn-footer__form { display: flex; gap: 10px; align-items: center; }
+.pyn-footer__field { position: relative; flex: 1; min-width: 0; }
+.pyn-footer__input { width: 100%; min-height: 48px; padding: 12px 44px 12px 20px; border: 0; border-radius: 999px; font: 400 16px/1.4 var(--f-text);
+  background: rgb(255 248 238 / .08); color: #FFF8EE; box-shadow: inset 0 0 0 1px rgb(230 211 166 / .55); -webkit-appearance: none; appearance: none;
+  transition: box-shadow .2s var(--ease-out), background-color .2s var(--ease-out); }
+.pyn-footer__input::placeholder { color: rgb(251 242 230 / .72); opacity: 1; }
+.pyn-footer__input:hover { box-shadow: inset 0 0 0 1px var(--gold-light); }
+.pyn-footer__input:focus { outline: none; background: rgb(255 248 238 / .12); box-shadow: inset 0 0 0 1.5px var(--gold-light), 0 0 0 4px rgb(230 211 166 / .16); }
+.pyn-footer__input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px #F2A7A0; }
+.pyn-footer__input[readonly] { opacity: .8; }
+.pyn-footer__ok { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--gold-light); opacity: 0; scale: .6;
+  transition: opacity .2s var(--ease-out), scale .2s var(--ease-out); pointer-events: none; }
+.pyn-footer__form.is-valid .pyn-footer__ok { opacity: 1; scale: 1; }
+.pyn-footer__btn { flex: none; background: var(--gold-light); color: var(--crimson); padding: 0 26px; min-width: 96px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 8px 16px -10px rgb(0 0 0 / .6); }
+.pyn-footer__btn:not([aria-disabled="true"]):hover { background: #EFDFB8; }
+/* until the address is valid the pill is an outline; it fills once "Join" can work */
+.pyn-footer__btn[aria-disabled="true"] { background: transparent; color: var(--gold-light); box-shadow: inset 0 0 0 1px rgb(230 211 166 / .7); cursor: default; opacity: 1; }
+.pyn-footer__form.is-done .pyn-footer__btn { background: var(--gold-light); color: var(--crimson); }
+.pyn-footer__btn[aria-disabled="true"]:active { scale: 1; }
+.pyn-footer__btn .pyn-ico { width: 20px; height: 20px; }
+.pyn-footer__social { display: flex; gap: 6px; margin-top: 18px; margin-left: -10px; }
+.pyn-footer__social .pyn-iconbtn { color: var(--gold-light); }
+.pyn-footer__social .pyn-iconbtn:hover { background: rgb(230 211 166 / .12); }
+
+.pyn-footer__base { max-width: 1240px; margin: 72px auto 0; padding: 18px 0 calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(230 211 166 / .28);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; font: 400 14px/1.4 var(--f-text); color: rgb(251 242 230 / .86); }
+.pyn-footer__base a { font-size: 14px; min-height: 44px; color: rgb(251 242 230 / .86); }
+.pyn-footer__dot { color: var(--gold-light); }
+
+@media (max-width: 1239px) and (min-width: 900px) { .pyn-footer__in { gap: 32px; grid-template-columns: 1fr .8fr .8fr 1.4fr; } .pyn-footer__logo img { width: 170px; } }
+@media (max-width: 899px) {
+  .pyn-footer { padding: 64px var(--side) 0; }
+  .pyn-footer__in { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+  .pyn-footer__brand { grid-column: 1 / -1; justify-self: center; }
+  .pyn-footer__logo img { width: 176px; }
+  .pyn-footer__join { grid-column: 1 / -1; }
+  .pyn-footer__h { font-size: 20px; margin-bottom: 8px; }
+  .pyn-footer__links a { min-height: 44px; }
+  .pyn-footer__social { justify-content: center; margin-left: 0; }
+  .pyn-footer__base { margin-top: 40px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  /* the copyright takes its own line; the dot that would hang at its end goes (Privacy · Terms keep theirs) */
+  .pyn-footer__copy { flex-basis: 100%; text-align: center; }
+  .pyn-footer__dot--lead { display: none; }
+}

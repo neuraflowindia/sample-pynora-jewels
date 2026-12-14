@@ -1,0 +1,31 @@
+/* Section 3 · New in: the travelling strip. Her newest pieces drift slowly past on a fine gold rail, like walking along
+   her lit vitrine (the counter's gold line continued). Full width; both ends fade so nothing meets a hard edge. */
+.pyn-newin { padding-inline: 0; }
+.pyn-newin > .pyn-wrap { padding-inline: var(--side); }
+.pyn-strip { position: relative; --fade: 160px; --card-w: 272px; --gap: 40px; }
+.pyn-strip__view { position: relative; overflow: hidden; touch-action: pan-y; padding-block: 10px 30px; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.pyn-strip.is-dragging .pyn-strip__view { cursor: grabbing; }
+.pyn-strip__track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); width: max-content; will-change: transform; }
+.pyn-strip__card { flex: none; width: var(--card-w); user-select: none; -webkit-user-select: none; }
+.pyn-strip__card .pyn-price { display: block; margin-top: 2px; }
+.pyn-strip__card img { -webkit-user-drag: none; }
+/* the rail the cards stand on */
+.pyn-strip__rail { position: absolute; left: 0; right: 0; bottom: 30px; height: 1px; z-index: 0; transform-origin: 50% 50%;
+  background: linear-gradient(90deg, rgb(180 142 82 / 0), rgb(180 142 82 / .6) var(--fade), rgb(226 199 142 / .7) 50%, rgb(180 142 82 / .6) calc(100% - var(--fade)), rgb(180 142 82 / 0)); }
+.pyn-strip__view { z-index: 1; }
+.pyn-newin__more { display: flex; justify-content: center; margin-top: 40px; }
+/* Still row (reduced motion, or fewer than six pieces): scrolls by hand, rests centred */
+.pyn-strip.is-still .pyn-strip__view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: auto; touch-action: auto; }
+.pyn-strip.is-still .pyn-strip__view::-webkit-scrollbar { display: none; }
+.pyn-strip.is-still .pyn-strip__track { padding-inline: calc(50vw - var(--card-w) / 2); }
+.pyn-strip.is-still .pyn-strip__card { scroll-snap-align: center; }
+.pyn-strip.is-few .pyn-strip__track { margin-inline: auto; padding-inline: 0; }
+.pyn-strip.is-few .pyn-strip__view { -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 899px) {
+  .pyn-strip { --fade: 40px; --card-w: 168px; --gap: 16px; }
+  .pyn-strip__view { padding-bottom: 24px; }
+  .pyn-strip__rail { bottom: 24px; }
+  .pyn-newin__more { margin-top: 28px; }
+}

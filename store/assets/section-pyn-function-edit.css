@@ -1,0 +1,75 @@
+/* Section 5 · For every function (chunk 23 §7): a real tab list, one worn portrait per function and its two pieces.
+   Timelines F0 (entering) and F (changing function). Sized so the section rests as one view in a 1920 × 937 window. */
+.pyn-fe { padding-block: 56px; }
+.pyn-fe__head { margin-bottom: 32px; }
+.pyn-fe__tabwrap { display: flex; justify-content: center; }
+.pyn-fe__tabs { position: relative; display: flex; justify-content: center; gap: 40px; }
+.pyn-fe__tab { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 2px; color: var(--ink-2);
+  font: 600 17px/1.3 var(--f-text); letter-spacing: .01em; border-radius: 6px; transition: color .2s var(--ease-out); }
+.pyn-fe__tab:hover { color: var(--ink); }
+.pyn-fe__tab[aria-selected="true"] { color: var(--crimson); }
+.pyn-fe__bar { position: absolute; left: 0; bottom: 4px; height: 1px; width: var(--bar-w, 0px); translate: var(--bar-x, 0px) 0;
+  background: linear-gradient(90deg, rgb(180 142 82 / .2), var(--gold) 20%, var(--gold-hi) 50%, var(--gold) 80%, rgb(180 142 82 / .2));
+  transition: translate .36s var(--ease-travel), width .36s var(--ease-travel); pointer-events: none; }
+/* Before the script measures, the chosen tab carries its own line */
+html:not(.js) .pyn-fe__tab[aria-selected="true"], .pyn-fe__tabs:not(.is-measured) .pyn-fe__tab[aria-selected="true"] {
+  text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 9px; }
+html:not(.js) .pyn-fe__bar, .pyn-fe__tabs:not(.is-measured) .pyn-fe__bar { display: none; }
+
+.pyn-fe__group { --look-w: clamp(360px, calc((100svh - 64px - 330px) * .8), 480px);
+  display: grid; grid-template-columns: var(--look-w) 544px; column-gap: 64px; justify-content: center; align-items: center; margin-top: 32px; }
+.pyn-fe__portrait { width: var(--look-w); touch-action: pan-y; }
+.pyn-fe__pic { overflow: hidden; }
+.pyn-fe__look { user-select: none; -webkit-user-drag: none; }
+.pn-pic.pyn-fe__pic > .pyn-fe__alt { position: absolute; inset: var(--fm-mount); width: calc(100% - 2 * var(--fm-mount)); height: calc(100% - 2 * var(--fm-mount));
+  object-fit: cover; border-radius: calc(var(--r-pic) - 4px); background: var(--parchment); opacity: 0; z-index: 0; }
+.pn-pic.pyn-fe__pic > .pyn-fe__alt.is-on { opacity: 1; z-index: 1; }
+.pn-pic.pyn-fe__pic > .pyn-fe__alt.is-top { z-index: 2; }
+.pyn-fe__look.is-entering { animation: fe-look 420ms var(--ease) both; }
+@keyframes fe-look { from { opacity: 0; scale: 1.02; } to { opacity: 1; scale: 1; } }
+
+.pyn-fe__panels { display: grid; }
+.pyn-fe__panel { grid-area: 1 / 1; display: grid; justify-items: center; gap: 28px; }
+.pyn-fe__panel[hidden] { display: none; }
+.pyn-fe__panel.is-leaving { animation: fe-leave 160ms var(--ease) both; pointer-events: none; }
+@keyframes fe-leave { to { opacity: 0; } }
+.pyn-fe__cards { display: grid; grid-template-columns: repeat(2, 260px); gap: 24px; }
+/* The price sits close under the name (6–8 px); when the other card's name runs to two lines, the price line keeps to
+   the card's foot so both prices stay level */
+.pyn-fe__card { display: flex; flex-direction: column; }
+.pyn-fe__card .pyn-card__name { min-height: 0; }
+.pyn-fe__card .pyn-card__line { margin-top: auto; padding-top: 0; }
+.pyn-fe__card .pn-heart::after, .pyn-fe__card .pyn-bagbtn::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; }
+@media (max-width: 899px) { .pyn-fe__card .pn-heart::after, .pyn-fe__card .pyn-bagbtn::after { inset: -4px; } }
+.pyn-fe__card.is-landing { animation: fe-land 600ms var(--ease) var(--d, 0ms) both; }
+@keyframes fe-land {
+  from { opacity: 0; translate: 0 12px; box-shadow: 0 0 0 1px rgb(176 144 90 / 0), 0 24px 36px -12px rgb(var(--oxblood) / .2); }
+  35% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); } }
+
+@media (max-width: 1239px) and (min-width: 900px) {
+  .pyn-fe__group { --look-w: clamp(300px, 36vw, 440px); grid-template-columns: var(--look-w) minmax(0, 480px); column-gap: 4vw; }
+  .pyn-fe__cards { grid-template-columns: repeat(2, minmax(0, 228px)); gap: 20px; }
+}
+@media (max-width: 899px) {
+  .pyn-fe { padding-block: 72px; }
+  .pyn-fe__head { margin-bottom: 24px; }
+  /* all five names on one row, each a 44 px target; where the screen is too narrow the row slides sideways under soft
+     faded edges (no scrollbar) and the chosen name is brought into view */
+  .pyn-fe__tabwrap { display: block; margin: -4px calc(-1 * var(--side)); padding: 4px 16px; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; --fl: 1; --fr: 1;
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--fl)), #000 32px, #000 calc(100% - 32px), rgb(0 0 0 / var(--fr)));
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--fl)), #000 32px, #000 calc(100% - 32px), rgb(0 0 0 / var(--fr))); }
+  .pyn-fe__tabwrap::-webkit-scrollbar { display: none; }
+  .pyn-fe__tabwrap.is-over-l { --fl: 0; }
+  .pyn-fe__tabwrap.is-over-r { --fr: 0; }
+  .pyn-fe__tabs { width: max-content; margin-inline: auto; flex-wrap: nowrap; gap: 12px; }
+  .pyn-fe__tab { flex: none; min-width: 44px; font-size: 15px; letter-spacing: 0; padding: 0 2px; white-space: nowrap; }
+  .pyn-fe__tab[aria-selected="true"] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 8px; }
+  .pyn-fe__bar { display: none; }
+  .pyn-fe__group { grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-top: 20px; --look-w: 100%; }
+  .pyn-fe__portrait { width: 100%; }
+  .pyn-fe__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
+  .pyn-fe__panel { gap: 20px; }
+  .pyn-fe__look.is-dragging { transition: none; }
+}

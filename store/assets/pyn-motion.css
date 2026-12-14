@@ -1,0 +1,77 @@
+/* Pynora store · motion (chunk 23 §10). One family: arrivals ease-out, travel ease-in-out.
+   Every element is finished by default. Its "not played yet" state applies only under html.js and only until the script
+   marks it .is-in (play) or .is-done (show the end state at once: fast scroll, reduced motion). Delays: --d. */
+
+/* ---------- A1 · the frame traces, the photo settles ---------- */
+html.js [data-arrive="a1"]:not(.is-in):not(.is-done) :is(.pn-img, .pn-fsvg .fi, .pn-fsvg .fc),
+html.js .pn-pic[data-arrive="a1"]:not(.is-in):not(.is-done) > .pn-img { opacity: 0; }
+html.js [data-arrive="a1"]:not(.is-in):not(.is-done) .pn-fsvg .fo { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+html.js [data-arrive="a1"]:not(.is-in):not(.is-done) .pn-pic, html.js .pn-pic[data-arrive="a1"]:not(.is-in):not(.is-done) { background-color: transparent; box-shadow: none; }
+[data-arrive="a1"].is-in .pn-fsvg .fo { animation: a1-trace 760ms var(--ease-travel) var(--d, 0ms) both; }
+[data-arrive="a1"].is-in .pn-img { animation: a1-photo 640ms var(--ease) calc(var(--d, 0ms) + 300ms) both; }
+[data-arrive="a1"].is-in .pn-fsvg :is(.fi, .fc) { animation: a1-inner 360ms var(--ease) calc(var(--d, 0ms) + 700ms) both; }
+.pn-pic[data-arrive="a1"].is-in, [data-arrive="a1"].is-in .pn-pic { animation: a1-mount 900ms var(--ease) var(--d, 0ms) both; }
+@keyframes a1-trace { from { stroke-dasharray: 100 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100 100; stroke-dashoffset: 0; } }
+@keyframes a1-photo { from { opacity: 0; scale: 1.03; } to { opacity: 1; scale: 1; } }
+@keyframes a1-inner { from { opacity: 0; } }
+@keyframes a1-mount { from { background-color: transparent; box-shadow: none; } 55% { background-color: var(--mount-bg); } }
+
+/* ---------- A2 · the card lands: the shadow starts wide and soft and sharpens ---------- */
+html.js [data-arrive="a2"]:not(.is-in):not(.is-done) { opacity: 0; translate: 0 18px; }
+[data-arrive="a2"].is-in { animation: a2-land 760ms var(--ease) var(--d, 0ms) both; }
+.pyn-card[data-arrive="a2"].is-in { animation-name: a2-card; }
+@keyframes a2-land { from { opacity: 0; translate: 0 18px; } 35% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
+@keyframes a2-card {
+  from { opacity: 0; translate: 0 18px; box-shadow: 0 0 0 1px rgb(176 144 90 / 0), 0 30px 44px -12px rgb(var(--oxblood) / .24); }
+  35% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); } }
+
+/* ---------- A3 · the rule and the heading (words readable by about 640 ms) ---------- */
+html.js [data-arrive="a3"]:not(.is-in):not(.is-done) .pn-rule .pn-motif { opacity: 0; }
+html.js [data-arrive="a3"]:not(.is-in):not(.is-done) .pn-rule::before, html.js [data-arrive="a3"]:not(.is-in):not(.is-done) .pn-rule::after { transform: scaleX(0); }
+html.js [data-arrive="a3"]:not(.is-in):not(.is-done) :is(.pyn-h1, .pyn-h2) { opacity: 0; }
+[data-arrive="a3"].is-in .pn-rule .pn-motif { animation: a3-motif 420ms var(--ease) calc(var(--d, 0ms) + 100ms) both; }
+[data-arrive="a3"].is-in .pn-rule::before, [data-arrive="a3"].is-in .pn-rule::after { animation: a3-line 500ms var(--ease) calc(var(--d, 0ms) + 200ms) both; }
+[data-arrive="a3"].is-in :is(.pyn-h1, .pyn-h2) { animation: a3-head 480ms var(--ease) calc(var(--d, 0ms) + 160ms) both; }
+@keyframes a3-motif { from { opacity: 0; scale: .6; rotate: -45deg; } }
+@keyframes a3-line { from { transform: scaleX(0); } }
+@keyframes a3-head { from { opacity: 0; clip-path: inset(0 0 100% 0); translate: 0 16px; } 30% { opacity: 1; } to { opacity: 1; clip-path: inset(0 0 -20% 0); translate: 0 0; } }
+
+/* ---------- Small arrivals ---------- */
+html.js [data-arrive="fade"]:not(.is-in):not(.is-done) { opacity: 0; translate: 0 8px; }
+[data-arrive="fade"].is-in { animation: pyn-fade 400ms var(--ease) var(--d, 0ms) both; }
+@keyframes pyn-fade { from { opacity: 0; translate: 0 8px; } }
+html.js [data-arrive="rail"]:not(.is-in):not(.is-done) { transform: scaleX(0); }
+[data-arrive="rail"].is-in { animation: pyn-rail 600ms var(--ease-travel) var(--d, 0ms) both; }
+@keyframes pyn-rail { from { transform: scaleX(0); } }
+html.js [data-arrive="light"]:not(.is-in):not(.is-done) { opacity: .4; }
+[data-arrive="light"].is-in { animation: pyn-light 600ms var(--ease) both; }
+@keyframes pyn-light { from { opacity: .4; } }
+/* Line drawings (the drawn shop): every line with class "pn-line" and pathLength="100" draws itself; each sets --pd
+   (delay) and --pt (time). By class, not by [pathLength]: Chrome does not restyle SVG elements matched by that camel-case
+   attribute when the drawing's class changes, so the lines would stay hidden. */
+html.js [data-arrive="draw"]:not(.is-in):not(.is-done) .pn-line { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+[data-arrive="draw"].is-in .pn-line { stroke-dasharray: 100 100; animation: pyn-draw var(--pt, 800ms) var(--ease-travel) var(--pd, 0ms) both; }
+@keyframes pyn-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Hand-overs: they change only the section's ground; words and pictures sit above them ---------- */
+.pyn-handover { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.pyn-section > .pyn-wrap { position: relative; z-index: 1; }
+/* T2 · lattice bloom (into Vantara): a cover in the colour of the section above, and one canvas of blooming discs */
+.pyn-handover--t2 { background: var(--from, var(--parchment)); }
+.pyn-handover--t2 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+html:not(.js) .pyn-handover, .pyn-handover.is-gone { display: none; }
+.pyn-handover.is-fading { opacity: 0; transition: opacity 420ms var(--ease); }
+/* T1 · gold thread (into Decode): two panels in the colour of the section above part from a gold line */
+.pyn-handover--t1 .p1, .pyn-handover--t1 .p2 { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--from, var(--ivory)); }
+.pyn-handover--t1 .p1 { top: 0; } .pyn-handover--t1 .p2 { bottom: 0; }
+.pyn-handover--t1 .thread { position: absolute; left: 6%; right: 6%; top: 50%; height: 1px; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgb(176 144 90 / 0), var(--gold) 18%, #D9BF86 50%, var(--gold) 82%, rgb(176 144 90 / 0)); }
+.pyn-handover--t1.is-playing .thread { animation: t1-thread 1200ms var(--ease-travel) both; }
+.pyn-handover--t1.is-playing .p1 { animation: t1-up 700ms var(--ease) 300ms both; }
+.pyn-handover--t1.is-playing .p2 { animation: t1-down 700ms var(--ease) 300ms both; }
+@keyframes t1-thread { 0% { transform: scaleX(0); opacity: 1; } 35% { transform: scaleX(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes t1-up { to { transform: translateY(-101%); } }
+@keyframes t1-down { to { transform: translateY(101%); } }
+
+@media (prefers-reduced-motion: reduce) { .pyn-handover { display: none; } }
