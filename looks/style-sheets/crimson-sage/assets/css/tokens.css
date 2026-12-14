@@ -1,0 +1,87 @@
+/* Pynora · Crimson & Sage · tokens (inlined into index.html as #look-tokens by build.py) (only inside .stage and .sh-screen).
+   Every choice that a topic of the sheet offers is a custom property, so a picked option re-dresses every sample and
+   each option card always shows itself (the class sits on the card as well). */
+
+/* ============ 1. Tokens: Palette A (the only palette) ============ */
+:root, .pal-cs {
+  --ivory: #FAF6EE;        /* page ground */
+  --pearl: #FFFDF8;        /* cards, mounts */
+  --parchment: #F1E9DA;    /* alternate ground */
+  --sage-mist: #E7ECE0;    /* second ground: a clear, muted sage */
+  --sage-tint: #D9E1D0;    /* trays, badges */
+  --sage: #7D8F74;         /* fills and marks, never words */
+  --sage-deep: #45553F;    /* words on sage */
+  --crimson: #9E1B32;      /* her colour: press here, prices, the deep band */
+  --crimson-deep: #7C1426; /* pressed, hover */
+  --navy: #1E2A44;         /* highlights only */
+  --gold: #B48E52;         /* lines and marks, never words */
+  --gold-hi: #E2C78E;      /* the light side of a gold line */
+  --gold-lo: #8C6A35;      /* the shaded side of a gold line */
+  --gold-text: #704F25;    /* gold-coloured words (bronze): 6.9:1 on ivory */
+  --gold-light: #E6D3A6;   /* lines and headings on crimson */
+  --ink: #2A1C1F;          /* text */
+  --ink-2: #584A4B;        /* second text */
+  --oxblood: 63 10 22;     /* shadow tint (rgb triplet) */
+}
+
+/* ============ 2. Fonts (headings change; text stays Spectral, which draws ₹) ============ */
+:root, .fonts-a { --f-display: "Tiro Devanagari Hindi", "Tiro Fallback", Georgia, serif; --fw-display: 400; --fs-adj: 1; --ls-display: 0em; }
+.fonts-b { --f-display: "Prata", Georgia, serif; --fw-display: 400; --fs-adj: .9; --ls-display: .005em; }
+.fonts-c { --f-display: "Cormorant Garamond", Georgia, serif; --fw-display: 600; --fs-adj: 1.12; --ls-display: .002em; }
+:root { --f-text: "Spectral", Georgia, serif; }
+
+/* ============ 3. Grounds and light (no grain anywhere) ============ */
+:root, .ground-b {
+  --wash: radial-gradient(120% 90% at 12% 0%, rgb(255 253 246 / .9), rgb(255 253 246 / 0) 58%),
+          linear-gradient(162deg, rgb(255 255 255 / 0) 55%, rgb(176 144 90 / .07));
+  --tone: linear-gradient(transparent, transparent);
+}
+.ground-a { --wash: linear-gradient(transparent, transparent), linear-gradient(transparent, transparent); --tone: linear-gradient(transparent, transparent); }
+.ground-c { --wash: linear-gradient(transparent, transparent), linear-gradient(transparent, transparent); --tone: var(--pat-tone-ivory); }
+
+/* ============ 4. Picture frames (drawn by look.js as one SVG over each picture) ============ */
+:root, .frame-a { --fm-mount: 5px; --fo-o: 1; --fi-o: .6; --fb-o: 0; --fx-o: 0; --fc-o: 1; --mount-bg: var(--pearl); }
+.frame-b { --fm-mount: 5px; --fo-o: 1; --fi-o: 0; --fb-o: 1; --fx-o: 0; --fc-o: 1; --mount-bg: var(--pearl); }
+.frame-c { --fm-mount: 0px; --fo-o: .55; --fi-o: 0; --fb-o: 0; --fx-o: .92; --fc-o: 1; --mount-bg: transparent; }
+
+/* ============ 5. Shadows (oxblood-tinted, never grey) ============ */
+:root, .shadow-a {
+  --sh-pic: 0 1px 1px rgb(var(--oxblood) / .16), 0 3px 6px -2px rgb(var(--oxblood) / .14), 0 14px 24px -16px rgb(var(--oxblood) / .32);
+  --sh-card: 0 1px 1px rgb(var(--oxblood) / .12), 0 3px 6px -3px rgb(var(--oxblood) / .12), 0 16px 26px -18px rgb(var(--oxblood) / .30);
+  --sh-hover: 0 1px 1px rgb(var(--oxblood) / .14), 0 5px 9px -4px rgb(var(--oxblood) / .18), 0 24px 34px -22px rgb(var(--oxblood) / .40);
+  --card-edge-o: .38;
+}
+.shadow-b {
+  --sh-pic: 0 1px 1px rgb(var(--oxblood) / .14), 0 3px 6px -2px rgb(var(--oxblood) / .12), 0 22px 34px -20px rgb(var(--oxblood) / .36), 0 40px 56px -34px rgb(var(--oxblood) / .40);
+  --sh-card: 0 1px 1px rgb(var(--oxblood) / .10), 0 4px 8px -4px rgb(var(--oxblood) / .12), 0 26px 40px -26px rgb(var(--oxblood) / .38), 0 44px 60px -40px rgb(var(--oxblood) / .30);
+  --sh-hover: 0 1px 1px rgb(var(--oxblood) / .12), 0 6px 10px -5px rgb(var(--oxblood) / .16), 0 34px 50px -30px rgb(var(--oxblood) / .46), 0 56px 70px -48px rgb(var(--oxblood) / .34);
+  --card-edge-o: .3;
+}
+.shadow-c { --sh-pic: none; --sh-card: none; --sh-hover: 0 0 0 1px rgb(176 144 90 / .9); --card-edge-o: .7; }
+
+/* ============ 6. Corners ============ */
+:root, .corner-a { --r-card: 16px; --r-pic: 12px; --arch: 0; }
+.corner-b { --r-card: 6px; --r-pic: 4px; --arch: 0; }
+.corner-c { --r-card: 16px; --r-pic: 12px; --arch: 1; }
+
+/* ============ 7. Motifs (one symbol shown per slot) ============ */
+:root, .motif-a { --m-a: inline; --m-b: none; --m-c: none; }
+.motif-b { --m-a: none; --m-b: inline; --m-c: none; }
+.motif-c { --m-a: none; --m-b: none; --m-c: inline; }
+
+/* ============ 8. Patterns: tiles live in patterns.css; the option picks which ============ */
+:root, .pattern-a { --pat-crimson: var(--pat-lattice-crimson); --pat-sage: var(--pat-lattice-sage); --pat-tone-ivory: var(--pat-lattice-ivory); --pat-sage-deep: var(--pat-lattice-sagedeep); --pat-size: 76px 76px; }
+.pattern-b { --pat-crimson: var(--pat-jaali-crimson); --pat-sage: var(--pat-jaali-sage); --pat-tone-ivory: var(--pat-jaali-ivory); --pat-sage-deep: var(--pat-jaali-sagedeep); --pat-size: 60px 84px; }
+.pattern-c { --pat-crimson: var(--pat-buds-crimson); --pat-sage: var(--pat-buds-sage); --pat-tone-ivory: var(--pat-buds-ivory); --pat-sage-deep: var(--pat-buds-sagedeep); --pat-size: 168px 168px; }
+
+/* ============ 9. Controls ============ */
+:root, .ctl-a { --r-btn: 999px; --r-field: 999px; --r-chip: 999px; --btn-h: 48px; --btn-px: 26px; }
+.ctl-b { --r-btn: 6px; --r-field: 6px; --r-chip: 6px; --btn-h: 48px; --btn-px: 24px; }
+
+/* ============ 10. Motion family ============ */
+:root {
+  --ease: cubic-bezier(.22, .61, .36, 1);       /* arrivals */
+  --ease-travel: cubic-bezier(.65, 0, .35, 1);  /* travel */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);     /* hover and press */
+}
+

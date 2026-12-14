@@ -1,0 +1,129 @@
+/* Pynora · Crimson & Sage · motion frames (topics 16 and 17).
+   Each frame's finished state is its default; the "not played yet" state sits under
+   html.js .sh-mfig:not(.is-playing):not(.is-end); playing runs under .is-playing. One family of easing. */
+
+/* ---------- The two scenes every transition plays between ---------- */
+.sh-screen { container-type: inline-size; }
+.pn-scene { position: absolute; inset: 0; background: var(--wash), var(--tone), var(--ground); background-size: auto, auto, var(--pat-size), auto; }
+.pn-scene--1 { --ground: var(--ivory); }
+.pn-scene--2 { --ground: var(--sage-mist); }
+.pn-scene .pn-sh { position: absolute; left: 10%; right: 10%; top: 11%; margin: 0; text-align: center; font-family: var(--f-display);
+  font-weight: var(--fw-display); font-size: calc(8.6cqi * var(--fs-adj)); line-height: 1.2; color: var(--ink); }
+.pn-scene--2 .pn-sh { color: var(--ink); }
+.pn-scene .pn-pic { position: absolute; }
+.pn-scene--1 .pn-pic { left: 16%; right: 16%; top: 23%; }
+.pn-scene--2 .pn-pic { left: 13%; right: 13%; top: 27%; }
+.pn-scene .pn-sline { position: absolute; left: 10%; right: 10%; bottom: 9%; margin: 0; text-align: center; font-size: 6.4cqi; color: var(--ink-2); }
+.pn-scene--2 .pn-sline { color: var(--sage-deep); }
+
+/* ---------- T1 Gold thread ---------- */
+.t1 .pn-thread { position: absolute; left: 6%; right: 6%; top: 50%; height: 1px; z-index: 5; opacity: 0;
+  background: linear-gradient(90deg, rgb(176 144 90 / 0), var(--gold) 18%, #D9BF86 50%, var(--gold) 82%, rgb(176 144 90 / 0)); transform-origin: 0 50%; }
+.is-playing .t1 .pn-thread { animation: t1-thread 1400ms var(--ease-travel) both; }
+@keyframes t1-thread { 0% { transform: scaleX(0); opacity: 1; } 30% { transform: scaleX(1); opacity: 1; } 76% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.is-playing .t1 .pn-scene--2 { animation: t1-open 720ms var(--ease) 300ms both; }
+@keyframes t1-open { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
+.is-playing .t1 .pn-scene--2 .pn-pic { animation: t1-rise 620ms var(--ease) 700ms both; }
+@keyframes t1-rise { from { translate: 0 14px; box-shadow: 0 26px 40px -16px rgb(var(--oxblood) / .2); } to { translate: 0 0; box-shadow: var(--sh-pic); } }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .t1 .pn-scene--2 { clip-path: inset(50% 0 50% 0); }
+
+/* ---------- T2 Lattice bloom ---------- */
+.t2 .pn-bloom { position: absolute; inset: 0; z-index: 4; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(10, 1fr); opacity: 0; pointer-events: none; }
+.t2 .pn-bloom span { position: relative; display: grid; place-items: center; }
+.t2 .pn-bloom span::before { content: ""; position: absolute; inset: -32%; border-radius: 50%; background: var(--sage-mist); transform: scale(0); }
+.t2 .pn-bloom .pn-motif { --motif-size: 13px; position: relative; color: var(--sage-deep); stroke: currentColor; opacity: 0; }
+.t2 .pn-bloom span:nth-child(odd) .pn-motif { display: none; }
+.is-playing .t2 .pn-bloom { animation: t2-layer 1600ms linear both; }
+@keyframes t2-layer { 0%, 64% { opacity: 1; } 100% { opacity: 0; } }
+.is-playing .t2 .pn-bloom span::before { animation: t2-fill 520ms var(--ease) calc((var(--c) + var(--r) * .5) * 52ms) both; }
+@keyframes t2-fill { from { transform: scale(0); } to { transform: scale(1); } }
+.is-playing .t2 .pn-bloom .pn-motif { animation: t2-motif 900ms var(--ease) calc((var(--c) + var(--r) * .5) * 52ms) both; }
+@keyframes t2-motif { 0% { opacity: 0; transform: scale(.3) rotate(-30deg); } 45% { opacity: .32; transform: scale(1) rotate(0); } 100% { opacity: 0; transform: scale(1); } }
+.is-playing .t2 .pn-scene--2 { animation: t2-scene 1600ms linear both; }
+@keyframes t2-scene { 0%, 55% { opacity: 0; } 60%, 100% { opacity: 1; } }
+.is-playing .t2 .pn-scene--2 .pn-pic { animation: t2-pic 620ms var(--ease) 980ms both; }
+@keyframes t2-pic { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .t2 .pn-scene--2 { opacity: 0; }
+
+/* ---------- T3 Through the frame ---------- */
+.t3 .pn-ring { position: absolute; z-index: 5; inset: 23% 16% 34.5% 16%; border-radius: 12px; opacity: 0; pointer-events: none;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 6px var(--pearl), 0 0 0 7px rgb(176 144 90 / .6), 0 18px 30px -14px rgb(var(--oxblood) / .3); }
+.is-playing .t3 .pn-ring { animation: t3-ring 1300ms var(--ease-travel) both; }
+@keyframes t3-ring { 0% { inset: 23% 16% 34.5% 16%; opacity: 1; border-radius: 12px; } 58% { inset: -3% -5% -3% -5%; opacity: 1; border-radius: 30px; }
+  80% { opacity: 0; } 100% { inset: -3% -5% -3% -5%; opacity: 0; border-radius: 30px; } }
+.is-playing .t3 .pn-scene--1 .pn-pic { animation: t3-fade 760ms var(--ease-travel) both; }
+.t3 .pn-scene--1 { z-index: 1; } .t3 .pn-scene--2 { z-index: 2; } .t3 .pn-ring { z-index: 5; }
+@keyframes t3-fade { 0% { opacity: 1; scale: 1; } 55% { opacity: .9; } 100% { opacity: 0; scale: 1.5; } }
+.is-playing .t3 .pn-scene--2 { animation: t3-open 760ms var(--ease-travel) both; }
+@keyframes t3-open { 0% { clip-path: inset(23% 16% 34.5% 16% round 12px); opacity: 0; } 45% { opacity: 1; } 100% { clip-path: inset(0 0 0 0 round 0); opacity: 1; } }
+.is-playing .t3 .pn-scene--2 .pn-pic, .is-playing .t3 .pn-scene--2 .pn-sh { animation: t3-settle 700ms var(--ease) 420ms both; }
+@keyframes t3-settle { from { opacity: 0; scale: 1.06; } to { opacity: 1; scale: 1; } }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .t3 .pn-scene--2 { clip-path: inset(23% 16% 34.5% 16% round 12px); opacity: 0; }
+
+/* ---------- T4 Daylight sweep ---------- */
+.t4 .pn-band { position: absolute; z-index: 5; top: -15%; bottom: -15%; left: 0; width: 70%; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgb(255 251 240 / 0), rgb(255 251 240 / .92) 42%, rgb(255 251 240 / .92) 58%, rgb(255 251 240 / 0)); }
+.is-playing .t4 .pn-band { animation: t4-band 1150ms var(--ease-travel) both; }
+@keyframes t4-band { 0% { transform: translateX(-120%) skewX(-12deg); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(175%) skewX(-12deg); opacity: 0; } }
+.is-playing .t4 .pn-scene--2 { animation: t4-reveal 1000ms var(--ease-travel) 80ms both; }
+@keyframes t4-reveal { from { clip-path: polygon(-40% 0, -40% 0, -70% 100%, -70% 100%); } to { clip-path: polygon(-40% 0, 170% 0, 140% 100%, -70% 100%); } }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .t4 .pn-scene--2 { clip-path: polygon(-40% 0, -40% 0, -70% 100%, -70% 100%); }
+
+/* ---------- Arrivals: one scene each ---------- */
+.pn-arr { position: absolute; inset: 0; --ground: var(--ivory); background: var(--wash), var(--tone), var(--ground); background-size: auto, auto, var(--pat-size), auto;
+  display: grid; align-content: center; justify-items: center; gap: 12px; padding: 18px 16px; text-align: center; }
+.pn-arr .pn-name { font-size: calc(8.8cqi * var(--fs-adj)); }
+.pn-arr .pn-label { font-size: 5.6cqi; }
+.pn-arr .pn-small { font-size: 6.6cqi; }
+.pn-arr .pn-pic { width: 82%; }
+
+/* A1 Frame traces */
+.is-playing .a1 .pn-pic { animation: a1-mount 900ms var(--ease) both; }
+@keyframes a1-mount { from { background-color: transparent; box-shadow: none; } 55% { background-color: var(--mount-bg); } to { background-color: var(--mount-bg); box-shadow: var(--sh-pic); } }
+.is-playing .a1 .pn-fsvg .fo { animation: a1-trace 760ms var(--ease-travel) both; }
+@keyframes a1-trace { from { stroke-dasharray: 100 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100 100; stroke-dashoffset: 0; } }
+.is-playing .a1 .pn-img { animation: a1-photo 640ms var(--ease) 300ms both; }
+@keyframes a1-photo { from { opacity: 0; scale: 1.03; } to { opacity: 1; scale: 1; } }
+.is-playing .a1 .pn-fsvg :is(.fi, .fb, .fx, .fc) { animation: a1-inner 360ms var(--ease) 700ms both; }
+@keyframes a1-inner { from { opacity: 0; } }
+.is-playing .a1 .pn-name { animation: a1-name 480ms var(--ease) 180ms both; }
+@keyframes a1-name { from { opacity: 0; translate: 0 8px; } }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .a1 :is(.pn-img, .pn-fsvg, .pn-name) { opacity: 0; }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .a1 .pn-pic { background-color: transparent; box-shadow: none; }
+
+/* A2 Shadow lands: the shadow starts wide and soft, and sharpens as the card lands */
+.a2 { align-content: center; gap: 14px; }
+.a2 .pn-mini { width: 98%; display: grid; grid-template-columns: 32% 1fr; gap: 10px; align-items: center; text-align: start; background: var(--pearl);
+  border-radius: var(--r-card); padding: 8px; box-shadow: 0 0 0 1px rgb(176 144 90 / var(--card-edge-o)), var(--sh-card); }
+.a2 .pn-mini .pn-pic { width: 100%; --fm-mount: 3px; box-shadow: none; }
+.a2 .pn-mini .pn-name { font-size: calc(6.1cqi * var(--fs-adj)); line-height: 1.22; }
+.a2 .pn-mini .pn-price { font-size: 6.4cqi; }
+.is-playing .a2 .pn-mini { animation: a2-land 760ms var(--ease) calc(var(--k) * 120ms) both; }
+@keyframes a2-land {
+  from { translate: 0 18px; opacity: 0; box-shadow: 0 0 0 1px rgb(176 144 90 / 0), 0 30px 44px -12px rgb(var(--oxblood) / .24); }
+  35% { opacity: 1; }
+  to { translate: 0 0; opacity: 1; box-shadow: 0 0 0 1px rgb(176 144 90 / var(--card-edge-o)), var(--sh-card); } }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .a2 .pn-mini { opacity: 0; }
+
+/* A3 Rule and heading */
+.a3 .pn-rule { margin: 4px auto 6px; }
+.a3 .pn-name { font-size: calc(11cqi * var(--fs-adj)) !important; }
+.is-playing .a3 .pn-rule .pn-motif { animation: a3-motif 420ms var(--ease) both; }
+@keyframes a3-motif { from { opacity: 0; scale: .6; rotate: -45deg; } }
+.a3 .pn-rule::before { transform-origin: 100% 50%; } .a3 .pn-rule::after { transform-origin: 0 50%; }
+.is-playing .a3 .pn-rule::before, .is-playing .a3 .pn-rule::after { animation: a3-line 560ms var(--ease) 160ms both; }
+@keyframes a3-line { from { transform: scaleX(0); } }
+.is-playing .a3 .pn-name { animation: a3-head 640ms var(--ease) 300ms both; }
+@keyframes a3-head { from { clip-path: inset(0 0 100% 0); translate: 0 16px; } to { clip-path: inset(0 0 -20% 0); translate: 0 0; } }
+.is-playing .a3 .pn-small { animation: a3-lead 520ms var(--ease) 620ms both; }
+@keyframes a3-lead { from { opacity: 0; translate: 0 6px; } }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .a3 :is(.pn-name, .pn-small, .pn-rule .pn-motif) { opacity: 0; }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .a3 .pn-rule::before, html.js .sh-mfig:not(.is-playing):not(.is-end) .a3 .pn-rule::after { transform: scaleX(0); }
+
+/* A4 Decode pins */
+.a4 .pn-pin--static { cursor: default; width: 8cqi; height: 8cqi; font-size: 4.6cqi; }
+.is-playing .a4 .pn-pin--static { animation: a4-pop 380ms var(--ease) calc(var(--i) * 130ms + 220ms) both; }
+@keyframes a4-pop { from { opacity: 0; scale: .5; } 70% { scale: 1.08; } to { opacity: 1; scale: 1; } }
+.is-playing .a4 .pn-pin--static:first-of-type::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 0 1px var(--navy);
+  animation: pn-pulse 1100ms var(--ease) 1000ms both; }
+html.js .sh-mfig:not(.is-playing):not(.is-end) .a4 .pn-pin--static { opacity: 0; }
