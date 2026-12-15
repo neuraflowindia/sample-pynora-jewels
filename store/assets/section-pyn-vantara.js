@@ -1,5 +1,6 @@
-/* Section 4 · Vantara by Pynora (chunk 23b §5.4): the T2 lattice bloom, the two elephants meeting and parting, the
-   front leaves at 1.25 × the scroll, the resting glint (through the arbiter), and Find the frog (chunk 23 §10, V2).
+/* Section 5 · Vantara (chunk 23c §5.5): the T2 lattice bloom, the two elephants meeting and parting, the resting glint
+   and the gold bee drifting along the taller vine (both through the arbiter), and Find the frog (chunk 23 §10, V2).
+   The vines draw themselves through data-arrive="draw" (pyn-motion.js) and sway in CSS while the section is living.
    Everything is finished without script and under the device's reduced-motion setting; the script only adds the
    "before" states (.is-pre on the section, and the collar's state classes, which CSS reads only under html.js). */
 (function () {
@@ -59,7 +60,6 @@
     var collar = section.querySelector(".pyn-vantara__collar");
     var halves = section.querySelectorAll(".pyn-vantara__half");
     var glint = section.querySelector(".pyn-vantara__glint");
-    var leaves = section.querySelectorAll(".pyn-vantara__leaf");
     var bloomWrap = section.querySelector(".pyn-vantara__bloom");
     function finishCollar() { if (collar) { collar.classList.remove("is-in"); collar.classList.add("is-done"); } }
     if (reduce || !("IntersectionObserver" in window)) { finishCollar(); if (bloomWrap) bloomWrap.classList.add("is-gone"); return; }
@@ -112,11 +112,10 @@
       }
     }
 
-    /* C2 and the front leaves: tied to the scroll */
+    /* C2: tied to the scroll */
     var parted = 0;
     if (M && M.scrub) M.scrub(section, function (s) {
       var r = s.rect, H = window.innerHeight;
-      for (var i = 0; i < leaves.length; i++) leaves[i].style.translate = "0 " + (r.top * (phone() ? .06 : i === 1 ? .22 : .25)).toFixed(1) + "px";
       if (phone() || halves.length < 2) { parted = 0; halves[0] && (halves[0].style.translate = halves[1].style.translate = ""); return; }
       var p = clamp((-r.top - H * .06) / (r.height * .5));
       var e = easeTravel(p);
@@ -125,12 +124,46 @@
       halves[1].style.translate = (140 * e).toFixed(1) + "px 0"; halves[1].style.rotate = (3 * e).toFixed(2) + "deg";
     });
 
-    /* The living ground (dapples, the swaying garden: CSS under .is-living) and a resting glint every 7 s */
-    var timer = null;
+    /* The living ground (the swaying vines: CSS under .is-living), a resting glint every 7 s and the bee */
+    var timer = null, bee = beeFlight(section);
     if (A && A.register) A.register(section, {
-      start: function () { if (!timer) timer = setInterval(function () { if (parted < .02 && collar.classList.contains("is-done")) glintOnce(); }, 7000); },
-      stop: function () { clearInterval(timer); timer = null; }
+      start: function () { if (!timer) timer = setInterval(function () { if (parted < .02 && collar.classList.contains("is-done")) glintOnce(); }, 7000); bee.start(); },
+      stop: function () { clearInterval(timer); timer = null; bee.stop(); }
     });
+  }
+
+  /* ---------- The bee ----------
+     Now and then (first 2.5 s after the section takes the view, then every 12 s) a small gold bee drifts up a stretch of
+     the taller vine's stem: it fades in, follows the stem in a soft zig-zag a little to one side of it (5.2 s, its body
+     turned along the way, its wings shimmering), and fades out. Only while the arbiter gives this section the view. */
+  function beeFlight(section) {
+    var bee = section.querySelector(".pyn-vantara__bee"), stem = section.querySelector("[data-bee-path]");
+    var none = { start: function () {}, stop: function () {} };
+    if (!bee || !stem || !stem.getTotalLength || reduce) return none;
+    var wings = bee.querySelectorAll(".wg"), len = stem.getTotalLength(), raf = 0, wait = 0, t0 = 0, on = false, flight = 0;
+    var DUR = 5200, EVERY = 12000;
+    function place(now) {
+      raf = 0; if (!on) return;
+      var t = (now - t0) / DUR;
+      if (t >= 1) { bee.setAttribute("opacity", "0"); flight++; wait = setTimeout(go, EVERY - DUR); return; }
+      var from = flight % 2 ? .22 : .5, to = from + .36;
+      var u = easeTravel(t), d = len * (from + (to - from) * u);
+      var p = stem.getPointAtLength(d), q = stem.getPointAtLength(Math.max(0, d - 6));
+      var side = 14 + Math.sin(t * Math.PI * 3) * 9;
+      var ang = Math.atan2(p.y - q.y, p.x - q.x), nx = -Math.sin(ang), ny = Math.cos(ang);
+      var x = p.x + nx * side, y = p.y + ny * side + Math.sin(now / 160) * 1.6;
+      var deg = ang * 180 / Math.PI + 180 + Math.sin(t * Math.PI * 3) * 14;
+      bee.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + deg.toFixed(1) + ") scale(1.7)");
+      bee.setAttribute("opacity", String(Math.min(1, t * 6, (1 - t) * 6)));
+      var w = .55 + .45 * Math.abs(Math.sin(now / 38));
+      for (var i = 0; i < wings.length; i++) wings[i].style.opacity = String(w);
+      raf = requestAnimationFrame(place);
+    }
+    function go() { if (!on) return; t0 = performance.now(); raf = requestAnimationFrame(place); }
+    return {
+      start: function () { if (on) return; on = true; clearTimeout(wait); wait = setTimeout(go, 2500); },
+      stop: function () { on = false; clearTimeout(wait); if (raf) cancelAnimationFrame(raf); raf = 0; bee.setAttribute("opacity", "0"); }
+    };
   }
 
   /* ---------- Find the frog (unchanged from chunk 23) ----------

@@ -1,26 +1,28 @@
-/* Section 6 · Decode the piece (chunk 23b §5.6). Pins on the picture and the points beneath it choose a point; the
-   guided loupe (1.6×) glides to it, a leader line draws from the loupe down to its point, and its sentence opens.
-   Entrance: the jeweller's drawing draws (about 1.2 s), the pins pop on in turn, the first point opens with the loupe.
-   On tall laptops it starts as Decode opens through the frame (the "pyn:t3" event from section-pyn-function-edit.js);
-   elsewhere when the section arrives. The points advance by themselves every 4 s while Decode owns the view (behind the
-   ambient arbiter, so never off screen, on a hidden tab or under reduced motion) until the visitor touches one. */
+/* Section 7 · Decode the piece (chunk 23c §5.7, §17 row 11). The pins on the tray and the parts in the list choose a part;
+   the guided loupe (1.6×) glides to it on the tray and its line opens in the list.
+   Arrival (the new T3; the days' stage rises away above it): the class "is-arriving" plays the four stages in CSS
+   (drawing 0–1800 ms, tray 200–1000 ms with its glint, pins 900–1500 ms, parts 1000–1600 ms); the loupe settles on the
+   first part at about 1.6 s; at 2 s everything rests ("is-arrived"). A fast flick or reduced motion shows it at once.
+   While Decode owns the view (the ambient arbiter: never off screen, on a hidden tab or under reduced motion) the
+   compass rosette behind the tray turns once in 160 s, and the parts advance by themselves every 4 s until the visitor
+   chooses one.
+   The hand-over from the five days: one crimson-and-gold point travels on a fine gold arc from the day's picture into
+   pin 1 as Decode scrolls in (see "The carried point" below and in the CSS). */
 (function () {
   "use strict";
-  var ZOOM = 1.6, EVERY = 4000;
+  var ZOOM = 1.6, EVERY = 4000, TURN = 160000;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var mq = window.matchMedia("(min-width: 900px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)");
   function $$(sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); }
 
   function setup(sec) {
     var bench = sec.querySelector("[data-decode]"), over = sec.querySelector(".pyn-dc__over"), pins = $$(".pyn-dc__pin", sec), pts = $$(".pyn-dc__pt", sec);
-    var says = $$(".pyn-dc__s", sec), lens = sec.querySelector(".pyn-dc__lens"), lensImg = sec.querySelector(".pyn-dc__lensin img");
-    var lensN = sec.querySelector(".pyn-dc__lensn"), lead = sec.querySelector(".pyn-dc__leadp"), dot = sec.querySelector(".pyn-dc__leaddot");
-    var say = sec.querySelector(".pyn-dc__say"), caret = sec.querySelector(".pyn-dc__caret"), pic = sec.querySelector(".pyn-dc__pic");
+    var parts = $$(".pyn-dc__part", sec), lens = sec.querySelector(".pyn-dc__lens"), lensN = sec.querySelector(".pyn-dc__lensn");
+    var pic = sec.querySelector(".pyn-dc__pic"), turn = sec.querySelector(".dc-turn");
     if (!bench || !pins.length || !pts.length) return;
-    var cur = 0, auto = true, started = false, ready = false, gotT3 = false, revealed = !mq.matches, timer = 0, living = false;
+    var cur = 0, auto = true, started = false, ready = false, timer = 0, living = false;
 
-    function place(redraw) {
+    function place() {
       if (!over || !lens) return;
       var ob = over.getBoundingClientRect(), w = ob.width, h = ob.height;
       if (!w) return;
@@ -30,26 +32,15 @@
       lens.style.setProperty("--liw", (w * ZOOM) + "px");
       lens.style.setProperty("--lix", (-(px * ZOOM - lr)) + "px"); lens.style.setProperty("--liy", (-(py * ZOOM - lr)) + "px");
       if (lensN) lensN.textContent = String(cur + 1);
-      /* the leader: down from the loupe's foot, across the gap under the picture, to the point's number */
-      var bb = bench.getBoundingClientRect(), pr = pic.getBoundingClientRect(), n = pts[cur].querySelector(".pyn-dc__n").getBoundingClientRect();
-      var x0 = ob.left - bb.left + px, y0 = ob.top - bb.top + py + lr + 6, ym = pr.bottom - bb.top + 13;
-      var x1 = n.left + n.width / 2 - bb.left, y1 = n.top - bb.top - 5;
-      if (lead) {
-        lead.setAttribute("d", "M" + x0 + " " + y0 + "V" + ym + "H" + x1 + "V" + y1);
-        if (redraw && !reduce) { lead.classList.remove("is-drawn"); void lead.getBoundingClientRect(); }
-        if (ready) lead.classList.add("is-drawn");
-      }
-      if (dot) { dot.setAttribute("cx", x1); dot.setAttribute("cy", y1); }
-      if (caret && say) { var sr = say.getBoundingClientRect(); caret.style.setProperty("--cx", (n.left + n.width / 2 - sr.left - 7) + "px"); }
     }
     function pick(i, byVisitor) {
       if (byVisitor) { auto = false; clearInterval(timer); }
-      if (i === cur && ready) return;
+      if (i === cur) return;
       cur = i;
       pins.forEach(function (p, k) { p.setAttribute("aria-pressed", k === i ? "true" : "false"); });
-      pts.forEach(function (p, k) { p.setAttribute("aria-pressed", k === i ? "true" : "false"); });
-      says.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
-      place(true);
+      pts.forEach(function (p, k) { p.setAttribute("aria-expanded", k === i ? "true" : "false"); });
+      parts.forEach(function (p, k) { p.classList.toggle("is-on", k === i); });
+      place();
     }
     pins.forEach(function (p, i) {
       p.addEventListener("click", function () { pick(i, true); });
@@ -58,53 +49,106 @@
     pts.forEach(function (p, i) {
       p.addEventListener("click", function () { pick(i, true); });
       p.addEventListener("keydown", function (e) {
-        var to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+        var to = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : null;
         if (to === null || to < 0 || to >= pts.length) return;
         e.preventDefault(); pts[to].focus(); pick(to, true);
       });
     });
 
-    /* ---------- Entrance ---------- */
+    /* ---------- Arrival ---------- */
+    function rest() { sec.classList.add("is-drawn", "is-arrived", "has-lens"); sec.classList.remove("is-arriving"); ready = true; place(); tick(); }
     function start(instant) {
       if (started) return;
       started = true;
-      if (instant || reduce) {
-        sec.classList.add("is-drawn", "is-pinned", "has-lens"); ready = true; place(false); tick(); return;
-      }
-      if (!mq.matches) sec.classList.add("is-opening");
-      sec.classList.add("is-drawing");
-      setTimeout(function () { sec.classList.add("is-pinning", "is-pinned"); }, 1000);
-      setTimeout(function () { ready = true; sec.classList.add("has-lens"); place(true); tick(); }, 1000 + 5 * 120 + 260);
-      setTimeout(function () { sec.classList.add("is-drawn"); sec.classList.remove("is-drawing", "is-pinning"); }, 2900);
+      if (instant || reduce) { rest(); return; }
+      sec.classList.add("is-arriving");
+      setTimeout(function () { ready = true; place(); sec.classList.add("has-lens"); }, 1600);
+      setTimeout(rest, 2000);
     }
-    sec.addEventListener("pyn:t3", function (e) {
-      gotT3 = true;
-      var t = e.detail ? e.detail.t : 1;
-      revealed = t >= .98;
-      if (t >= .3) start(window.PynMotion && window.PynMotion.fast && window.PynMotion.fast());
-      tick();
-    });
-    if (window.PynMotion && window.PynMotion.onArrive) window.PynMotion.onArrive(pic || sec, function (o) {
-      if (mq.matches && gotT3) return;                      // the hand-over starts it
-      start(o && o.instant);
-    });
-    else start(true);
+    /* It plays once the bench is well in view (40 % of it), so the stages are seen; a page opened or flicked past it
+       finishes at once */
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          start((window.PynMotion && window.PynMotion.fast && window.PynMotion.fast()) || e.boundingClientRect.bottom < 0);
+        });
+      }, { threshold: .4 });
+      io.observe(bench);
+      if (window.PynMotion && window.PynMotion.onArrive) window.PynMotion.onArrive(bench, function (o) { if (o && o.instant && bench.getBoundingClientRect().bottom < 0) { io.disconnect(); start(true); } });
+      window.addEventListener("scroll", function onS() {
+        if (started) { window.removeEventListener("scroll", onS); return; }
+        if (bench.getBoundingClientRect().bottom < 0) { io.disconnect(); start(true); }
+      }, { passive: true });
+    } else start(true);
 
-    /* ---------- The points advance by themselves (only while Decode owns the view) ---------- */
+    /* ---------- Living (only while Decode owns the view) ---------- */
     function tick() {
       clearInterval(timer);
-      if (!living || !auto || !ready || !(revealed || !mq.matches)) return;
+      if (!living || !auto || !ready) return;
       timer = setInterval(function () { pick((cur + 1) % pts.length, false); }, EVERY);
     }
+    var raf = 0, angle = 0, last = 0;
+    function spin(now) {
+      if (!living) { raf = 0; return; }
+      var dt = last ? Math.min(100, now - last) : 0; last = now;
+      angle = (angle + dt / TURN * 360) % 360;
+      if (turn) turn.setAttribute("transform", "rotate(" + angle.toFixed(3) + " 768 272)");
+      raf = requestAnimationFrame(spin);
+    }
     if (window.PynAmbient && window.PynAmbient.register) window.PynAmbient.register(sec, {
-      start: function () { living = true; tick(); },
-      stop: function () { living = false; clearInterval(timer); }
+      start: function () { living = true; tick(); last = 0; if (!raf && turn) raf = requestAnimationFrame(spin); },
+      stop: function () { living = false; clearInterval(timer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
     });
 
-    window.addEventListener("resize", function () { place(false); });
-    if (mq.addEventListener) mq.addEventListener("change", function () { revealed = !mq.matches || revealed; tick(); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
-    place(false);
+    /* ---------- The carried point: from the days' picture into pin 1 (tied to the scroll, eased) ---------- */
+    (function carry() {
+      var fe = document.getElementById("functions"), fig = sec.querySelector(".pyn-dc__figure");
+      if (reduce || !fe || !fig || !window.requestAnimationFrame) return;
+      var NS = "http://www.w3.org/2000/svg", box = document.createElement("div"), svg = document.createElementNS(NS, "svg"), arc = document.createElementNS(NS, "path");
+      var dot = document.createElement("span");
+      box.className = "pyn-dc__carry"; box.setAttribute("aria-hidden", "true"); dot.className = "pyn-dc__cpt";
+      arc.setAttribute("pathLength", "1"); arc.style.strokeDasharray = "1 1";
+      svg.appendChild(arc); box.appendChild(svg); box.appendChild(dot); document.body.appendChild(box);
+      sec.classList.add("is-carry");
+      var want = 0, shown = -1, raf = 0;
+      function target() {
+        var vh = window.innerHeight, top = sec.getBoundingClientRect().top;
+        return Math.max(0, Math.min(1, (vh - top) / (vh * .55)));
+      }
+      function draw(t) {
+        var img = fe.querySelector(".pyn-fe__day.is-on .pn-img") || fe.querySelector(".pn-img");
+        var a = img.getBoundingClientRect(), f = fig.getBoundingClientRect(), pin = pins[0];
+        var sx = a.left + a.width / 2, sy = a.bottom - 4;
+        var ex = f.left + 5 + parseFloat(pin.style.left) / 100 * (f.width - 10), ey = f.top + 5 + parseFloat(pin.style.top) / 100 * (f.height - 10);
+        var c1x = sx, c1y = sy + .45 * (ey - sy), c2x = ex, c2y = ey - .5 * (ey - sy);
+        arc.setAttribute("d", "M" + sx + " " + sy + "C" + c1x + " " + c1y + " " + c2x + " " + c2y + " " + ex + " " + ey);
+        var u = 1 - t, x = u * u * u * sx + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * ex, y = u * u * u * sy + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * ey;
+        dot.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+        var live = t > .002 && t < .995;
+        dot.style.opacity = live ? String(Math.min(1, t * 12)) : "0";
+        arc.style.strokeDashoffset = String(1 - t);
+        arc.style.opacity = live ? String(Math.min(.85, t * 6, (1 - t) * 6)) : "0";
+        sec.classList.toggle("is-carry", t < .995);
+      }
+      function frame() {
+        raf = 0;
+        var d = want - (shown < 0 ? want : shown);
+        shown = Math.abs(d) < .002 ? want : shown + d * .2;
+        draw(shown);
+        if (shown !== want) raf = requestAnimationFrame(frame);
+      }
+      function update() { want = target(); if (!raf) raf = requestAnimationFrame(frame); }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
+
+    window.addEventListener("resize", place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    if (pic && pic.querySelector("img")) pic.querySelector("img").addEventListener("load", place);
+    place();
   }
 
   function init() { $$(".pyn-dc").forEach(setup); }

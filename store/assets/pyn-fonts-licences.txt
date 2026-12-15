@@ -8,6 +8,8 @@ spectral-*.woff2
   Spectral. Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)
 tiro-devanagari-hindi-*.woff2
   Tiro Devanagari Hindi. Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+pinyon-script-latin.woff2
+  Pinyon Script. Copyright 2022 The PinyonScript Project Authors (https://github.com/SorkinType/Pinyon)
 
 Each of these Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

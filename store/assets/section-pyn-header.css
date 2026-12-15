@@ -31,6 +31,39 @@
 @media (hover: hover) and (pointer: fine) { .pyn-hdr__link:hover { background-size: 100% 1px; color: var(--crimson); } }
 .pyn-hdr__link:active { color: var(--crimson-deep); }
 
+/* ---------- "Collections": a small list of the three (chunk 23c §17 row 24) ----------
+   A disclosure button (section-pyn-header.js): opens on click, tap, Enter, Space or the down arrow, and on hover with a
+   mouse; Escape, a click outside or leaving it with Tab closes it. Without script it opens on hover and keyboard focus. */
+.pyn-hdr__more { position: relative; }
+.pyn-hdr__morebtn { appearance: none; border: 0; background-color: transparent; cursor: pointer; gap: 6px; }
+.pyn-hdr__caret { width: 12px; height: 8px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+  transition: rotate .22s var(--ease-out); }
+.pyn-hdr__morebtn[aria-expanded="true"] { color: var(--crimson); background-size: 100% 1px; }
+.pyn-hdr__morebtn[aria-expanded="true"] .pyn-hdr__caret { rotate: 180deg; }
+.pyn-hdr__drop { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 2; width: max-content; min-width: 272px; translate: -50% -6px; padding: 8px;
+  background: var(--pearl); border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--card-edge), var(--sh-hover);
+  opacity: 0; visibility: hidden; pointer-events: none; transform-origin: 50% 0;
+  transition: opacity .14s var(--ease-out), translate .14s var(--ease-out), visibility 0s .14s; }
+/* a fine gold notch pointing at "Collections" */
+.pyn-hdr__drop::before { content: ""; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px; translate: -50% 0; rotate: 45deg;
+  background: var(--pearl); box-shadow: -1px -1px 0 0 var(--card-edge); border-radius: 2px 0 0 0; }
+/* the hover gap is bridged so the pointer can travel from the word to the list */
+.pyn-hdr__drop::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+html.js .pyn-hdr__more.is-open .pyn-hdr__drop,
+html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity: 1; visibility: visible; pointer-events: auto; translate: -50% 0;
+  transition: opacity .18s var(--ease-out), translate .18s var(--ease-out), visibility 0s; }
+.pyn-hdr__droplist { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.pyn-hdr__dropitem { display: grid; gap: 0; padding: 9px 16px 8px; min-height: 44px; border-radius: 10px; color: var(--ink); text-decoration: none;
+  transition: background-color .18s var(--ease-out), color .18s var(--ease-out); }
+.pyn-hdr__dropname { font: 400 19px/1.25 var(--f-display); transition: color .18s var(--ease-out); }
+.pyn-hdr__dropkind { font-size: 21px; line-height: 1.15; }
+@media (hover: hover) and (pointer: fine) {
+  .pyn-hdr__dropitem:hover { background: rgb(176 144 90 / .1); }
+  .pyn-hdr__dropitem:hover .pyn-hdr__dropname { color: var(--crimson); }
+}
+.pyn-hdr__dropitem:focus-visible { outline-offset: -2px; }
+.pyn-hdr__dropitem:active { background: rgb(176 144 90 / .16); }
+
 .pyn-hdr .pyn-iconbtn { color: var(--ink); }
 .pyn-hdr .pyn-iconbtn:active svg { scale: .92; }
 .pyn-hdr .pyn-iconbtn svg { transition: scale .12s var(--ease-out); }
@@ -61,4 +94,21 @@
   .pyn-hdr__right { gap: 0; }
   .pyn-hdr__logo img { width: 132px; }
 }
-@media (prefers-reduced-motion: reduce) { .pyn-count.is-pop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pyn-count.is-pop { animation: none; } .pyn-hdr__drop, .pyn-hdr__caret { transition: none !important; } }
+
+/* ---------- The phone menu sheet (its list lives in src/sheets.html): Shop all, the six categories, the three
+   collections with their kinds in the logo's script, then Visit us ---------- */
+.pyn-menu__group { padding-top: 14px; }
+.pyn-menu__label { margin: 0 0 2px; font: 600 12.5px/1.4 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+.pyn-menu__sub { margin: 0; padding: 0; list-style: none; display: grid; }
+.pyn-menu__sub--cats { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.pyn-menu__link--sub { min-height: 46px; font-size: 21px; border-bottom: 0; }
+.pyn-menu__list .pyn-menu__sub li:first-child .pyn-menu__link { color: var(--ink); }
+.pyn-menu__sub--colls .pyn-menu__link { gap: 10px; justify-content: space-between; }
+.pyn-menu__kind { font-size: 21px; white-space: nowrap; }
+.pyn-menu__link--sub:active { color: var(--crimson); }
+.pyn-menu__visit { margin-top: 14px; }
+/* only the single items and the links inside the groups slide in, never a group as a whole */
+.pyn-sheet.is-open .pyn-menu__list > li.pyn-menu__group { animation: none; }
+.pyn-sheet.is-open .pyn-menu__label { animation: pyn-menu-in .42s var(--ease) both; animation-delay: calc(60ms + var(--i, 0) * 30ms); }
+@media (prefers-reduced-motion: reduce) { .pyn-sheet.is-open .pyn-menu__label { animation: none; } }

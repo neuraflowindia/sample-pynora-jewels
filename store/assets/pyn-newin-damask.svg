@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="336" viewBox="0 0 240 336">
+<!-- New in ground (chunk 23c §5.3): a large tone-on-tone damask, an ogee medallion with a palmette, scrolls and a bud, mirrored; drawn for Pynora -->
+<defs>
+<g id="h" fill="#B99D68" stroke="#B99D68">
+<path fill="none" stroke-width="3.2" d="M0-150C14-128 46-112 62-82C78-52 74-20 60 8C46 36 26 52 18 80C12 102 10 124 0 150"/>
+<path fill="none" stroke-width="1.2" d="M0-136C12-118 38-104 52-78C66-52 62-24 50 2C38 28 20 46 13 74C8 96 6 118 0 136"/>
+<path stroke="none" d="M0-74C16-60 30-34 28-8C26 18 12 36 0 52C-1 30 4 12 6-8C8-30 4-52 0-74Z"/>
+<path stroke="none" d="M2-78C16-96 34-104 48-98C38-90 22-82 2-78Z"/>
+<path stroke="none" d="M3-62C22-70 40-66 48-54C34-52 18-54 3-62Z"/>
+<path fill="none" stroke-width="2.4" d="M6 56C24 62 44 54 50 36C55 20 44 10 35 16C28 21 32 32 40 29"/>
+<path fill="none" stroke-width="2" d="M30-8C44-16 58-10 60 2C62 14 52 20 46 14"/>
+<path stroke="none" d="M0 94C10 84 24 80 36 86C26 94 12 98 0 94Z"/>
+<path stroke="none" d="M0 112C8 106 18 106 24 110C16 116 8 116 0 112Z"/>
+<path stroke="none" d="M0-118C5-126 12-128 16-124C12-118 6-116 0-118Z"/>
+<circle stroke="none" cx="40" cy="-30" r="3"/><circle stroke="none" cx="20" cy="70" r="2.4"/><circle stroke="none" cx="54" cy="56" r="2"/>
+</g>
+<g id="m"><use href="#h"/><use href="#h" transform="scale(-1 1)"/><circle cx="0" cy="-104" r="6" fill="#B99D68"/><circle cx="0" cy="-104" r="11" fill="none" stroke="#B99D68" stroke-width="1.4"/></g>
+<g id="s" fill="#B99D68"><path d="M0-12C4-4 4 4 0 12C-4 4-4-4 0-12Z"/><path d="M-12 0C-4-4 4-4 12 0C4 4-4 4-12 0Z"/></g>
+</defs>
+<g fill-opacity=".17" stroke-opacity=".17">
+<use href="#m" transform="translate(120 168) scale(.92)"/>
+<use href="#m" transform="translate(0 0) scale(.92)"/><use href="#m" transform="translate(240 0) scale(.92)"/>
+<use href="#m" transform="translate(0 336) scale(.92)"/><use href="#m" transform="translate(240 336) scale(.92)"/>
+<use href="#s" transform="translate(120 0)"/><use href="#s" transform="translate(120 336)"/><use href="#s" transform="translate(0 168)"/><use href="#s" transform="translate(240 168)"/>
+</g>
+</svg>

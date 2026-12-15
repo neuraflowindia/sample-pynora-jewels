@@ -1,50 +1,44 @@
-/* Section 4 · Vantara by Pynora (chunk 23b §5.4): a jewelled garden in daylight. The page's deep green band.
-   Ground: deep sage (#45553F) behind the words, lifting to #5A6950 only in a pool behind the collar; Pattern A in gold at
-   about 21 %; warm leaf-shaped sunlight patches drifting at the sides and below (never behind the words); gold-line
-   botanical art at both margins, swaying ±1.5° on a 12 s rhythm; three out-of-focus gold leaves in the front corners
-   (blur baked into the pictures) moving at 1.25 × the scroll. Every loop runs only while the arbiter gives this section
-   the view (.is-living). Top edge: a cusped arch with a gold line, the ivory above it is New in's own ground showing
-   through (the section starts 40 px higher and is clear above the cusps). Bottom edge: a straight gold line.
+/* Section 5 · Vantara (chunk 23c §5.5 with §17 rows 5, 13, 15): a jewelled garden in daylight, the page's deep green band.
+   Layout (data-layout="stage", words left): the words in the left column (eyebrow "Our signature line", Vantara with
+   "everyday luxury" beneath in the collections' script, the line, Made to order and Explore Vantara), the two gold vine
+   drawings rising behind and beside them at low strength; the collar centre-right, min(48svh, 470px) tall; Find the frog
+   on the right. No blur behind the words and no blurred leaves (round 3, his notes W12–W14).
+   Ground: deep sage (#45553F), lifting to #5A6950 only in a pool behind the collar; Pattern A in gold (quieter, never gone,
+   under the words); the two vines sway, a bee visits, a glint rests on the collar. Loops run only while the arbiter
+   gives this section the view (.is-living). Top edge (T2): a cusped arch with a gold line; the Collections section's
+   ground shows above the cusps (the section starts 40 px higher and is clear there). Bottom edge: a straight gold line.
    Timeline (laptop; the words arrive first with A3, readable by about 0.6 s):
-     T2  the seam reaches 65 % of the view: gold lattice flowers bloom in a diagonal wave across the seam (each 700 ms,
-         wave spread 900 ms, 1.6 s in all) and settle into the band's pattern, which fades in under them (1.4 s).
-     C1  the collar is 55 % in view: the two halves (each 130 px out, turned 4°) travel in and meet at the clasp
-         (900 ms, travel easing, a 4 px overshoot that settles), then a glint runs along the stones (1.1 s).
-     C2  leaving: the halves part by 140 px each (and turn 3°), tied to the scroll and reversible (laptop only).
-   Phone: heading, the collar 320 px wide (halves 60 px out each), then Find the frog. */
+     T2  the seam reaches 65 % of the view: gold lattice flowers bloom in a diagonal wave across the seam (1.6 s) and
+         settle into the band's pattern, which fades in under them (1.4 s).
+     V1  the vines draw themselves: stems first (1 s), then tendrils, leaves, petals and veins (1.6 s in all); leaf and
+         petal fills fade in after; then they sway ±1.5° over 9 s (living); a small gold bee drifts along the taller
+         vine now and then (every 12 s, living, script).
+     C1  the collar is 55 % in view: the two halves travel in and meet at the clasp (900 ms), then a glint runs along
+         the stones (1.1 s). C2 leaving: the halves part by 140 px each, tied to the scroll (laptop only).
+   Phone: the words (vines behind, quieter), then the collar, then Find the frog. */
 
-.pyn-section.pyn-vantara[data-ground="band"] { background: none; margin-top: -40px; padding: 76px var(--side) 72px; color: #FBF2E6; }
+.pyn-section.pyn-vantara[data-ground="band"] { background: none; margin-top: -40px; padding: calc(40px + clamp(36px, 6svh, 96px)) var(--side) clamp(40px, 6svh, 96px); color: #FBF2E6; }
 
-/* ---------- The ground: sage, the pool, the pattern, the dapples; clear above the cusped top ---------- */
+/* ---------- The ground: sage, the pool, the pattern; clear above the cusped top ---------- */
 .pyn-vantara__ground { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
   background:
-    radial-gradient(32% 34% at 50% 60%, rgb(90 105 80 / 1), rgb(90 105 80 / .72) 42%, rgb(90 105 80 / 0) 100%),
+    radial-gradient(26% 36% at 57% 50%, rgb(90 105 80 / 1), rgb(90 105 80 / .72) 42%, rgb(90 105 80 / 0) 100%),
     radial-gradient(70% 55% at 50% 0%, rgb(255 240 200 / .08), rgb(255 240 200 / 0) 70%),
     linear-gradient(180deg, #45553F, #46563F 60%, #43533D);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 38A13 13 0 0 1 13 26A16 16 0 0 1 33 13L40 6L47 13A16 16 0 0 1 67 26A13 13 0 0 1 80 38L80 40L0 40Z'/%3E%3C/svg%3E") 50% 0 / 80px 40px repeat-x,
     linear-gradient(#000, #000) 0 40px / 100% calc(100% - 40px) no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 38A13 13 0 0 1 13 26A16 16 0 0 1 33 13L40 6L47 13A16 16 0 0 1 67 26A13 13 0 0 1 80 38L80 40L0 40Z'/%3E%3C/svg%3E") 50% 0 / 80px 40px repeat-x,
     linear-gradient(#000, #000) 0 40px / 100% calc(100% - 40px) no-repeat; }
-/* Pattern A in gold over the whole band, at about 21 %, softened behind the heading so the words keep 7:1 */
+/* Pattern A in gold over the whole band, at about 21 %; quieter (never gone) under the words on the left, so they keep 7:1.
+   No blur, no shade blob: the band itself stays one even sage behind the words. */
 .pyn-vantara__pattern { position: absolute; inset: 0; background: var(--pat-lattice-gold) 50% 2px / var(--pat-size); opacity: .82;
-  -webkit-mask-image: radial-gradient(620px 190px at 50% 210px, rgb(0 0 0 / .22) 45%, #000 100%);
-  mask-image: radial-gradient(620px 190px at 50% 210px, rgb(0 0 0 / .22) 45%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .4) 0, rgb(0 0 0 / .4) calc(var(--side) + 400px), #000 calc(var(--side) + 560px));
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / .4) 0, rgb(0 0 0 / .4) calc(var(--side) + 400px), #000 calc(var(--side) + 560px));
   transition: opacity 1.4s var(--ease) .3s; }
 .pyn-vantara.is-pre .pyn-vantara__pattern { opacity: 0; transition: none; }
 
-/* Dappled sunlight: soft leaf-shaped patches of warm light (14–20 % at their centres), at the sides and below */
-.pyn-vantara__dapple { position: absolute; inset: -4%; animation: vt-drift 22s var(--ease) infinite alternate paused; }
-.pyn-vantara__dapple span { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 2 / 1; rotate: var(--r);
-  translate: -50% -50%;
-  background:
-    radial-gradient(34% 30% at 34% 52%, rgb(255 230 168 / .23), rgb(255 230 168 / .12) 55%, rgb(255 230 168 / 0)),
-    radial-gradient(30% 26% at 62% 44%, rgb(255 236 186 / .2), rgb(255 236 186 / .09) 55%, rgb(255 236 186 / 0)),
-    radial-gradient(18% 16% at 82% 60%, rgb(255 230 168 / .16), rgb(255 230 168 / 0));
-  animation: vt-shimmer var(--t, 10s) var(--ease) infinite alternate paused; }
-.pyn-vantara__dapple span:nth-child(odd) { animation-delay: -4s; }
-.pyn-vantara.is-living .pyn-vantara__dapple, .pyn-vantara.is-living .pyn-vantara__dapple span { animation-play-state: running; }
-@keyframes vt-drift { from { transform: translate(-28px, 10px) rotate(-.6deg); } to { transform: translate(34px, -14px) rotate(.6deg); } }
-@keyframes vt-shimmer { 0% { opacity: 1; scale: 1; } 45% { opacity: .55; scale: .94; } 100% { opacity: .95; scale: 1.05; } }
+/* No light patches: in a still picture they read as smudges (the owner objected to blur three times). The living
+   ground is the vines swaying, the bee and the resting glint. */
 
 /* ---------- Edges ---------- */
 .pyn-vantara__edge { position: absolute; left: 0; right: 0; top: 0; height: 40px; z-index: 1; pointer-events: none;
@@ -56,39 +50,84 @@
 .pyn-vantara__bloom { position: absolute; left: 0; right: 0; top: 0; height: 520px; z-index: 0; pointer-events: none; }
 .pyn-vantara__bloom canvas { width: 100%; height: 100%; display: block; }
 
-/* ---------- The gold garden at the margins ---------- */
-.pyn-vantara__garden { overflow: visible; pointer-events: none; }
-.pyn-vantara__garden * { fill: none; stroke: var(--gold-light); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.pyn-vantara__garden .pt { fill: rgb(230 211 166 / .09); }
-.pyn-vantara__garden .lf { fill: rgb(230 211 166 / .06); }
-.pyn-vantara__garden :is(.vn, .fc) { stroke-width: .8; opacity: .75; }
-.pyn-vantara__garden :is(.dt, .ey) { fill: var(--gold-light); stroke: none; }
-.pyn-vantara__garden--left { width: 100%; height: auto; align-self: center; opacity: .92; }
-.pyn-vantara__garden--right { position: absolute; z-index: 0; right: max(8px, calc((100vw - 1920px) / 2 + 8px)); top: 15%; width: 220px; height: auto; opacity: .85; }
-.pyn-vantara__sway { transform-box: fill-box; transform-origin: 50% 100%; animation: vt-sway 6s ease-in-out infinite alternate paused; }
-.pyn-vantara__sway.is-hang { transform-origin: 90% 0; animation-duration: 6.6s; }
-.pyn-vantara__garden .pz { transform-box: fill-box; transform-origin: 50% 50%; animation: vt-nod 4.5s ease-in-out infinite alternate paused; }
-.pyn-vantara__garden .pz-b, .pyn-vantara__garden .pz-d { animation-delay: -2s; }
-.pyn-vantara.is-living :is(.pyn-vantara__sway, .pyn-vantara__garden .pz) { animation-play-state: running; }
+/* ---------- Layout: words (and the vines) · the collar · the frog ---------- */
+/* Four columns: the words (350 px), the vines' own lane (what is left, at least 110 px; the vines keep 24 px clear of
+   the words and tuck 40 px behind the collar), the collar, the frog. */
+.pyn-vantara__stage { --ch: min(48svh, 470px); --sw: clamp(220px, 12.5vw, 240px); --wcol: 350px; --gap: clamp(32px, 2.6vw, 48px);
+  display: grid; grid-template-columns: var(--wcol) minmax(110px, 1fr) auto auto; column-gap: 0; align-items: center; }
+.pyn-vantara__feature { position: relative; z-index: 1; }
+.pyn-frog { margin-left: var(--gap); }
+.pyn-frog .pyn-frog__name { max-width: var(--sw); display: grid; justify-items: center; row-gap: 2px; }
+.pyn-frog .pyn-frog__dot { display: none; }
+.pyn-vantara__words { position: relative; isolation: isolate; display: grid; justify-items: start; align-content: center; gap: 30px; padding-block: 24px; }
+.pyn-vantara__head { margin: 0; }
+.pyn-vantara__title { font-size: 56px; line-height: 1.05; color: var(--gold-light); }
+.pyn-vantara__kind { margin-top: 2px; font-size: 34px; line-height: 1.15; color: var(--gold-hi); }
+/* "everyday luxury" writes itself on after the heading (a soft wipe from the left, as a pen would) */
+html.js .pyn-vantara__head:not(.is-in):not(.is-done) .pyn-vantara__kind { opacity: 0; }
+.pyn-vantara__head.is-in .pyn-vantara__kind { animation: vt-write 900ms var(--ease) 380ms both; }
+@keyframes vt-write { from { opacity: 0; clip-path: inset(-20% 100% -30% 0); } 30% { opacity: 1; } to { opacity: 1; clip-path: inset(-20% 0 -30% 0); } }
+.pyn-vantara .pyn-line { max-width: 34ch; color: #FFFBF3; margin-top: 18px; }
+.pyn-vantara .pyn-eyebrow { color: #F6EDD8; }
+
+/* ---------- The two vines (gold line drawings), behind and beside the words ---------- */
+.pyn-vantara__vines { position: relative; z-index: 0; align-self: stretch; margin: -6% -20px -4% 36px; pointer-events: none; }
+@media (min-width: 1240px) and (max-width: 1420px) { .pyn-vantara__vines { margin-right: -4px; } } /* the collar's name spans nearly its whole width there */
+.pyn-vantara__vine { position: absolute; display: block; overflow: visible; left: 0; width: 100%; height: auto; max-height: 100%; }
+.pyn-vantara__vine.is-front { bottom: 0; aspect-ratio: 240 / 600; }
+.pyn-vantara__vine.is-front .pyn-vantara__sway { opacity: .92; }
+.pyn-vantara__vine.is-back { bottom: -2%; aspect-ratio: 360 / 640; opacity: .6; }
+.pyn-vantara__vine * { fill: none; stroke: var(--gold-light); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pyn-vantara__vine .pt { fill: rgb(230 211 166 / .1); }
+.pyn-vantara__vine .lf { fill: rgb(230 211 166 / .07); }
+.pyn-vantara__vine :is(.vn, .fc) { stroke-width: .8; opacity: .75; }
+.pyn-vantara__vine :is(.dt, .ey) { fill: var(--gold-light); stroke: none; }
+/* V1 · drawing themselves (data-arrive="draw": .is-in while it plays, .is-done after) */
+html.js .pyn-vantara__vines:not(.is-in):not(.is-done) path[pathLength] { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+html.js .pyn-vantara__vines:not(.is-done) :is(.pt, .lf) { fill-opacity: 0; }
+html.js .pyn-vantara__vines:not(.is-in):not(.is-done) :is(.dt, .ey) { opacity: 0; }
+.pyn-vantara__vines.is-in path[pathLength] { stroke-dasharray: 100 100; animation: vt-draw 700ms var(--ease-travel) var(--pd, 0ms) both; }
+.pyn-vantara__vines.is-in path.st[pathLength] { animation-duration: 1000ms; }
+.pyn-vantara__vines.is-in :is(.pt, .lf) { animation: vt-draw 700ms var(--ease-travel) var(--pd, 0ms) both, vt-fill 600ms var(--ease) 1000ms both; }
+.pyn-vantara__vines.is-in :is(.dt, .ey) { animation: vt-fade 500ms var(--ease) 1100ms both; }
+@keyframes vt-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes vt-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes vt-fade { from { opacity: 0; } }
+/* Living: the sway, ±1.5° over 9 s; the flowers nod */
+.pyn-vantara__sway { transform-box: fill-box; transform-origin: 50% 100%; animation: vt-sway 4.5s ease-in-out infinite alternate paused; }
+.pyn-vantara__sway.is-b { animation-delay: -2.2s; }
+.pyn-vantara__vine .pz { transform-box: fill-box; transform-origin: 50% 50%; animation: vt-nod 4.5s ease-in-out infinite alternate paused; }
+.pyn-vantara__vine .pz-b, .pyn-vantara__vine .pz-d { animation-delay: -2s; }
+.pyn-vantara.is-living :is(.pyn-vantara__sway, .pyn-vantara__vine .pz) { animation-play-state: running; }
 @keyframes vt-sway { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
 @keyframes vt-nod { from { rotate: -3deg; } to { rotate: 3deg; } }
+/* The bee (moved by the script along the taller vine's stem) */
+.pyn-vantara__bee .wg { fill: rgb(255 248 228 / .55); stroke: var(--gold-light); stroke-width: .9; }
+.pyn-vantara__bee .bd { fill: var(--gold-hi); stroke: #8C6A35; stroke-width: .8; }
+.pyn-vantara__bee .bs { fill: none; stroke: #5E4720; stroke-width: 1.1; }
+.pyn-vantara__bee .bh { fill: #8C6A35; stroke: var(--gold-hi); stroke-width: .7; }
+.pyn-vantara__bee * { vector-effect: none; }
 
-/* ---------- Layout: heading on top; the garden, the collar and the frog in one centred row ---------- */
-.pyn-vantara__head { margin-bottom: 20px; }
-.pyn-vantara .pyn-line { max-width: 50ch; color: #FCF5EB; }
-.pyn-vantara .pyn-eyebrow { color: #F6EDD8; }
-/* A soft deeper-sage shade under every group of words, so the pattern never sits behind them (7:1 for body words) */
-.pyn-vantara__head, .pyn-vantara__info, .pyn-frog__name { position: relative; }
-.pyn-vantara__head::before, .pyn-vantara__info::before, .pyn-frog__name::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: -34px -90px -30px; background: radial-gradient(closest-side, rgb(64 79 58 / .97) 70%, rgb(64 79 58 / 0)); }
-.pyn-vantara__info::before { inset: -46px -120px -40px; }
-.pyn-frog__name::before { inset: -30px -70px -26px; }
-.pyn-vantara__stage { --cw: clamp(440px, min(37.5vw, calc((100svh - 450px) * 1.24)), 720px); --sw: clamp(250px, 19vw, 360px); --gap: clamp(32px, 3.75vw, 72px);
-  display: grid; grid-template-columns: var(--sw) var(--cw) var(--sw); column-gap: var(--gap); justify-content: center; align-items: center; }
+/* ---------- The words' two actions ---------- */
 
+.pyn-vantara__info { display: grid; justify-items: center; gap: 14px; margin-top: 4px; width: max-content; max-width: calc(100vw - 2 * var(--side)); }
+.pyn-vantara__name .pyn-name, .pyn-frog__name .pyn-name { white-space: nowrap; }
+.pyn-vantara__name { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding-top: 4px; text-decoration: none; color: inherit; border-radius: 8px; }
+.pyn-vantara .pyn-name { color: #FBF2E6; }
+.pyn-vantara .pyn-price { color: #FBF2E6; }
+.pyn-vantara__dot, .pyn-frog__dot { color: var(--gold-light); }
+@media (hover: hover) and (pointer: fine) { :is(.pyn-vantara__name, .pyn-frog__name):hover .pyn-name { text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 5px; text-decoration-thickness: 1px; } }
+.pyn-vantara__acts { display: flex; align-items: center; justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
+.pyn-vantara__chip { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; color: #FBF2E6; font-size: 12.5px; letter-spacing: .12em;
+  box-shadow: inset 0 0 0 1px rgb(230 211 166 / .8); background: rgb(30 40 26 / .18); }
+.pyn-vantara :focus-visible { outline-color: var(--gold-light); }
+
+
+/* ---------- The collar, centre-right ---------- */
+.pyn-vantara__feature { display: grid; justify-items: center; }
 /* The collar, lying on the band in two halves */
 .pyn-vantara__feature { display: grid; justify-items: center; }
-.pyn-vantara__collar { position: relative; display: block; width: var(--cw); aspect-ratio: 720 / 580; margin-top: -12px; border-radius: 24px; }
+.pyn-vantara__collar { position: relative; display: block; width: calc(var(--ch) * 720 / 580); aspect-ratio: 720 / 580; border-radius: 24px; }
 .pyn-vantara__half { position: absolute; inset: 0; display: block; pointer-events: none; }
 .pyn-vantara__half img { width: 100%; height: 100%; display: block; }
 .pyn-vantara__glint { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0;
@@ -121,19 +160,6 @@ html.js .pyn-vantara__collar:not(.is-in):not(.is-done) .is-right img { transform
   78% { transform: translateX(-4px) rotate(-.3deg); animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
   100% { opacity: 1; transform: none; } }
 
-/* The collar's name, price, the made-to-order chip and the way into the line */
-.pyn-vantara__info { display: grid; justify-items: center; gap: 14px; margin-top: 10px; width: max-content; max-width: calc(100vw - 2 * var(--side)); }
-.pyn-vantara__name .pyn-name, .pyn-frog__name .pyn-name { white-space: nowrap; }
-.pyn-vantara__name { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding-top: 4px; text-decoration: none; color: inherit; border-radius: 8px; }
-.pyn-vantara .pyn-name { color: #FBF2E6; }
-.pyn-vantara .pyn-price { color: #FBF2E6; }
-.pyn-vantara__dot, .pyn-frog__dot { color: var(--gold-light); }
-@media (hover: hover) and (pointer: fine) { :is(.pyn-vantara__name, .pyn-frog__name):hover .pyn-name { text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 5px; text-decoration-thickness: 1px; } }
-.pyn-vantara__acts { display: flex; align-items: center; justify-content: center; gap: 18px; }
-.pyn-vantara__chip { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; color: #FBF2E6; font-size: 12.5px; letter-spacing: .12em;
-  box-shadow: inset 0 0 0 1px rgb(230 211 166 / .8); background: rgb(30 40 26 / .18); }
-.pyn-vantara :focus-visible { outline-color: var(--gold-light); }
-
 /* ---------- Find the frog (kept as built in chunk 23: the lens pulls back to the worn view) ---------- */
 .pyn-frog { display: grid; justify-items: center; gap: 30px; }
 .pyn-frog__pic { width: var(--sw); --lens: min(150px, 34%); }
@@ -163,43 +189,43 @@ html:not(.js) .pyn-frog__pill, html:not(.js) .pyn-frog__spot { display: none; }
 .pyn-frog__name { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding-top: 6px; text-decoration: none; color: inherit;
   border-radius: 8px; text-align: center; }
 
-/* ---------- The out-of-focus leaves in front (moved by the script at 1.25 × the scroll) ---------- */
-.pyn-vantara__front { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.pyn-vantara__leaf { position: absolute; display: block; will-change: translate; }
-.pyn-vantara__leaf.is-a { left: -70px; top: 60px; width: 380px; opacity: .9; }
-.pyn-vantara__leaf.is-b { right: -60px; top: 130px; width: 320px; opacity: .85; }
-.pyn-vantara__leaf.is-c { left: 30px; bottom: -40px; width: 260px; opacity: .8; }
 
 /* ---------- Laptops narrower than the design size ---------- */
 @media (max-width: 1239px) and (min-width: 900px) {
-  .pyn-vantara__stage { --sw: clamp(200px, 22vw, 280px); --cw: clamp(360px, min(44vw, calc((100svh - 450px) * 1.24)), 560px); --gap: 24px; }
-  .pyn-vantara__garden--right { width: 150px; }
+  .pyn-vantara__stage { --sw: clamp(200px, 19vw, 240px); --ch: min(44svh, 400px); --gap: 28px; grid-template-columns: minmax(280px, 1fr) auto auto; column-gap: 28px; }
+  .pyn-vantara__vines { display: none; } /* too narrow for a clear lane: the words, the collar and the frog only */
+  .pyn-vantara__title { font-size: 48px; }
 }
 
-/* ---------- Phone ---------- */
+/* ---------- Phone: the words, the collar, the frog ---------- */
 @media (max-width: 899px) {
-  .pyn-section.pyn-vantara[data-ground="band"] { padding: 84px var(--side) 72px; }
-  .pyn-vantara__pattern { -webkit-mask-image: radial-gradient(240px 170px at 50% 200px, rgb(0 0 0 / .22) 45%, #000 100%); mask-image: radial-gradient(240px 170px at 50% 200px, rgb(0 0 0 / .22) 45%, #000 100%); }
+  .pyn-section.pyn-vantara[data-ground="band"] { padding: 96px var(--side) 72px; }
+  .pyn-vantara__pattern { -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / .4) 0, rgb(0 0 0 / .4) 380px, #000 520px); mask-image: linear-gradient(180deg, rgb(0 0 0 / .4) 0, rgb(0 0 0 / .4) 380px, #000 520px); }
   .pyn-vantara__ground { background:
-      radial-gradient(70% 20% at 50% 47%, rgb(90 105 80 / 1), rgb(90 105 80 / .7) 45%, rgb(90 105 80 / 0) 100%),
+      radial-gradient(70% 20% at 50% 55%, rgb(90 105 80 / 1), rgb(90 105 80 / .7) 45%, rgb(90 105 80 / 0) 100%),
       linear-gradient(180deg, #45553F, #43533D); }
-  .pyn-vantara__head { margin-bottom: 24px; }
-  .pyn-vantara__stage { --cw: min(320px, 100%); --sw: min(100%, 300px); grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
-  .pyn-vantara__garden--left { display: none; }
-  .pyn-vantara__garden--right { width: 104px; top: auto; bottom: 26%; right: -10px; opacity: .7; }
-  .pyn-vantara__collar { --apart: 60px; margin-top: 0; }
+  .pyn-vantara__stage { --ch: min(258px, 66vw); --sw: min(100%, 300px); grid-template-columns: minmax(0, 1fr); row-gap: 44px; justify-items: center; }
+  .pyn-vantara__words { justify-items: center; text-align: center; gap: 24px; padding-block: 8px; }
+  .pyn-vantara__head { justify-items: center; text-align: center; }
+  .pyn-vantara__head .pn-rule { margin-inline: auto; }
+  .pyn-vantara__title { font-size: 44px; }
+  .pyn-vantara__kind { font-size: 30px; }
+  .pyn-vantara .pyn-line { margin-inline: auto; }
+  .pyn-vantara__acts { justify-content: center; gap: 14px; }
+  /* the vines rise at both sides of the collar, from the gap above it, never behind words */
+  .pyn-vantara__words { grid-row: 1; }
+  .pyn-vantara__vines { grid-row: 2; align-self: start; width: 100%; height: 0; margin: 0 0 -44px; }
+  .pyn-vantara__feature { grid-row: 3; }
+  .pyn-frog { grid-row: 4; margin-left: 0; }
+  .pyn-vantara__vine { top: 0; bottom: auto; width: 84px; max-height: none; }
+  .pyn-vantara__vine.is-front { left: auto; right: 0; }
+  .pyn-vantara__vine.is-back { left: 0; bottom: auto; width: 110px; }
+  .pyn-vantara__collar { --apart: 60px; max-width: calc(100vw - 2 * var(--side)); }
   .pyn-vantara__info { gap: 12px; }
   .pyn-vantara__name { flex-wrap: wrap; justify-content: center; column-gap: 8px; text-align: center; }
   .pyn-vantara__name .pyn-name { white-space: normal; }
-  .pyn-vantara__acts { flex-direction: column; gap: 14px; }
   .pyn-frog { gap: 30px; }
   .pyn-frog__name { flex-wrap: wrap; justify-content: center; column-gap: 8px; }
   .pyn-frog__name .pyn-name { white-space: normal; }
-  .pyn-vantara__dapple span { width: calc(var(--w) * .6); display: none; }
-  .pyn-vantara__dapple span:nth-child(5) { display: block; --x: 16%; --y: 31%; }
-  .pyn-vantara__dapple span:nth-child(6) { display: block; --x: 84%; --y: 37%; }
-  .pyn-vantara__leaf.is-a { display: none; }
-  .pyn-vantara__leaf.is-b { width: 170px; right: -70px; top: auto; bottom: 34%; }
-  .pyn-vantara__leaf.is-c { width: 150px; left: -50px; bottom: -80px; }
   .pyn-vantara__bloom { height: 360px; }
 }

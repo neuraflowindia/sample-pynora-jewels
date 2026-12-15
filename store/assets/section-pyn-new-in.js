@@ -1,26 +1,31 @@
-/* Section 3 · New in: her lit vitrine (chunk 23b §5.3), around the travelling strip (chunk 23 §7 section 3, timeline S).
-   - The line "8 pieces added this month." counts the pieces in this rail, so it stays true.
-   - Entrance, timeline V (once, as the strip's top passes 80 % of the view):
-       1. 0–600 ms: the lamp switches on (a short flicker to full light; linear);
-       2. from 600 ms: the cards in view slide along the rail from the right into the case, one after another
-          (90 ms apart, 760 ms each, about 600 px of travel, soft deceleration), each with its reflection;
-       3. then the drift starts. Reduced motion or a fast flick: the finished case at once.
-   - The lamp's light breathes (10 s) only while this section owns the view (PynAmbient.register).
-   - The strip drifts left (22 px/s laptop, 16 px/s phone); stops (300 ms) only for real pointer movement over a card, a
-     finger, keyboard focus inside, or an open sheet, and starts again 1.6 s after; a pointer resting still for 2 s lets
-     it go on. A finger or the mouse can drag it (direction lock after 8 px; a drag of more than 6 px cancels the click).
-     Copies: as many sets as the screen needs, hidden from screen readers and the keyboard. Runs only while it is on
-     screen and the tab is shown. Reduced motion, or fewer than six pieces: a still row, resting centred. */
+/* Section 3 · New in: the zari runner and its moving row (chunk 23c §5.3, §17 rows 6, 12, 17, E).
+   - Opening (once, as the runner's top passes 80 % of the view; PynMotion.onArrive):
+       1. 0–1100 ms: the runner unrolls from the centre to both edges; two slim gold rollers ride its edges out of the
+          screen (travel easing);
+       2. from 1100 ms: the pieces in view appear one by one, left to right (rise 16 px + fade, 80 ms apart);
+       3. then the row starts moving; its speed eases up over 800 ms.
+     Reduced motion, a fast flick or arriving from below: the open runner and a still or moving row at once.
+   - The row moves left at 80 px/s on laptops, 56 px/s on phones. It slows to a stop only for real pointer movement over
+     a piece (a pointer resting still for 2 s lets it go on, so a parked mouse never leaves the row standing), a finger,
+     keyboard focus inside, or an open sheet, and starts again 1.6 s after. A finger or the mouse can drag it (direction
+     lock after 8 px; a drag of more than 6 px cancels the click). Copies: as many sets as the screen needs, hidden from
+     screen readers and the keyboard. Runs only while it is on screen and the tab is shown. Reduced motion, or fewer than
+     six pieces: a still row, resting centred, that scrolls sideways by hand.
+   - The tissue's sheen shifts a little with the scroll (light on silk; PynMotion.scrub). No timed travelling sheen.
+   - The section registers with the arbiter (its living part is the moving row). */
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var M = window.PynMotion;
 
   function setup(strip) {
-    var view = strip.querySelector(".pyn-strip__view"), track = strip.querySelector(".pyn-strip__track");
+    var view = strip.querySelector(".pyn-strip__view"), track = strip.querySelector("[data-moving]");
+    var runner = strip.closest("[data-runner]"), sec = strip.closest(".pyn-newin");
     var originals = Array.prototype.slice.call(track.children), n = originals.length;
-    var sec = strip.closest(".pyn-newin"), vit = strip.closest("[data-vitrine]");
-    if (sec) sec.querySelectorAll("[data-newin-count]").forEach(function (c) { c.textContent = String(n); });
+    var sheen = runner && runner.querySelector(".pyn-runner__sheen");
+
+    if (sheen && M && M.scrub && !reduce) M.scrub(runner, function (s) { sheen.style.setProperty("--sx", ((s.through - .5) * -360).toFixed(1) + "px"); });
 
     if (n < 6) { strip.classList.add("is-still", "is-few"); return; }
     if (reduce) {
@@ -31,7 +36,7 @@
 
     var setW = 0, x = 0, speed = 0, glide = 0, last = 0, raf = 0, visible = false, startAt = Infinity;
     var causes = {}, resumeAt = 0, drag = null, suppressClick = false, lastMouse = { x: -1, y: -1 }, restTimer = 0;
-    function base() { return window.innerWidth < 900 ? 16 : 22; }
+    function base() { return window.innerWidth < 900 ? 56 : 80; }
     function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
     function measure() { var g = gap(); setW = 0; originals.forEach(function (el) { setW += el.offsetWidth + g; }); }
 
@@ -41,17 +46,16 @@
       while (have < need) {
         originals.forEach(function (el) {
           var c = el.cloneNode(true);
-          c.classList.add("is-copy"); c.classList.remove("is-sliding");
+          c.classList.add("is-copy");
           c.setAttribute("aria-hidden", "true");
           c.querySelectorAll("a, button").forEach(function (b) { b.setAttribute("tabindex", "-1"); });
           track.appendChild(c);
         });
         have++;
       }
-      if (window.PynFrame) window.PynFrame.watch(track);
     }
 
-    /* Start centred on the middle card; arrivals spread out from the centre */
+    /* Start centred on the middle piece */
     function centre() {
       var mid = originals[Math.floor(n / 2) - 1];
       x = view.offsetWidth / 2 - (mid.offsetLeft + mid.offsetWidth / 2);
@@ -69,11 +73,12 @@
       else if (causes[name]) { causes[name] = false; resumeAt = performance.now() + 1600; }
     }
 
+    /* Speed eases towards its target: up over about 800 ms, down over about 300 ms */
     function tick(now) {
       raf = 0;
       var dt = Math.min(64, now - (last || now)) / 1000; last = now;
       var want = paused(now) || drag ? 0 : base();
-      var tc = want > speed ? 0.4 : 0.1;
+      var tc = want > speed ? 0.27 : 0.1;
       speed += (want - speed) * Math.min(1, dt / tc);
       if (!want && speed < 0.05) speed = 0;
       if (!drag) {
@@ -85,27 +90,26 @@
     }
     function run() { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
 
-    /* Real pointer movement over a card stops it; scroll-made events (same coordinates) are ignored */
+    /* Real pointer movement over a piece stops it; scroll-made events (same coordinates) are ignored */
     if (finePointer) {
       view.addEventListener("pointermove", function (e) {
         if (e.pointerType !== "mouse" || drag) return;
         if (e.clientX === lastMouse.x && e.clientY === lastMouse.y) return;
         lastMouse = { x: e.clientX, y: e.clientY };
-        var onCard = e.target.closest && e.target.closest(".pyn-strip__card");
-        cause("hover", !!onCard);
+        var onPiece = e.target.closest && e.target.closest(".pyn-ni");
+        cause("hover", !!onPiece);
         clearTimeout(restTimer);
-        if (onCard) restTimer = setTimeout(function () { cause("hover", false); }, 2000);
+        if (onPiece) restTimer = setTimeout(function () { cause("hover", false); }, 2000);
       });
       view.addEventListener("pointerleave", function () { clearTimeout(restTimer); cause("hover", false); });
     }
 
-    /* Keyboard focus: stop, and slide the focused card fully into view, clear of the fade */
+    /* Keyboard focus: stop, and bring the focused piece fully into view */
     strip.addEventListener("focusin", function (e) {
       cause("focus", true);
-      var card = e.target.closest(".pyn-strip__card"); if (!card) return;
-      var fade = parseFloat(getComputedStyle(strip).getPropertyValue("--fade")) || 0;
-      var left = card.offsetLeft + x, right = left + card.offsetWidth, w = view.offsetWidth;
-      if (left < fade + 8) x += fade + 8 - left; else if (right > w - fade - 8) x -= right - (w - fade - 8);
+      var card = e.target.closest(".pyn-ni"); if (!card) return;
+      var left = card.offsetLeft + x, right = left + card.offsetWidth, w = view.offsetWidth, m = 24;
+      if (left < m) x += m - left; else if (right > w - m) x -= right - (w - m);
       norm(); paint(); view.scrollLeft = 0;
     });
     strip.addEventListener("focusout", function (e) { if (!strip.contains(e.relatedTarget)) cause("focus", false); });
@@ -140,9 +144,10 @@
     view.addEventListener("click", function (e) { if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; } }, true);
     view.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
-    /* Runs only while on screen and the tab is shown; starts 900 ms after it first arrives */
+    /* Runs only while on screen and the tab is shown */
     new IntersectionObserver(function (es) {
-      visible = es[0].intersectionRatio >= 0.4 || (es[0].isIntersecting && es[0].intersectionRect.height > window.innerHeight * 0.4);
+      var e = es[es.length - 1]; // the latest, when several crossings arrive together
+      visible = e.intersectionRatio >= 0.4 || (e.isIntersecting && e.intersectionRect.height > window.innerHeight * 0.4);
       if (visible) run();
     }, { threshold: [0, 0.4] }).observe(strip);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) run(); });
@@ -152,40 +157,59 @@
     window.addEventListener("resize", function () { if (window.innerWidth === rw) return; rw = window.innerWidth; ensureCopies(); norm(); paint(); });
     ensureCopies(); centre();
 
-    /* The vitrine's entrance: the lamp, then the cards in view slide in from the right, then the drift */
-    function place(o) {
-      if (!vit || o.instant) { if (vit) vit.classList.remove("is-waiting"); startAt = performance.now() + 300; run(); return; }
-      var w = view.getBoundingClientRect(), inView = [];
+    /* 1. The unrolling: one eased value moves both rollers outwards and opens the cloth to exactly where they are */
+    function unrollCloth(ms) {
+      var cloth = runner.querySelector(".pyn-runner__cloth"), rolls = runner.querySelectorAll(".pyn-runner__roller");
+      var W = runner.offsetWidth, far = W / 2 + 40, t0 = performance.now();
+      runner.classList.add("is-unrolling"); runner.classList.remove("is-rolled");
+      function f(now) {
+        var t = Math.min(1, (now - t0) / ms), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        var d = far * e, open = Math.max(0, W / 2 - d);
+        cloth.style.clipPath = "inset(-40px " + open.toFixed(1) + "px -40px " + open.toFixed(1) + "px)";
+        rolls[0].style.translate = (-d).toFixed(1) + "px 0"; rolls[1].style.translate = d.toFixed(1) + "px 0";
+        if (t < 1) requestAnimationFrame(f);
+        else { cloth.style.clipPath = ""; rolls[0].style.translate = rolls[1].style.translate = ""; runner.classList.remove("is-unrolling"); }
+      }
+      requestAnimationFrame(f);
+    }
+
+    /* The opening: unroll, the pieces one by one, then the row */
+    function open(o) {
+      if (!runner || o.instant) {
+        if (runner) runner.classList.remove("is-rolled", "is-waiting");
+        startAt = performance.now() + 300; run(); return;
+      }
+      var unroll = 1100, w = view.getBoundingClientRect(), inView = [];
       Array.prototype.forEach.call(track.children, function (el) {
         var r = el.getBoundingClientRect();
         if (r.right > w.left && r.left < w.right) inView.push(el);
       });
       inView.sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
-      var slide = window.innerWidth < 900 ? 320 : 600;
-      inView.forEach(function (el, i) {
-        el.classList.add("is-sliding");
-        el.style.setProperty("--pd", (600 + i * 90) + "ms");
-        el.style.setProperty("--slide", slide + "px");
-      });
-      vit.classList.add("is-placing"); vit.classList.remove("is-waiting");
-      var total = 600 + inView.length * 90 + 760;
-      startAt = performance.now() + total + 200; run();
+      inView.forEach(function (el, i) { el.style.setProperty("--pi", String(i)); });
+      unrollCloth(unroll);
       setTimeout(function () {
-        vit.classList.remove("is-placing");
-        inView.forEach(function (el) { el.classList.remove("is-sliding"); });
-      }, total + 100);
+        runner.classList.add("is-showing"); runner.classList.remove("is-waiting");
+      }, unroll);
+      var shown = unroll + Math.max(0, inView.length - 1) * 80 + 620;
+      startAt = performance.now() + shown; run();
+      setTimeout(function () {
+        runner.classList.remove("is-showing");
+        Array.prototype.forEach.call(track.children, function (el) { el.style.removeProperty("--pi"); });
+      }, shown + 100);
     }
-    if (vit) vit.classList.add("is-waiting");
-    if (window.PynMotion) window.PynMotion.onArrive(view, place); else place({ instant: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); norm(); paint(); });
+    if (runner && M && M.onArrive) {
+      var top = runner.getBoundingClientRect().top;
+      if (top > window.innerHeight * .8) runner.classList.add("is-rolled", "is-waiting");
+      M.onArrive(runner, open);
+    } else open({ instant: true });
   }
 
-  /* The lamp's slow breath, only while this section owns the view (the arbiter adds .is-living) */
-  function lamp() {
+  /* The arbiter: this section's living part is the moving row itself (it runs whenever it is on screen) */
+  function register() {
     document.querySelectorAll(".pyn-newin").forEach(function (sec) {
       if (window.PynAmbient && window.PynAmbient.register) window.PynAmbient.register(sec, { start: function () {}, stop: function () {} });
     });
   }
-  function init() { document.querySelectorAll("[data-strip]").forEach(setup); lamp(); }
+  function init() { document.querySelectorAll(".pyn-newin [data-strip]").forEach(setup); register(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

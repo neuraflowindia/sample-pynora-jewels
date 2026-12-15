@@ -23,7 +23,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .pyn-ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* ---------- Sections and grounds ---------- */
-.pyn-section { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 128px var(--side);
+.pyn-section { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: clamp(40px, 6svh, 128px) var(--side);
   background: var(--wash), var(--ground, var(--ivory)); overflow: clip; scroll-margin-top: 64px; }
 @media (min-width: 900px) { .pyn-section { min-height: calc(100svh - 64px); } }
 @media (max-width: 899px) { .pyn-section { padding: 72px var(--side); } }
@@ -41,7 +41,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .pyn-wrap { width: 100%; max-width: var(--content); margin-inline: auto; }
 
 /* ---------- Type ---------- */
-.pyn-head { display: grid; justify-items: center; text-align: center; margin-bottom: 56px; }
+.pyn-head { display: grid; justify-items: center; text-align: center; margin-bottom: clamp(28px, 4svh, 56px); }
 @media (max-width: 899px) { .pyn-head { margin-bottom: 32px; } }
 .pyn-h1 { font: 400 54px/1.12 var(--f-display); letter-spacing: 0; text-wrap: balance; }
 .pyn-h2 { font: 400 42px/1.15 var(--f-display); letter-spacing: 0; text-wrap: balance; }
@@ -240,3 +240,7 @@ html.is-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
+
+/* Chunk 23c §5.4: a collection's kind, in the logo's own script (Pinyon Script, as in "Jewels & Decor"), gold */
+.pyn-kind { font: 400 30px/1.1 var(--f-script); color: var(--gold-hi); letter-spacing: 0; }
+.pyn-kind--on-light { color: var(--gold-text); }

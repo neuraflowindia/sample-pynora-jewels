@@ -119,7 +119,74 @@
   window.addEventListener("resize", requestArb);
   document.addEventListener("visibilitychange", requestArb);
 
-  window.PynMotion = { play: play, finish: finish, fast: fast, arrivals: arrivals, onArrive: onArrive, scrub: scrub, reduce: reduce, clamp: clamp };
+  /* ---------- Timed switching (chunk 23c §4.3): the five days, Kind words ----------
+     PynMotion.cycle(section, { count, step, hold, start, show(i, { user }), progress(p, ms), rest })
+     - Steps to the next item every `step` ms; after a visitor's choice (api.go(i)) the next step comes after `hold` ms,
+       then `step` again (the owner, 15 Dec 2026: "stay for 5 seconds … then … resume its 2.5-second cycle").
+     - Follows the owner's timing: no waiting under a resting pointer, except on a `rest` element (a price chip's own
+       buttons), and then for at most `hold` ms; keyboard focus inside the section waits only when it is :focus-visible
+       (a mouse click on a tab never stops the cycle). After a wait it goes on with a fresh full step.
+     - Runs only while the section is at least half in view (or fills most of the view) and the tab is visible.
+     - Under the device's reduced-motion setting it never steps by itself; api.go still works.
+     - progress(p, ms) reports how far the current wait has run (0 → 1) and its length, for a visible timer ring. */
+  function cycle(sec, o) {
+    var n = o.count, step = o.step || 2500, hold = o.hold || 5000, i = o.start || 0;
+    var wait = step, began = 0, left = step, running = false, raf = 0, inView = false, paused = 0, resting = false, focused = false;
+    function now() { return performance.now(); }
+    function setWait(ms) { wait = ms; left = ms; began = now(); }
+    function tick() {
+      raf = 0;
+      if (!running) return;
+      var t = now(), ran = wait - left + (t - began), p = clamp(ran / wait);
+      if (o.progress) o.progress(p, wait);
+      if (ran >= wait) { i = (i + 1) % n; o.show(i, { user: false }); setWait(step); }
+      raf = requestAnimationFrame(tick);
+    }
+    var restTimer = 0;
+    function canRun() { return !reduce && inView && !document.hidden && !resting && !focused; }
+    function update() {
+      var want = canRun();
+      if (want && !running) { running = true; began = now(); if (!raf) raf = requestAnimationFrame(tick); }
+      else if (!want && running) { running = false; left = Math.max(0, left - (now() - began)); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }
+    function freshStep() { setWait(step); left = step; if (o.progress) o.progress(0, step); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var r = e.boundingClientRect, vh = window.innerHeight, vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+          inView = e.isIntersecting && (e.intersectionRatio >= .5 || vis >= vh * .6);
+        });
+        update();
+      }, { threshold: [0, .25, .5, .75, 1] }).observe(sec);
+    } else { inView = true; }
+    document.addEventListener("visibilitychange", update);
+    if (o.rest) {
+      sec.addEventListener("pointerover", function (e) {
+        if (e.pointerType !== "mouse" || !e.target.closest(o.rest) || resting) return;
+        resting = true; update();
+        clearTimeout(restTimer); restTimer = setTimeout(function () { if (resting) { resting = false; freshStep(); update(); } }, hold);
+      });
+      sec.addEventListener("pointerout", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var to = e.relatedTarget; if (to && to.closest && to.closest(o.rest) && sec.contains(to)) return;
+        if (resting) { resting = false; clearTimeout(restTimer); freshStep(); update(); }
+      });
+    }
+    sec.addEventListener("focusin", function (e) {
+      var fv = false; try { fv = e.target.matches(":focus-visible"); } catch (x) {}
+      if (fv) { focused = true; update(); }
+    });
+    sec.addEventListener("focusout", function (e) { if (!sec.contains(e.relatedTarget) && focused) { focused = false; freshStep(); update(); } });
+    setWait(step);
+    var api = {
+      go: function (k) { i = ((k % n) + n) % n; o.show(i, { user: true }); setWait(hold); if (o.progress) o.progress(0, hold); if (running) began = now(); },
+      now: function () { return i; },
+      step: step, hold: hold
+    };
+    return api;
+  }
+
+  window.PynMotion = { play: play, finish: finish, fast: fast, arrivals: arrivals, onArrive: onArrive, scrub: scrub, cycle: cycle, reduce: reduce, clamp: clamp };
   window.PynAmbient = window.PynAmbient || {};
   window.PynAmbient.register = register;
   window.PynAmbient.current = function () { return current ? current.el : null; };

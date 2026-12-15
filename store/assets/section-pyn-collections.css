@@ -1,0 +1,109 @@
+/* Section 4 · Our collections (chunk 23c §5.4, with §17 rows 12–15): three worlds side by side, each a full photograph
+   with rounded top corners, fading below its jewellery into a deep band that carries the collection's name (display, ivory), its kind in the logo's
+   script (Pinyon Script, gold, after a short gold rule) and "Explore →". Order: Rangmahal (crimson edge light), High
+   Jewels (gold), Vantara (deep sage; its light runs down into the Vantara section's cusped sage edge below).
+   Calm, alive on the visitor's hand: hovering a panel widens it (flex 1 → 1.32, 600 ms), its photograph eases in 4 %,
+   the others dim 8 %; each panel's edge light breathes slowly (only while the section owns the view, through the
+   arbiter). No travelling sheen. Phone: a sideways snapping row, 78 vw panels with the next one peeking. */
+.pyn-coll { --gap: 28px; --panel-h: min(58svh, 540px); --r-top: 28px; --r-bot: 14px; --band: 150px; --band-c: 36 19 21; background: var(--champagne); }
+.pyn-coll__ground { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  /* plain champagne silk (no motif: the rosette stays with Vantara and the footer): its own soft light from above
+     and two broad, still folds of sheen across the weave */
+  background: radial-gradient(60% 48% at 50% 34%, rgb(255 251 240 / .5), rgb(255 251 240 / 0) 72%),
+    linear-gradient(118deg, rgb(255 255 255 / 0) 18%, rgb(255 250 238 / .28) 30%, rgb(255 255 255 / 0) 42%),
+    linear-gradient(118deg, rgb(255 255 255 / 0) 58%, rgb(255 250 238 / .22) 70%, rgb(255 255 255 / 0) 82%),
+    linear-gradient(180deg, rgb(176 140 84 / .05), rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 60%, rgb(176 140 84 / .08)); }
+/* the hand-over: the Vantara panel's sage light pools under it and runs down to the section's foot, where the Vantara
+   section's cusped sage edge begins */
+.pyn-coll__lead { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(30% 46% at calc(50% + min(var(--content), 100vw - 2 * var(--side)) / 3) 100%, rgb(69 85 63 / .26), rgb(69 85 63 / .1) 48%, rgb(69 85 63 / 0) 100%),
+    linear-gradient(180deg, rgb(69 85 63 / 0) 82%, rgb(69 85 63 / .1)); }
+
+/* ---------- The three panels ---------- */
+.pyn-coll__row { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); height: var(--panel-h); }
+.pyn-coll__panel { --edge-rgb: 158 27 50; position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--r-top) var(--r-top) var(--r-bot) var(--r-bot);
+  transition: flex-grow 600ms var(--ease-travel); }
+.pyn-coll__panel.is-high-jewels { --edge-rgb: 196 158 92; }
+.pyn-coll__panel.is-vantara { --edge-rgb: 69 85 63; }
+/* the edge light: a fine coloured line round the panel and a soft glow of the same colour, breathing slowly */
+.pyn-coll__panel::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: .62;
+  box-shadow: 0 0 0 1px rgb(var(--edge-rgb) / .8), 0 0 24px 1px rgb(var(--edge-rgb) / .34), 0 28px 50px -22px rgb(var(--edge-rgb) / .72);
+  animation: pyn-coll-breathe 7s ease-in-out calc(var(--i, 0) * -2.4s) infinite alternate; animation-play-state: paused; }
+.pyn-coll.is-breathing .pyn-coll__panel::before { animation-play-state: running; }
+@keyframes pyn-coll-breathe { from { opacity: .42; } to { opacity: 1; } }
+
+.pyn-coll__link { position: relative; z-index: 1; display: block; height: 100%; border-radius: inherit; color: #FBF2E6; text-decoration: none; outline: none; }
+.pyn-coll__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(255 240 210 / .32); }
+.pyn-coll__win { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: rgb(var(--band-c)); }
+.pyn-coll__win::after { content: ""; position: absolute; inset: 0; background: rgb(28 16 14); opacity: 0; transition: opacity 600ms var(--ease-out); }
+/* the photograph fills the panel above a deep band where the words sit (build review, objection E): each picture is
+   placed so its jewellery stays above the band, and the photograph fades into the band below the jewellery */
+.pyn-coll__img { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - var(--band) + 48px); object-fit: cover;
+  transform-origin: 50% 40%; transition: scale 900ms var(--ease-out); }
+.is-rangmahal .pyn-coll__img { object-position: 50% 79%; }
+.is-high-jewels .pyn-coll__img { object-position: 50% 79%; }
+.is-vantara .pyn-coll__img { object-position: 50% 64%; }
+.pyn-coll__scrim { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--band) + 96px);
+  background: linear-gradient(180deg, rgb(var(--band-c) / 0), rgb(var(--band-c) / .7) 32%, rgb(var(--band-c)) 52%); }
+.pyn-coll .pyn-head .pyn-line { max-width: 58ch; color: #463839; }
+
+/* the words on the scrim */
+.pyn-coll__words { position: absolute; left: 32px; right: 24px; bottom: 24px; display: grid; justify-items: start; gap: 0; }
+.pyn-coll__name { font: 400 40px/1.1 var(--f-display); color: #FBF2E6; text-shadow: 0 1px 14px rgb(20 8 8 / .35); }
+.pyn-coll__kind { display: inline-flex; align-items: center; gap: 12px; }
+.pyn-coll__rule { width: 30px; height: 1px; flex: none; transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgb(226 199 142 / .2), var(--gold-hi)); }
+.pyn-coll__kind .pyn-kind { font-size: 36px; line-height: 1.15; padding-top: 2px; -webkit-text-stroke: .35px currentColor; white-space: nowrap; }
+.pyn-coll__go { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 24px; font: 600 14px/1 var(--f-text);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gold-light); }
+.pyn-coll__go .pyn-ico { width: 16px; height: 16px; stroke-width: 1.8; transition: translate .32s var(--ease-out); }
+
+/* hover and keyboard focus (laptops): the panel widens, its photograph eases in 4 %, the others dim 8 % */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .pyn-coll__panel:hover { flex-grow: 1.32; }
+  .pyn-coll__panel:hover .pyn-coll__img { scale: 1.04; }
+  .pyn-coll__panel:hover .pyn-coll__go .pyn-ico { translate: 4px 0; }
+  .pyn-coll__row:has(.pyn-coll__panel:hover) .pyn-coll__panel:not(:hover) .pyn-coll__win::after { opacity: .08; }
+}
+.pyn-coll__panel:focus-within { flex-grow: 1.32; }
+.pyn-coll__panel:focus-within .pyn-coll__img { scale: 1.04; }
+.pyn-coll__row:has(.pyn-coll__link:focus-visible) .pyn-coll__panel:not(:focus-within) .pyn-coll__win::after { opacity: .08; }
+.pyn-coll__link:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+
+/* ---------- Arrival (only under html.js; .is-pre is set by the script before the row arrives) ----------
+   1. the panels rise 40 px with a clip opening from the bottom, 140 ms apart, 800 ms each; 2. each name fades up 300 ms
+   after its panel; 3. each kind draws its gold rule (left to right, 400 ms), then fades in; "Explore" last. */
+.pyn-coll__row.is-pre .pyn-coll__panel { opacity: 0; transform: translateY(40px); clip-path: inset(100% -80px -80px -80px round var(--r-top) var(--r-top) var(--r-bot) var(--r-bot)); }
+.pyn-coll__row.is-pre :is(.pyn-coll__name, .pyn-kind, .pyn-coll__go) { opacity: 0; transform: translateY(10px); }
+.pyn-coll__row.is-pre .pyn-coll__rule { transform: scaleX(0); }
+.pyn-coll__row.is-rising .pyn-coll__panel { clip-path: inset(-80px round var(--r-top) var(--r-top) var(--r-bot) var(--r-bot));
+  transition: opacity 500ms var(--ease-out) calc(var(--i) * 140ms), transform 800ms cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 140ms),
+    clip-path 800ms cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 140ms); }
+.pyn-coll__row.is-rising .pyn-coll__name { transition: opacity 500ms var(--ease-out) calc(var(--i) * 140ms + 300ms), transform 500ms var(--ease-out) calc(var(--i) * 140ms + 300ms); }
+.pyn-coll__row.is-rising .pyn-coll__rule { transition: transform 400ms var(--ease-out) calc(var(--i) * 140ms + 520ms); }
+.pyn-coll__row.is-rising .pyn-kind { transition: opacity 500ms var(--ease-out) calc(var(--i) * 140ms + 820ms), transform 500ms var(--ease-out) calc(var(--i) * 140ms + 820ms); }
+.pyn-coll__row.is-rising .pyn-coll__go { transition: opacity 400ms var(--ease-out) calc(var(--i) * 140ms + 1000ms), transform 400ms var(--ease-out) calc(var(--i) * 140ms + 1000ms); }
+
+/* ---------- Narrower laptops ---------- */
+@media (max-width: 1279px) and (min-width: 900px) {
+  .pyn-coll { --gap: 22px; }
+  .pyn-coll__words { left: 24px; right: 18px; bottom: 22px; }
+  .pyn-coll__name { font-size: 34px; }
+  .pyn-coll__kind .pyn-kind { font-size: 31px; }
+}
+
+/* ---------- Phone: a sideways snapping row, 78 vw panels with the next one peeking ---------- */
+@media (max-width: 899px) {
+  .pyn-coll { --gap: 14px; --panel-h: min(64svh, 430px); --r-top: 22px; --r-bot: 12px; --band: 122px; }
+  .pyn-coll .pyn-coll__row { height: auto; margin-inline: calc(-1 * var(--side)); padding: 6px var(--side) 30px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pyn-coll__row::-webkit-scrollbar { display: none; }
+  .pyn-coll__panel { flex: 0 0 78vw; height: var(--panel-h); scroll-snap-align: start; }
+  .pyn-coll__panel:focus-within { flex-grow: 0; }
+  .pyn-coll__words { left: 22px; right: 16px; bottom: 20px; }
+  .pyn-coll__name { font-size: 31px; }
+  .pyn-coll__kind .pyn-kind { font-size: 30px; }
+  .pyn-coll__go { margin-top: 8px; font-size: 13px; }
+  .pyn-coll__lead { background: linear-gradient(180deg, rgb(69 85 63 / 0) 78%, rgb(69 85 63 / .12)); }
+}

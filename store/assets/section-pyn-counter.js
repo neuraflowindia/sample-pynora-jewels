@@ -4,8 +4,11 @@
      their own A3 at once. The necklace descends 70 px and its shadow sharpens as it lands; the earrings sweep in 170 px
      from either side turning from ±6°; the layers give way to her photograph; a glint crosses the kundan; the price
      chip rises.
-   - At rest (through the ambient arbiter only): the jaali's sunlight drifts (CSS, while .is-living), warm motes rise
-     inside the light's shaft (PynAmbient.field), a glint crosses the stones every 9 s.
+   - Round 3 (chunk 23c §5.1): once the set has settled, one gold glint crosses the heading (1.2 s); the Hindi line writes
+     itself in (CSS).
+   - At rest (through the ambient arbiter only): the window light drifts and breathes over the whole screen (CSS, while
+     .is-living), gold dust rises across the whole width (PynAmbient.field, 24 motes on laptops), a glint crosses the
+     stones every 9 s and, 4.5 s after each, one crosses the "Shop all" button.
    - Leaving (PynMotion.scrub, reversible): --dis 0 → 1 over the first 60 % of the hero scrolled away; the CSS moves the
      earrings outward, lifts the necklace, raises the chip faster and dims the light by 30 %.
    - Under the device's reduced-motion setting: the finished scene, a still frame of motes, nothing moves. */
@@ -15,17 +18,17 @@
   if (!sec) return;
   var M = window.PynMotion || {}, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var phone = function () { return window.innerWidth < 900; };
-  var glint = sec.querySelector(".pyn-counter__glint");
+  var glint = sec.querySelector(".pyn-counter__glint"), h1 = sec.querySelector(".pyn-h1"), shop = sec.querySelector(".pyn-counter__shop");
 
   /* ---------- Motes rising in the light's shaft ---------- */
   var canvas = sec.querySelector(".pyn-counter__motes"), field = null;
-  function band(yn) {                                  /* the shaft's inner edges at a height (shares of the hero) */
-    return phone() ? [-.05 + .55 * yn, .70 + .55 * yn] : [.26 + .36 * yn, .64 + .40 * yn];
+  function band(yn) {                                  /* where the dust may be at a height (shares of the hero) */
+    return phone() ? [-.05 + .55 * yn, .70 + .55 * yn] : [.01, .99];   /* laptops: the light now fills the whole screen */
   }
   function ymax() { return phone() ? .5 : 1; }
   if (canvas && window.PynAmbient && window.PynAmbient.field) {
     field = window.PynAmbient.field(canvas, {
-      count: 30, phoneCount: 16,
+      count: 24, phoneCount: 16,
       make: function (p, w, h, first) {
         var yn = first ? Math.random() * ymax() : ymax() * (.82 + Math.random() * .18), b = band(yn);
         p.x = (b[0] + Math.random() * (b[1] - b[0])) * w; p.y = yn * h;
@@ -55,14 +58,23 @@
     if (!glint) return;
     glint.classList.remove("is-glinting"); void glint.offsetWidth; glint.classList.add("is-glinting");
   }
-  var gTimer = 0;
-  function glintLoop() { shine(); gTimer = setTimeout(glintLoop, 9000); }
+  function sweep(el, cls, ms) {
+    if (!el) return;
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    setTimeout(function () { el.classList.remove(cls); }, ms + 60);
+  }
+  var gTimer = 0, bTimer = 0;
+  function glintLoop() {
+    shine(); clearTimeout(bTimer);
+    bTimer = setTimeout(function () { sweep(shop, "is-glinting", 1100); }, 4500);
+    gTimer = setTimeout(glintLoop, 9000);
+  }
 
   /* ---------- The living ground, through the arbiter ---------- */
   if (window.PynAmbient && window.PynAmbient.register) {
     window.PynAmbient.register(sec, {
       start: function () { if (field) field.start(); clearTimeout(gTimer); gTimer = setTimeout(glintLoop, sec.classList.contains("is-set") ? 2500 : 4200); },
-      stop: function () { if (field) field.stop(); clearTimeout(gTimer); gTimer = 0; }
+      stop: function () { if (field) field.stop(); clearTimeout(gTimer); clearTimeout(bTimer); gTimer = bTimer = 0; }
     });
   }
 
@@ -92,6 +104,7 @@
     requestAnimationFrame(function () {
       sec.classList.add("is-playing");
       setTimeout(shine, 1900 * tm);
+      setTimeout(function () { sweep(h1, "is-glint", 1200); }, 2000 * Math.max(tm, .9));   /* the heading's glint, 2.0–3.2 s */
       setTimeout(finish, 2900 * tm);
     });
   });

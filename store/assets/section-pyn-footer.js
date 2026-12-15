@@ -5,7 +5,11 @@
    - With a mouse, the lamp follows the pointer (0.18 s) and glides back to its path when the pointer leaves (1.1 s).
      Its gold pattern is kept in register with the sliding lattice every frame; its gold never sits behind the words
      (the clear zone, measured here from [data-footer-words]); its warm light eases down to --lamp-near over the words.
-   - Phones (no fine pointer) have no lamp. Under the device's reduced-motion setting the lamp rests at 24 % / 36 %. */
+   - Phones (no fine pointer) have no lamp. Under the device's reduced-motion setting the lamp rests at 24 % / 36 %.
+   - Chunk 23c §5.10: gold glints twinkle on the lattice's flower centres (PynAmbient.twinkle on a canvas that slides with
+     the lattice, so a glint stays on its flower; more of them near the pointer), started and stopped with the rest by
+     the arbiter. The gold sheen and the faster slide are CSS (.is-living). The words' box is still measured here: behind
+     it the lattice is veiled to 60 % and the lamp's gold to 25 %. */
 (function () {
   "use strict";
   var foot = document.querySelector(".pyn-footer");
@@ -20,7 +24,31 @@
   function roll(o) { if (o && o.instant) foot.classList.add("is-instant"); foot.classList.add("is-rolled"); }
   if (M.onArrive) M.onArrive(foot, roll); else roll({ instant: true });
 
-  if (!lamp || !gold || !glow) return;
+  /* ---------- Glints on the flower centres ---------- */
+  var starsCanvas = foot.querySelector(".pyn-footer__stars"), stars = null;
+  if (starsCanvas && window.PynAmbient && window.PynAmbient.twinkle && !reduce) {
+    stars = window.PynAmbient.twinkle(starsCanvas, {
+      points: function (w, h) {
+        var cs = getComputedStyle(foot), t = parseFloat(cs.getPropertyValue("--lattice")) || 112, y0 = parseFloat(cs.getPropertyValue("--lattice-y")) || 48;
+        var half = t / 2, pts = [];
+        for (var b = Math.floor(-y0 / half); y0 + b * half < h + half; b++) {
+          for (var a = 0; a * half < w + half; a++) { if ((a + b) % 2 === 0) pts.push({ x: a * half, y: y0 + b * half }); }
+        }
+        return pts.filter(function (p) { return p.y > 8 && p.y < h - 8; });
+      },
+      /* 6–10 glints in a view at once (each lives 1.1–1.6 s), 3–5 px with a soft flare, staggered; phones get the same
+         density per view (the helper takes .6 of the rate there, and the phone footer is nearly two views tall) */
+      color: "255, 232, 176", size: 4.5, rate: window.innerWidth < 900 ? 17 : 6, near: 190, nearRate: 8, host: foot
+    });
+    var sw = window.innerWidth;
+    window.addEventListener("resize", function () { if (window.innerWidth !== sw) { sw = window.innerWidth; stars.resize(); } });
+    if ("ResizeObserver" in window) { var lastH = 0; new ResizeObserver(function () { var h = foot.offsetHeight; if (Math.abs(h - lastH) > 4) { lastH = h; stars.resize(); } }).observe(foot); }
+  }
+
+  if (!lamp || !gold || !glow) {
+    if (stars && window.PynAmbient && window.PynAmbient.register) window.PynAmbient.register(foot, { start: function () { stars.start(); }, stop: function () { stars.stop(); } });
+    return;
+  }
 
   var W = 0, H = 0, size = 760, tile = 112, near = .15, box = null;
   var L = { x: .24, y: .36, fx: .24, fy: .36, w: 0, fade: -1, shown: -1 };
@@ -80,7 +108,7 @@
     if (document.hidden) { last = 0; return; }
     var dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
     if (living) clock += dt;
-    var wx = .5 + .34 * Math.sin(2 * Math.PI * clock / 22), wy = .45 + .26 * Math.sin(2 * Math.PI * clock / 15 + 1.3);
+    var wx = .5 + .34 * Math.sin(2 * Math.PI * clock / 16), wy = .45 + .26 * Math.sin(2 * Math.PI * clock / 11 + 1.3);
     var follow = hover && fine.matches;
     if (follow && L.w < .01) { L.fx = L.x; L.fy = L.y; }
     var kf = 1 - Math.exp(-dt / FOLLOW);
@@ -102,8 +130,8 @@
 
   if (window.PynAmbient && window.PynAmbient.register) {
     window.PynAmbient.register(foot, {
-      start: function () { living = true; kick(); },
-      stop: function () { living = false; }
+      start: function () { living = true; kick(); if (stars) stars.start(); },
+      stop: function () { living = false; if (stars) stars.stop(); }
     });
   }
   document.addEventListener("visibilitychange", function () { last = 0; if (!document.hidden) kick(); });
