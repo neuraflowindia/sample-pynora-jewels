@@ -44,6 +44,7 @@
 @media (hover: hover) and (pointer: fine) { a.pyn-prow__name:hover { color: var(--crimson); } }
 .pyn-prow .pyn-price { font-size: 17.5px; }
 .pyn-prow .pyn-thumb { display: block; border-radius: 10px; }
+.pyn-prow__all { margin-top: 10px; }
 .pyn-prow .pyn-iconbtn { color: var(--ink-2); }
 .pyn-prow .pyn-iconbtn svg { width: 20px; height: 20px; }
 .pyn-plist--small .pyn-prow { grid-template-columns: 52px 1fr auto; gap: 14px; padding: 8px 0; }

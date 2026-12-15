@@ -1,0 +1,164 @@
+/* Section · the pieces of a category (chunk 24 §5.3–5.8, §5a): a calm sticky toolbar (filters, the count, Sort), the
+   chosen filters as removable pills, Card A four across (two on phones), one wide interlude panel after the second row,
+   Show more, and the empty states. Phones filter in a bottom sheet. */
+.pyn-cgrid { --tools-top: 64px; position: relative; padding: 0 var(--side) clamp(72px, 9svh, 120px); background: var(--ivory); --ground: var(--ivory); }
+.pyn-cgrid > .pyn-seam { z-index: 25; --seam-bg: var(--pearl); }
+
+/* ---------- Toolbar ---------- */
+.pyn-tools { position: sticky; top: var(--tools-top); z-index: 20; margin: 0 calc(var(--side) * -1); padding: 0 var(--side);
+  background: var(--pearl); box-shadow: 0 1px 0 rgb(176 144 90 / .55), 0 10px 18px -16px rgb(var(--oxblood) / .35); }
+.pyn-tools__in { max-width: var(--content); margin: 0 auto; height: 64px; display: flex; align-items: center; gap: 10px; }
+.pyn-tools__filters { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pyn-tools__open { display: none; align-items: center; gap: 8px; }
+.pyn-tools__open .pyn-ico, .pyn-fchip .pyn-ico { width: 18px; height: 18px; }
+.pyn-tools__n:not(:empty) { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--crimson);
+  color: #FFF8EE; font: 600 13px/1 var(--f-text); }
+.pyn-tools__count { margin: 0 0 0 auto; font: 500 15px/1 var(--f-text); color: var(--ink-2); white-space: nowrap; font-variant-numeric: lining-nums; }
+html:not(.js) :is(.pyn-tools__filters, .pyn-tools__open, .pyn-sort) { display: none; }
+.pyn-cgrid.is-quiet .pyn-tools__filters, .pyn-cgrid.is-quiet .pyn-tools__open { display: none; }
+
+.pyn-fgroup { position: relative; }
+.pyn-fchip { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 16px; }
+.pyn-fchip[aria-pressed] { padding-right: 16px; }
+.pyn-fchip .pyn-ico { transition: rotate .22s var(--ease-out); }
+.pyn-fchip[aria-expanded="true"] { background: var(--ivory); box-shadow: inset 0 0 0 1.5px var(--gold-text); }
+.pyn-fchip[aria-expanded="true"] .pyn-ico { rotate: 180deg; }
+.pyn-fchip.is-on { color: var(--crimson); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--crimson); background: var(--ivory); }
+.pyn-fchip__n { font-variant-numeric: lining-nums; }
+
+/* A group's choices, under its chip (laptops) */
+.pyn-pop { position: absolute; top: calc(100% + 10px); left: 0; z-index: 2; width: max-content; min-width: 240px; max-width: min(440px, 80vw); padding: 16px;
+  display: flex; flex-wrap: wrap; gap: 8px; background: var(--pearl); border-radius: 18px;
+  box-shadow: 0 0 0 1px rgb(176 144 90 / .5), 0 26px 46px -22px rgb(var(--oxblood) / .45); }
+.pyn-pop.is-end { left: auto; right: 0; }
+.pyn-pop[hidden] { display: none; }
+.pyn-pop.is-opening { animation: cg-pop 280ms var(--ease) both; }
+@keyframes cg-pop { from { opacity: 0; translate: 0 -6px; } }
+
+.pyn-opt { display: inline-flex; align-items: center; gap: 8px; }
+.pyn-opt__n { font-size: 13.5px; color: var(--ink-2); font-variant-numeric: lining-nums; }
+.pyn-opt[aria-pressed="true"] .pyn-opt__n { color: var(--crimson); }
+.pyn-opt[aria-disabled="true"] { opacity: .42; cursor: default; }
+.pyn-gem { width: 12px; height: 12px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .75), rgb(255 255 255 / 0) 45%), var(--gem);
+  box-shadow: 0 0 0 1px rgb(140 106 53 / .55); }
+
+/* Sort: the device's own list, dressed as a pill */
+.pyn-sort { position: relative; display: inline-flex; align-items: center; gap: 10px; }
+.pyn-sort__label { font: 500 15px/1 var(--f-text); color: var(--ink-2); }
+.pyn-sort__select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 40px 0 16px; border: 0; border-radius: 999px; background: var(--pearl);
+  font: 400 15.5px/1 var(--f-text); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); cursor: pointer; }
+.pyn-sort__select:hover { box-shadow: inset 0 0 0 1px var(--gold-text); }
+.pyn-sort__select:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.pyn-sort .pyn-ico { position: absolute; right: 14px; width: 18px; height: 18px; pointer-events: none; color: var(--ink-2); }
+
+/* ---------- Chosen filters ---------- */
+.pyn-cgrid__in { padding-top: 28px; }
+.pyn-picked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 24px; }
+.pyn-picked[hidden] { display: none; }
+.pyn-pick { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px; border-radius: 999px;
+  background: var(--ivory); color: var(--crimson); font: 600 14.5px/1 var(--f-text); box-shadow: inset 0 0 0 1px rgb(158 27 50 / .55); }
+.pyn-pick svg { width: 16px; height: 16px; }
+.pyn-pick:hover { background: #F7EEE6; }
+.pyn-pick::after { content: ""; position: absolute; inset: -4px 0; }
+.pyn-picked .pyn-link { min-height: 36px; margin-left: 6px; }
+
+/* ---------- The grid of cards ---------- */
+/* Once the filter bar is held under the header, it is the header's lower edge: the hanging garland steps aside */
+.pyn-hdr__trim { transition: opacity .24s var(--ease-out); }
+html.is-tools-stuck .pyn-hdr__trim { opacity: 0; }
+/* Rows wrap and centre, so a last row that is not full rests with equal space on both sides */
+.pyn-cgrid__list { --cols: 4; --gx: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 44px var(--gx); margin: 0; padding: 0; list-style: none; }
+.pyn-cgrid__list > li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); min-width: 0; }
+.pyn-ccard { display: flex; flex-direction: column; }
+.pyn-ccard .pyn-card__line { margin-top: auto; padding-top: 4px; }
+.pyn-ccard .pyn-card__name { min-height: 0; margin-bottom: 6px; }
+.pyn-ccard__tags { position: absolute; top: 26px; left: 26px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
+.pyn-ccard__new, .pyn-ccard__mto { padding: 5px 11px 4px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .6); }
+.pyn-ccard__new { color: var(--crimson); font: 700 12.5px/1 var(--f-text); letter-spacing: .1em; text-transform: uppercase; }
+.pyn-ccard__mto { color: var(--navy); font: 600 13px/1 var(--f-text); letter-spacing: .01em; }
+.pyn-ccard__sold { font: 600 14.5px/1 var(--f-text); color: var(--ink-2); letter-spacing: .02em; }
+.pyn-ccard.is-sold .pn-img { opacity: .82; }
+
+/* Cards are dealt onto the tray: from a loose stack above, a small turn settling flat, the frame tracing as they land */
+html.js .pyn-ccard[data-arrive="deal"]:not(.is-in):not(.is-done) { opacity: 0; translate: 0 -90px; rotate: 3deg; }
+html.js .pyn-ccard[data-arrive="deal"]:not(.is-in):not(.is-done) .pn-fsvg .fo { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+.pyn-ccard[data-arrive="deal"].is-in { animation: cg-deal 600ms var(--ease) var(--d, 0ms) both; }
+.pyn-ccard[data-arrive="deal"].is-in .pn-fsvg .fo { animation: a1-trace 700ms var(--ease-travel) calc(var(--d, 0ms) + 260ms) both; }
+@keyframes cg-deal {
+  from { opacity: 0; translate: 0 -90px; rotate: 3deg; box-shadow: 0 0 0 1px rgb(176 144 90 / 0), 0 34px 48px -14px rgb(var(--oxblood) / .26); }
+  30% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); } }
+
+/* ---------- The interlude: one piece, worn, across the grid ---------- */
+.pyn-cgrid__list > .pyn-inter { flex-basis: 100%; margin: 12px 0; }
+.pyn-inter__panel { --inter-bg: var(--parchment); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 48px;
+  padding: 40px; border-radius: 24px; background: var(--wash), var(--inter-bg); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .35); }
+.pyn-cgrid[data-band="crimson"] .pyn-inter__panel { --inter-bg: #F4E4E2; }
+.pyn-cgrid[data-band="sage"] .pyn-inter__panel { --inter-bg: var(--sage-tint); }
+.pyn-cgrid[data-band="champagne"] .pyn-inter__panel { --inter-bg: var(--champagne); }
+.pyn-cgrid[data-band="pearl"] .pyn-inter__panel { --inter-bg: var(--silk); }
+.pyn-inter__pic { box-shadow: var(--sh-pic); }
+.pyn-inter.is-tall .pyn-inter__panel { grid-template-columns: minmax(0, 320px) minmax(0, 520px); justify-content: center; }
+.pyn-inter__words { display: grid; justify-items: start; gap: 0; padding: 36px 40px; border-radius: 20px; background: var(--pearl);
+  box-shadow: inset 0 0 0 1px rgb(176 144 90 / .55), var(--sh-card); }
+.pyn-inter__words .pyn-eyebrow { margin-bottom: 12px; }
+.pyn-inter__title { font: 400 34px/1.15 var(--f-display); color: var(--ink); text-wrap: balance; }
+.pyn-inter__line { margin-top: 10px; font: 500 18px/1.5 var(--f-text); color: var(--ink-2); max-width: 36ch; text-wrap: pretty; }
+.pyn-inter__price { margin-top: 14px; }
+.pyn-inter__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 22px; }
+.pyn-inter .pyn-inter__add { width: auto; height: auto; min-height: var(--btn-h); border-radius: var(--r-btn); padding: 0 26px; display: inline-flex;
+  background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); color: #FFF8EE;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 8px 16px -10px rgb(158 27 50 / .9); }
+.pyn-inter .pyn-inter__add::after { display: none; }
+.pyn-inter .pyn-inter__add.is-added { color: #FFF8EE; }
+html.js .pyn-inter__words[data-arrive="fade"]:not(.is-in):not(.is-done) .pyn-inter__price { opacity: 0; }
+.pyn-inter__words.is-in .pyn-inter__price { animation: pyn-fade 400ms var(--ease) calc(var(--d, 0ms) + 260ms) both; }
+
+/* ---------- Show more and the empty states ---------- */
+.pyn-cgrid__more { display: flex; justify-content: center; margin-top: 56px; }
+.pyn-cgrid__more[hidden] { display: none; }
+.pyn-btn--line-dark { background: var(--pearl); color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson); }
+.pyn-btn--line-dark:hover { background: #FBF1EA; }
+.pyn-cgrid__none, .pyn-cgrid__nohit { display: grid; justify-items: center; gap: 18px; padding: 48px 0 24px; text-align: center; }
+.pyn-cgrid__none[hidden], .pyn-cgrid__nohit[hidden] { display: none; }
+.pyn-cgrid__none p, .pyn-cgrid__nohit-t { font: 400 28px/1.25 var(--f-display); color: var(--ink); }
+.pyn-cgrid__nohit .pyn-eyebrow { margin: 28px 0 4px; }
+.pyn-cgrid__list--three { --cols: 3; width: min(100%, 964px); text-align: start; }
+.pyn-cgrid.is-nohit .pyn-tools { display: none; }
+
+/* ---------- The phone's filter sheet ---------- */
+.pyn-fsheet__group { padding: 18px 0 20px; border-bottom: 1px solid rgb(176 144 90 / .3); }
+.pyn-fsheet__group:last-child { border-bottom: 0; }
+.pyn-fsheet__group h3 { margin: 0 0 12px; font: 400 21px/1.2 var(--f-display); }
+.pyn-fsheet__foot { grid-template-columns: auto 1fr; align-items: center; gap: 18px; }
+
+@media (max-width: 1199px) and (min-width: 900px) { .pyn-cgrid__list { --cols: 3; --gx: 24px; row-gap: 40px; } }
+@media (max-width: 899px) {
+  .pyn-cgrid { --tools-top: 56px; padding-bottom: 72px; }
+  .pyn-tools__in { height: 56px; gap: 8px; }
+  .pyn-tools__filters { display: none; }
+  .pyn-tools__open { display: inline-flex; }
+  .pyn-tools__count { order: 3; font-size: 14px; }
+  .pyn-sort { order: 2; }
+  .pyn-sort__label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 38px 0 16px; border-radius: 999px; background: var(--pearl);
+    box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); color: var(--ink); font-size: 15.5px; }
+  .pyn-sort__select { position: absolute; inset: 0; width: 100%; opacity: 0; }
+  .pyn-sort:focus-within .pyn-sort__label { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .pyn-cgrid__in { padding-top: 20px; }
+  .pyn-cgrid__list { --cols: 2; --gx: 12px; row-gap: 22px; }
+  .pyn-ccard__tags { top: 14px; left: 14px; gap: 4px; }
+  .pyn-ccard__new { font-size: 11.5px; padding: 4px 9px 3px; }
+  .pyn-ccard__mto { font-size: 11.5px; padding: 4px 9px 3px; }
+  .pyn-ccard__sold { font-size: 13.5px; }
+  .pyn-cgrid__list > .pyn-inter { margin: 6px 0; }
+  .pyn-inter__panel, .pyn-inter.is-tall .pyn-inter__panel { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; border-radius: 20px; }
+  .pyn-inter.is-tall .pyn-inter__pic { width: min(240px, 70%); justify-self: center; }
+  .pyn-inter__words { padding: 24px 22px; border-radius: 16px; }
+  .pyn-inter__title { font-size: 26px; }
+  .pyn-inter__line { font-size: 16px; }
+  .pyn-inter__acts { gap: 12px 20px; }
+  .pyn-cgrid__more { margin-top: 40px; }
+  .pyn-cgrid__none p, .pyn-cgrid__nohit-t { font-size: 23px; }
+  .pyn-cgrid__list--three { --cols: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-pop.is-opening { animation: none; } }

@@ -167,24 +167,28 @@
   /* ---------- Search: live results from the pieces ---------- */
   var sInput = $("[data-search-input]"), sList = $("[data-search-results]"), sNone = $("[data-search-none]");
   function norm(s) { return String(s || "").toLowerCase().replace(/&/g, " and ").normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function searchHref(q) { return "search.html?q=" + encodeURIComponent(String(q).trim()); }
   function search() {
     if (!Store || !sInput) return;
     var q = norm(sInput.value).trim(), words = q ? q.split(/\s+/) : [];
     if (!words.length) { sList.innerHTML = ""; sNone.hidden = true; return; }
     var hits = Store.pieces.filter(function (p) {
-      var hay = norm([p.name, p.category, (p.functions || []).join(" "), p.madeToOrder ? "made to order" : ""].join(" "));
+      var hay = norm([p.name, p.kind, (p.collections || []).join(" ").replace(/-/g, " "), (p.stones || []).join(" "), (p.functions || []).join(" "),
+        p.madeToOrder ? "made to order" : "", p.gift ? "gift" : ""].join(" "));
       return words.every(function (w) { return hay.indexOf(w) !== -1; });
     });
-    sList.innerHTML = hits.map(function (p) {
+    /* chunk 24: four pieces here, then a row that opens the search page with every result */
+    sList.innerHTML = hits.slice(0, 4).map(function (p) {
       return '<li><a class="pyn-prow" href="' + esc(p.url) + '">' + thumb(p, 56) +
         '<span class="pyn-prow__info"><span class="pyn-prow__name">' + esc(p.name) + '</span><span class="pyn-price">' + Store.price(p.price) + "</span></span></a></li>";
-    }).join("");
+    }).join("") + (hits.length > 4 ? '<li><a class="pyn-link pyn-prow__all" href="' + searchHref(sInput.value) + '">See all ' + hits.length +
+      ' results<svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>' : "");
     sNone.hidden = hits.length > 0;
   }
   if (sInput) {
     sInput.addEventListener("input", search);
     sInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { var first = $("a", sList); if (first) { e.preventDefault(); first.click(); } }
+      if (e.key === "Enter" && sInput.value.trim()) { e.preventDefault(); window.location.href = searchHref(sInput.value); }
     });
   }
 

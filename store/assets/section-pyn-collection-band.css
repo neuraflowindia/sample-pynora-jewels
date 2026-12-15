@@ -1,0 +1,119 @@
+/* Section · the category band (chunk 24 §3 signature table, §5.2, §5a, §6): under the header, the page's name with its
+   eyebrow and line on a living ground, and on the right the category's gold drawing with a framed worn picture settled
+   into it. One H1 per page. Grounds: parchment (the kinds), ivory (all, new in), pearl with a diamond lattice (High
+   Jewels), champagne silk (gifts), crimson (Rangmahal) and sage (Vantara) with a scalloped jhaalar hem, the days in
+   their own colours (the wedding in her crimson with gold buti, as on the home page). The light sweep and the glints run
+   only while the band owns the view (the arbiter).
+   Fit review of 16 Dec 2026 (session 32): every page has its own wide drawing (tools/make-art.py, viewBox 720 × 360)
+   that fills the middle and leads into a larger picture (about 270 px wide at 1920 × 1080), so no two bands match. */
+.pyn-cband { --band-h: clamp(260px, 34svh, 370px); --pic-w: calc(var(--band-h) * .74);
+  position: relative; z-index: 30; isolation: isolate; padding: 32px var(--side) 44px; color: var(--ink); background: var(--band-bg, var(--parchment)); }
+.pyn-cband__ground { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.pyn-cband__ground::before { content: ""; position: absolute; inset: 0; background: var(--band-pat, none); background-size: var(--pat-size); opacity: var(--pat-o, .3); }
+.pyn-cband__ground::after { content: ""; position: absolute; inset: 0; background: var(--wash); opacity: .7; }
+/* The window light: a soft warm band that drifts slowly across the ground while the band is living */
+.pyn-cband__light { position: absolute; inset: -30% -50%; z-index: 1; opacity: .9; translate: -18% 0;
+  background: linear-gradient(104deg, rgb(255 250 236 / 0) 38%, var(--light-c, rgb(255 250 236 / .62)) 50%, rgb(255 250 236 / 0) 62%); }
+.pyn-cband.is-living .pyn-cband__light { animation: cb-light 16s var(--ease-travel) infinite alternate; }
+@keyframes cb-light { from { translate: -18% 0; } to { translate: 18% 0; } }
+
+/* Grounds */
+.pyn-cband[data-ground="parchment"] { --band-bg: var(--parchment); --band-pat: var(--pat-lattice-ivory); --pat-o: .32; }
+.pyn-cband[data-ground="ivory"] { --band-bg: var(--ivory); --band-pat: var(--pat-lattice-ivory); --pat-o: .22; }
+.pyn-cband[data-ground="pearl"] { --band-bg: var(--pearl); --pat-o: 1;
+  --band-pat: repeating-linear-gradient(45deg, rgb(180 142 82 / .13) 0 1px, rgb(180 142 82 / 0) 1px 30px), repeating-linear-gradient(-45deg, rgb(180 142 82 / .13) 0 1px, rgb(180 142 82 / 0) 1px 30px); }
+.pyn-cband[data-ground="pearl"] .pyn-cband__ground::before { background-size: auto; }
+.pyn-cband[data-ground="champagne"] { --band-bg: url("pyn-champagne-silk-1920.webp") center / cover no-repeat, var(--champagne); --light-c: rgb(255 248 232 / .5); }
+.pyn-cband[data-ground="crimson"] { --light-c: rgb(255 214 200 / .16); --hem: var(--crimson);
+  --band-bg: radial-gradient(110% 90% at 15% 0%, rgb(255 214 200 / .16), rgb(255 214 200 / 0) 60%), linear-gradient(170deg, rgb(0 0 0 / 0) 50%, rgb(63 10 22 / .18)), var(--crimson); }
+.pyn-cband[data-ground="crimson"] .pyn-cband__ground::before { background-image: var(--pat-lattice-crimson); opacity: 1; }
+.pyn-cband[data-ground="band"] { --band-bg: radial-gradient(100% 90% at 12% 0%, rgb(255 246 220 / .12), rgb(255 246 220 / 0) 60%), var(--sage-band); --hem: var(--sage-band);
+  --light-c: rgb(255 246 220 / .12); }
+.pyn-cband[data-ground="band"] .pyn-cband__ground::before { background-image: var(--pat-lattice-sage); opacity: 1; }
+.pyn-cband[data-tone="dark"] .pyn-cband__ground::after { display: none; }
+.pyn-cband[data-ground="day-haldi"] { --band-bg: var(--day-haldi); --band-pat: var(--pat-lattice-ivory); --pat-o: .4; }
+.pyn-cband[data-ground="day-mehndi"] { --band-bg: var(--day-mehndi); --band-pat: var(--pat-lattice-ivory); --pat-o: .4; }
+/* Sangeet: a soft navy mist, her navy as the highlight (the blush read as dusty rose, outside her palette) */
+.pyn-cband[data-ground="day-sangeet"] { --band-bg: radial-gradient(90% 120% at 85% 0%, rgb(255 250 236 / .55), rgb(255 250 236 / 0) 60%), #E6E8EF;
+  --band-pat: var(--pat-lattice-ivory); --pat-o: .5; }
+/* The wedding: her crimson, as the Wedding day on the home page, with small gold buti instead of Rangmahal's rosettes */
+.pyn-cband[data-ground="day-wedding"] { --hem: var(--crimson); --light-c: rgb(255 214 200 / .14);
+  --band-bg: radial-gradient(120% 100% at 80% 0%, rgb(255 214 200 / .14), rgb(255 214 200 / 0) 60%), linear-gradient(170deg, rgb(0 0 0 / 0) 45%, rgb(63 10 22 / .2)), var(--crimson); }
+.pyn-cband[data-ground="day-wedding"] .pyn-cband__ground::before { opacity: 1; background-size: 44px 44px; background-image:
+  radial-gradient(circle at 50% 50%, rgb(230 211 166 / .42) 0 1.6px, rgb(0 0 0 / 0) 2.2px),
+  radial-gradient(circle at 0 0, rgb(230 211 166 / .22) 0 1.1px, rgb(0 0 0 / 0) 1.6px); }
+.pyn-cband[data-ground="day-reception"] { --band-bg: var(--day-reception); --band-pat: var(--pat-lattice-ivory); --pat-o: .4; }
+.pyn-cband:is([data-ground^="day-"], [data-ground="champagne"]):not([data-tone="dark"]) .pyn-line { color: var(--ink); }
+.pyn-cband[data-tone="dark"] .pyn-line { color: var(--pearl); }
+
+/* Words */
+.pyn-cband__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; min-height: var(--band-h); }
+.pyn-cband__head { margin: 0; }
+.pyn-cband__title { font-size: clamp(44px, 2.8vw, 54px); }
+.pyn-cband__kind { margin-top: 2px; }
+.pyn-cband__line { max-width: 40ch; }
+/* The lowest price: plain words after a short gold hairline (a pill looked like a button that does nothing) */
+.pyn-cband__from { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: var(--crimson); font: 600 16px/1.2 var(--f-text); font-variant-numeric: lining-nums; }
+.pyn-cband__from::before { content: ""; width: 32px; height: 1px; background: linear-gradient(90deg, var(--gold), rgb(180 142 82 / .2)); }
+[data-tone="dark"] .pyn-cband__from { color: var(--gold-light); }
+[data-tone="dark"] .pyn-cband__from::before { background: linear-gradient(90deg, var(--gold-light), rgb(230 211 166 / .2)); }
+
+/* The drawing (720 × 360, its subject on the left, leading in) and the picture settled over its right end */
+.pyn-cband__stage { position: relative; height: var(--band-h); width: calc(var(--band-h) * 2); }
+.pyn-band__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none;
+  stroke: url(#g-gold); stroke-width: 1.25; z-index: 1; }
+.pyn-band__art * { vector-effect: non-scaling-stroke; }
+[data-tone="dark"] .pyn-band__art { stroke: var(--gold-light); }
+.pyn-cband__tilt { position: absolute; right: 0; bottom: 2%; z-index: 2; width: var(--pic-w); rotate: -2deg; transform-origin: 50% 80%; }
+html.js .pyn-cband__tilt { animation: cb-tilt 900ms var(--ease) 1150ms both; }
+@keyframes cb-tilt { from { rotate: 0deg; translate: 0 -8px; } to { rotate: -2deg; translate: 0 0; } }
+.pyn-cband__pic { box-shadow: var(--sh-pic); }
+.pyn-cband__glints { position: absolute; inset: -12% -8%; width: 116%; height: 124%; z-index: 3; pointer-events: none; }
+/* Rangmahal: the picture stands inside the Mughal arch at the right, under its fringe; an arcade leads to it */
+.pyn-cband[data-art="mehrab"] .pyn-band__art { z-index: 3; }
+.pyn-cband[data-art="mehrab"] .pyn-cband__tilt { --pic-w: calc(var(--band-h) * .54); right: auto; left: 81.5%; bottom: 2%; translate: -50% 0; rotate: 0deg; }
+/* On her crimson the header's ruby pendant keeps a pearl halo, so it does not sink into the band */
+body:has(.pyn-cband[data-tone="dark"]) .pyn-hdr__pend { filter: drop-shadow(0 0 1.5px rgb(255 248 232 / .95)) drop-shadow(0 0 5px rgb(255 240 214 / .55)); }
+html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-rise; }
+@keyframes cb-rise { from { translate: -50% 10px; } to { translate: -50% 0; } }
+
+/* The scalloped jhaalar hem under the crimson and sage bands, so a dark band never meets ivory in a hard line */
+.pyn-cband__hem { position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none;
+  background: radial-gradient(circle at 11px 0, var(--hem) 0 9px, rgb(0 0 0 / 0) 9.6px) 0 0 / 22px 12px repeat-x; }
+.pyn-cband__hem::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+  background: linear-gradient(90deg, rgb(230 211 166 / 0), rgb(230 211 166 / .8) 20%, rgb(230 211 166 / .8) 80%, rgb(230 211 166 / 0)); }
+
+/* Search: the field is the band */
+.pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: end; min-height: 0; }
+.pyn-sways { display: grid; gap: 14px; align-content: end; padding-bottom: 6px; }
+.pyn-sways__chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.pyn-sways__chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--pearl); color: var(--ink);
+  font: 500 15px/1 var(--f-text); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(176 144 90 / .6); transition: box-shadow .2s var(--ease-out), color .2s var(--ease-out); }
+.pyn-sways__chips a:hover { color: var(--crimson); box-shadow: inset 0 0 0 1.5px var(--crimson); }
+.pyn-cband--search { padding-bottom: 40px; }
+.pyn-sform { display: flex; gap: 12px; margin-top: 18px; width: min(640px, 100%); }
+.pyn-sform__field { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border-radius: 999px; background: var(--pearl);
+  box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); color: var(--ink-2); }
+.pyn-sform__field:focus-within { box-shadow: inset 0 0 0 1.5px var(--navy), 0 0 0 4px rgb(30 42 68 / .1); }
+.pyn-sform__input { flex: 1; min-width: 0; border: 0; background: none; font: 400 17px/1.4 var(--f-text); color: var(--ink); outline: none; }
+.pyn-sform__input::-webkit-search-cancel-button { display: none; }
+
+@media (max-width: 1199px) and (min-width: 900px) { .pyn-cband { --band-h: 236px; } .pyn-cband__title { font-size: 42px; } }
+@media (max-width: 899px) {
+  .pyn-cband { padding: 22px var(--side) 30px; }
+  .pyn-cband__in { grid-template-columns: minmax(0, 1fr) 104px; gap: 16px; min-height: 0; align-items: start; }
+  .pyn-cband__title { font-size: 34px; }
+  .pyn-cband__from { margin-top: 14px; font-size: 15px; }
+  .pyn-cband[data-art] .pyn-cband__stage { position: static; width: 104px; height: auto; }
+  /* the drawing rests behind the picture and fades out before it reaches the words */
+  .pyn-band__art { inset: auto calc(var(--side) * -1) auto auto; top: 6px; width: 380px; height: 190px; opacity: .34; z-index: 0;
+    -webkit-mask: linear-gradient(90deg, rgb(0 0 0 / 0) 18%, #000 62%); mask: linear-gradient(90deg, rgb(0 0 0 / 0) 18%, #000 62%); }
+  .pyn-cband__tilt, .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { position: relative; left: auto; right: auto; bottom: auto; translate: none; width: 104px; margin-top: 26px; }
+  html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-tilt; }
+  .pyn-cband__glints { display: none; }
+  .pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr); }
+  .pyn-sways { padding-bottom: 0; }
+  .pyn-sform { flex-direction: column; }
+  .pyn-sform .pyn-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-cband__light { display: none; } }
