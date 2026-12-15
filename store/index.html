@@ -50,35 +50,79 @@
 </svg>
 <a class="pyn-skip" href="#main">Skip to the shop</a>
 <div class="pyn-hdr" id="header" data-section="pyn-header" data-page-part>
-  <header class="pyn-hdr__bar">
-    <div class="pyn-hdr__in">
-      <div class="pyn-hdr__left">
-        <nav class="pyn-hdr__nav" aria-label="Shop">
-          <ul class="pyn-hdr__links" role="list">
-            <li><a class="pyn-hdr__link" href="#collection-all">Shop all</a></li>
-            <li><a class="pyn-hdr__link" href="#collection-rangmahal">Bridal</a></li>
-            <li class="pyn-hdr__more" data-hdr-more>
-              <button class="pyn-hdr__link pyn-hdr__morebtn" type="button" aria-expanded="false" aria-controls="hdr-collections" data-hdr-more-btn>Collections<svg class="pyn-hdr__caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5"/></svg></button>
-              <div class="pyn-hdr__drop" id="hdr-collections" data-hdr-drop>
-                <ul class="pyn-hdr__droplist" role="list">
-                  <li><a class="pyn-hdr__dropitem" href="#collections"><span class="pyn-hdr__dropname">Rangmahal</span><span class="pyn-kind pyn-kind--on-light pyn-hdr__dropkind">the bridal collection</span></a></li>
-                  <li><a class="pyn-hdr__dropitem" href="#collections"><span class="pyn-hdr__dropname">High Jewels</span><span class="pyn-kind pyn-kind--on-light pyn-hdr__dropkind">cocktail glamour</span></a></li>
-                  <li><a class="pyn-hdr__dropitem" href="#collections"><span class="pyn-hdr__dropname">Vantara</span><span class="pyn-kind pyn-kind--on-light pyn-hdr__dropkind">everyday luxury</span></a></li>
-                </ul>
-              </div>
-            </li>
-            <li><a class="pyn-hdr__link" href="#collection-gifts">Gifts</a></li>
-            <li><a class="pyn-hdr__link" href="#visit">Visit us</a></li>
-          </ul>
-        </nav>
-        <button class="pyn-iconbtn pyn-hdr__phone" type="button" data-open-sheet="menu" aria-haspopup="dialog" aria-controls="sheet-menu"><span class="pyn-vh">Menu</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
-        <button class="pyn-iconbtn pyn-hdr__phone" type="button" data-open-sheet="search" aria-haspopup="dialog" aria-controls="sheet-search"><span class="pyn-vh">Search</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+  <header class="pyn-hdr__bar" data-hdr-bar>
+    <!-- the crimson ribbon: three short facts (all three on a laptop; one at a time on a phone, every 3 s) -->
+    <div class="pyn-hdr__ribbon">
+      <ul class="pyn-hdr__notes" role="list" data-hdr-notes>
+        <li class="pyn-hdr__note is-on"><span class="pyn-hdr__notemark" aria-hidden="true"></span>Made by hand in Karnal</li>
+        <li class="pyn-hdr__note"><span class="pyn-hdr__notemark" aria-hidden="true"></span>Ships worldwide</li>
+        <li class="pyn-hdr__note"><span class="pyn-hdr__notemark" aria-hidden="true"></span><button class="pyn-hdr__notebtn" type="button" data-open-sheet="tryon" aria-haspopup="dialog" aria-controls="sheet-tryon">Try a piece on at Kalandri Gate<svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+      </ul>
+    </div>
+    <div class="pyn-hdr__main">
+      <div class="pyn-hdr__in">
+        <div class="pyn-hdr__left">
+          <nav class="pyn-hdr__nav" aria-label="Shop">
+            <ul class="pyn-hdr__links" role="list">
+              <li><a class="pyn-hdr__link" href="#collection-all">Shop all</a></li>
+              <li><a class="pyn-hdr__link" href="#collection-rangmahal">Bridal</a></li>
+              <li class="pyn-hdr__more" data-hdr-more>
+                <button class="pyn-hdr__link pyn-hdr__morebtn" type="button" aria-expanded="false" aria-controls="hdr-collections" data-hdr-more-btn>Collections<svg class="pyn-hdr__caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5"/></svg></button>
+                <div class="pyn-hdr__drop" id="hdr-collections" data-hdr-drop>
+                  <ul class="pyn-hdr__droplist" role="list">
+                    <li><a class="pyn-hdr__dropitem" href="#collections"><span class="pyn-hdr__dropname">Rangmahal</span><span class="pyn-kind pyn-kind--on-light pyn-hdr__dropkind">the bridal collection</span></a></li>
+                    <li><a class="pyn-hdr__dropitem" href="#collections"><span class="pyn-hdr__dropname">High Jewels</span><span class="pyn-kind pyn-kind--on-light pyn-hdr__dropkind">cocktail glamour</span></a></li>
+                    <li><a class="pyn-hdr__dropitem" href="#collections"><span class="pyn-hdr__dropname">Vantara</span><span class="pyn-kind pyn-kind--on-light pyn-hdr__dropkind">everyday luxury</span></a></li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </nav>
+          <button class="pyn-iconbtn pyn-hdr__phone" type="button" data-open-sheet="menu" aria-haspopup="dialog" aria-controls="sheet-menu"><span class="pyn-vh">Menu</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <button class="pyn-iconbtn pyn-hdr__phone" type="button" data-open-sheet="search" aria-haspopup="dialog" aria-controls="sheet-search"><span class="pyn-vh">Search</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+        </div>
+        <a class="pyn-hdr__logo" href="#main"><img src="assets/pynora-logo-horizontal-on-light.svg" width="176" height="53" alt="Pynora Jewels &amp; Decor" fetchpriority="high"></a>
+        <div class="pyn-hdr__right">
+          <nav class="pyn-hdr__nav" aria-label="Gifts and our store">
+            <ul class="pyn-hdr__links" role="list">
+              <li><a class="pyn-hdr__link" href="#collection-gifts">Gifts</a></li>
+              <li><a class="pyn-hdr__link" href="#visit">Visit us</a></li>
+            </ul>
+          </nav>
+          <span class="pyn-hdr__divider pyn-hdr__laptop" aria-hidden="true"></span>
+          <button class="pyn-iconbtn pyn-hdr__laptop" type="button" data-open-sheet="search" aria-haspopup="dialog" aria-controls="sheet-search"><span class="pyn-vh">Search</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button class="pyn-iconbtn" type="button" data-open-sheet="saved" aria-haspopup="dialog" aria-controls="sheet-saved"><span class="pyn-vh">Saved</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="pyn-count" data-count="saved" hidden></span></button>
+          <button class="pyn-iconbtn" type="button" data-open-sheet="bag" aria-haspopup="dialog" aria-controls="sheet-bag"><span class="pyn-vh">Bag</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="pyn-count" data-count="bag" hidden></span></button>
+        </div>
       </div>
-      <a class="pyn-hdr__logo" href="#main"><img src="assets/pynora-logo-horizontal-on-light.svg" width="176" height="53" alt="Pynora Jewels &amp; Decor" fetchpriority="high"></a>
-      <div class="pyn-hdr__right">
-        <button class="pyn-iconbtn pyn-hdr__laptop" type="button" data-open-sheet="search" aria-haspopup="dialog" aria-controls="sheet-search"><span class="pyn-vh">Search</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-search"/></svg></button>
-        <button class="pyn-iconbtn" type="button" data-open-sheet="saved" aria-haspopup="dialog" aria-controls="sheet-saved"><span class="pyn-vh">Saved</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="pyn-count" data-count="saved" hidden></span></button>
-        <button class="pyn-iconbtn" type="button" data-open-sheet="bag" aria-haspopup="dialog" aria-controls="sheet-bag"><span class="pyn-vh">Bag</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="pyn-count" data-count="bag" hidden></span></button>
+      <!-- the gold chain along the bar's lower edge, dipping under the logo to hold a small medallion with a ruby drop;
+           the second copy is the bright foil a sweep of light crosses every 9 s -->
+      <div class="pyn-hdr__trim" aria-hidden="true">
+        <span class="pyn-hdr__chain pyn-hdr__chain--l"></span><span class="pyn-hdr__chain pyn-hdr__chain--r"></span>
+        <svg class="pyn-hdr__swag" viewBox="0 0 320 72" width="320" height="72">
+          <path class="pyn-hdr__swagfill" d="M0 0C72 0 110 20 160 20 210 20 248 0 320 0Z"/>
+          <path class="pyn-hdr__hair" d="M0 .5C72 .5 110 20.5 160 20.5 210 20.5 248 .5 320 .5"/>
+          <path class="pyn-hdr__beads" d="M4 5.2C72 5.2 110 25.2 160 25.2 210 25.2 248 5.2 316 5.2"/>
+          <g class="pyn-hdr__hang">
+            <circle class="pyn-hdr__ring" cx="160" cy="29.6" r="2.6"/>
+            <path class="pyn-hdr__ruby" d="M160 57.6c-2.4 3-3.7 5.3-3.7 7a3.7 3.7 0 0 0 7.4 0c0-1.7-1.3-4-3.7-7Z"/>
+          </g>
+          <g class="pyn-hdr__pend">
+            <circle class="pyn-hdr__medal" cx="160" cy="44.6" r="12.4"/>
+            <path class="pyn-hdr__stone" d="M160 37.2 166.4 40.9v7.4L160 52l-6.4-3.7v-7.4Z"/>
+            <path class="pyn-hdr__facet" d="M160 40.6l3.5 2v4L160 48.6l-3.5-2v-4Z"/>
+            <path class="pyn-hdr__glint" d="M156.7 42.3 158.9 41"/>
+          </g>
+        </svg>
+      </div>
+      <div class="pyn-hdr__trim is-foil" aria-hidden="true">
+        <span class="pyn-hdr__chain pyn-hdr__chain--l"></span><span class="pyn-hdr__chain pyn-hdr__chain--r"></span>
+        <svg class="pyn-hdr__swag" viewBox="0 0 320 72" width="320" height="72">
+          <path class="pyn-hdr__hair" d="M0 .5C72 .5 110 20.5 160 20.5 210 20.5 248 .5 320 .5"/>
+          <path class="pyn-hdr__beads" d="M4 5.2C72 5.2 110 25.2 160 25.2 210 25.2 248 5.2 316 5.2"/>
+          <g class="pyn-hdr__hang"><circle class="pyn-hdr__ring" cx="160" cy="29.6" r="2.6"/></g>
+          <g class="pyn-hdr__pend"><circle class="pyn-hdr__medal" cx="160" cy="44.6" r="12.4"/></g>
+        </svg>
       </div>
     </div>
   </header>

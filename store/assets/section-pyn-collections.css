@@ -1,11 +1,13 @@
 /* Section 4 · Our collections (chunk 23c §5.4, with §17 rows 12–15): three worlds side by side, each a full photograph
    with rounded top corners, fading below its jewellery into a deep band that carries the collection's name (display, ivory), its kind in the logo's
-   script (Pinyon Script, gold, after a short gold rule) and "Explore →". Order: Rangmahal (crimson edge light), High
+   script (Parisienne since session 29, gold, after a short gold rule) and "Explore →". Order: Rangmahal (crimson edge light), High
    Jewels (gold), Vantara (deep sage; its light runs down into the Vantara section's cusped sage edge below).
    Calm, alive on the visitor's hand: hovering a panel widens it (flex 1 → 1.32, 600 ms), its photograph eases in 4 %,
    the others dim 8 %; each panel's edge light breathes slowly (only while the section owns the view, through the
    arbiter). No travelling sheen. Phone: a sideways snapping row, 78 vw panels with the next one peeking. */
-.pyn-coll { --gap: 28px; --panel-h: min(58svh, 540px); --r-top: 28px; --r-bot: 14px; --band: 150px; --band-c: 36 19 21; background: var(--champagne); }
+/* session 29 (the owner: cards a little too big, too much room above the heading, the section ending too soon under the
+   cards): panels about 14 % lower and a narrower row, less room above, more between the heading and the cards and below */
+.pyn-coll { --gap: 28px; --panel-h: min(47svh, 500px); padding-block: clamp(44px, 6.4svh, 104px) clamp(76px, 10.5svh, 150px); --r-top: 28px; --r-bot: 14px; --band: 150px; --band-c: 36 19 21; background: var(--champagne); }
 .pyn-coll__ground { position: absolute; inset: 0; z-index: -2; pointer-events: none;
   /* plain champagne silk (no motif: the rosette stays with Vantara and the footer): its own soft light from above
      and two broad, still folds of sheen across the weave */
@@ -20,7 +22,8 @@
     linear-gradient(180deg, rgb(69 85 63 / 0) 82%, rgb(69 85 63 / .1)); }
 
 /* ---------- The three panels ---------- */
-.pyn-coll__row { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); height: var(--panel-h); }
+.pyn-coll .pyn-head { margin-bottom: clamp(36px, 5.4svh, 60px); }
+.pyn-coll__row { list-style: none; margin: 0 auto; padding: 0; width: 100%; max-width: 1140px; display: flex; gap: var(--gap); height: var(--panel-h); }
 .pyn-coll__panel { --edge-rgb: 158 27 50; position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--r-top) var(--r-top) var(--r-bot) var(--r-bot);
   transition: flex-grow 600ms var(--ease-travel); }
 .pyn-coll__panel.is-high-jewels { --edge-rgb: 196 158 92; }
@@ -50,11 +53,11 @@
 
 /* the words on the scrim */
 .pyn-coll__words { position: absolute; left: 32px; right: 24px; bottom: 24px; display: grid; justify-items: start; gap: 0; }
-.pyn-coll__name { font: 400 40px/1.1 var(--f-display); color: #FBF2E6; text-shadow: 0 1px 14px rgb(20 8 8 / .35); }
+.pyn-coll__name { font: 400 37px/1.1 var(--f-display); color: #FBF2E6; text-shadow: 0 1px 14px rgb(20 8 8 / .35); }
 .pyn-coll__kind { display: inline-flex; align-items: center; gap: 12px; }
 .pyn-coll__rule { width: 30px; height: 1px; flex: none; transform-origin: 0 50%;
   background: linear-gradient(90deg, rgb(226 199 142 / .2), var(--gold-hi)); }
-.pyn-coll__kind .pyn-kind { font-size: 36px; line-height: 1.15; padding-top: 2px; -webkit-text-stroke: .35px currentColor; white-space: nowrap; }
+.pyn-coll__kind .pyn-kind { font-size: 33px; line-height: 1.2; padding-top: 2px; white-space: nowrap; }
 .pyn-coll__go { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 24px; font: 600 14px/1 var(--f-text);
   letter-spacing: .1em; text-transform: uppercase; color: var(--gold-light); }
 .pyn-coll__go .pyn-ico { width: 16px; height: 16px; stroke-width: 1.8; transition: translate .32s var(--ease-out); }
@@ -90,20 +93,21 @@
   .pyn-coll { --gap: 22px; }
   .pyn-coll__words { left: 24px; right: 18px; bottom: 22px; }
   .pyn-coll__name { font-size: 34px; }
-  .pyn-coll__kind .pyn-kind { font-size: 31px; }
+  .pyn-coll__kind .pyn-kind { font-size: 29px; }
 }
 
 /* ---------- Phone: a sideways snapping row, 78 vw panels with the next one peeking ---------- */
 @media (max-width: 899px) {
   .pyn-coll { --gap: 14px; --panel-h: min(64svh, 430px); --r-top: 22px; --r-bot: 12px; --band: 122px; }
-  .pyn-coll .pyn-coll__row { height: auto; margin-inline: calc(-1 * var(--side)); padding: 6px var(--side) 30px; overflow-x: auto; overscroll-behavior-x: contain;
+  .pyn-coll { padding-block: 64px 72px; }
+  .pyn-coll .pyn-coll__row { width: auto; max-width: none; height: auto; margin-inline: calc(-1 * var(--side)); padding: 6px var(--side) 30px; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .pyn-coll__row::-webkit-scrollbar { display: none; }
   .pyn-coll__panel { flex: 0 0 78vw; height: var(--panel-h); scroll-snap-align: start; }
   .pyn-coll__panel:focus-within { flex-grow: 0; }
   .pyn-coll__words { left: 22px; right: 16px; bottom: 20px; }
   .pyn-coll__name { font-size: 31px; }
-  .pyn-coll__kind .pyn-kind { font-size: 30px; }
+  .pyn-coll__kind .pyn-kind { font-size: 28px; }
   .pyn-coll__go { margin-top: 8px; font-size: 13px; }
   .pyn-coll__lead { background: linear-gradient(180deg, rgb(69 85 63 / 0) 78%, rgb(69 85 63 / .12)); }
 }

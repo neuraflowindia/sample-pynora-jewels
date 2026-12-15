@@ -191,7 +191,7 @@ html.js .pyn-counter:not(.is-set):not(.is-playing) :is(.pyn-counter__fly, .pyn-c
 
 /* ---------- Phone (393 × 659): the scene first, then the words; all inside the first view ---------- */
 @media (max-width: 899px) {
-  .pyn-section.pyn-counter { --tm: .64; --sw: min(470px, 120vw); height: auto; padding: 0 var(--side) 44px; align-content: start; }
+  .pyn-section.pyn-counter { --tm: .64; --sw: min(470px, 120vw); height: auto; padding: 18px var(--side) 44px; align-content: start; }  /* 18 px: room for the header's medallion (session 29) */
   .pyn-counter__stage, .pyn-counter__ground { position: relative; left: 50%; translate: -50% 0; top: 2px; }
   .pyn-counter__ground { position: absolute; top: 2px; }
   /* the earrings tucked in at the necklace's sides */

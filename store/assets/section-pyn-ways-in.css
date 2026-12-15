@@ -4,10 +4,11 @@
    the arbiter); a soft warm light follows the pointer over the wall. No fade in the middle: the jaali fades to near-plain
    only behind the heading block (build review, objection A), and a warm vignette lies in the outer 6 % at each side. Set into the wall: one row of six rectangular recesses carrying Frame A (his pick, drawn by
    pyn-frame.js on .pn-pic), each lit warmly from inside, the piece standing in its light as a cut-out with a soft contact
-   shadow, the name engraved below on a thin gold hairline (outside the frame, as Tile A). Width (content − 5 × 40 px) / 6, height
-   1.5 × the width. Hover: the piece lifts 8 px, its light brightens, a glint passes over the piece and along the frame,
+   shadow, the name below on a thin gold hairline (outside the frame, as Tile A), set in a small ivory pill with a gold
+   edge (session 29, the owner's idea). Width (content − 5 × 20 px) / 6, height 1.25 × the width (session 29: wider and
+   closer together, the owner found them too tall and too far apart). Hover: the piece lifts 8 px, its light brightens, a glint passes over the piece and along the frame,
    a small arrow draws itself beside the name. Arrival (section-pyn-ways-in.js): the recesses light left to right, 70 ms apart. */
-.pyn-ways { --gap: clamp(24px, 3vw, 40px); --tile: 64px;
+.pyn-ways { --gap: clamp(14px, 1.4vw, 22px); --tile: 64px;
   --wall-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='.45' stop-color='%23EDE3CD'/%3E%3Cstop offset='1' stop-color='%23B8A07A'/%3E%3C/linearGradient%3E%3Cg id='s'%3E%3Cpath d='M-4.032 -4.032H4.032V4.032H-4.032Z' transform='rotate(45)'/%3E%3Cpath d='M0 -8L2.88 -2.88L8 0L2.88 2.88L0 8L-2.88 2.88L-8 0L-2.88 -2.88Z'/%3E%3C/g%3E%3Ccircle id='d' r='2.7'/%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M1.1 -1.1L65.1 62.9M-1.1 1.1L62.9 65.1M62.9 -1.1L-1.1 62.9M65.1 1.1L1.1 65.1' stroke='%236E5029' stroke-opacity='.13' stroke-width='1.2' transform='translate(.4 .6)'/%3E%3Cpath d='M1.1 -1.1L65.1 62.9M-1.1 1.1L62.9 65.1M62.9 -1.1L-1.1 62.9M65.1 1.1L1.1 65.1' stroke='%23B48E52' stroke-opacity='.5' stroke-width='.65'/%3E%3C/g%3E%3Cg fill='url(%23m)' stroke='%238C6A35' stroke-opacity='.55' stroke-width='.6' stroke-linejoin='round'%3E%3Cuse href='%23s' transform='translate(0 0)'/%3E%3Cuse href='%23s' transform='translate(64 0)'/%3E%3Cuse href='%23s' transform='translate(0 64)'/%3E%3Cuse href='%23s' transform='translate(64 64)'/%3E%3Cuse href='%23s' transform='translate(32 32)'/%3E%3Cuse href='%23d' transform='translate(32 0)'/%3E%3Cuse href='%23d' transform='translate(0 32)'/%3E%3Cuse href='%23d' transform='translate(64 32)'/%3E%3Cuse href='%23d' transform='translate(32 64)'/%3E%3C/g%3E%3C/svg%3E");
   background: linear-gradient(180deg, #F2E6D0, #EEDFC6 55%, #EADAC0); }
 /* the top edge: the hero's cusped hem (drawn by the hero) casts a soft warm shade onto the wall */
@@ -35,7 +36,7 @@
 .pyn-niche { min-width: 0; }
 .pyn-niche__link { display: grid; justify-items: center; gap: 16px; text-decoration: none; color: var(--ink); outline: none; }
 /* the recess: Frame A (the mount and its gold lines) around a well cut into the wall */
-.pyn-niche__frame { width: 100%; aspect-ratio: 2 / 3; overflow: visible;
+.pyn-niche__frame { width: 100%; aspect-ratio: 4 / 5; overflow: visible;
   box-shadow: 0 0 0 7px rgb(255 249 234 / .32), 0 1px 1px rgb(var(--oxblood) / .14), 0 10px 22px -12px rgb(90 58 20 / .45); }
 .pyn-niche__well { position: absolute; inset: var(--fm-mount); border-radius: calc(var(--r-pic) - 4px); overflow: hidden;
   background: linear-gradient(180deg, #C9AC80, #D6BC93 38%, #DBC29A 72%, #CFB38A);
@@ -48,14 +49,14 @@
 .pyn-niche__light::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease-out);
   background: radial-gradient(70% 50% at 50% 42%, rgb(255 250 232 / .75), rgb(255 250 232 / 0) 75%); }
 /* the piece: a cut-out standing in the light, with a soft contact shadow on the recess floor */
-.pyn-niche__piece { --pw: 64%; position: absolute; left: 50%; top: 52%; z-index: 1; width: var(--pw); translate: -50% -50%;
+.pyn-niche__piece { --pw: 58%; position: absolute; left: 50%; top: 52%; z-index: 1; width: var(--pw); translate: -50% -50%;
   transition: transform .45s var(--ease-out); }
-.is-necklaces .pyn-niche__piece { --pw: 60%; }
-.is-earrings .pyn-niche__piece { --pw: 76%; }
-.is-bangles .pyn-niche__piece { --pw: 54%; }
-.is-rings .pyn-niche__piece { --pw: 62%; }
-.is-bags .pyn-niche__piece { --pw: 68%; }
-.is-gifts .pyn-niche__piece { --pw: 70%; top: 54%; }
+.is-necklaces .pyn-niche__piece { --pw: 53%; }
+.is-earrings .pyn-niche__piece { --pw: 68%; }
+.is-bangles .pyn-niche__piece { --pw: 47%; }
+.is-rings .pyn-niche__piece { --pw: 57%; }
+.is-bags .pyn-niche__piece { --pw: 60%; }
+.is-gifts .pyn-niche__piece { --pw: 62%; top: 54%; }
 .pyn-niche__img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 2px rgb(70 40 12 / .3)); }
 .pyn-niche__shadow { position: absolute; left: 6%; right: 6%; bottom: -12%; height: 16%; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, rgb(74 44 16 / .42), rgb(74 44 16 / .16) 60%, rgb(74 44 16 / 0));
@@ -68,13 +69,16 @@
 
 /* the name below the recess (Tile A): an engraved serif name on a thin gold hairline; on hover or focus a small arrow
    draws itself beside the name (the name stays and stays centred) */
-.pyn-niche__label { display: grid; justify-items: center; gap: 10px; width: 100%; }
+.pyn-niche__label { display: grid; justify-items: center; gap: 14px; width: 100%; }
 .pyn-niche__rule { position: relative; width: 62%; height: 1px;
   background: linear-gradient(90deg, rgb(180 142 82 / 0), var(--gold) 30%, var(--gold-hi) 50%, var(--gold) 70%, rgb(180 142 82 / 0)); }
 .pyn-niche__rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; translate: -50% -50%; rotate: 45deg;
   background: var(--gold-hi); box-shadow: 0 0 0 1px rgb(140 106 53 / .55); }
-.pyn-niche__name { position: relative; font: 400 21px/1.2 var(--f-display); color: #3B2A18; letter-spacing: .01em;
-  text-shadow: 0 1px 0 rgb(255 251 238 / .85), 0 -1px 0 rgb(110 80 40 / .18); white-space: nowrap; }
+.pyn-niche__name { position: relative; display: inline-flex; align-items: center; padding: 8px 22px 7px; border-radius: 999px;
+  font: 400 20px/1.2 var(--f-display); color: #3B2A18; letter-spacing: .01em; white-space: nowrap;
+  background: linear-gradient(180deg, rgb(255 252 244 / .96), rgb(250 242 226 / .94));
+  box-shadow: inset 0 0 0 1px rgb(180 142 82 / .6), inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 1px rgb(var(--oxblood) / .10), 0 6px 12px -8px rgb(90 58 20 / .45);
+  transition: box-shadow .3s var(--ease-out), color .3s var(--ease-out); }
 .pyn-niche__arrow { position: absolute; left: calc(100% + 8px); top: 50%; width: 20px; height: 20px; margin-top: -11px; fill: none; overflow: visible;
   stroke: var(--gold-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pyn-niche__arrow path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .45s var(--ease-out); }
@@ -87,6 +91,7 @@
   .pyn-niche__link:hover .pyn-niche__light::after { opacity: 1; }
   .pyn-niche__link:hover .pyn-niche__shine { animation: pyn-niche-shine 1s var(--ease-travel) 1 both; }
   .pyn-niche__link:hover .pyn-niche__arrow path { stroke-dashoffset: 0; }
+  .pyn-niche__link:hover .pyn-niche__name { color: var(--crimson); box-shadow: inset 0 0 0 1px var(--gold), inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 1px rgb(var(--oxblood) / .12), 0 8px 16px -8px rgb(90 58 20 / .5); }
 }
 .pyn-niche__link:focus-visible .pn-pic { outline: 2px solid var(--navy); outline-offset: 5px; }
 .pyn-niche__link:focus-visible .pyn-niche__piece { transform: translateY(-8px); }
@@ -112,9 +117,9 @@
     radial-gradient(90% 50% at 50% 0%, rgb(255 250 236 / .34), rgb(255 250 236 / 0) 70%); }
   .pyn-niches { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
   .pyn-niche__link { gap: 10px; }
-  .pyn-niche__frame { aspect-ratio: 26 / 35; box-shadow: 0 0 0 5px rgb(255 249 234 / .3), 0 1px 1px rgb(var(--oxblood) / .14), 0 8px 16px -10px rgb(90 58 20 / .45); }
-  .pyn-niche__label { gap: 7px; }
+  .pyn-niche__frame { aspect-ratio: 4 / 5; box-shadow: 0 0 0 5px rgb(255 249 234 / .3), 0 1px 1px rgb(var(--oxblood) / .14), 0 8px 16px -10px rgb(90 58 20 / .45); }
+  .pyn-niche__label { gap: 9px; }
   .pyn-niche__rule { width: 78%; }
-  .pyn-niche__name { font-size: 16.5px; }
+  .pyn-niche__name { font-size: 15px; padding: 5px 11px 4px; }
   .pyn-niche__arrow { display: none; }
 }

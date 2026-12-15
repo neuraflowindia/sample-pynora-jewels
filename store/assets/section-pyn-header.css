@@ -1,35 +1,120 @@
-/* Pynora store · the header (chunk 23 §8). Laptop 84 px, 64 px once the page scrolls; phone 56 px.
-   The slot in the page keeps its height (no jump); the bar itself is fixed above the page.
-   On the first screen the bar is see-through and continues the counter's morning light; once scrolled it turns
-   a warm opaque ivory (no backdrop blur, so no section greys it or shows through) with a 1 px gold hairline at 30 %. */
-.pyn-hdr { height: var(--hdr-h); position: relative; z-index: 50; }
-.pyn-hdr__bar { position: fixed; top: 0; left: 0; right: var(--pyn-sbw, 0px); z-index: 50; height: var(--hdr-h);
-  transition: height .22s var(--ease-out); }
-/* the morning light, carried up from the first section so there is no seam (sizes as in the counter's wash and light) */
-.pyn-hdr__bar::before { content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity .22s var(--ease-out);
-  --fh: var(--pyn-first-h, calc(100svh - var(--hdr-h)));
-  background:
-    radial-gradient(70% calc(var(--fh) * .6) at 22% calc(100% + var(--fh) * .08), rgb(255 251 240 / .95), rgb(255 251 240 / 0) 70%),
-    radial-gradient(120% calc(var(--fh) * .9) at 12% 100%, rgb(255 253 246 / .9), rgb(255 253 246 / 0) 58%),
-    var(--ivory); }
-/* the scrolled look */
-.pyn-hdr__bar::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .22s var(--ease-out);
-  background: rgb(250 246 238); box-shadow: inset 0 -1px 0 rgb(180 142 82 / .3), 0 10px 24px -22px rgb(var(--oxblood) / .5); }
-.pyn-hdr.is-scrolled .pyn-hdr__bar::after { opacity: 1; }
-.pyn-hdr.is-scrolled .pyn-hdr__bar::before { opacity: 0; }
+/* Pynora store · the header (session 29, 15 Dec 2026: redesigned after the owner's "too plain, not suiting the website").
+   Two parts, fixed above the page:
+   - a 30 px crimson ribbon (28 px on a phone) with three short facts, gold on crimson, a faint gold lattice in it; on a
+     laptop all three sit in one line, on a phone one at a time (every 3 s; still under reduced motion);
+   - the 80 px ivory bar (56 px on a phone; 64 px once the page scrolls, when the ribbon slides away above it), with a
+     faint woven lattice, the menu split around the logo (Shop all, Bridal, Collections | Gifts, Visit us, then the
+     icons), upper-case Spectral 600 with gold diamonds between, and along its lower edge a gold chain that dips under the
+     logo to hold a small gold medallion with a ruby drop. A sweep of light crosses the chain every 9 s (never under
+     reduced motion; paused on a hidden tab).
+   The slot in the page keeps the top height (--hdr-h, 110 / 84 px), so nothing jumps. No backdrop blur. */
+.pyn-hdr { height: var(--hdr-h); position: relative; z-index: 50; --rib-h: 30px; --bar-h: 80px; --bar-h-s: 64px; }
+.pyn-hdr__bar { position: fixed; top: 0; left: 0; right: var(--pyn-sbw, 0px); z-index: 50; display: block;
+  transition: translate .3s var(--ease-out); }
+.pyn-hdr.is-scrolled .pyn-hdr__bar { translate: 0 calc(var(--rib-h) * -1); }
 
-.pyn-hdr__in { position: relative; z-index: 1; height: 100%; max-width: calc(var(--content) + 2 * 48px); margin-inline: auto; padding-inline: max(var(--side), 48px);
+/* ---------- the ribbon ---------- */
+.pyn-hdr__ribbon { position: relative; height: var(--rib-h); overflow: hidden; color: #F3E3BE;
+  background:
+    url("pyn-lattice-flower-gold.svg") 50% 50% / 44px 44px repeat,
+    linear-gradient(180deg, #A41F37, #8E1629); }
+.pyn-hdr__ribbon::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(142 22 41 / .86), rgb(132 18 37 / .9)); }
+.pyn-hdr__ribbon::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, rgb(226 199 142 / 0), rgb(226 199 142 / .75) 20%, rgb(226 199 142 / .75) 80%, rgb(226 199 142 / 0)); }
+.pyn-hdr__notes { position: relative; z-index: 1; height: 100%; margin: 0; padding: 0 16px; list-style: none;
+  display: flex; align-items: center; justify-content: center; gap: 34px; }
+.pyn-hdr__note { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font: 500 13.5px/1 var(--f-text); letter-spacing: .06em; }
+.pyn-hdr__notemark { width: 5px; height: 5px; flex: none; rotate: 45deg; background: #D9B46A; opacity: .85; }
+.pyn-hdr__notebtn { appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; color: inherit; font: inherit; letter-spacing: inherit;
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--rib-h); text-decoration: underline; text-decoration-color: rgb(226 199 142 / .55); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pyn-hdr__notebtn .pyn-ico { width: 15px; height: 15px; transition: translate .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pyn-hdr__notebtn:hover { color: #FFF3D9; text-decoration-color: currentColor; } .pyn-hdr__notebtn:hover .pyn-ico { translate: 3px 0; } }
+.pyn-hdr__notebtn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- the bar ---------- */
+.pyn-hdr__main { position: relative; height: var(--bar-h); transition: height .26s var(--ease-out);
+  background: linear-gradient(180deg, #FCF8F0, #F5EDDF);
+  box-shadow: 0 14px 26px -24px rgb(var(--oxblood) / .55); }
+/* the faint woven lattice, fading out over the bar's lowest 16 px so no row of motifs is cut by the gold edge */
+.pyn-hdr__main::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .3;
+  background: url("pyn-lattice-flower-tone.svg") 50% 0 / 52px 52px repeat;
+  -webkit-mask: linear-gradient(180deg, #000 calc(100% - 26px), transparent calc(100% - 8px));
+  mask: linear-gradient(180deg, #000 calc(100% - 26px), transparent calc(100% - 8px)); }
+.pyn-hdr.is-scrolled .pyn-hdr__main { height: var(--bar-h-s); }
+
+.pyn-hdr__in { position: relative; z-index: 2; height: 100%; max-width: calc(var(--content) + 2 * 48px); margin-inline: auto; padding-inline: max(var(--side), 48px);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
 .pyn-hdr__left { display: flex; align-items: center; justify-self: start; min-width: 0; }
-.pyn-hdr__right { display: flex; align-items: center; gap: 4px; justify-self: end; }
+.pyn-hdr__right { display: flex; align-items: center; gap: 2px; justify-self: end; margin-right: -10px; }
+/* the menu balanced round the logo (section-pyn-header.js measures the left gap and gives the right words the same) */
+html.js .pyn-hdr__right { justify-self: stretch; }
+html.js .pyn-hdr__right .pyn-hdr__nav { margin-left: var(--hdr-rnav, 0px); }
+html.js .pyn-hdr__right .pyn-hdr__divider { margin-left: auto; }
 .pyn-hdr__logo { display: flex; align-items: center; min-height: 44px; border-radius: 6px; line-height: 0; }
-.pyn-hdr__logo img { width: 176px; height: auto; transition: scale .22s var(--ease-out); transform-origin: 50% 50%; }
+.pyn-hdr__logo img { width: 176px; height: auto; transition: scale .26s var(--ease-out); transform-origin: 50% 50%; }
 
-.pyn-hdr__links { display: flex; align-items: center; gap: 12px; margin: 0 0 0 -10px; padding: 0; list-style: none; }
-.pyn-hdr__link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 6px; background-origin: content-box; color: var(--ink); text-decoration: none; font: 400 16px/1.5 var(--f-text);
-  white-space: nowrap; background: linear-gradient(var(--gold), var(--gold)) 50% calc(50% + 14px) / 0 1px no-repeat; transition: background-size .22s var(--ease-out), color .2s; }
+.pyn-hdr__links { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pyn-hdr__left .pyn-hdr__links { margin-left: -12px; }
+.pyn-hdr__links > li { position: relative; display: flex; align-items: center; }
+/* a small gold diamond between two words */
+.pyn-hdr__links > li + li::before { content: ""; width: 4px; height: 4px; margin-right: 6px; rotate: 45deg; background: var(--gold); opacity: .7; flex: none; }
+.pyn-hdr__link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 6px;
+  color: var(--ink); text-decoration: none; font: 600 13.5px/1 var(--f-text); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  background: linear-gradient(90deg, rgb(180 142 82 / 0), var(--gold) 20%, var(--gold) 80%, rgb(180 142 82 / 0)) 50% calc(50% + 15px) / 0 1px no-repeat;
+  background-origin: content-box; transition: background-size .26s var(--ease-out), color .2s; }
 @media (hover: hover) and (pointer: fine) { .pyn-hdr__link:hover { background-size: 100% 1px; color: var(--crimson); } }
 .pyn-hdr__link:active { color: var(--crimson-deep); }
+.pyn-hdr__divider { width: 1px; height: 22px; margin: 0 10px 0 8px; background: linear-gradient(180deg, rgb(180 142 82 / 0), rgb(180 142 82 / .75), rgb(180 142 82 / 0)); }
+
+/* ---------- the gold chain, the swag under the logo, the medallion and its ruby drop ---------- */
+/* the trim is a 56 px strip whose top sits 2 px above the bar's lower edge (a real box, so the sweep's mask has room) */
+.pyn-hdr__trim { position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: 76px; z-index: 1; pointer-events: none; }
+.pyn-hdr__chain { position: absolute; top: 1px; height: 10px;
+  background:
+    linear-gradient(90deg, rgb(180 142 82 / 0), rgb(180 142 82 / .9) 16%, #C9A368 60%, #B48E52) 0 0 / 100% 1px no-repeat,
+    radial-gradient(circle at 50% 50%, #D9B878 0 .7px, #B8893A 1.05px 1.65px, rgb(184 137 58 / 0) 1.95px) 0 3.2px / 8px 4px repeat-x; }
+.pyn-hdr__chain--l { left: 0; right: calc(50% + 159px); }
+.pyn-hdr__chain--r { right: 0; left: calc(50% + 159px); scale: -1 1; }
+/* the dots fade out towards the screen's sides, like the hairline */
+.pyn-hdr__chain { -webkit-mask: linear-gradient(90deg, transparent, #000 18%); mask: linear-gradient(90deg, transparent, #000 18%); }
+.pyn-hdr__swag { position: absolute; left: 50%; top: 1px; width: 320px; height: 72px; translate: -50% 0; overflow: visible;
+  filter: drop-shadow(0 4px 4px rgb(var(--oxblood) / .10)); transition: scale .26s var(--ease-out); transform-origin: 50% 0; }
+.pyn-hdr__swagfill { fill: #F7EFE1; }
+.pyn-hdr__hair { fill: none; stroke: #B48E52; stroke-width: 1; }
+.pyn-hdr__beads { fill: none; stroke: #B8893A; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 0 8; }
+.pyn-hdr__ring { fill: none; stroke: #A27C42; stroke-width: 1.25; }
+.pyn-hdr__bail { fill: none; stroke: #B48E52; stroke-width: 1.2; }
+.pyn-hdr__medal { fill: url(#g-gold); stroke: #8C6A35; stroke-width: .8; }
+.pyn-hdr__stone { fill: var(--crimson); stroke: #6E1022; stroke-width: .6; stroke-linejoin: round; }
+.pyn-hdr__facet { fill: #B8243F; stroke: rgb(255 214 222 / .45); stroke-width: .5; stroke-linejoin: round; }
+.pyn-hdr__glint { fill: none; stroke: #FFE9EC; stroke-width: 1; stroke-linecap: round; opacity: .9; }
+.pyn-hdr__ruby { fill: var(--crimson); stroke: #6E1022; stroke-width: .6; }
+/* once the page scrolls (and always on a phone) the medallion tucks up onto the chain and the ring and drop go, so
+   nothing hangs far over the page */
+.pyn-hdr__pend, .pyn-hdr__hang { transform-box: view-box; transform-origin: 160px 44.6px;
+  transition: transform .3s var(--ease-out), opacity .2s var(--ease-out); }
+.pyn-hdr.is-scrolled .pyn-hdr__pend { transform: translate(0, -19.4px) scale(.8); }
+.pyn-hdr.is-scrolled .pyn-hdr__hang { opacity: 0; }
+
+/* the sweep of light: a brighter, glowing copy of the chain, seen through a narrow moving band */
+.pyn-hdr__trim.is-foil { z-index: 2; display: none; }
+html.js .pyn-hdr__trim.is-foil { display: block;
+  -webkit-mask: linear-gradient(100deg, transparent 47%, rgb(0 0 0 / .7) 49.2%, #000 50%, rgb(0 0 0 / .7) 50.8%, transparent 53%) 100% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(100deg, transparent 47%, rgb(0 0 0 / .7) 49.2%, #000 50%, rgb(0 0 0 / .7) 50.8%, transparent 53%) 100% 0 / 300% 100% no-repeat;
+  animation: pyn-hdr-foil 9s linear infinite paused; }
+.pyn-hdr__trim.is-foil .pyn-hdr__chain { -webkit-mask: none; mask: none;
+  background:
+    linear-gradient(90deg, #FFE6AE, #FFF4D6 50%, #FFE6AE) 0 0 / 100% 1px no-repeat,
+    radial-gradient(circle at 50% 50%, #FFF1CC 0 1.65px, rgb(255 241 204 / 0) 1.95px) 0 3.2px / 8px 4px repeat-x;
+  filter: drop-shadow(0 0 2px rgb(255 214 140 / .95)) drop-shadow(0 0 6px rgb(255 200 110 / .6)); }
+.pyn-hdr__trim.is-foil .pyn-hdr__swag { filter: drop-shadow(0 0 2px rgb(255 214 140 / .95)) drop-shadow(0 0 6px rgb(255 200 110 / .6)); }
+.pyn-hdr__trim.is-foil .pyn-hdr__hair { stroke: #FFF1CC; stroke-width: 1.3; }
+.pyn-hdr__trim.is-foil .pyn-hdr__beads { stroke: #FFF1CC; }
+.pyn-hdr__trim.is-foil .pyn-hdr__ring { stroke: #FFF1CC; }
+.pyn-hdr__trim.is-foil .pyn-hdr__medal { fill: none; stroke: #FFF1CC; stroke-width: 1.6; }
+@keyframes pyn-hdr-foil { 0%, 70% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } 88%, 100% { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+.pyn-hdr.is-shining .pyn-hdr__trim.is-foil { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { html.js .pyn-hdr__trim.is-foil { display: none; } .pyn-hdr__bar, .pyn-hdr__main, .pyn-hdr__logo img, .pyn-hdr__swag, .pyn-hdr__pend, .pyn-hdr__hang { transition: none; } }
 
 /* ---------- "Collections": a small list of the three (chunk 23c §17 row 24) ----------
    A disclosure button (section-pyn-header.js): opens on click, tap, Enter, Space or the down arrow, and on hover with a
@@ -66,7 +151,8 @@ html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity:
 
 .pyn-hdr .pyn-iconbtn { color: var(--ink); }
 .pyn-hdr .pyn-iconbtn:active svg { scale: .92; }
-.pyn-hdr .pyn-iconbtn svg { transition: scale .12s var(--ease-out); }
+.pyn-hdr .pyn-iconbtn svg { width: 23px; height: 23px; transition: scale .12s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pyn-hdr .pyn-iconbtn:hover { color: var(--crimson); background: rgb(176 144 90 / .12); } }
 @media (hover: none) { .pyn-hdr .pyn-iconbtn:hover { background: none; } }
 
 /* counts: small crimson pills on the heart and the bag */
@@ -79,21 +165,43 @@ html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity:
 
 .pyn-hdr__phone { display: none; }
 
-/* Laptop: shrink after scrolling */
+/* Laptop: the bar shrinks after scrolling */
 @media (min-width: 900px) {
-  .pyn-hdr.is-scrolled .pyn-hdr__bar { height: 64px; }
-  .pyn-hdr.is-scrolled .pyn-hdr__logo img { scale: .84; }
+  .pyn-hdr.is-scrolled .pyn-hdr__logo img { scale: .86; }
 }
-@media (max-width: 1239px) and (min-width: 900px) { .pyn-hdr__links { gap: 2px; } .pyn-hdr__logo img { width: 156px; } }
+@media (max-width: 1239px) and (min-width: 900px) {
+  .pyn-hdr__in { gap: 12px; }
+  .pyn-hdr__link { padding: 0 7px; letter-spacing: .1em; font-size: 12.5px; }
+  .pyn-hdr__links > li + li::before { margin-right: 2px; }
+  .pyn-hdr__logo img { width: 150px; }
+  .pyn-hdr__divider { margin: 0 4px; }
+}
 
-/* Phone: menu and search on the left, the logo in the middle, saved and bag on the right */
+/* Phone: menu and search on the left, the logo in the middle, saved and bag on the right; one fact at a time */
 @media (max-width: 899px) {
+  .pyn-hdr { --rib-h: 28px; --bar-h: 56px; --bar-h-s: 56px; }
   .pyn-hdr__in { padding-inline: 8px; gap: 8px; }
   .pyn-hdr__nav, .pyn-hdr__laptop { display: none; }
   .pyn-hdr__phone { display: grid; }
-  .pyn-hdr__right { gap: 0; }
+  .pyn-hdr__right { gap: 0; margin-right: 0; }
+  html.js .pyn-hdr__right { justify-self: end; }
   .pyn-hdr__logo img { width: 132px; }
+  .pyn-hdr__swag { scale: .7; }
+  .pyn-hdr__pend { transform: translate(0, -19.4px) scale(.8); }
+  .pyn-hdr__hang { opacity: 0; }
+  /* on a phone only the hairline runs out to the sides; the beads stay in the dip (fewer lines under the bar) */
+  .pyn-hdr__chain { background: linear-gradient(90deg, rgb(180 142 82 / 0), rgb(180 142 82 / .9) 16%, #C9A368 60%, #B48E52) 0 0 / 100% 1px no-repeat; }
+  .pyn-hdr__chain--l { right: calc(50% + 111px); } .pyn-hdr__chain--r { left: calc(50% + 111px); }
+  .pyn-hdr__notes { display: grid; gap: 0; padding: 0 12px; }
+  .pyn-hdr__note { grid-area: 1 / 1; justify-self: center; font-size: 12.5px; letter-spacing: .05em;
+    opacity: 0; translate: 0 70%; transition: opacity .38s var(--ease-out), translate .5s var(--ease-out); }
+  .pyn-hdr__note.is-on { opacity: 1; translate: 0 0; }
+  .pyn-hdr__note.is-off { opacity: 0; translate: 0 -70%; }
+  .pyn-hdr__note:not(.is-on) { pointer-events: none; }
 }
+/* short laptop windows (720 px high or less): no ribbon, so the first screen keeps its air */
+@media (min-width: 900px) and (max-height: 720px) { .pyn-hdr { --rib-h: 0px; } .pyn-hdr__ribbon { display: none; } }
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .pyn-hdr__note { transition: none; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .pyn-count.is-pop { animation: none; } .pyn-hdr__drop, .pyn-hdr__caret { transition: none !important; } }
 
 /* ---------- The phone menu sheet (its list lives in src/sheets.html): Shop all, the six categories, the three

@@ -4,13 +4,14 @@
    (drawing 0–1800 ms, tray 200–1000 ms with its glint, pins 900–1500 ms, parts 1000–1600 ms); the loupe settles on the
    first part at about 1.6 s; at 2 s everything rests ("is-arrived"). A fast flick or reduced motion shows it at once.
    While Decode owns the view (the ambient arbiter: never off screen, on a hidden tab or under reduced motion) the
-   compass rosette behind the tray turns once in 160 s, and the parts advance by themselves every 4 s until the visitor
-   chooses one.
+   compass rosette behind the tray turns once in 160 s. The parts advance by themselves every 2.5 s, like the five days
+   (session 29, the owner): a pin or a part chosen by the visitor stays 5 s, then the 2.5 s steps go on (PynMotion.cycle:
+   only while Decode is in view, never on a hidden tab, never under reduced motion).
    The hand-over from the five days: one crimson-and-gold point travels on a fine gold arc from the day's picture into
    pin 1 as Decode scrolls in (see "The carried point" below and in the CSS). */
 (function () {
   "use strict";
-  var ZOOM = 1.6, EVERY = 4000, TURN = 160000;
+  var ZOOM = 1.6, STEP = 2500, HOLD = 5000, TURN = 160000;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   function $$(sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); }
@@ -20,7 +21,7 @@
     var parts = $$(".pyn-dc__part", sec), lens = sec.querySelector(".pyn-dc__lens"), lensN = sec.querySelector(".pyn-dc__lensn");
     var pic = sec.querySelector(".pyn-dc__pic"), turn = sec.querySelector(".dc-turn");
     if (!bench || !pins.length || !pts.length) return;
-    var cur = 0, auto = true, started = false, ready = false, timer = 0, living = false;
+    var cur = 0, started = false, ready = false, living = false, api = null;
 
     function place() {
       if (!over || !lens) return;
@@ -34,7 +35,7 @@
       if (lensN) lensN.textContent = String(cur + 1);
     }
     function pick(i, byVisitor) {
-      if (byVisitor) { auto = false; clearInterval(timer); }
+      if (byVisitor && api) { api.go(i); return; }
       if (i === cur) return;
       cur = i;
       pins.forEach(function (p, k) { p.setAttribute("aria-pressed", k === i ? "true" : "false"); });
@@ -56,7 +57,7 @@
     });
 
     /* ---------- Arrival ---------- */
-    function rest() { sec.classList.add("is-drawn", "is-arrived", "has-lens"); sec.classList.remove("is-arriving"); ready = true; place(); tick(); }
+    function rest() { sec.classList.add("is-drawn", "is-arrived", "has-lens"); sec.classList.remove("is-arriving"); ready = true; place(); }
     function start(instant) {
       if (started) return;
       started = true;
@@ -83,12 +84,20 @@
       }, { passive: true });
     } else start(true);
 
-    /* ---------- Living (only while Decode owns the view) ---------- */
-    function tick() {
-      clearInterval(timer);
-      if (!living || !auto || !ready) return;
-      timer = setInterval(function () { pick((cur + 1) % pts.length, false); }, EVERY);
+    /* ---------- The timed steps (the same timer as the five days) ---------- */
+    function show(i) {
+      if (i === cur) return;
+      cur = i;
+      pins.forEach(function (p, k) { p.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      pts.forEach(function (p, k) { p.setAttribute("aria-expanded", k === i ? "true" : "false"); });
+      parts.forEach(function (p, k) { p.classList.toggle("is-on", k === i); });
+      place();
     }
+    if (window.PynMotion && window.PynMotion.cycle) {
+      api = window.PynMotion.cycle(sec, { count: pts.length, step: STEP, hold: HOLD, start: 0, show: function (i) { show(i); } });
+    }
+
+    /* ---------- Living (only while Decode owns the view): the rosette ---------- */
     var raf = 0, angle = 0, last = 0;
     function spin(now) {
       if (!living) { raf = 0; return; }
@@ -98,8 +107,8 @@
       raf = requestAnimationFrame(spin);
     }
     if (window.PynAmbient && window.PynAmbient.register) window.PynAmbient.register(sec, {
-      start: function () { living = true; tick(); last = 0; if (!raf && turn) raf = requestAnimationFrame(spin); },
-      stop: function () { living = false; clearInterval(timer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+      start: function () { living = true; last = 0; if (!raf && turn) raf = requestAnimationFrame(spin); },
+      stop: function () { living = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
     });
 
     /* ---------- The carried point: from the days' picture into pin 1 (tied to the scroll, eased) ---------- */

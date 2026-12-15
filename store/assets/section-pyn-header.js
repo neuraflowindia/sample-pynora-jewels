@@ -61,3 +61,65 @@
   document.addEventListener("pyn:sheet", function (e) { if (e.detail && e.detail.open) set(false); });
   window.addEventListener("resize", function () { if (window.innerWidth < 900) set(false); });
 })();
+
+/* Pynora store · the header's ribbon and chain (session 29, 15 Dec 2026).
+   - The sweep of light along the gold chain runs only while the tab is visible and never under reduced motion.
+   - On a phone the ribbon shows one fact at a time, the next every 3 s, only while the ribbon is on screen (the page at
+     its top), the tab visible, nothing in the ribbon focused, and never under reduced motion (then the first fact stays). */
+(function () {
+  "use strict";
+  var hdr = document.querySelector(".pyn-hdr");
+  if (!hdr) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var phone = window.matchMedia("(max-width: 899px)");
+  var list = hdr.querySelector("[data-hdr-notes]");
+  var notes = list ? Array.prototype.slice.call(list.children) : [];
+  var i = 0, timer = 0;
+
+  function shine() { hdr.classList.toggle("is-shining", !reduce.matches && !document.hidden); }
+
+  function show(n) {
+    notes.forEach(function (li, k) {
+      li.classList.toggle("is-on", k === n);
+      li.classList.toggle("is-off", k === i && k !== n);
+      li.setAttribute("aria-hidden", phone.matches && k !== n ? "true" : "false");
+    });
+    i = n;
+  }
+  function canRun() {
+    return notes.length > 1 && phone.matches && !reduce.matches && !document.hidden &&
+      !hdr.classList.contains("is-scrolled") && !list.contains(document.activeElement);
+  }
+  function tick() { if (canRun()) show((i + 1) % notes.length); }
+  function update() {
+    clearInterval(timer); timer = 0;
+    if (!phone.matches) { notes.forEach(function (li) { li.classList.remove("is-off"); li.setAttribute("aria-hidden", "false"); }); }
+    else if (!notes.some(function (li) { return li.classList.contains("is-on"); })) show(0);
+    if (canRun()) timer = setInterval(tick, 3000);
+    shine();
+  }
+  /* the menu balanced round the logo: the right-hand words start as far from the logo as the left-hand words end */
+  var leftNav = hdr.querySelector(".pyn-hdr__left .pyn-hdr__nav"), rightNav = hdr.querySelector(".pyn-hdr__right .pyn-hdr__nav");
+  var logo = hdr.querySelector(".pyn-hdr__logo"), inner = hdr.querySelector(".pyn-hdr__in");   /* the link, not the image: the image scales once scrolled */
+  function balance() {
+    if (!leftNav || !rightNav || !logo || phone.matches) return;
+    var lb = leftNav.getBoundingClientRect(), gb = logo.getBoundingClientRect();
+    var lastL = leftNav.querySelector(".pyn-hdr__links > li:last-child .pyn-hdr__link");
+    var lEnd = lastL ? lastL.getBoundingClientRect().right : lb.right;
+    var cell = rightNav.parentElement.getBoundingClientRect();
+    var want = (gb.left - lEnd) - (cell.left - gb.right);
+    inner.style.setProperty("--hdr-rnav", Math.max(0, Math.round(want)) + "px");
+  }
+  window.addEventListener("resize", balance);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(balance);
+  window.addEventListener("load", balance);
+  balance();
+  [reduce, phone].forEach(function (m) { if (m.addEventListener) m.addEventListener("change", update); });
+  document.addEventListener("visibilitychange", update);
+  if (list) { list.addEventListener("focusin", update); list.addEventListener("focusout", function () { setTimeout(update, 0); }); }
+  var was = null;
+  window.addEventListener("scroll", function () {
+    var s = window.scrollY > 8; if (s !== was) { was = s; setTimeout(update, 0); }
+  }, { passive: true });
+  update();
+})();

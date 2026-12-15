@@ -29,11 +29,14 @@
 .pyn-newin__top { width: calc(100% - 2 * var(--side)); max-width: var(--content); margin-inline: auto; display: flex; align-items: flex-end;
   justify-content: space-between; gap: 32px 48px; }
 .pyn-newin__head { margin: 0; }
-.pyn-newin__aside { display: flex; align-items: center; gap: 36px; padding-bottom: 6px; }
-.pyn-newin__promise { display: flex; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
-.pyn-newin__promise li { display: inline-flex; align-items: center; gap: 10px; font: 500 17px/1.3 var(--f-text); color: var(--ink); white-space: nowrap; }
-.pyn-newin__promise li + li::before { content: ""; width: 5px; height: 5px; margin: 0 20px; rotate: 45deg; background: var(--gold); flex: none; }
-.pyn-newin__ico { width: 28px; height: 28px; fill: none; stroke: var(--gold-lo); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; flex: none;
+/* session 29: each promise in its own ivory pill with a gold edge, so it reads clearly over the damask (the owner) */
+.pyn-newin__aside { display: flex; align-items: center; gap: 28px; padding-bottom: 8px; }
+.pyn-newin__promise { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pyn-newin__promise li { display: inline-flex; align-items: center; gap: 9px; padding: 8px 18px 8px 13px; border-radius: 999px;
+  font: 500 16.5px/1.3 var(--f-text); color: var(--ink); white-space: nowrap;
+  background: linear-gradient(180deg, #FFFCF5, #F8F0E1);
+  box-shadow: inset 0 0 0 1px rgb(180 142 82 / .55), inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 1px rgb(var(--oxblood) / .08), 0 8px 16px -12px rgb(90 58 20 / .5); }
+.pyn-newin__ico { width: 26px; height: 26px; fill: none; stroke: var(--gold-lo); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; flex: none;
   filter: drop-shadow(0 1px 0 rgb(255 255 255 / .8)); }
 .pyn-newin__ico :is(circle) { fill: rgb(226 199 142 / .45); }
 .pyn-newin__all { flex: none; min-height: 44px; }
@@ -131,7 +134,7 @@ html.js .pyn-runner.is-showing .pyn-ni { transition: opacity 520ms var(--ease) c
   .pyn-runner { --gota: 20px; }
   .pyn-ni__label { margin-top: 12px; padding-block: 6px; }
 }
-@media (min-width: 900px) and (max-width: 1280px) { .pyn-newin__promise li + li::before { margin: 0 14px; } .pyn-newin__aside { gap: 24px; } }
+@media (min-width: 900px) and (max-width: 1280px) { .pyn-newin__promise { gap: 8px; } .pyn-newin__promise li { padding: 7px 14px 7px 10px; font-size: 15.5px; } .pyn-newin__aside { gap: 18px; } }
 
 /* ---------- Phone ---------- */
 @media (max-width: 899px) {
@@ -140,12 +143,9 @@ html.js .pyn-runner.is-showing .pyn-ni { transition: opacity 520ms var(--ease) c
   .pyn-newin__head { justify-items: center; text-align: center; }
   .pyn-newin__head .pn-rule { margin-inline: auto; }
   .pyn-newin__aside { flex-direction: column; gap: 10px; padding: 0; }
-  .pyn-newin__promise { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
-  .pyn-newin__promise li { font-size: 15.5px; gap: 8px; }
-  .pyn-newin__promise li + li::before { margin: 0 12px; }
-  .pyn-newin__promise li:nth-child(3) { flex-basis: 100%; justify-content: center; }
-  .pyn-newin__promise li:nth-child(3)::before { display: none; }
-  .pyn-newin__ico { width: 24px; height: 24px; }
+  .pyn-newin__promise { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .pyn-newin__promise li { font-size: 15px; gap: 7px; padding: 6px 13px 6px 9px; }
+  .pyn-newin__ico { width: 22px; height: 22px; }
   .pyn-newin__damask { background-size: auto, auto, 220px 308px; }
   .pyn-runner { --rh: auto; --gota: 18px; min-height: 0; }
   .pyn-strip__track { --mw: 58vw; column-gap: 26px; padding-left: 26px; }
