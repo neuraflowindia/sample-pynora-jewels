@@ -1,66 +1,140 @@
-/* Section 7 · Kind words (chunk 23 §7): the rating and three Review A cards (pearl note, fine gold edge), each led by the
-   piece the reader bought in Frame A, its name and price; one faint lattice flower behind the group. Timeline R.
-   Phone: a swipe row resting on the middle card with equal peeks on both sides; three dots (44 px hit areas). */
-.pyn-kw__head { margin-bottom: 64px; }
-.pyn-kw__rating { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--ink-2);
+/* Section 7 · Kind words (chunk 23b §5.7): notes that came in her crimson box. The heading block on the left (about
+   5/12: eyebrow, heading, the rating, the two arrows); her open crimson Pynora box on the right (about 7/12), low, with
+   five pearl notes (Review A) rising out of it and fanned in an overlapping arc, each turned a little, the middle one in
+   front, each with a small framed picture of its piece clipped to its top corner by a gold clip.
+   Ground: the champagne silk plate (a photograph) with a slow warm sheen crossing it every 14 s, only while this section
+   owns the view (the arbiter adds .is-living). Top edge: the gold seam between Decode's parchment and this silk.
+   The notes sit in a layer clipped along the box's inner rim, so their lower ends stay inside the box.
+   Every 6 s (only in view; stopping on hover, touch or focus) the front note slides back and the next comes forward;
+   the arrows and a swipe do the same. Phone: the box, one note in front with the edges of two behind; rotation halved. */
+.pyn-kw { --seam-bg: #F2E8D6; --box-w: 680px; --note-w: 318px; --tail: 90px; --lift: 34px; --rk: 1;
+  background: radial-gradient(30% 34% at 24% 52%, rgb(251 246 236 / .86), rgb(251 246 236 / .5) 55%, rgb(251 246 236 / 0) 100%),
+    url("pyn-champagne-silk-1920.webp") center / cover no-repeat, var(--champagne);
+  padding-block: 112px 72px; }
+@media (min-width: 900px) { .pyn-kw { min-height: calc(100svh - 64px); } }
+
+/* the sheen: one soft warm band crossing the silk (transform only) */
+.pyn-kw__sheen { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.pyn-kw__sheen span { position: absolute; top: -20%; bottom: -20%; left: 0; width: 42%;
+  background: linear-gradient(100deg, rgb(255 249 234 / 0) 10%, rgb(255 249 234 / .22) 35%, rgb(255 251 240 / .5) 50%, rgb(255 249 234 / .22) 65%, rgb(255 249 234 / 0) 90%);
+  transform: translateX(-130%) skewX(-16deg); }
+.pyn-kw.is-living .pyn-kw__sheen span { animation: kw-sheen 14s var(--ease-travel) infinite; }
+@keyframes kw-sheen { 0% { transform: translateX(-130%) skewX(-16deg); } 36% { transform: translateX(330%) skewX(-16deg); } 100% { transform: translateX(330%) skewX(-16deg); } }
+
+/* ---------- Layout: words left, the box right ---------- */
+.pyn-kw__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; align-items: center;
+  width: 100%; }
+/* the eyebrow a shade deeper than elsewhere: the silk behind it has folds (4.5:1 or better everywhere on it) */
+.pyn-kw .pyn-eyebrow { color: #5C3F1B; }
+.pyn-kw__head { margin: 0; align-self: center; }
+.pyn-kw__rating { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; font: 400 18px/1.4 var(--f-text); color: var(--ink);
   font-variant-numeric: lining-nums; }
 .pyn-kw__star { display: inline-grid; color: var(--gold); }
-.pyn-kw__star svg { width: 15px; height: 15px; }
+.pyn-kw__star svg { width: 18px; height: 18px; }
 .pyn-kw__sep { color: var(--gold-text); margin-inline: 2px; }
+.pyn-kw__arrows { display: flex; gap: 14px; margin-top: 36px; }
+.pyn-kw__arrow { appearance: none; border: 0; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  background: rgb(255 253 248 / .92); color: var(--crimson); box-shadow: 0 0 0 1px rgb(176 144 90 / .6), 0 6px 14px -8px rgb(var(--oxblood) / .35);
+  transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), scale .12s var(--ease-out); }
+.pyn-kw__arrow svg { width: 20px; height: 20px; }
+.pyn-kw__arrow:active { scale: .95; }
+@media (hover: hover) and (pointer: fine) { .pyn-kw__arrow:hover { background: var(--pearl); box-shadow: 0 0 0 1px var(--gold), 0 8px 18px -8px rgb(var(--oxblood) / .45); } }
 
-.pyn-kw { --kw-pic: 156px; }
-/* one view tall in a shorter laptop window too (1920 × 937): the band's own padding gives way first */
-@media (min-width: 900px) { .pyn-kw { padding-block: clamp(64px, 9svh, 128px); } }
-/* One very faint lattice flower behind the group (static, gold, about 900 px) */
-.pyn-kw__bloom { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(900px, 120vw); height: auto; aspect-ratio: 1; translate: -50% -50%;
-  color: var(--gold); stroke: currentColor; opacity: .04; pointer-events: none; }
+/* ---------- The stage: her box, and the notes rising out of it ---------- */
+.pyn-kw__stage { position: relative; justify-self: center; width: min(var(--box-w), 100%); aspect-ratio: 988 / 1106; touch-action: pan-y; }
+.pyn-kw__box { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+/* the box's front and right walls, cut from the same picture, drawn in front of the notes: they rise from inside it */
+.pyn-kw__front { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 3; pointer-events: none; }
+.pyn-kw__shadow { position: absolute; left: 1%; right: 4%; bottom: -4%; height: 12%; z-index: 0; pointer-events: none; rotate: 9.5deg;
+  background: radial-gradient(closest-side, rgb(var(--oxblood) / .42), rgb(var(--oxblood) / .16) 62%, rgb(var(--oxblood) / 0)); }
+/* the notes' layer: clipped along the box's inner rim (front wall, then the right wall), so the notes come out of it */
+.pyn-kw__notes { position: absolute; inset: 0; z-index: 2;
+  clip-path: polygon(-40% -200%, 140% -200%, 140% 43.6%, 97.4% 43.6%, 80.4% 87.4%, 0.9% 75.9%, -40% 75.9%); }
 
-.pyn-kw__row { position: relative; list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 440px); gap: 32px; justify-content: center; }
-.pyn-kw__item { display: grid; }
-.pyn-review { display: grid; grid-template-rows: auto 1fr auto; gap: 28px; margin: 0; padding: 34px 34px 30px; background: var(--pearl);
-  border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); text-align: start; }
-/* The piece she bought, in Frame A, with the stars, its name and its price beside it */
-.pyn-review__top { display: grid; grid-template-columns: var(--kw-pic) minmax(0, 1fr); column-gap: 24px; align-items: center; }
-.pyn-review__pic { display: block; width: var(--kw-pic); border-radius: var(--r-pic); }
-.pyn-review__pic .pn-pic { --fm-mount: 4px; }
-.pyn-review__img--frog { object-position: 30% 78%; }
-@media (hover: hover) and (pointer: fine) { .pyn-review__pic .pn-pic { transition: translate .32s var(--ease-out); } .pyn-review__pic:hover .pn-pic { translate: 0 -2px; } }
-.pyn-review__meta { display: grid; justify-items: start; align-content: center; row-gap: 6px; }
-.pyn-review__stars { display: flex; gap: 3px; color: var(--gold); margin-bottom: 4px; }
-.pyn-review__stars svg { width: 15px; height: 15px; }
-.pyn-review__piece { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: inherit; border-radius: 6px; }
-.pyn-review__piece .pyn-name { text-wrap: balance; }
-@media (hover: hover) and (pointer: fine) { .pyn-review__piece:hover .pyn-name, .pyn-review__top:has(.pyn-review__pic:hover) .pyn-name { text-decoration: underline; text-decoration-color: var(--gold);
+.pyn-note { position: absolute; left: 49%; bottom: calc(16% - var(--tail) + var(--lift)); width: var(--note-w); margin: 0;
+  display: grid; justify-items: start; padding: 24px 26px calc(var(--tail) + 12px);
+  background: linear-gradient(180deg, #FFFEFA, var(--pearl) 40%, #FDF8EE); border-radius: 14px; text-align: start;
+  box-shadow: 0 0 0 1px rgb(176 144 90 / .42), 0 1px 1px rgb(var(--oxblood) / .1), 0 10px 22px -12px rgb(var(--oxblood) / .32), 0 26px 40px -30px rgb(var(--oxblood) / .4);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) translate(var(--x, 0px), var(--y, 0px)) rotate(calc(var(--rot, 0deg) * var(--rk))) scale(var(--s, 1));
+  transition: transform 760ms var(--ease-travel), box-shadow .4s var(--ease-out); z-index: var(--z, 1); }
+.pyn-note[data-slot="0"] { --x: 0px; --y: 0px; --s: 1; --z: 5; }
+.pyn-note[data-slot="-1"] { --x: -104px; --y: 22px; --s: .95; --z: 4; }
+.pyn-note[data-slot="1"] { --x: 104px; --y: 22px; --s: .95; --z: 4; }
+.pyn-note[data-slot="-2"] { --x: -182px; --y: 46px; --s: .9; --z: 3; }
+.pyn-note[data-slot="2"] { --x: 182px; --y: 46px; --s: .9; --z: 3; }
+.pyn-note.is-wrapping { --z: 1; }
+.pyn-note:not([data-slot="0"]) { cursor: pointer; }
+/* the notes behind show only as card edges (and their clipped pictures): their words appear when they come forward */
+.pyn-note:not([data-slot="0"]) :is(.pyn-note__stars, .pyn-note__quote, .pyn-note__who, .pyn-note__piece) { opacity: 0; transition-duration: .2s; transition-delay: 0s; }
+:is(.pyn-note__stars, .pyn-note__quote, .pyn-note__who, .pyn-note__piece) { transition: opacity .45s var(--ease-out) .25s; }
+
+/* the piece, framed, clipped to the note's top corner */
+.pyn-note__pic { position: absolute; top: -20px; right: 16px; width: 92px; display: block; rotate: 5deg; z-index: 2; border-radius: var(--r-pic); }
+.pyn-note__pic .pn-pic { --fm-mount: 4px; box-shadow: 0 1px 1px rgb(var(--oxblood) / .18), 0 8px 14px -8px rgb(var(--oxblood) / .45); }
+.pyn-note__clip { position: absolute; left: 50%; top: -15px; width: 20px; height: 31px; translate: -50% 0; overflow: visible; }
+.pyn-note__clip .w { fill: none; stroke: url(#g-gold); stroke-width: 1.6; stroke-linecap: round; }
+.pyn-note__clip .b { fill: url(#g-gold); stroke: #8C6A35; stroke-width: .6; }
+.pyn-note__clip .h { stroke: #FFF4D6; stroke-width: 1; stroke-opacity: .8; stroke-linecap: round; }
+.pyn-note__stars { display: flex; gap: 3px; color: var(--gold); }
+.pyn-note__stars svg { width: 15px; height: 15px; }
+.pyn-note__quote { margin: 14px 0 0; }
+.pyn-note__quote::before { content: ""; float: right; width: 84px; height: 44px; }
+.pyn-note__quote p { font: 400 18px/1.55 var(--f-text); color: var(--ink); text-wrap: pretty; hanging-punctuation: first; }
+.pyn-note__who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; margin-top: 14px; padding-top: 12px; width: 100%;
+  border-top: 1px solid rgb(176 144 90 / .35); }
+.pyn-note__name { font-weight: 600; font-size: 15.5px; line-height: 1.3; color: var(--ink); }
+.pyn-note__sep { color: var(--gold-text); }
+.pyn-note__town { font-size: 15px; line-height: 1.3; color: var(--ink-2); }
+.pyn-note__piece { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; min-height: 50px; padding-block: 6px 0;
+  text-decoration: none; color: inherit; border-radius: 6px; }
+.pyn-note__piece-name { font: 400 17px/1.3 var(--f-display); color: var(--ink); }
+.pyn-note__piece .pyn-price { font-size: 16px; }
+@media (hover: hover) and (pointer: fine) { .pyn-note__piece:hover .pyn-note__piece-name { text-decoration: underline; text-decoration-color: var(--gold);
   text-underline-offset: 5px; text-decoration-thickness: 1px; } }
-.pyn-review__quote { margin: 0; }
-.pyn-review__quote p { font-size: 19.5px; line-height: 1.6; color: var(--ink); text-wrap: pretty; hanging-punctuation: first; }
-.pyn-review__who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding-top: 14px; border-top: 1px solid rgb(176 144 90 / .35); }
-.pyn-review__name { font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--ink); }
-.pyn-review__sep { color: var(--gold-text); }
-.pyn-review__city { font-size: 15px; line-height: 1.3; color: var(--ink-2); }
-.pyn-kw__dots { display: none; }
 
+/* ---------- The entrance (only under html.js): the box settles, the notes rise out of it and fan into place ---------- */
+html.js .pyn-kw__stage.is-waiting :is(.pyn-kw__box, .pyn-kw__front) { opacity: 0; transform: translateY(-26px); }
+html.js .pyn-kw__stage.is-waiting .pyn-kw__shadow { opacity: 0; transform: scale(1.2); }
+html.js .pyn-kw__stage.is-waiting .pyn-note { transform: translateX(-50%) translate(0, 340px) scale(.96); transition: none; }
+.pyn-kw__stage.is-playing :is(.pyn-kw__box, .pyn-kw__front) { animation: kw-box 420ms var(--ease) both; }
+.pyn-kw__stage.is-playing .pyn-kw__shadow { animation: kw-shadow 420ms var(--ease) both; }
+.pyn-kw__stage.is-playing .pyn-note { transition: none; animation: kw-rise 900ms var(--ease) calc(380ms + var(--i, 0) * 90ms) both; }
+@keyframes kw-box { from { opacity: 0; transform: translateY(-26px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes kw-shadow { from { opacity: 0; transform: scale(1.2); } to { opacity: 1; transform: none; } }
+@keyframes kw-rise {
+  from { transform: translateX(-50%) translate(0, 340px) scale(.96); }
+  48% { transform: translateX(-50%) translate(calc(var(--x, 0px) * .15), calc(var(--y, 0px) - 18px)) rotate(0deg) scale(.98); }
+  to { transform: translateX(-50%) translate(var(--x, 0px), var(--y, 0px)) rotate(calc(var(--rot, 0deg) * var(--rk))) scale(var(--s, 1)); } }
+
+/* ---------- Narrower laptops ---------- */
 @media (max-width: 1399px) and (min-width: 900px) {
-  .pyn-kw { --kw-pic: 120px; }
-  .pyn-kw__row { grid-template-columns: repeat(3, minmax(0, 420px)); gap: 24px; }
-  .pyn-review { padding: 22px 22px 20px; }
-  .pyn-review__top { column-gap: 16px; }
-  .pyn-review__quote p { font-size: 17px; }
+  .pyn-kw { --box-w: 560px; --note-w: 286px; --tail: 76px; --lift: 34px; }
+  .pyn-note { padding: 20px 22px calc(var(--tail) + 10px); }
+  .pyn-note__quote p { font-size: 16.5px; }
+  .pyn-note[data-slot="-1"] { --x: -86px; } .pyn-note[data-slot="1"] { --x: 86px; }
+  .pyn-note[data-slot="-2"] { --x: -150px; } .pyn-note[data-slot="2"] { --x: 150px; }
+  .pyn-kw__grid { column-gap: 32px; }
 }
+
+/* ---------- Phone: the box, one note in front with the edges of two behind ---------- */
 @media (max-width: 899px) {
-  .pyn-kw__head { margin-bottom: 28px; }
-  /* full-bleed swipe row; the padding centres the first and last cards too */
-  .pyn-kw__row { --card: min(300px, calc(100vw - 104px)); display: flex; gap: 16px; margin-inline: calc(-1 * var(--side)); padding: 8px calc((100vw - var(--card)) / 2) 14px;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .pyn-kw__row::-webkit-scrollbar { display: none; }
-  .pyn-kw__item { flex: none; width: var(--card); scroll-snap-align: center; scroll-snap-stop: always; }
-  .pyn-kw { --kw-pic: 104px; }
-  .pyn-review { padding: 20px 18px 18px; gap: 16px; }
-  .pyn-review__top { column-gap: 14px; }
-  .pyn-review__meta { row-gap: 2px; }
-  .pyn-review__quote p { font-size: 17px; }
-  .pyn-kw__dots { display: flex; justify-content: center; gap: 0; margin-top: 4px; }
-  .pyn-kw__dot { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
-  .pyn-kw__dot span { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--gold); transition: background-color .22s var(--ease-out), scale .22s var(--ease-out); }
-  .pyn-kw__dot[aria-current="true"] span { background: var(--gold); scale: 1.15; }
+  .pyn-kw { --box-w: 360px; --note-w: 252px; --tail: 64px; --lift: 18px; --rk: .5; padding-block: 72px 56px;
+    background: linear-gradient(180deg, rgb(160 116 62 / .38), rgb(160 116 62 / .2) 70px, rgb(160 116 62 / 0) 170px),   /* a warm shade under the seam: a clear step from Decode's parchment (main session) */
+      radial-gradient(70% 16% at 50% 25%, rgb(251 246 236 / .84), rgb(251 246 236 / 0) 100%), url("pyn-champagne-silk-960.webp") center / cover no-repeat, var(--champagne); }
+  .pyn-kw__grid { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .pyn-kw__head { justify-items: center; text-align: center; padding-left: 0; }
+  .pyn-kw__head .pn-rule { margin-inline: auto; width: min(220px, 70%); }
+  .pyn-kw__rating { font-size: 16px; margin-top: 10px; }
+  .pyn-kw__arrows { margin-top: 18px; gap: 16px; }
+  .pyn-kw__arrow { width: 48px; height: 48px; }
+  .pyn-kw__stage { margin-top: 40px; }
+  .pyn-note { padding: 18px 18px calc(var(--tail) + 8px); border-radius: 12px; }
+  .pyn-note__quote p { font-size: 16px; line-height: 1.5; }
+  .pyn-note__quote::before { width: 70px; height: 34px; }
+  .pyn-note__pic { width: 74px; top: -16px; right: 12px; }
+  .pyn-note__who { margin-top: 10px; padding-top: 9px; }
+  .pyn-note__piece-name { font-size: 16px; }
+  .pyn-note[data-slot="-1"] { --x: -20px; --y: 10px; } .pyn-note[data-slot="1"] { --x: 20px; --y: 10px; }
+  .pyn-note[data-slot="-2"] { --x: -36px; --y: 20px; } .pyn-note[data-slot="2"] { --x: 36px; --y: 20px; }
 }

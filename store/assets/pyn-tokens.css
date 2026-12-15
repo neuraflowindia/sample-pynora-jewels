@@ -1,7 +1,7 @@
 /* Pynora store · tokens: the owner's picks from the Crimson & Sage style sheet (Palette A, Fonts A, Ground B, Frame A,
    Shadow A, Corners A, Motif A, Pattern A, Controls A). The single source for the store. Day look only. */
 :root {
-  --ivory: #FAF6EE; --pearl: #FFFDF8; --parchment: #F1E9DA; --sage-mist: #E7ECE0; --sage-tint: #D9E1D0;
+  --ivory: #FAF6EE; --pearl: #FFFDF8; --parchment: #F1E9DA; --sage-tint: #D9E1D0;
   --sage: #7D8F74; --sage-deep: #45553F; --crimson: #9E1B32; --crimson-deep: #7C1426; --navy: #1E2A44;
   --gold: #B48E52; --gold-hi: #E2C78E; --gold-lo: #8C6A35; --gold-text: #704F25; --gold-light: #E6D3A6;
   --ink: #2A1C1F; --ink-2: #584A4B; --oxblood: 63 10 22;
@@ -22,6 +22,13 @@
   --pat-size: 76px 76px;
 
   --hdr-h: 84px; --side: clamp(20px, 4vw, 240px); --content: 1440px;
+
+  /* Chunk 23b grounds (15 Dec 2026): the pale "sage mist" is gone from every ground (it read mint-teal); no ground has a
+     hue between 140 and 200 degrees. The deep sage is the approved sheet's Band B. */
+  --sage-band: #45553F; --sage-band-lift: #5A6950;          /* Vantara: words over --sage-band (ivory 7.5:1) */
+  --silk: #F3ECDF; --champagne: #EFE3CC; --sandstone: #F4EADB; --sandstone-2: #EEDFC8;
+  --day-haldi: #F6E3B4; --day-mehndi: #E1E5C8; --day-sangeet: #F3D9D4; --day-wedding: #9E1B32; --day-reception: #EFE3CC;
+  --pat-lattice-gold: var(--pat-lattice-crimson);            /* Pattern A in gold-light (on the deep sage and the crimson) */
 }
 @media (max-width: 899px) { :root { --hdr-h: 56px; --side: 20px; } }
 
@@ -50,6 +57,11 @@
 @font-face { font-family: "Spectral"; font-style: italic; font-weight: 400; font-display: swap;
   src: url("spectral-italic-400-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+A720-A7FF; }
+
+/* The Hindi eyebrows (Tiro Devanagari Hindi italic, the Devanagari letters only; OFL, as the sample) */
+@font-face { font-family: "Tiro Devanagari Hindi"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("tiro-devanagari-hindi-italic-devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
 
 /* Pattern A, lattice field (from the sheet's patterns.css): crimson band, sage section, sage-deep and ivory tones */
 :root {

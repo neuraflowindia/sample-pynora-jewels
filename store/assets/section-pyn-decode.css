@@ -1,68 +1,125 @@
-/* Section 6 · Decode the piece (chunk 23 §7): Decode A, pins on the picture and the list beside it; either lights the
-   other. Enters with T1 (the gold thread, pyn-motion), then timeline D; A4 pins pop. */
-.pyn-dc { padding-block: 64px; }
-.pyn-dc__head { margin-bottom: 48px; }
-.pyn-dc__group { --dc-w: min(760px, calc((100svh - 64px - 128px - 140px) * 1.5));
-  display: grid; grid-template-columns: var(--dc-w) 480px; column-gap: 80px; justify-content: center; align-items: center; }
-.pyn-dc__figure { width: var(--dc-w); }
-.pyn-dc__pic { width: 100%; }
+/* Section 6 · Decode the piece (chunk 23b §5.6): on Divi's workbench. Calm: parchment with a jeweller's drawing that draws
+   itself once; the set on its crimson velvet tray in Frame A with five pins; the points in a row beneath; a guided loupe
+   glides from point to point. Enters through the frame (T3, driven by section-pyn-function-edit.js on tall laptops). */
+.pyn-dc { padding-block: 104px 88px; background:
+  radial-gradient(60% 50% at 50% 46%, rgb(255 251 242 / .7), rgb(255 251 242 / 0) 70%),
+  radial-gradient(80% 60% at 0% 0%, rgb(255 252 244 / .55), rgb(255 252 244 / 0) 60%),
+  linear-gradient(180deg, #F3ECDE, var(--parchment) 40%, #EDE2CF); }
+.pyn-dc__seam { --seam-bg: #F3ECDE; }
+.pyn-dc__head { margin-bottom: 36px; }
+.pyn-dc .pyn-quote { margin-top: 12px; color: #3F3234; }
+.pyn-dc__bench { --dc-w: clamp(520px, calc((100svh - 560px) * 1.5), 960px); position: relative; width: var(--dc-w); margin-inline: auto; display: grid; justify-items: center; }
 
-/* Pins: navy-ringed numbers, each a button named by its point's title; 44 px hit area */
-.pyn-dc .pn-pin { position: absolute; z-index: 7; width: 28px; height: 28px; translate: -50% -50%; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
-  background: rgb(255 253 248 / .96); color: var(--navy); font: 600 14px/1 var(--f-text); font-variant-numeric: lining-nums; display: grid; place-items: center;
-  box-shadow: 0 0 0 1px var(--navy), 0 2px 6px -1px rgb(var(--oxblood) / .45);
-  transition: background-color .22s var(--ease-out), color .22s var(--ease-out), scale .22s var(--ease-out); }
-.pyn-dc .pn-pin::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
-.pyn-dc .pn-pin[aria-pressed="true"] { background: var(--navy); color: #F4F1EA; scale: 1.12; }
-.pyn-dc .pn-pin:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
-.pyn-dc .pn-pin::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--navy); opacity: 0; pointer-events: none; }
-/* A4 (timeline D 4): the pins pop from .5x in turn once the frame arrives; then one navy ring grows from pin 1 */
-html.js .pyn-dc__pic[data-arrive="a1"]:not(.is-in):not(.is-done) .pn-pin { opacity: 0; }
-.pyn-dc__pic.is-in .pn-pin { animation: dc-pop 260ms var(--ease) calc(700ms + var(--i, 0) * 110ms) both; }
-.pyn-dc__pic.is-in .pn-pin[data-i="0"]::before { animation: dc-ring 700ms var(--ease) 1300ms both; }
-@keyframes dc-pop { from { opacity: 0; scale: .5; } 70% { scale: 1.08; } to { opacity: 1; scale: 1; } }
-@keyframes dc-ring { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2; } }
+/* The picture and the jeweller's drawing around it (gold line at about 18 %, larger than the picture and offset) */
+.pyn-dc__figure { position: relative; width: 100%; }
+.pyn-dc__draw { position: absolute; left: -40%; top: -40%; width: 180%; max-width: none; height: 180%; z-index: 0; overflow: visible; pointer-events: none; }
+.pyn-dc__draw .dc-l { fill: none; stroke: #8E6A33; stroke-opacity: .3; stroke-width: 1.15; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.pyn-dc__draw .dc-set .dc-l { stroke-opacity: .26; }
+html.js .pyn-dc:not(.is-drawn) .pyn-dc__draw .dc-l { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+.pyn-dc.is-drawing .pyn-dc__draw .dc-l { stroke-dasharray: 100 100; animation: dc-draw var(--pt, 800ms) var(--ease-travel) var(--pd, 0ms) both; }
+@keyframes dc-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.pyn-dc__pic { position: relative; z-index: 1; width: 100%; box-shadow: 0 1px 1px rgb(var(--oxblood) / .2), 0 6px 12px -6px rgb(var(--oxblood) / .25), 0 34px 50px -30px rgb(var(--oxblood) / .55); }
+.pyn-dc__over { position: absolute; inset: var(--fm-mount); z-index: 3; }
 
-/* The list */
-.pyn-dc__side { display: grid; gap: 24px; }
-.pyn-dc__list { list-style: none; margin: 0; padding: 0; display: grid; }
-.pyn-dc__row { position: relative; display: grid; grid-template-columns: 28px 1fr; align-items: center; column-gap: 16px; row-gap: 2px; padding: 11px 14px; border-radius: 12px;
-  cursor: pointer; transition: background-color .22s var(--ease-out), box-shadow .22s var(--ease-out); }
-.pyn-dc__row + .pyn-dc__row::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: rgb(180 142 82 / .4); }
-.pyn-dc__row.is-on::before, .pyn-dc__row.is-on + .pyn-dc__row::before { opacity: 0; }
-.pyn-dc__n { grid-row: 1; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-  font: 600 14px/1 var(--f-text); font-variant-numeric: lining-nums; color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy);
-  transition: background-color .22s var(--ease-out), color .22s var(--ease-out); }
-.pyn-dc__t { font: 400 20px/1.3 var(--f-display); color: var(--ink); }
-/* Titles only; the lit point's sentence opens under its title (height eases in 240 ms; instant under the device's
-   reduced-motion setting). Without the script every sentence stays open. Open, it keeps two lines, so the list holds
-   one height whichever point is lit. */
-.pyn-dc__d { grid-column: 2; display: grid; grid-template-rows: 1fr; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
-.pyn-dc__di { min-height: 0; overflow: hidden; }
-.pyn-dc__dt { display: block; min-height: calc(3em + 2px); padding-bottom: 2px; }
-html.js .pyn-dc__d { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 240ms var(--ease-out), opacity 200ms var(--ease-out); }
-html.js .pyn-dc__row.is-on .pyn-dc__d { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 240ms var(--ease-out), opacity 240ms var(--ease-out) 60ms; }
-@media (prefers-reduced-motion: reduce) { html.js .pyn-dc__d, html.js .pyn-dc__row.is-on .pyn-dc__d { transition: none; } }
-.pyn-dc__row.is-on { background: var(--pearl); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .55), 0 6px 14px -10px rgb(var(--oxblood) / .3); }
-.pyn-dc__row.is-on .pyn-dc__n { background: var(--navy); color: #F4F1EA; }
-.pyn-dc__piece { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: 16px; row-gap: 4px; padding-left: 58px; }
-.pyn-dc__piece .pyn-link { grid-column: 1 / -1; justify-self: start; }
+/* Pins: navy-ringed numbers, each a button named by its point; 44 px hit area */
+.pyn-dc .pn-pin { position: absolute; z-index: 4; width: 30px; height: 30px; translate: -50% -50%; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: rgb(255 253 248 / .96); color: var(--navy); font: 600 14.5px/1 var(--f-text); font-variant-numeric: lining-nums; display: grid; place-items: center;
+  box-shadow: 0 0 0 1px var(--navy), 0 0 0 3px rgb(255 253 248 / .5), 0 3px 8px -1px rgb(0 0 0 / .5);
+  transition: background-color .22s var(--ease-out), color .22s var(--ease-out), scale .22s var(--ease-out), opacity .3s var(--ease-out); }
+.pyn-dc .pn-pin::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.pyn-dc .pn-pin:hover { scale: 1.1; }
+.pyn-dc .pn-pin[aria-pressed="true"] { background: var(--navy); color: #F4F1EA; }
+.pyn-dc .pn-pin:focus-visible { outline: 2px solid #FFF8EE; outline-offset: 3px; }
+html.js .pyn-dc.has-lens .pn-pin[aria-pressed="true"] { opacity: 0; animation: none; pointer-events: none; }
+/* A4: the pins pop on in turn once the drawing has drawn */
+html.js .pyn-dc:not(.is-pinned) .pn-pin { opacity: 0; scale: .5; }
+.pyn-dc.is-pinning .pn-pin { animation: dc-pop 300ms var(--ease) calc(var(--i, 0) * 120ms) both; }
+@keyframes dc-pop { from { opacity: 0; scale: .5; } 70% { opacity: 1; scale: 1.12; } to { opacity: 1; scale: 1; } }
 
-@media (max-width: 1239px) and (min-width: 900px) {
-  .pyn-dc__group { --dc-w: min(54vw, 760px); grid-template-columns: var(--dc-w) minmax(0, 1fr); column-gap: 4vw; }
-  .pyn-dc__d { font-size: 16px; }
+/* The guided loupe (Zoom A's rim: 1 px gold, 3 px pearl, 1 px gold), 160 px, 1.6× from the 1,536 px picture */
+.pyn-dc__lens { --lr: clamp(60px, calc(var(--dc-w) / 12), 80px); position: absolute; left: 0; top: 0; z-index: 3; width: calc(2 * var(--lr)); height: calc(2 * var(--lr)); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 1px #C9A465, 0 0 0 4px var(--pearl), 0 0 0 5px #A8834A, 0 22px 34px -14px rgb(0 0 0 / .6), 0 4px 10px -2px rgb(0 0 0 / .35);
+  transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(var(--ls, 1)); opacity: 0;
+  transition: transform .8s var(--ease-travel), opacity .4s var(--ease); }
+.pyn-dc:not(.has-lens) .pyn-dc__lens { --ls: .6; }
+.pyn-dc.has-lens .pyn-dc__lens { opacity: 1; }
+.pyn-dc__lensin { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #5A0F1E; }
+.pyn-dc__lensin img { position: absolute; left: 0; top: 0; max-width: none; width: var(--liw, 1240px); height: auto;
+  transform: translate(var(--lix, 0px), var(--liy, 0px)); transition: transform .8s var(--ease-travel); }
+.pyn-dc__lensin::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(70% 60% at 30% 22%, rgb(255 255 255 / .28), rgb(255 255 255 / 0) 55%), radial-gradient(circle, rgb(0 0 0 / 0) 70%, rgb(40 0 8 / .28)); }
+.pyn-dc__lensn { position: absolute; right: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--navy); color: #F4F1EA; font: 600 14px/1 var(--f-text); font-variant-numeric: lining-nums; box-shadow: 0 0 0 2px var(--pearl), 0 2px 6px rgb(0 0 0 / .35); }
+
+/* The leader line from the loupe down to its point */
+.pyn-dc__lead { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.pyn-dc__leadp { fill: none; stroke: var(--gold); stroke-width: 1; stroke-dasharray: 100 100; stroke-dashoffset: 100; vector-effect: non-scaling-stroke; }
+.pyn-dc__leaddot { fill: var(--gold); opacity: 0; }
+.pyn-dc.has-lens .pyn-dc__leaddot { opacity: 1; transition: opacity .3s var(--ease) .5s; }
+.pyn-dc__leadp.is-drawn { stroke-dashoffset: 0; transition: stroke-dashoffset .6s var(--ease-travel) .25s; }
+html:not(.js) .pyn-dc__lead, html:not(.js) .pyn-dc__lens { display: none; }
+
+/* The five points in a row beneath the picture */
+.pyn-dc__points { position: relative; z-index: 3; list-style: none; margin: 30px 0 0; padding: 0; width: max(100%, 760px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.pyn-dc__pt { appearance: none; border: 0; background: none; cursor: pointer; width: 100%; min-height: 44px; display: grid; justify-items: center; gap: 8px; padding: 6px 4px 8px;
+  border-radius: 14px; color: var(--ink); text-align: center; transition: background-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.pyn-dc__n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 14.5px/1 var(--f-text); font-variant-numeric: lining-nums;
+  color: var(--navy); background: rgb(255 253 248 / .8); box-shadow: inset 0 0 0 1px var(--navy); transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
+.pyn-dc__t { font: 400 18.5px/1.25 var(--f-display); text-wrap: balance; }
+.pyn-dc__pt:hover .pyn-dc__n { background: var(--pearl); }
+.pyn-dc__pt[aria-pressed="true"] .pyn-dc__n { background: var(--navy); color: #F4F1EA; }
+.pyn-dc__pt[aria-pressed="true"] .pyn-dc__t { color: var(--crimson); }
+
+/* The chosen point's sentence: Decode A's pearl row with a gold hairline; its caret points up at the point */
+.pyn-dc__say { position: relative; z-index: 3; display: grid; width: min(720px, calc(100vw - 2 * var(--side))); margin-top: 20px; padding: 16px 28px; border-radius: 16px; background: rgb(255 253 248 / .92);
+  box-shadow: inset 0 0 0 1px rgb(180 142 82 / .55), 0 10px 22px -16px rgb(var(--oxblood) / .4); text-align: center; }
+.pyn-dc__caret { position: absolute; left: 0; top: -7px; width: 14px; height: 14px; rotate: 45deg; background: var(--pearl);
+  box-shadow: -1px -1px 0 0 rgb(180 142 82 / .55); transform: translateX(var(--cx, 0px)); transition: transform .6s var(--ease-travel); }
+html:not(.js) .pyn-dc__caret { display: none; }
+.pyn-dc__s { grid-area: 1 / 1; font: 400 18px/1.5 var(--f-text); color: var(--ink-2); text-wrap: balance; }
+.pyn-dc__st { display: none; }
+html.js .pyn-dc__s { opacity: 0; translate: 0 6px; transition: opacity .3s var(--ease-out), translate .3s var(--ease-out); visibility: hidden; }
+html.js .pyn-dc__s.is-on { opacity: 1; translate: 0 0; visibility: visible; transition: opacity .4s var(--ease-out) .12s, translate .4s var(--ease-out) .12s; }
+html:not(.js) .pyn-dc__s { grid-area: auto; text-align: start; }
+html:not(.js) .pyn-dc__st { display: inline; font-weight: 600; color: var(--ink); }
+.pyn-dc__piece { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 18px; row-gap: 4px; margin-top: 18px; }
+
+/* T3 where there is no scroll story (phones, short laptops): played once as the picture arrives, two gilt mounts grow out
+   from the picture's own frame and fade, as the frame "opens" onto the workbench */
+.pyn-dc__t3 { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pyn-dc__t3 span { position: absolute; inset: 0; border-radius: var(--r-pic); box-shadow: 0 0 0 1px var(--gold), 0 0 0 4px rgb(255 253 248 / .9), 0 0 0 5px var(--gold-lo); opacity: 0; }
+.pyn-dc.is-opening .pyn-dc__t3 span { animation: dc-t3 1100ms var(--ease) both; }
+.pyn-dc.is-opening .pyn-dc__t3 span + span { animation-delay: 180ms; }
+@keyframes dc-t3 { from { opacity: 1; transform: scale(.9); } 60% { opacity: .7; } to { opacity: 0; transform: scale(1.45, 1.7); } }
+
+/* ---------- Tall laptops: Decode waits under the function story and opens through the frame (T3) ---------- */
+@media (min-width: 900px) and (min-height: 820px) and (prefers-reduced-motion: no-preference) {
+  html.js .pyn-dc { margin-top: -100vh; min-height: 100vh; z-index: 2; padding-block: 92px 36px; }
+  html.js .pyn-dc__seam { display: none; }
+  html.js .pyn-dc__t3 { display: none; }
 }
+@media (max-width: 1239px) and (min-width: 900px) {
+  .pyn-dc__bench { --dc-w: clamp(560px, 70vw, 820px); }
+  .pyn-dc__t { font-size: 17px; }
+}
+
+/* ---------- Phone ---------- */
 @media (max-width: 899px) {
-  .pyn-dc { padding-block: 72px; }
-  .pyn-dc__head { margin-bottom: 32px; }
-  .pyn-dc__group { --dc-w: 100%; grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .pyn-dc { padding-block: 72px 72px; }
+  .pyn-dc__head { margin-bottom: 28px; }
+  .pyn-dc__bench { --dc-w: 100%; }
   .pyn-dc .pn-pin { width: 26px; height: 26px; font-size: 13px; }
   .pyn-dc .pn-pin::after { inset: -9px; }
-  .pyn-dc__row { padding: 10px 10px; min-height: 44px; column-gap: 12px; grid-template-columns: 26px 1fr; }
-  .pyn-dc__row + .pyn-dc__row::before { left: 10px; right: 10px; }
-  .pyn-dc__n { width: 26px; height: 26px; font-size: 13px; }
-  .pyn-dc__t { font-size: 18px; }
-  .pyn-dc__d { font-size: 17px; }
-  .pyn-dc__dt { min-height: 0; padding-bottom: 4px; }
-  .pyn-dc__piece { padding-left: 48px; }
+  .pyn-dc__lens { --lr: 55px; }
+  .pyn-dc__lensn { width: 22px; height: 22px; font-size: 12px; right: 0; top: 0; }
+  .pyn-dc__points { width: 100%; grid-template-columns: repeat(5, 44px); justify-content: center; gap: 14px; margin-top: 22px; }
+  .pyn-dc__pt { padding: 0; min-height: 44px; place-items: center; }
+  .pyn-dc__n { width: 40px; height: 40px; font-size: 15px; }
+  .pyn-dc__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pyn-dc__say { padding: 14px 18px; margin-top: 14px; text-align: start; }
+  .pyn-dc__st { display: block; font: 400 19px/1.3 var(--f-display); color: var(--ink); margin-bottom: 4px; }
+  .pyn-dc__s { font-size: 16.5px; }
 }
+
+/* Phones: the sentence card sits right under the row of numbers, so it needs no pointer mark (main session, fix round) */
+@media (max-width: 899px) { .pyn-dc__caret { display: none; } }

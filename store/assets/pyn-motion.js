@@ -1,16 +1,25 @@
-/* Pynora store · when arrivals and hand-overs play (chunk 23 §10).
-   - An element with data-arrive plays once as its top passes 96 % of the screen's height (.is-in), then rests (.is-done).
-     Hand-overs (data-entrance t1|t2) start as the section's top reaches 58 % of the screen.
-   - Fast scrolling (more than about three screens a second) shows end states at once, so a flick never meets a blank.
-   - Reduced motion (the device's own setting): everything is finished at once; no hand-overs.
-   - Hand-overs (data-entrance="t1" | "t2") change only the section's ground; words and pictures arrive on their own. */
+/* Pynora store · motion core (chunk 23 §10, reworked for chunk 23b §7 and §13).
+   - Arrivals: an element with data-arrive plays once as its top passes 80 % of the view (.is-in), then rests (.is-done).
+   - PynMotion.onArrive(el, fn): fn({ instant }) runs once when el's top passes 80 % of the view. instant is true under the
+     device's reduced-motion setting and after a fast flick (the section shows its finished state at once).
+   - PynMotion.scrub(el, fn): while el is near the view, fn({ enter, leave, through, rect }) runs on every scroll frame:
+       enter   0 when el's top is at the view's bottom, 1 when it reaches the view's top;
+       leave   0 while el's top is at or below the view's top, 1 when el has scrolled fully above the view;
+       through 0 when el's top meets the view's bottom, 1 when its bottom leaves the view's top.
+     Under reduced motion fn runs once with { enter: 1, leave: 0, through: .5 } and never again.
+   - PynAmbient.register(section, { start, stop }): the ambient arbiter. Only ONE registered living background runs at a
+     time: the section that owns the most of the view (at least 35 % of the view's height, or 60 % of itself when it is
+     shorter). Everything stops on a hidden tab and never starts under reduced motion.
+   - PynMotion.arrivals(scope): wires data-arrive inside content a script added later.
+   - Fast scrolling (more than about three views a second) shows end states at once, so a flick never meets a blank.
+   - Finished without script: the "before" states exist only under html.js. */
 (function () {
   "use strict";
-  var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function $$(sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-  /* Scroll speed, in screens per second */
+  /* Scroll speed, in views per second */
   var lastY = window.scrollY, lastT = performance.now(), speed = 0;
   window.addEventListener("scroll", function () {
     var now = performance.now(), dt = now - lastT;
@@ -18,6 +27,7 @@
   }, { passive: true });
   function fast() { return speed > 3; }
 
+  /* ---------- Arrivals ---------- */
   function finish(el) { el.classList.remove("is-in"); el.classList.add("is-done"); }
   function play(el) {
     if (el.classList.contains("is-in") || el.classList.contains("is-done")) return;
@@ -27,74 +37,93 @@
     var hold = el.getAttribute("data-arrive") === "draw" ? 2800 : 2000;
     setTimeout(function () { finish(el); }, d + hold);
   }
-  window.PynMotion = { play: play, finish: finish, fast: fast };
-
+  var arriveMargin = "0px 0px -20% 0px"; // the top passes 80 % of the view
   function arrivals(scope) {
     var els = $$("[data-arrive]", scope);
-    if (reduce) { els.forEach(finish); return; }
-    if (!("IntersectionObserver" in window)) { els.forEach(finish); return; }
+    if (reduce || !("IntersectionObserver" in window)) { els.forEach(finish); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -4% 0px", threshold: 0 });
+    }, { rootMargin: arriveMargin, threshold: 0 });
     els.forEach(function (el) { io.observe(el); });
     /* Anything already scrolled past (for example after a jump to #visit) is finished */
-    window.addEventListener("scroll", function onS() {
+    window.addEventListener("scroll", function () {
       els.forEach(function (el) { if (!el.classList.contains("is-done") && !el.classList.contains("is-in") && el.getBoundingClientRect().bottom < 0) finish(el); });
     }, { passive: true });
   }
 
-  /* ---------- T2 · lattice bloom on one canvas ---------- */
-  function flower(ctx, x, y, s, a) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a; ctx.lineWidth = 1 / s; ctx.strokeStyle = "#45553F";
-    for (var i = 0; i < 4; i++) {
-      ctx.rotate(Math.PI / 2); ctx.beginPath();
-      ctx.moveTo(0, -4); ctx.bezierCurveTo(-4.5, -9, -4.5, -15, 0, -20); ctx.bezierCurveTo(4.5, -15, 4.5, -9, 0, -4); ctx.stroke();
-    }
-    ctx.restore();
-  }
-  function bloom(section, layer) {
-    var canvas = layer.querySelector("canvas"), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = layer.offsetWidth, h = layer.offsetHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    var ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
-    var cell = w < 900 ? 56 : 96, cols = Math.ceil(w / cell) + 1, rows = Math.ceil(h / cell) + 1;
-    var per = 380, step = 40, total = (cols + rows / 2) * step + per, t0 = performance.now(), faded = false;
-    function ease(t) { return 1 - Math.pow(1 - t, 3); }
-    function frame(now) {
-      var t = now - t0; ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#E7ECE0";
-      for (var c = 0; c < cols; c++) for (var r = 0; r < rows; r++) {
-        var start = (c + r / 2) * step, p = Math.max(0, Math.min(1, (t - start) / per));
-        if (!p) continue;
-        var cx = c * cell + (r % 2 ? cell / 2 : 0), cy = r * cell, rad = cell * .78 * ease(p);
-        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
-        if ((c + r) % 2 === 0) flower(ctx, cx, cy, (cell / 64) * ease(p), .35 * (1 - Math.max(0, p - .6) / .4));
-      }
-      if (!faded && t > total * .6) { faded = true; layer.classList.add("is-fading"); setTimeout(function () { layer.classList.add("is-gone"); }, 460); }
-      if (t < total + 200 && !layer.classList.contains("is-gone")) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
+  function onArrive(el, fn) {
+    var fired = false;
+    function fire(instant) { if (fired) return; fired = true; fn({ instant: !!instant }); }
+    if (reduce || !("IntersectionObserver" in window)) { fire(true); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fire(fast() || el.getBoundingClientRect().bottom < 0); } });
+    }, { rootMargin: arriveMargin, threshold: 0 });
+    io.observe(el);
+    window.addEventListener("scroll", function onS() {
+      if (fired) { window.removeEventListener("scroll", onS); return; }
+      if (el.getBoundingClientRect().bottom < 0) { io.disconnect(); fire(true); }
+    }, { passive: true });
   }
 
-  function handovers() {
-    $$("[data-entrance]").forEach(function (section) {
-      var kind = section.getAttribute("data-entrance"), layer = section.querySelector(":scope > .pyn-handover");
-      if (!layer) return;
-      if (reduce) { layer.classList.add("is-gone"); return; }
-      var done = false;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting || done) return;
-          done = true; io.disconnect();
-          if (fast() || section.getBoundingClientRect().top < window.innerHeight * .5) { layer.classList.add("is-gone"); return; }
-          if (kind === "t2") bloom(section, layer);
-          if (kind === "t1") { layer.classList.add("is-playing"); setTimeout(function () { layer.classList.add("is-gone"); }, 1250); }
-        });
-      }, { rootMargin: "0px 0px -42% 0px" }); // T1 and T2 start as the section's top reaches 58 % of the screen (plan §10)
-      io.observe(section);
-      window.addEventListener("scroll", function () { if (!done && section.getBoundingClientRect().bottom < 0) { done = true; layer.classList.add("is-gone"); } }, { passive: true });
+  /* ---------- Scroll-tied movement (disassembly as a section leaves, the scroll story) ---------- */
+  var scrubs = [], ticking = false;
+  function measure(s) {
+    var r = s.el.getBoundingClientRect(), vh = window.innerHeight;
+    s.fn({ enter: clamp((vh - r.top) / vh), leave: clamp(-r.top / r.height), through: clamp((vh - r.top) / (r.height + vh)), rect: r });
+  }
+  function frame() {
+    ticking = false;
+    scrubs.forEach(function (s) { if (s.near) measure(s); });
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  function scrub(el, fn) {
+    if (reduce) { fn({ enter: 1, leave: 0, through: .5, rect: el.getBoundingClientRect() }); return; }
+    var s = { el: el, fn: fn, near: true };
+    scrubs.push(s);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { s.near = e.isIntersecting; if (s.near) request(); });
+      }, { rootMargin: "50% 0px 50% 0px" }).observe(el);
+    }
+    measure(s);
+  }
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", function () { scrubs.forEach(function (s) { s.near = true; }); request(); });
+
+  /* ---------- The ambient arbiter: one living background at a time ---------- */
+  var amb = [], current = null, ambTick = false;
+  function owner() {
+    var vh = window.innerHeight, best = null, bestH = 0;
+    amb.forEach(function (a) {
+      var r = a.el.getBoundingClientRect(), vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      var ok = vis >= vh * .35 || (r.height > 0 && vis >= r.height * .6);
+      if (ok && vis > bestH) { best = a; bestH = vis; }
     });
+    return best;
   }
+  function arbitrate() {
+    ambTick = false;
+    var next = document.hidden ? null : owner();
+    if (next === current) return;
+    if (current) { try { current.stop(); } catch (e) {} current.el.classList.remove("is-living"); }
+    current = next;
+    if (current) { current.el.classList.add("is-living"); try { current.start(); } catch (e) {} }
+  }
+  function requestArb() { if (!ambTick) { ambTick = true; requestAnimationFrame(arbitrate); } }
+  function register(el, sys) {
+    if (reduce || !el || !sys) return;
+    amb.push({ el: el, start: sys.start || function () {}, stop: sys.stop || function () {} });
+    requestArb();
+  }
+  window.addEventListener("scroll", requestArb, { passive: true });
+  window.addEventListener("resize", requestArb);
+  document.addEventListener("visibilitychange", requestArb);
 
-  function init() { arrivals(document); handovers(); }
+  window.PynMotion = { play: play, finish: finish, fast: fast, arrivals: arrivals, onArrive: onArrive, scrub: scrub, reduce: reduce, clamp: clamp };
+  window.PynAmbient = window.PynAmbient || {};
+  window.PynAmbient.register = register;
+  window.PynAmbient.current = function () { return current ? current.el : null; };
+
+  function init() { arrivals(document); requestArb(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

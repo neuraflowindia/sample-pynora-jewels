@@ -1,65 +1,155 @@
-/* Section 8 · Visit us in Karnal (chunk 23 §7): Band A, her shop drawn in gold light (one 1.25 px stroke, straight
-   lines and true arcs, no fills except the framed piece), the address, "Book a try-on", the way there. Timeline K. */
-/* Band A's ground: the crimson and its light, with Pattern A drawn here at its approved measure (128 px apart, a third
-   lighter than the shared tile) and faded almost away behind the drawing and behind the words. */
-.pyn-section.pyn-visit[data-ground="crimson"] {
-  background: radial-gradient(110% 90% at 15% 0%, rgb(255 214 200 / .16), rgb(255 214 200 / 0) 60%), linear-gradient(170deg, rgb(0 0 0 / 0) 50%, rgb(63 10 22 / .18)), var(--crimson);
-  background-size: auto; --vh-art: calc(50% - 330px); --vh-text: calc(50% + 330px); }
-.pyn-visit::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22128%22 height=%22128%22 viewBox=%220 0 128 128%22%3E%3Cg transform=%22translate(64 64) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(0 0) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(128 0) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(0 128) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(128 128) scale(0.42)%22%3E%3Cg fill=%22none%22 stroke=%22%23E6D3A6%22 stroke-opacity=%220.17%22 stroke-width=%222.381%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M-6-6C-18-10-18-24-6-26-3-26.5-1-28 0-31 1-28 3-26.5 6-26 18-24 18-10 6-6%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0-4C-4.5-9-4.5-15 0-20 4.5-15 4.5-9 0-4Z%22 transform=%22rotate(270)%22/%3E%3Ccircle r=%221.6%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 50% / 128px 128px;
-  -webkit-mask-image: radial-gradient(400px 330px at var(--vh-art) 50%, rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(380px 300px at var(--vh-text) 50%, rgb(0 0 0 / .05) 40%, #000 100%);
-  mask-image: radial-gradient(400px 330px at var(--vh-art) 50%, rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(380px 300px at var(--vh-text) 50%, rgb(0 0 0 / .05) 40%, #000 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
-/* The art box is exactly as wide as the drawn lines (they start 18 px inside the 560-wide drawing, which overhangs the
-   box by that much), the text column as wide as its widest line, so the visible group stands centred */
-.pyn-visit__group { display: grid; grid-template-columns: 524px max-content; column-gap: 120px; justify-content: center; align-items: center; }
-.pyn-visit__art { position: relative; width: 524px; aspect-ratio: 524 / 400; }
-.pyn-visit__draw { position: absolute; top: 0; left: calc(-18 / 524 * 100%); width: calc(560 / 524 * 100%); max-width: none; height: 100%; overflow: visible; }
-.pyn-visit__lines path { fill: none; stroke: var(--gold-light); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.pyn-visit__brand { fill: var(--gold-light); font: 400 23px/1 var(--f-display); letter-spacing: .16em; }
-.pyn-visit__sub { fill: var(--gold-light); font: 600 8.5px/1 var(--f-text); letter-spacing: .26em; opacity: .9; }
-/* The draw states by class as well: Chrome does not restyle SVG paths matched only by the [pathLength] attribute when
-   the drawing's class changes (the attribute's camel case), so the shared rule alone left the lines hidden. */
-html.js .pyn-visit__draw:not(.is-in):not(.is-done) .pyn-visit__lines path { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
-.pyn-visit__draw.is-in .pyn-visit__lines path { stroke-dasharray: 100 100; animation: pyn-draw var(--pt, 800ms) var(--ease-travel) var(--pd, 0ms) both; }
-.pyn-visit__draw.is-done .pyn-visit__lines path { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
-html.js .pyn-visit__draw[data-arrive="draw"]:not(.is-in):not(.is-done) text { opacity: 0; }
-.pyn-visit__draw.is-in text { animation: pyn-visit-name 600ms var(--ease) 800ms both; }
-@keyframes pyn-visit-name { from { opacity: 0; translate: 0 4px; } }
-/* I5 along the arch: a short highlight with a pre-drawn soft halo travels the line (no filters) */
-.pyn-visit__glint, .pyn-visit__glint-h { fill: none; stroke-linecap: round; stroke-dasharray: 9 91; stroke-dashoffset: 9; opacity: 0; vector-effect: non-scaling-stroke; pointer-events: none; }
-.pyn-visit__glint { stroke: #FFF4D2; stroke-width: 2; }
-.pyn-visit__glint-h { stroke: #FFE4A0; stroke-width: 7; stroke-opacity: .28; }
-/* The framed piece in the left niche (Frame A, 120 × 150 at full size) */
-.pyn-visit__piece { position: absolute; left: calc(32 / 524 * 100%); top: calc(164 / 400 * 100%); width: calc(120 / 524 * 100%); display: block; border-radius: var(--r-pic); }
-.pyn-visit__piece .pn-pic { --fm-mount: 4px; }
-@media (hover: hover) and (pointer: fine) { .pyn-visit__piece .pn-pic { transition: translate .32s var(--ease-out); } .pyn-visit__piece:hover .pn-pic { translate: 0 -2px; } }
+/* Section 8 · Visit us in Karnal (chunk 23b §5.8): her shop at Kalandri Gate, in morning light. Light, never a crimson
+   screen (the footer below is the only red block at the bottom).
+   Ground: warm sandstone (#F4EADB → #EEDFC8) with soft morning rays falling diagonally from the upper right (warm, about
+   16 % at their brightest), drifting very slowly while the arbiter gives this section the view (.is-living).
+   The shop (about 900 px wide): three arches in crimson and fine gold line; the side arches' insides deep crimson, lit
+   by two hanging lamps (their light breathes while living); a gold toran with beads swaying ±1°; the framed Kundan Kadas
+   and a crystal bag in the side niches; the centre doors open onto a photographed display niche (P6).
+   A pearl card overlaps the drawing's lower right by 80 px; the three facts sit centred under it all.
+   Timeline (laptop; the card's words are readable as soon as it arrives):
+     T1  the drawing is 70 % in view: a 2 px gold thread with a travelling glint draws across the seam from the left
+         (700 ms, travel), then drops and narrows onto the shop's floor line (650 ms, travel) and becomes it.
+     K1  the shop draws itself from the floor up, line by line (1.2 s, travel easing per line).
+     K2  the crimson insides fill (500 ms) and the lamps fade up (700 ms) from 1.0 s.
+     K3  the centre doors swing open onto the niche (600 ms, travel) at 1.5 s; warm light spills onto the floor (700 ms).
+     K4  the card rises 60 px and fades in (700 ms, ease-out) when its top passes 80 % of the view (its own trigger).
+   Without script and under reduced motion everything shows finished (doors open, light on). */
 
-.pyn-visit__text { display: grid; justify-items: center; text-align: center; }
-.pyn-visit__head { margin-bottom: 20px; }
-.pyn-visit__line { color: #FBF2E6; font-size: 19px; line-height: 1.5; }
-.pyn-visit__dot { color: var(--gold-light); margin-inline: .5em; }
-.pyn-visit__btns { display: flex; gap: 16px; justify-content: center; margin-top: 32px; }
-.pyn-visit__btns .pyn-btn { min-width: 200px; }
-.pyn-visit__facts { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 56px; color: var(--gold-light); }
+.pyn-section.pyn-visit[data-ground="sandstone"] { padding: 104px var(--side) 60px;
+  background:
+    radial-gradient(60% 70% at 92% 0%, rgb(255 247 228 / .75), rgb(255 247 228 / 0) 70%),
+    linear-gradient(180deg, #F4EADB, #F1E4D0 55%, #EEDFC8); }
+
+/* ---------- Morning rays ---------- */
+.pyn-visit__rays { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: radial-gradient(150% 140% at 100% 0%, #000 0%, rgb(0 0 0 / .9) 40%, rgb(0 0 0 / 0) 92%);
+  mask-image: radial-gradient(150% 140% at 100% 0%, #000 0%, rgb(0 0 0 / .9) 40%, rgb(0 0 0 / 0) 92%); }
+.pyn-visit__beams { position: absolute; right: -30%; top: -60%; width: 150%; height: 220%; rotate: 38deg; transform-origin: 80% 20%;
+  background:
+    linear-gradient(90deg,
+      rgb(255 222 150 / 0) 0%, rgb(255 222 150 / 0.32) 4%, rgb(255 222 150 / 0) 9%,
+      rgb(168 120 64 / .14) 11%, rgb(168 120 64 / 0) 14%,
+      rgb(255 226 160 / 0) 17%, rgb(255 226 160 / 0.38) 22%, rgb(255 226 160 / 0.38) 25%, rgb(255 226 160 / 0) 31%,
+      rgb(168 120 64 / .14) 34%, rgb(168 120 64 / 0) 37%,
+      rgb(255 222 150 / 0) 41%, rgb(255 222 150 / 0.27) 44%, rgb(255 222 150 / 0) 47%,
+      rgb(255 230 170 / 0) 52%, rgb(255 230 170 / 0.34) 57%, rgb(255 230 170 / 0) 63%,
+      rgb(168 120 64 / .12) 66%, rgb(168 120 64 / 0) 69%,
+      rgb(255 222 150 / 0) 73%, rgb(255 222 150 / 0.28) 77%, rgb(255 222 150 / 0) 82%, rgb(255 222 150 / 0) 100%);
+  animation: vk-rays 26s var(--ease) infinite alternate paused; }
+.pyn-visit.is-living .pyn-visit__beams { animation-play-state: running; }
+@keyframes vk-rays { 0% { transform: translateX(-50px); opacity: .8; } 50% { opacity: 1; } 100% { transform: translateX(60px); opacity: .86; } }
+
+/* ---------- The seam with the Kind words above, and T1's thread ---------- */
+.pyn-visit__seam { position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(180 142 82 / .2), rgb(180 142 82 / .75) 25%, var(--gold-hi) 50%, rgb(180 142 82 / .75) 75%, rgb(180 142 82 / .2)); }
+.pyn-visit__thread { position: absolute; left: 0; top: 0; width: 100%; height: 2px; z-index: 3; pointer-events: none; transform-origin: 0 50%; opacity: 0; }
+.pyn-visit__thread span { position: absolute; inset: 0; transform-origin: 0 50%;
+  background: linear-gradient(90deg, #B48E52, #E2C78E 50%, #B48E52); box-shadow: 0 0 6px rgb(255 214 140 / .6); }
+.pyn-visit__thread span::after { content: ""; position: absolute; right: -14px; top: -6px; width: 28px; height: 14px; border-radius: 50%;
+  background: radial-gradient(closest-side, #FFF8E0, rgb(255 230 170 / .7) 40%, rgb(255 230 170 / 0)); }
+
+/* ---------- The stage: the shop and the card ---------- */
+.pyn-visit__stage { --shop-w: clamp(720px, min(62vw, calc((100svh - 296px) * 1.5)), 1180px); --card-w: 440px; --over: 80px;
+  position: relative; width: calc(var(--shop-w) + var(--card-w) - var(--over));
+  /* centred on the page even when the shop and card together are wider than the content column (negative margins) */
+  margin-inline: calc((100% - (var(--shop-w) + var(--card-w) - var(--over))) / 2); }
+.pyn-visit__shop { position: relative; width: var(--shop-w); aspect-ratio: 900 / 600; }
+.pyn-visit__draw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* The drawing */
+.pyn-visit__draw .dl { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pyn-visit__draw .dl.g { stroke: #A8834A; stroke-width: 1.1; }
+.pyn-visit__draw .dl.c { stroke: var(--crimson); stroke-width: 1.7; }
+.pyn-visit__draw .pyn-visit__floor { stroke: #9C7840; stroke-width: 2; }
+.pyn-visit__draw .dp { fill: none; stroke: rgb(226 199 142 / .8); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pyn-visit__draw .bd { fill: #B48E52; }
+.pyn-visit__draw .pyn-visit__flame { fill: #FFD88E; }
+.pyn-visit__motifs { color: var(--gold); }
+.pyn-visit__motifs use { stroke: #A8834A; }
+.pyn-visit__brand { fill: var(--crimson); font: 400 25px/1 var(--f-display); letter-spacing: .16em; }
+.pyn-visit__sub { fill: #7A5A2C; font: 600 8.5px/1 var(--f-text); letter-spacing: .3em; }
+.pyn-visit__door { transform-box: view-box; transform: scaleX(.11); }
+.pyn-visit__door path:first-child { stroke: #B48E52; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pyn-visit__spill { opacity: 1; }
+.pyn-visit__toran { transform-box: view-box; transform-origin: 450px 96px; animation: vk-toran 5s ease-in-out infinite alternate paused; }
+.pyn-visit__glow .gl { transform-box: fill-box; transform-origin: 50% 40%; animation: vk-lamp 4.2s ease-in-out infinite alternate paused; }
+.pyn-visit__glow g + g .gl { animation-delay: -2.1s; }
+.pyn-visit.is-living :is(.pyn-visit__toran, .pyn-visit__glow .gl) { animation-play-state: running; }
+@keyframes vk-toran { from { rotate: -1deg; } to { rotate: 1deg; } }
+@keyframes vk-lamp { from { opacity: .82; scale: .97; } to { opacity: 1; scale: 1.03; } }
+
+/* The before state (only with script, until the script plays or finishes the shop) */
+html.js .pyn-visit__draw:not(.is-in):not(.is-done) :is(.dl, .pyn-visit__motifs, text, .pyn-visit__beads, .pyn-visit__flame) { opacity: 0; }
+html.js .pyn-visit__draw:not(.is-in):not(.is-done) :is(.pyn-visit__fills, .pyn-visit__glow, .pyn-visit__spill, .pyn-visit__doors) { opacity: 0; }
+html.js .pyn-visit__draw:not(.is-in):not(.is-done) .pyn-visit__door { transform: none; }
+html.js .pyn-visit__shop:not(.is-in):not(.is-done) .pyn-visit__piece .pn-pic { opacity: 0; translate: 0 10px; }
+/* K1–K3 */
+.pyn-visit__draw.is-in .dl { stroke-dasharray: 100 100; animation: pyn-draw var(--pt, 800ms) var(--ease-travel) var(--pd, 0ms) both; }
+.pyn-visit__draw.is-in .pyn-visit__floor { animation: none; }
+.pyn-visit__draw.is-in :is(.pyn-visit__motifs, text, .pyn-visit__beads) { animation: vk-fade 600ms var(--ease) 900ms both; }
+.pyn-visit__draw.is-in .pyn-visit__flame { animation: vk-fade 500ms var(--ease) 1100ms both; }
+.pyn-visit__draw.is-in .pyn-visit__fills { animation: vk-fade 500ms var(--ease) 1000ms both; }
+.pyn-visit__draw.is-in .pyn-visit__doors { animation: vk-fade 400ms var(--ease) 900ms both; }
+.pyn-visit__draw.is-in .pyn-visit__glow { animation: vk-fade 700ms var(--ease) 1150ms both; }
+.pyn-visit__draw.is-in .pyn-visit__door { animation: vk-door 600ms var(--ease-travel) 1500ms both; }
+.pyn-visit__draw.is-in .pyn-visit__spill { animation: vk-fade 700ms var(--ease) 1750ms both; }
+.pyn-visit__shop.is-in .pyn-visit__piece .pn-pic { animation: vk-piece 600ms var(--ease) 1250ms both; }
+@keyframes vk-fade { from { opacity: 0; } }
+@keyframes vk-door { from { transform: none; } to { transform: scaleX(.11); } }
+@keyframes vk-piece { from { opacity: 0; translate: 0 10px; } }
+
+/* The framed pieces in the side niches (Frame A; 128 × 160 at full size) */
+.pyn-visit__piece { position: absolute; top: calc(360 / 600 * 100%); width: calc(128 / 900 * 100%); display: block; border-radius: var(--r-pic); }
+.pyn-visit__piece.is-left { left: calc(116 / 900 * 100%); }
+.pyn-visit__piece.is-right { left: calc(656 / 900 * 100%); }
+.pyn-visit__piece .pn-pic { --fm-mount: 4px; box-shadow: 0 1px 1px rgb(0 0 0 / .25), 0 10px 18px -10px rgb(30 0 6 / .7); }
+@media (hover: hover) and (pointer: fine) { .pyn-visit__piece .pn-pic { transition: translate .32s var(--ease-out); } .pyn-visit__piece:hover .pn-pic { translate: 0 -3px; } }
+
+/* ---------- The card: overlapping the drawing's lower right ---------- */
+.pyn-visit__card { position: absolute; right: 0; bottom: calc(var(--shop-w) * 600 / 900 * .06); width: var(--card-w); z-index: 2;
+  padding: 38px 40px 40px; border-radius: var(--r-card); background: var(--pearl);
+  box-shadow: 0 0 0 1px var(--card-edge), 0 2px 3px rgb(var(--oxblood) / .08), 0 26px 44px -24px rgb(var(--oxblood) / .42); }
+.pyn-visit__card::before { content: ""; position: absolute; inset: 7px; border-radius: 11px; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(180 142 82 / .32); }
+.pyn-visit__head { margin-bottom: 18px; }
+.pyn-visit__head .pn-rule { width: 120px; margin-bottom: 10px; }
+.pyn-visit__where { font: 400 17.5px/1.6 var(--f-text); color: var(--ink-2); }
+.pyn-visit__try { margin-top: 12px; font: italic 400 18px/1.5 var(--f-text); color: var(--ink); }
+.pyn-visit__btns { display: flex; gap: 12px; margin-top: 26px; }
+.pyn-visit__btns .pyn-btn { padding: 0 22px; }
+.pyn-visit__dir { background: transparent; color: var(--crimson); box-shadow: inset 0 0 0 1px rgb(158 27 50 / .55); }
+.pyn-visit__dir:hover { background: rgb(158 27 50 / .05); box-shadow: inset 0 0 0 1.5px var(--crimson); }
+html.js .pyn-visit__card:not(.is-in):not(.is-done) { opacity: 0; translate: 0 60px; }
+.pyn-visit__card.is-in { animation: vk-card 700ms var(--ease-out) both; }
+@keyframes vk-card { from { opacity: 0; translate: 0 60px; } 40% { opacity: 1; } }
+
+/* ---------- The facts ---------- */
+.pyn-visit__facts { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: -12px; color: #5A3E1E; }
 .pyn-visit__facts a { color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .pyn-visit__facts a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.pyn-visit__sep { --motif-size: 12px; }
+.pyn-visit__sep { --motif-size: 13px; }
 
-@media (max-width: 1299px) and (min-width: 900px) {
-  .pyn-section.pyn-visit[data-ground="crimson"] { --vh-art: 30%; --vh-text: 72%; }
-  .pyn-visit__group { grid-template-columns: minmax(0, 524px) minmax(0, max-content); column-gap: 5vw; }
-  .pyn-visit__art { width: 100%; }
+/* ---------- Laptops narrower than the design size ---------- */
+@media (max-width: 1239px) and (min-width: 900px) {
+  .pyn-visit__stage { --card-w: 400px; --shop-w: min(640px, calc(100vw - 2 * var(--side) - 340px), calc((100svh - 330px) * 1.5)); }
+  .pyn-visit__card { padding: 30px 30px 32px; }
+  .pyn-visit__btns { flex-wrap: wrap; }
 }
+
+/* ---------- Phone: the card first, then the shop ---------- */
 @media (max-width: 899px) {
-  .pyn-visit::before { -webkit-mask-image: radial-gradient(240px 200px at 50% var(--vh-art), rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(260px 240px at 50% var(--vh-text), rgb(0 0 0 / .05) 40%, #000 100%);
-    mask-image: radial-gradient(240px 200px at 50% var(--vh-art), rgb(0 0 0 / .05) 40%, #000 100%), radial-gradient(260px 240px at 50% var(--vh-text), rgb(0 0 0 / .05) 40%, #000 100%); }
-  .pyn-section.pyn-visit[data-ground="crimson"] { --vh-art: 140px; --vh-text: calc(100% - 210px); }
-  .pyn-visit__group { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .pyn-visit__art { width: min(100% - 24px, 328px); justify-self: center; }
-  .pyn-visit__line { font-size: 17px; }
-  .pyn-visit__btns { width: 100%; gap: 16px; margin-top: 24px; }
-  .pyn-visit__btns .pyn-btn { flex: 1 1 0; min-width: 0; padding: 0 12px; font-size: 16px; }
-  .pyn-visit__facts { flex-direction: column; gap: 2px; margin-top: 40px; }
+  .pyn-section.pyn-visit[data-ground="sandstone"] { padding: 64px var(--side) 44px; }
+  .pyn-visit__stage { --shop-w: 100%; width: 100%; display: flex; flex-direction: column-reverse; gap: 36px; }
+  .pyn-visit__shop { width: 100%; max-width: 353px; margin-inline: auto; }
+  .pyn-visit__card { position: relative; right: auto; bottom: auto; width: 100%; padding: 30px 24px 28px; }
+  .pyn-visit__where { font-size: 16.5px; }
+  .pyn-visit__try { font-size: 16.5px; }
+  .pyn-visit__btns { gap: 10px; margin-top: 22px; }
+  .pyn-visit__btns .pyn-btn { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: 16px; }
+  .pyn-visit__facts { flex-direction: column; gap: 0; margin-top: 18px; }
   .pyn-visit__sep { display: none; }
+  .pyn-visit__facts > :not(svg) { min-height: 36px; display: inline-flex; align-items: center; }
+  .pyn-visit__beams { width: 260%; right: -90%; }
 }
+
+/* Phones: the Instagram link in the facts line is a full 44 px tap target (main session, fix round) */
+@media (max-width: 899px) { .pyn-visit__facts a { display: inline-flex; align-items: center; min-height: 44px; } }

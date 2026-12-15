@@ -1,59 +1,182 @@
-/* Section 1 · The counter (chunk 23 §7): three of her pieces stand on one fine gold line. */
-.pyn-counter { padding-block: 40px 56px; }
-@media (min-width: 900px) { .pyn-counter { min-height: calc(100svh - var(--hdr-h)); } }
-.pyn-counter__light { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(70% 60% at 22% 8%, rgb(255 251 240 / .95), rgb(255 251 240 / 0) 70%), radial-gradient(50% 40% at 50% 78%, rgb(226 199 142 / .14), rgb(226 199 142 / 0) 70%); }
-.pyn-counter__in { position: relative; z-index: 1; display: grid; justify-items: center; }
-.pyn-counter__head { margin-bottom: 0; }
-.pyn-counter__cta { margin-top: 28px; order: 2; }
-.pyn-counter__head { order: 1; }
-.pyn-counter__stage { order: 3; position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 56px; margin-top: 48px;
-  padding-bottom: 1px; --ch: clamp(420px, calc(100svh - var(--hdr-h) - 396px), 600px); }
-.pyn-counter__piece { position: relative; display: block; border-radius: var(--r-pic); }
-.pyn-counter__piece.is-centre { width: calc(var(--ch) * .8); }
-.pyn-counter__piece.is-left, .pyn-counter__piece.is-right { width: calc(var(--ch) * .62); }
-/* each frame stands on the counter's gilt edge with a soft contact shadow, and a faint reflection in the polished top */
-.pyn-counter__piece::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -3px; height: 10px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--oxblood) / .2), rgb(var(--oxblood) / 0)); z-index: -1; }
-@media (min-width: 900px) {
-  .pyn-counter__piece .pn-pic { -webkit-box-reflect: below 1px linear-gradient(transparent calc(100% - 46px), rgb(255 255 255 / .13)); } }
-/* the counter top: an ivory slab under the gilt edge, fading at both ends */
-.pyn-counter__slab { position: absolute; left: 50%; top: 100%; width: min(1560px, 100vw); height: 30px; translate: -50% 0; pointer-events: none;
-  background: linear-gradient(180deg, #FFFDF8 0, #F7F0E3 60%, #EFE4CF 100%); border-bottom: 1px solid rgb(180 142 82 / .38);
-  box-shadow: 0 14px 22px -14px rgb(var(--oxblood) / .22);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-.pyn-counter__line { position: absolute; left: 50%; bottom: 0; width: 1560px; max-width: 100vw; height: 1px; translate: -50% 0;
-  background: linear-gradient(90deg, rgb(180 142 82 / 0), var(--gold) 12%, var(--gold-hi) 50%, var(--gold) 88%, rgb(180 142 82 / 0)); transform-origin: 50% 50%; }
-/* the living state: every few seconds a soft band of light crosses the centre set's stones (section-pyn-counter.js) */
-.pyn-counter__sweep { position: absolute; inset: 0 0 auto 0; aspect-ratio: 4 / 5; border-radius: var(--r-pic); overflow: hidden; pointer-events: none; z-index: 2; }
-.pyn-counter__sweep::before { content: ""; position: absolute; inset: -10% -60%; translate: -70% 0; opacity: 0;
-  background: linear-gradient(104deg, rgb(255 250 236 / 0) 38%, rgb(255 250 236 / .42) 50%, rgb(255 250 236 / 0) 62%); mix-blend-mode: soft-light; }
-.pyn-counter__sweep.is-sweeping::before { animation: pyn-counter-sweep 1500ms var(--ease-travel) both; }
-@keyframes pyn-counter-sweep { 0% { translate: -70% 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { translate: 70% 0; opacity: 0; } }
-@media (hover: hover) and (pointer: fine) { .pyn-counter__piece .pn-pic { transition: translate .32s var(--ease-out), box-shadow .32s var(--ease-out); }
-  .pyn-counter__piece:hover .pn-pic { translate: 0 -3px; box-shadow: var(--sh-hover); } }
-@media (max-width: 1499px) and (min-width: 900px) { .pyn-counter__stage { gap: 3.2vw; --ch: clamp(360px, min(calc(100svh - var(--hdr-h) - 396px), 36vw), 560px); } }
-/* Phone: the bridal set is the hero, the two side frames stand behind its lower corners */
-@media (max-width: 899px) {
-  .pyn-counter { padding-block: 20px 40px; }
-  .pyn-counter__head .pn-rule { margin-bottom: 10px; }
-  .pyn-counter__stage { order: 2; margin-top: 20px; width: 100%; gap: 0; height: 300px; }
-  .pyn-counter__cta { order: 3; margin-top: 24px; }
-  .pyn-counter__piece.is-centre { width: 240px; z-index: 2; }
-  .pyn-counter__piece.is-centre .pn-pic { --ratio: 4 / 5; }
-  .pyn-counter__piece.is-left, .pyn-counter__piece.is-right { position: absolute; bottom: 0; width: 104px; z-index: 1; }
-  .pyn-counter__piece.is-left { right: calc(50% + 120px - 48px); }
-  .pyn-counter__piece.is-right { left: calc(50% + 120px - 48px); }
-  .pyn-counter__line { width: calc(100% + 40px); }
-  .pyn-counter__slab { width: calc(100% + 40px); height: 22px; }
-  .pyn-counter__sweep { width: 240px; }
+/* Section 1 · The counter, in morning light (chunk 23b §5.1) — personality: a scene being set.
+   Her bridal set is laid out on ivory silk in sunlight falling through a jaali, by the photo-assembly method: the bare
+   silk plate (extended to the screen's edges), each piece's shadow (a soft one for the moment before it lands, the crisp
+   contact shadow after), the pieces cut from her photograph, and at rest her photograph itself. Words on the left, the
+   scene on the right; on a phone the scene comes first. Exactly one view tall (100svh less the header); one designed edge
+   at the bottom: a shallow cusped hem with a gold line that the next section meets.
+   Layer boxes are given in the photograph's own pixels (1536 x 1024): --x --y --w --h on each layer
+   (0003-generated-assets/00007-hero-assembly/hero-layer-boxes.json). The finished state is the default; the "before"
+   states exist only under html.js while section-pyn-counter.js sets the scene. */
+.pyn-section.pyn-counter {
+  --ground: #EDDECB;                                  /* the silk plate's own mean colour: the plate settles on it */
+  --hh: max(560px, calc(100svh - var(--hdr-h)));
+  --cw: min(calc(100vw - 2 * var(--side)), var(--content));
+  --col: calc(var(--cw) * 7 / 12);
+  --sw: min(1150px, calc((var(--hh) - 160px) * 1.636), calc(var(--col) * 1.48));   /* the photograph's width on screen */
+  --sh: calc(var(--sw) * 2 / 3);
+  --tm: 1;                                            /* the entrance's time scale (phones: shorter) */
+  --dis: 0;                                           /* 0 → 1 as the hero scrolls away (set by the script) */
+  height: var(--hh); min-height: 0; padding: 0 var(--side); background: var(--ground);
+  align-content: center; z-index: 2; margin-bottom: -18px;
+  /* the hem: the silk ends in shallow cusps; the next section shows between them */
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 17px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18' viewBox='0 0 56 18'%3E%3Cpath d='M0 0H56V1C48 23 8 23 0 1Z'/%3E%3C/svg%3E") 50% 100% / 56px 18px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 17px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18' viewBox='0 0 56 18'%3E%3Cpath d='M0 0H56V1C48 23 8 23 0 1Z'/%3E%3C/svg%3E") 50% 100% / 56px 18px repeat-x;
 }
-/* Laptop only: name and price under each piece on hover or focus (no words at rest) */
-.pyn-counter__label { position: absolute; left: 50%; top: calc(100% + 14px); translate: -50% 4px; display: flex; gap: 10px; align-items: baseline; white-space: nowrap;
-  padding: 7px 14px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .5), var(--sh-card); opacity: 0;
-  transition: opacity .22s var(--ease-out), translate .22s var(--ease-out); pointer-events: none; }
-.pyn-counter__lname { font: 400 15px/1.2 var(--f-display); color: var(--ink); }
-.pyn-counter__label .pyn-price { font-size: 15px; }
-@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  .pyn-counter__piece:hover .pyn-counter__label, .pyn-counter__piece:focus-visible .pyn-counter__label { opacity: 1; translate: -50% 0; } }
-@media (max-width: 899px), (hover: none) { .pyn-counter__label { display: none; } }
+@media (min-width: 900px) { .pyn-counter { min-height: 0; } }
+.pyn-counter__hem { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; z-index: 6; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18' viewBox='0 0 56 18'%3E%3Cpath d='M0 .6C8 22.4 48 22.4 56 .6' fill='none' stroke='%23B48E52' stroke-width='1.25'/%3E%3C/svg%3E") 50% 100% / 56px 18px repeat-x; }
+
+/* ---------- The stage: the photograph's own frame, placed in the right-hand 7/12 ---------- */
+.pyn-counter__stage { position: absolute; z-index: 2; width: var(--sw); height: calc(var(--sh) * .93);   /* to the pendant's last drop */
+  left: calc(50% + var(--cw) / 2 - var(--sw) * 1266 / 1536);   /* the right earring's edge (x 1266 of 1536) on the content's right edge: words and set balance */
+  top: calc(64px + (var(--hh) - 160px - var(--sh) * .917) / 2 - var(--sh) * .013); }
+.pyn-counter__stage [style*="--x"], .pyn-counter__ground .pyn-counter__plate { position: absolute;
+  left: calc(var(--x) / 1536 * var(--sw)); top: calc(var(--y) / 1024 * var(--sh)); width: calc(var(--w) / 1536 * var(--sw)); height: calc(var(--h) / 1024 * var(--sh)); }
+.pyn-counter__piece { position: absolute; inset: 0; pointer-events: none; }
+.pyn-counter__fly .pyn-counter__img { width: 100%; height: 100%; }
+.pyn-counter__soft { opacity: 0; }
+
+/* the silk plate runs to every edge, in register with the stage (its box: -1100 -220 2956 1804 photo pixels) */
+.pyn-counter__ground { position: absolute; z-index: 0; pointer-events: none; width: var(--sw); height: var(--sh);
+  left: calc(50% + var(--cw) / 2 - var(--sw) * 1266 / 1536);   /* the right earring's edge (x 1266 of 1536) on the content's right edge: words and set balance */
+  top: calc(64px + (var(--hh) - 160px - var(--sh) * .917) / 2 - var(--sh) * .013); }
+.pyn-counter__plate { --x: -1100; --y: -220; --w: 2956; --h: 1804; max-width: none; }
+
+/* a warm haze behind the necklace */
+.pyn-counter__haze { position: absolute; left: 50%; top: 38%; width: calc(var(--sw) * .73); height: calc(var(--sw) * .73); translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(255 228 170 / .14), rgb(255 224 165 / .08) 45%, rgb(255 220 160 / 0) 100%); }
+
+/* her photograph, at rest; feathered into the plate at its edges */
+.pyn-counter__photo { position: absolute; left: 0; top: 0; width: var(--sw); height: var(--sh); max-width: none;
+  -webkit-mask: radial-gradient(50% 50% at 50% 50%, #000 70%, transparent 100%); mask: radial-gradient(50% 50% at 50% 50%, #000 70%, transparent 100%);
+  opacity: calc(1 - var(--dis) * 14); }
+
+/* the glint: a band of light crossing the kundan stones, only where the necklace is */
+.pyn-counter__glint { overflow: hidden; pointer-events: none;
+  -webkit-mask: url("pyn-hero-necklace-849.webp") 0 0 / 100% 100% no-repeat; mask: url("pyn-hero-necklace-849.webp") 0 0 / 100% 100% no-repeat; }
+.pyn-counter__glint i { position: absolute; inset: -10% -40%; translate: -80% 0; opacity: 0;
+  background: linear-gradient(112deg, rgb(255 250 232 / 0) 40%, rgb(255 250 232 / .62) 49%, rgb(255 255 248 / .85) 50%, rgb(255 250 232 / .62) 51%, rgb(255 250 232 / 0) 60%); }
+.pyn-counter__glint.is-glinting i { animation: pyn-ctr-glint 1500ms var(--ease-travel) both; }
+@keyframes pyn-ctr-glint { 0% { translate: -80% 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { translate: 80% 0; opacity: 0; } }
+
+/* the pearl price chip on its own layer, over the necklace's upper right */
+.pyn-counter__chip { position: absolute; z-index: 5; left: 50%; top: 12.5%; display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 0 18px 0 20px; border-radius: 999px; background: rgb(255 253 248 / .94); color: var(--ink); text-decoration: none; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgb(176 144 90 / .5), 0 1px 1px rgb(var(--oxblood) / .14), 0 10px 22px -10px rgb(var(--oxblood) / .4), 0 26px 40px -26px rgb(var(--oxblood) / .45);
+  translate: 0 calc(var(--dis) * -190px); opacity: calc(1 - var(--dis) * .5); transition: box-shadow .3s var(--ease-out), background-color .3s var(--ease-out); }
+.pyn-counter__chipname { font: 400 18px/1.2 var(--f-display); }
+.pyn-counter__chipdot { color: var(--gold); }
+.pyn-counter__chip .pyn-price { font-size: 17px; }
+.pyn-counter__chip .pyn-ico { width: 18px; height: 18px; color: var(--crimson); transition: translate .3s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .pyn-counter__chip:hover { background: var(--pearl); box-shadow: 0 0 0 1px var(--gold), 0 1px 1px rgb(var(--oxblood) / .16), 0 14px 26px -10px rgb(var(--oxblood) / .45), 0 30px 46px -26px rgb(var(--oxblood) / .5); }
+  .pyn-counter__chip:hover .pyn-ico { translate: 3px 0; }
+}
+
+/* ---------- The living ground: sunlight through a jaali, and motes in its shaft ---------- */
+.pyn-counter__light { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: clip; opacity: calc(1 - var(--dis) * .3); translate: calc(var(--dis) * 60px) calc(var(--dis) * 36px); }
+.pyn-counter__jaali { position: absolute; inset: -48px; background: url("pyn-hero-jaali-light-2016.webp") 0 0 / cover no-repeat;
+  animation: pyn-ctr-sun 18s var(--ease-travel) infinite alternate paused; }
+.pyn-counter.is-living .pyn-counter__jaali { animation-play-state: running; will-change: transform; }
+@keyframes pyn-ctr-sun { from { transform: translate(-20px, -12px); } to { transform: translate(20px, 12px); } }
+.pyn-counter__motes { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+html:not(.js) .pyn-counter__motes { display: none; }
+
+/* ---------- The words ---------- */
+.pyn-section > .pyn-counter__in { position: relative; z-index: 7; height: 100%; display: grid; align-content: center; pointer-events: none; }
+.pyn-counter__words { width: min(560px, calc(var(--cw) * 5 / 12 - 24px)); margin: 0; pointer-events: auto; }
+.pyn-counter__words .pyn-eyebrow--hi { margin-bottom: 10px; }
+.pyn-counter .pyn-h1 { color: var(--ink); max-width: 16ch; }
+.pyn-counter .pyn-line { color: #3F3134; margin-top: 18px; }
+.pyn-counter__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.pyn-counter__try { background: rgb(255 253 248 / .4); color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson); }
+.pyn-counter__try:hover { background: rgb(255 253 248 / .8); box-shadow: inset 0 0 0 1.5px var(--crimson); }
+/* the buttons arrive with the heading block (A3), so they never wait for their own place in the view */
+html.js .pyn-counter__words:not(.is-in):not(.is-done) .pyn-counter__cta { opacity: 0; }
+.pyn-counter__words.is-in .pyn-counter__cta { animation: a3-small 480ms var(--ease) 400ms both; }
+
+/* ---------- Setting the scene (section-pyn-counter.js; timeline H, about 2.8 s) ---------- */
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__fly,
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__shadow,
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__photo,
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__chip { opacity: 0; }
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__piece--neck .pyn-counter__fly { transform: translateY(-70px); }
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__piece--ear-l { transform: translateX(-170px) rotate(-6deg); }
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__piece--ear-r { transform: translateX(170px) rotate(6deg); }
+html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__chip { transform: translateY(24px); }
+/* failsafe: if the script never sets the scene, the finished scene shows at 3.5 s */
+html.js .pyn-counter:not(.is-set):not(.is-playing) :is(.pyn-counter__fly, .pyn-counter__shadow, .pyn-counter__photo, .pyn-counter__chip, .pyn-counter__piece--ear-l, .pyn-counter__piece--ear-r) { animation: pyn-ctr-failsafe 1ms 3.5s forwards; }
+@keyframes pyn-ctr-failsafe { to { opacity: 1; transform: none; } }
+
+.pyn-counter.is-playing .pyn-counter__piece--neck .pyn-counter__fly { animation: pyn-ctr-descend calc(1100ms * var(--tm)) var(--ease-out) calc(300ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--neck .pyn-counter__soft { animation: pyn-ctr-soft calc(1100ms * var(--tm)) var(--ease) calc(300ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--neck .pyn-counter__shadow { animation: pyn-ctr-land calc(1100ms * var(--tm)) var(--ease) calc(300ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-l { animation: pyn-ctr-sweep-l calc(1000ms * var(--tm)) var(--ease-out) calc(900ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-r { animation: pyn-ctr-sweep-r calc(1000ms * var(--tm)) var(--ease-out) calc(1050ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-l :is(.pyn-counter__fly) { animation: pyn-ctr-show calc(500ms * var(--tm)) var(--ease) calc(900ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-r :is(.pyn-counter__fly) { animation: pyn-ctr-show calc(500ms * var(--tm)) var(--ease) calc(1050ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-l .pyn-counter__soft { animation: pyn-ctr-soft calc(1000ms * var(--tm)) var(--ease) calc(900ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-r .pyn-counter__soft { animation: pyn-ctr-soft calc(1000ms * var(--tm)) var(--ease) calc(1050ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-l .pyn-counter__shadow { animation: pyn-ctr-land calc(1000ms * var(--tm)) var(--ease) calc(900ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__piece--ear-r .pyn-counter__shadow { animation: pyn-ctr-land calc(1000ms * var(--tm)) var(--ease) calc(1050ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__photo { animation: pyn-ctr-show calc(500ms * var(--tm)) var(--ease) calc(1900ms * var(--tm)) both; }
+.pyn-counter.is-playing .pyn-counter__chip { animation: pyn-ctr-chip calc(600ms * var(--tm)) var(--ease-out) calc(2200ms * var(--tm)) both; }
+@keyframes pyn-ctr-descend { from { transform: translateY(-70px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes pyn-ctr-soft { from { opacity: 0; } 25% { opacity: .9; } 70% { opacity: .6; } to { opacity: 0; } }
+@keyframes pyn-ctr-land { from { opacity: 0; } 55% { opacity: .15; } to { opacity: 1; } }
+@keyframes pyn-ctr-sweep-l { from { transform: translateX(-170px) rotate(-6deg); } to { transform: none; } }
+@keyframes pyn-ctr-sweep-r { from { transform: translateX(170px) rotate(6deg); } to { transform: none; } }
+@keyframes pyn-ctr-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pyn-ctr-chip { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.pyn-counter__piece--ear-l, .pyn-counter__piece--ear-r { transform-origin: 30% 60%; }
+.pyn-counter__piece--ear-r { transform-origin: 70% 60%; }
+
+/* ---------- Leaving (tied to the scroll, reversible; the script sets --dis 0 → 1 over the first 60 %) ---------- */
+.pyn-counter__stage { opacity: calc(1 - var(--dis) * .3); }                 /* the set fades to 70 % */
+.pyn-counter__piece--ear-l { translate: calc(var(--dis) * -190px) 0; rotate: calc(var(--dis) * -5deg); }
+.pyn-counter__piece--ear-r { translate: calc(var(--dis) * 190px) 0; rotate: calc(var(--dis) * 5deg); }
+.pyn-counter__piece--neck .pyn-counter__fly { translate: 0 calc(var(--dis) * -90px); scale: calc(1 - var(--dis) * .04); }
+/* if the visitor scrolls before the entrance has ended, the photograph steps aside at once so the layers can part */
+.pyn-counter.is-playing.is-away .pyn-counter__photo { animation: none; opacity: 0; }
+.pyn-counter__piece--neck .pyn-counter__shadow { opacity: calc(1 - var(--dis) * .6); }
+.pyn-counter__piece--neck .pyn-counter__soft { opacity: calc(var(--dis) * .7); }
+
+/* ---------- Laptops of other sizes: the words step down a little where the view is short ---------- */
+@media (min-width: 900px) and (max-height: 760px) {
+  .pyn-counter .pyn-h1 { font-size: 46px; }
+  .pyn-counter .pyn-line { font-size: 18px; margin-top: 14px; }
+  .pyn-counter__cta { margin-top: 26px; }
+  .pyn-counter__chipname { font-size: 16px; } .pyn-counter__chip .pyn-price { font-size: 16px; }
+  .pyn-counter__chip { min-height: 44px; padding: 0 14px 0 16px; gap: 8px; }
+}
+@media (min-width: 900px) and (max-width: 1499px) {
+  .pyn-counter__chipname { font-size: 16px; } .pyn-counter__chip .pyn-price { font-size: 16px; }
+  .pyn-counter__chip { min-height: 44px; padding: 0 14px 0 16px; gap: 8px; }
+}
+
+/* ---------- Phone (393 × 659): the scene first, then the words; all inside the first view ---------- */
+@media (max-width: 899px) {
+  .pyn-section.pyn-counter { --tm: .64; --sw: min(556px, 141vw); height: auto; padding: 0 var(--side) 52px; align-content: start; }
+  .pyn-counter__stage, .pyn-counter__ground { position: relative; left: 50%; translate: -50% 0; top: 2px; }
+  .pyn-counter__ground { position: absolute; top: 2px; }
+  /* the earrings tucked in at the necklace's sides */
+  .pyn-counter__piece--ear-l { left: 3.6%; right: -3.6%; } .pyn-counter__piece--ear-r { left: -3.6%; right: 3.6%; }
+  .pyn-counter__piece--ear-l { translate: calc(var(--dis) * -70px) 0; } .pyn-counter__piece--ear-r { translate: calc(var(--dis) * 70px) 0; }
+  .pyn-counter__photo { display: none; }
+  .pyn-counter__chip { left: 0; right: 0; top: calc(var(--sh) * .80); width: max-content; max-width: calc(100vw - 40px); margin-inline: auto; translate: 0 calc(var(--dis) * -40px);
+    min-height: 44px; padding: 0 14px 0 16px; gap: 8px; }
+  .pyn-counter__chipname { font-size: 16px; } .pyn-counter__chip .pyn-price { font-size: 15.5px; }
+  .pyn-counter__haze { width: 520px; height: 520px; }
+  .pyn-counter__jaali { inset: -24px; background-image: url("pyn-hero-jaali-light-540.webp"); background-position: 50% 0; background-size: 100% auto; }
+  .pyn-counter__in { height: auto; display: block; margin-top: 12px; }
+  .pyn-counter__words { width: 100%; justify-items: center; text-align: center; }
+  .pyn-counter__words .pn-rule { display: none; }
+  .pyn-counter .pyn-h1 { max-width: none; line-height: 1.08; }
+  .pyn-counter__words .pyn-eyebrow--hi { margin-bottom: 0; }
+  .pyn-counter .pyn-line { margin: 6px auto 0; font-size: 16px; }
+  .pyn-counter__cta { justify-content: center; gap: 10px; margin-top: 14px; }
+  .pyn-counter__cta .pyn-btn { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-counter__jaali { animation: none; } }

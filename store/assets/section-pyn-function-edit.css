@@ -1,75 +1,222 @@
-/* Section 5 · For every function (chunk 23 §7): a real tab list, one worn portrait per function and its two pieces.
-   Timelines F0 (entering) and F (changing function). Sized so the section rests as one view in a 1920 × 937 window. */
-.pyn-fe { padding-block: 56px; }
-.pyn-fe__head { margin-bottom: 32px; }
-.pyn-fe__tabwrap { display: flex; justify-content: center; }
-.pyn-fe__tabs { position: relative; display: flex; justify-content: center; gap: 40px; }
-.pyn-fe__tab { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 2px; color: var(--ink-2);
-  font: 600 17px/1.3 var(--f-text); letter-spacing: .01em; border-radius: 6px; transition: color .2s var(--ease-out); }
+/* Section 5 · For every function (chunk 23b §5.5): the five days of a wedding, told as you scroll.
+   Story mode (laptops whose view is at least 820 px tall, script on, no reduced motion): the section is 410 views of
+   scroll in all (one view for the stage, 2.5 for the five days, 0.6 for the hand-over T3 into Decode); the stage stays in
+   view (sticky) while the days pass. Everywhere else: the tabs pattern, no sticky. The day changes are CSS transitions,
+   so a new change always starts from where the last one is (never queued). Only transform and opacity move. */
+/* an anchor jump lands the section's top right under the header (html keeps a 72 px scroll padding) */
+.pyn-fe { scroll-margin-top: -8px; display: block; align-content: normal; padding: 0; background: var(--day-haldi); z-index: 1; overflow: visible;
+  overflow-x: clip; }   /* sideways the section clips (a day's picture waiting off to the side must not widen the page); upwards it may reach under Vantara's edge */
+.pyn-fe__edge { position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: 6; pointer-events: none;
+  background: linear-gradient(90deg, rgb(180 142 82 / .35), var(--gold) 18%, var(--gold-hi) 50%, var(--gold) 82%, rgb(180 142 82 / .35)); }
+
+/* ---------- The stage ---------- */
+.pyn-fe__stage { position: relative; isolation: isolate; overflow: clip; color: var(--ink);
+  --pic-w: clamp(400px, calc((100svh - 64px - 88px - 94px - 10px) * .8 + 10px), 600px); }
+.pyn-fe__grounds { position: absolute; inset: 0; z-index: 0; }
+.pyn-fe__g { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease); }
+.pyn-fe__g.is-on { opacity: 1; }
+/* Each day a clear step apart: its own colour, warm light from the upper left and a deeper glow behind the look */
+.pyn-fe__g--haldi { background:
+  radial-gradient(34% 46% at 70% 54%, rgb(240 178 70 / .42), rgb(240 178 70 / 0) 72%),
+  radial-gradient(60% 70% at 6% 0%, rgb(255 252 238 / .8), rgb(255 252 238 / 0) 62%),
+  radial-gradient(40% 50% at 100% 100%, rgb(226 150 52 / .2), rgb(226 150 52 / 0) 70%),
+  linear-gradient(180deg, #F8E8BF, var(--day-haldi) 50%, #F2D9A0); }
+.pyn-fe__g--mehndi { background:
+  radial-gradient(34% 46% at 70% 54%, rgb(170 180 110 / .42), rgb(170 180 110 / 0) 72%),
+  radial-gradient(60% 70% at 6% 0%, rgb(252 252 236 / .78), rgb(252 252 236 / 0) 62%),
+  radial-gradient(40% 50% at 100% 100%, rgb(150 150 80 / .18), rgb(150 150 80 / 0) 70%),
+  linear-gradient(180deg, #E7EAD0, var(--day-mehndi) 50%, #D9DDBA); }
+.pyn-fe__g--sangeet { background:
+  radial-gradient(34% 46% at 70% 54%, rgb(228 150 156 / .4), rgb(228 150 156 / 0) 72%),
+  radial-gradient(60% 70% at 6% 0%, rgb(255 246 242 / .8), rgb(255 246 242 / 0) 62%),
+  radial-gradient(40% 50% at 100% 100%, rgb(210 120 130 / .18), rgb(210 120 130 / 0) 70%),
+  linear-gradient(180deg, #F6E0DB, var(--day-sangeet) 50%, #EFCDC7); }
+/* The Wedding day is Band A: her crimson with Pattern A in gold, deeper behind the words */
+.pyn-fe__g--wedding { background:
+  radial-gradient(34% 48% at 70% 52%, rgb(255 206 180 / .2), rgb(255 206 180 / 0) 72%),
+  linear-gradient(90deg, rgb(84 10 26 / .62), rgb(84 10 26 / .3) 34%, rgb(84 10 26 / 0) 56%),
+  linear-gradient(170deg, rgb(0 0 0 / 0) 50%, rgb(63 10 22 / .22)),
+  var(--pat-lattice-gold), var(--day-wedding);
+  background-size: auto, auto, auto, var(--pat-size), auto; }
+.pyn-fe__g--reception { background:
+  radial-gradient(34% 46% at 70% 54%, rgb(214 182 128 / .46), rgb(214 182 128 / 0) 72%),
+  radial-gradient(60% 70% at 6% 0%, rgb(255 251 240 / .82), rgb(255 251 240 / 0) 62%),
+  radial-gradient(40% 50% at 100% 100%, rgb(190 150 96 / .2), rgb(190 150 96 / 0) 70%),
+  linear-gradient(180deg, #F3EAD7, var(--day-reception) 50%, #E8D7B8); }
+.pyn-fe__petals { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* ---------- Layout: heading top left, the day line and the day's words below it; the look on the right ---------- */
+.pyn-fe__grid { position: relative; z-index: 1; display: grid; max-width: var(--content); margin-inline: auto;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr); column-gap: 64px;
+  grid-template-rows: minmax(0, 1fr) auto 56px auto auto minmax(0, 1fr); }
+.pyn-fe__head { grid-column: 1; grid-row: 2; margin: 0; }
+.pyn-fe__nav { grid-column: 1; grid-row: 4; }
+.pyn-fe__days { grid-column: 1 / -1; grid-row: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; pointer-events: none; }
+.pyn-fe__day { grid-column: 1 / -1; grid-row: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; pointer-events: none;
+  visibility: visible; }
+.pyn-fe__day:not(.is-on) { visibility: hidden; transition: visibility 0s linear .72s; }
+.pyn-fe__look { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: center; display: grid; justify-items: center; pointer-events: auto;
+  width: var(--pic-w); }
+.pyn-fe__say { grid-column: 1; grid-row: 5; margin-top: 48px; display: grid; justify-items: start; gap: 14px; pointer-events: auto; }
+
+/* Heading on the day's ground (colours switch on the Wedding day) */
+.pyn-fe :is(.pyn-h2, .pyn-line, .pyn-eyebrow, .pyn-dayline, .pyn-fe__tab, .pyn-link, .pyn-giant) { transition: color .7s var(--ease); }
+.pyn-fe .pyn-eyebrow--hi { margin-bottom: 4px; }
+.pyn-fe__stage:not([data-tone]) .pyn-line { color: #3A2D2F; }  /* 7:1 or better on every light day */
+.pyn-fe__dn { font-style: normal; font-family: var(--f-display); font-size: 1.12em; color: var(--ink); transition: color .7s var(--ease); }
+.pyn-fe .pyn-dayline { font-size: 19px; color: #3A2D2F; max-width: 40ch; text-wrap: balance; }
+[data-tone="dark"] .pyn-fe__dn { color: var(--gold-light); }
+[data-tone="dark"] .pyn-dayline { color: #F6EBDA; }
+[data-tone="dark"] .pyn-link { color: var(--gold-light); box-shadow: inset 0 -1px 0 rgb(230 211 166 / .35); }
+[data-tone="dark"] .pyn-line { color: #FBF2E6; }
+
+/* ---------- The day line: five named stops on a fine gold line, a gold bead glides to the day ---------- */
+.pyn-fe__tabs { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(440px, 100%); }
+.pyn-fe__rail { position: absolute; top: 13px; left: 10%; right: 10%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(180 142 82 / .25), var(--gold) 12%, var(--gold-hi) 50%, var(--gold) 88%, rgb(180 142 82 / .25)); }
+[data-tone="dark"] .pyn-fe__rail { background: linear-gradient(90deg, rgb(230 211 166 / .3), rgb(230 211 166 / .85) 15%, rgb(230 211 166 / .85) 85%, rgb(230 211 166 / .3)); }
+.pyn-fe__tab { appearance: none; border: 0; background: none; cursor: pointer; position: relative; z-index: 1; display: grid; justify-items: center; gap: 12px;
+  min-height: 56px; padding: 6px 2px 4px; border-radius: 10px; color: #3A2D2F; font: 600 15px/1.2 var(--f-text); letter-spacing: .01em; white-space: nowrap; }
 .pyn-fe__tab:hover { color: var(--ink); }
 .pyn-fe__tab[aria-selected="true"] { color: var(--crimson); }
-.pyn-fe__bar { position: absolute; left: 0; bottom: 4px; height: 1px; width: var(--bar-w, 0px); translate: var(--bar-x, 0px) 0;
-  background: linear-gradient(90deg, rgb(180 142 82 / .2), var(--gold) 20%, var(--gold-hi) 50%, var(--gold) 80%, rgb(180 142 82 / .2));
-  transition: translate .36s var(--ease-travel), width .36s var(--ease-travel); pointer-events: none; }
-/* Before the script measures, the chosen tab carries its own line */
-html:not(.js) .pyn-fe__tab[aria-selected="true"], .pyn-fe__tabs:not(.is-measured) .pyn-fe__tab[aria-selected="true"] {
-  text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 9px; }
-html:not(.js) .pyn-fe__bar, .pyn-fe__tabs:not(.is-measured) .pyn-fe__bar { display: none; }
+[data-tone="dark"] .pyn-fe__tab { color: #F3E6D2; }
+[data-tone="dark"] .pyn-fe__tab[aria-selected="true"] { color: var(--gold-light); }
+.pyn-fe__tab:focus-visible { outline-offset: 0; }
+[data-tone="dark"] .pyn-fe__tab:hover { color: #FFF8EE; }
+.pyn-fe__stage[data-tone="dark"] :focus-visible { outline-color: var(--gold-light); }
+.pyn-fe__stop { width: 9px; height: 9px; rotate: 45deg; margin-top: 3px; background: var(--pearl); box-shadow: 0 0 0 1px var(--gold); transition: background-color .3s var(--ease-out); }
+.pyn-fe__tab[aria-selected="true"] .pyn-fe__stop { background: var(--gold); }
+[data-tone="dark"] .pyn-fe__stop { background: var(--crimson-deep); box-shadow: 0 0 0 1px var(--gold-light); }
+.pyn-fe__bead { position: absolute; top: 13px; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle at 34% 30%, #FFF6DC, #E9CF94 30%, #B48E52 66%, #7E5E2E);
+  box-shadow: 0 0 0 1px rgb(255 248 230 / .7), 0 2px 5px -1px rgb(var(--oxblood) / .45), 0 0 14px 2px rgb(226 199 142 / .45);
+  transform: translateX(var(--bead-x, 52px)); transition: transform .7s var(--ease-travel); opacity: 0; }
+.pyn-fe__tabs.is-measured .pyn-fe__bead { opacity: 1; }
+.pyn-fe__tabs.is-measured .pyn-fe__tab[aria-selected="true"] .pyn-fe__stop { background: var(--pearl); }
 
-.pyn-fe__group { --look-w: clamp(360px, calc((100svh - 64px - 330px) * .8), 480px);
-  display: grid; grid-template-columns: var(--look-w) 544px; column-gap: 64px; justify-content: center; align-items: center; margin-top: 32px; }
-.pyn-fe__portrait { width: var(--look-w); touch-action: pan-y; }
-.pyn-fe__pic { overflow: hidden; }
-.pyn-fe__look { user-select: none; -webkit-user-drag: none; }
-.pn-pic.pyn-fe__pic > .pyn-fe__alt { position: absolute; inset: var(--fm-mount); width: calc(100% - 2 * var(--fm-mount)); height: calc(100% - 2 * var(--fm-mount));
-  object-fit: cover; border-radius: calc(var(--r-pic) - 4px); background: var(--parchment); opacity: 0; z-index: 0; }
-.pn-pic.pyn-fe__pic > .pyn-fe__alt.is-on { opacity: 1; z-index: 1; }
-.pn-pic.pyn-fe__pic > .pyn-fe__alt.is-top { z-index: 2; }
-.pyn-fe__look.is-entering { animation: fe-look 420ms var(--ease) both; }
-@keyframes fe-look { from { opacity: 0; scale: 1.02; } to { opacity: 1; scale: 1; } }
+/* ---------- The look: the day's name set very large behind its worn picture, the pieces pinned on it ---------- */
+.pyn-fe__giant { position: relative; z-index: 0; margin: 0 0 -46px; white-space: nowrap; color: var(--deep, rgb(184 116 26 / .6));
+  pointer-events: none; user-select: none; }
+.pyn-fe__day[data-fn="haldi"] { --deep: rgb(178 104 14 / .58); }
+.pyn-fe__day[data-fn="mehndi"] { --deep: rgb(92 104 44 / .56); }
+.pyn-fe__day[data-fn="sangeet"] { --deep: rgb(166 64 82 / .55); }
+.pyn-fe__day[data-fn="wedding"] { --deep: rgb(230 211 166 / .6); }
+.pyn-fe__day[data-fn="reception"] { --deep: rgb(150 114 58 / .58); }
+.pyn-fe__pic { position: relative; z-index: 1; width: var(--pic-w); box-shadow: var(--sh-pic), 0 40px 60px -40px rgb(var(--oxblood) / .45); }
+.pyn-fe__day[data-fn="wedding"] .pyn-fe__pic { box-shadow: 0 1px 1px rgb(0 0 0 / .25), 0 40px 60px -36px rgb(0 0 0 / .6); }
+.pyn-fe__pins { position: absolute; inset: var(--fm-mount); z-index: 3; pointer-events: none; }
+.pyn-fe__chip { position: absolute; inset: 0; pointer-events: none; }
+.pyn-fe__dot { position: absolute; left: calc(var(--dx) * 100%); top: calc(var(--dy) * 100%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #FBF3E2 45%, #E6D3A6); box-shadow: 0 0 0 1.5px var(--gold), 0 2px 6px rgb(0 0 0 / .35); }
+.pyn-fe__dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 248 230 / .9); opacity: 0; }
+.pyn-fe.is-living .pyn-fe__day.is-on .pyn-fe__dot::after { animation: fe-ping 2.8s var(--ease) calc(var(--k) * 1.4s) infinite; }
+@keyframes fe-ping { 0% { opacity: .9; scale: .6; } 70%, 100% { opacity: 0; scale: 1.7; } }
+.pyn-fe__stem { position: absolute; top: calc(min(var(--dy), var(--cy)) * 100%); height: calc(max(var(--dy) - var(--cy), var(--cy) - var(--dy)) * 100%); width: 1px;
+  left: calc(var(--dx) * 100%); background: linear-gradient(180deg, #FFF8E6, var(--gold-hi)); box-shadow: 0 1px 2px rgb(0 0 0 / .3); }
 
-.pyn-fe__panels { display: grid; }
-.pyn-fe__panel { grid-area: 1 / 1; display: grid; justify-items: center; gap: 28px; }
-.pyn-fe__panel[hidden] { display: none; }
-.pyn-fe__panel.is-leaving { animation: fe-leave 160ms var(--ease) both; pointer-events: none; }
-@keyframes fe-leave { to { opacity: 0; } }
-.pyn-fe__cards { display: grid; grid-template-columns: repeat(2, 260px); gap: 24px; }
-/* The price sits close under the name (6–8 px); when the other card's name runs to two lines, the price line keeps to
-   the card's foot so both prices stay level */
-.pyn-fe__card { display: flex; flex-direction: column; }
-.pyn-fe__card .pyn-card__name { min-height: 0; }
-.pyn-fe__card .pyn-card__line { margin-top: auto; padding-top: 0; }
-.pyn-fe__card .pn-heart::after, .pyn-fe__card .pyn-bagbtn::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; }
-@media (max-width: 899px) { .pyn-fe__card .pn-heart::after, .pyn-fe__card .pyn-bagbtn::after { inset: -4px; } }
-.pyn-fe__card.is-landing { animation: fe-land 600ms var(--ease) var(--d, 0ms) both; }
-@keyframes fe-land {
-  from { opacity: 0; translate: 0 12px; box-shadow: 0 0 0 1px rgb(176 144 90 / 0), 0 24px 36px -12px rgb(var(--oxblood) / .2); }
-  35% { opacity: 1; }
-  to { opacity: 1; translate: 0 0; box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); } }
 
-@media (max-width: 1239px) and (min-width: 900px) {
-  .pyn-fe__group { --look-w: clamp(300px, 36vw, 440px); grid-template-columns: var(--look-w) minmax(0, 480px); column-gap: 4vw; }
-  .pyn-fe__cards { grid-template-columns: repeat(2, minmax(0, 228px)); gap: 20px; }
+.pyn-fe__pill { position: absolute; top: calc(var(--cy) * 100%); translate: 0 -50%; display: flex; align-items: center; gap: 4px; height: 50px;
+  padding: 0 5px 0 16px; border-radius: 999px; white-space: nowrap; pointer-events: auto;
+  background: rgb(255 253 248 / .97); box-shadow: 0 0 0 1px rgb(176 144 90 / .65), 0 2px 4px rgb(var(--oxblood) / .14), 0 16px 30px -14px rgb(var(--oxblood) / .55); }
+.pyn-fe__chip.is-r .pyn-fe__pill { right: 6px; }
+.pyn-fe__chip.is-l .pyn-fe__pill { left: 6px; }
+.pyn-fe__chiplink { display: inline-flex; align-items: baseline; min-height: 44px; align-items: center; padding-right: 8px; text-decoration: none; color: var(--ink);
+  font: 600 15px/1.2 var(--f-text); border-radius: 999px; }
+.pyn-fe__cn { font-weight: 600; }
+.pyn-fe__cp { color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; white-space: pre; }
+.pyn-fe__chiplink:hover .pyn-fe__cn { text-decoration: underline; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 4px; }
+.pyn-fe__pill .pn-heart, .pyn-fe__pill .pyn-bagbtn { width: 36px; height: 36px; position: relative; box-shadow: 0 0 0 1px rgb(176 144 90 / .5); }
+.pyn-fe__pill .pn-heart::after, .pyn-fe__pill .pyn-bagbtn::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+
+/* ---------- Day change (700 ms): the old look leaves to the left, its chips fall; the new one comes in from the right,
+   its chips pop on in turn; the giant word slides the other way. Going back mirrors it. ---------- */
+.pyn-fe__pic { transition: transform .7s var(--ease-travel), opacity .6s var(--ease); }
+.pyn-fe__giant { transition: transform .7s var(--ease-travel), opacity .6s var(--ease), color .7s var(--ease); }
+.pyn-fe__say { transition: transform .5s var(--ease), opacity .45s var(--ease); }
+.pyn-fe__dot, .pyn-fe__stem, .pyn-fe__pill { transition: transform .3s var(--ease), opacity .28s var(--ease); }
+.pyn-fe__day.is-next .pyn-fe__pic { transform: translateX(120px); opacity: 0; }
+.pyn-fe__day.is-past .pyn-fe__pic { transform: translateX(-120px); opacity: 0; }
+.pyn-fe__day.is-next .pyn-fe__giant { transform: translateX(-96px); opacity: 0; }
+.pyn-fe__day.is-past .pyn-fe__giant { transform: translateX(96px); opacity: 0; }
+.pyn-fe__day.is-next .pyn-fe__say { transform: translateY(16px); opacity: 0; }
+.pyn-fe__day.is-past .pyn-fe__say { transform: translateY(-16px); opacity: 0; }
+.pyn-fe__day:not(.is-on) :is(.pyn-fe__dot, .pyn-fe__stem, .pyn-fe__pill) { transform: translateY(40px); opacity: 0; }
+.pyn-fe__day.is-next :is(.pyn-fe__dot, .pyn-fe__pill) { transform: scale(.6); }
+.pyn-fe__day.is-next .pyn-fe__stem { transform: scaleY(0); }
+.pyn-fe__day.is-on .pyn-fe__pic { transition-delay: 0s; }
+.pyn-fe__day.is-on .pyn-fe__giant { transition-delay: .08s; }
+.pyn-fe__day.is-on .pyn-fe__say { transition-delay: .22s; }
+.pyn-fe__day.is-on :is(.pyn-fe__dot, .pyn-fe__stem, .pyn-fe__pill) { transition: transform .42s cubic-bezier(.34, 1.4, .64, 1), opacity .3s var(--ease);
+  transition-delay: calc(.4s + var(--k) * .14s); }
+.pyn-fe__day.is-on .pyn-fe__pill { transition-delay: calc(.46s + var(--k) * .14s); }
+/* The chips' arrival waits for the section's own arrival (A1 on the first look) */
+html.js .pyn-fe:not(.is-arrived) .pyn-fe__day.is-on :is(.pyn-fe__dot, .pyn-fe__stem, .pyn-fe__pill) { transform: scale(.6); opacity: 0; }
+html.js .pyn-fe:not(.is-arrived) .pyn-fe__day.is-on .pyn-fe__giant { transform: translateX(-96px); opacity: 0; }
+html.js .pyn-fe:not(.is-arrived) .pyn-fe__day.is-on .pyn-fe__say { transform: translateY(16px); opacity: 0; }
+.pyn-fe.is-arrived .pyn-fe__day.is-on .pyn-fe__giant { transition-delay: .3s; }
+.pyn-fe.is-arrived .pyn-fe__day.is-on .pyn-fe__say { transition-delay: .5s; }
+
+/* ---------- The hand-over T3 ring (drawn by script over the stage while Decode opens through the frame) ---------- */
+.pyn-fe__ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; opacity: 0; }
+.pyn-fe__ring path { fill: none; vector-effect: non-scaling-stroke; }
+.pyn-fe__ring .r-mount { stroke: var(--pearl); stroke-width: 5; }
+.pyn-fe__ring .r-out, .pyn-fe__ring .r-in { stroke: url(#fe-ring-g); stroke-width: 1.2; }
+.pyn-fe__ring .r-sprigs path { stroke: url(#fe-ring-g); stroke-width: 1; stroke-linecap: round; }
+
+/* T3 fades the stage's words while the frame grows (tied to the scroll, so no lag) */
+.pyn-fe__stage.is-t3 :is(.pyn-fe__head, .pyn-fe__nav, .pyn-fe__petals) { opacity: var(--t3o, 1); }
+.pyn-fe__stage.is-t3 .pyn-fe__day.is-on :is(.pyn-fe__giant, .pyn-fe__say, .pyn-fe__pins) { opacity: var(--t3o, 1); transition: none; }
+
+/* ---------- Story mode (laptops at least 820 px tall) ---------- */
+@media (min-width: 900px) and (min-height: 820px) and (prefers-reduced-motion: no-preference) {
+  html.js .pyn-fe { height: calc(100vh * 4.1); min-height: 0; background: transparent; }
+  html.js .pyn-fe__stage { position: sticky; top: 0; height: 100vh; min-height: 0; padding: 64px var(--side) 0; display: block; }
+  html.js .pyn-fe__grid { height: 100%; padding-block: 44px 44px; }
 }
+/* ---------- Tabs pattern on laptops (short views, reduced motion, no script) ---------- */
+@media (min-width: 900px) {
+  .pyn-fe__stage { min-height: calc(100svh - 64px); padding: 56px var(--side) 64px; display: grid; align-content: center; }
+}
+@media (max-width: 1239px) and (min-width: 900px) {
+  .pyn-fe__grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: 40px; }
+  .pyn-fe__stage { --pic-w: clamp(360px, calc((100svh - 64px - 88px - 94px - 10px) * .8 + 10px), 480px); }
+}
+
+/* Wide laptops in story mode: the chips reach out beside the picture, each on a short gold stem from its dot (in every
+   other case they stay on the picture, along its side, at their own heights) */
+@media (min-width: 1600px) and (min-height: 820px) and (prefers-reduced-motion: no-preference) {
+  html.js .pyn-fe__stem { top: calc(var(--dy) * 100%); height: 1px; width: 20px; background: linear-gradient(90deg, #FFF8E6, var(--gold-hi)); }
+  html.js .pyn-fe__chip.is-r .pyn-fe__stem { left: calc(var(--dx) * 100% + 7px); }
+  html.js .pyn-fe__chip.is-l .pyn-fe__stem { left: auto; right: calc((1 - var(--dx)) * 100% + 7px); }
+  html.js .pyn-fe__pill { top: calc(var(--dy) * 100%); }
+  html.js .pyn-fe__chip.is-r .pyn-fe__pill { right: auto; left: calc(var(--dx) * 100% + 27px); }
+  html.js .pyn-fe__chip.is-l .pyn-fe__pill { left: auto; right: calc((1 - var(--dx)) * 100% + 27px); }
+  html.js .pyn-fe__day.is-next .pyn-fe__stem { transform: scaleX(0); }
+}
+
+/* ---------- Phone: the tabs pattern in one column ---------- */
 @media (max-width: 899px) {
-  .pyn-fe { padding-block: 72px; }
-  .pyn-fe__head { margin-bottom: 24px; }
-  /* all five names on one row, each a 44 px target; where the screen is too narrow the row slides sideways under soft
-     faded edges (no scrollbar) and the chosen name is brought into view */
-  .pyn-fe__tabwrap { display: block; margin: -4px calc(-1 * var(--side)); padding: 4px 16px; overflow-x: auto; overscroll-behavior-x: contain;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch; --fl: 1; --fr: 1;
-    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--fl)), #000 32px, #000 calc(100% - 32px), rgb(0 0 0 / var(--fr)));
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--fl)), #000 32px, #000 calc(100% - 32px), rgb(0 0 0 / var(--fr))); }
-  .pyn-fe__tabwrap::-webkit-scrollbar { display: none; }
-  .pyn-fe__tabwrap.is-over-l { --fl: 0; }
-  .pyn-fe__tabwrap.is-over-r { --fr: 0; }
-  .pyn-fe__tabs { width: max-content; margin-inline: auto; flex-wrap: nowrap; gap: 12px; }
-  .pyn-fe__tab { flex: none; min-width: 44px; font-size: 15px; letter-spacing: 0; padding: 0 2px; white-space: nowrap; }
-  .pyn-fe__tab[aria-selected="true"] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 8px; }
-  .pyn-fe__bar { display: none; }
-  .pyn-fe__group { grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-top: 20px; --look-w: 100%; }
-  .pyn-fe__portrait { width: 100%; }
-  .pyn-fe__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
-  .pyn-fe__panel { gap: 20px; }
-  .pyn-fe__look.is-dragging { transition: none; }
+  /* the day's ground reaches 8 px up under Vantara's last edge, so no sliver of it shows under the 56 px header */
+  .pyn-fe { scroll-margin-top: calc(var(--hdr-h) - 72px); }
+  .pyn-fe__stage { padding: 64px var(--side) 72px; --pic-w: 100%; overflow: visible; }
+  .pyn-fe__grounds { top: -8px; }
+  .pyn-fe__edge { top: -8px; }
+  .pyn-fe__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 0 auto 0 auto auto auto; column-gap: 0; }
+  .pyn-fe__head { grid-row: 2; }
+  .pyn-fe__nav { grid-row: 4; margin: 28px calc(-1 * var(--side)) 0; padding: 0 12px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pyn-fe__nav::-webkit-scrollbar { display: none; }
+  .pyn-fe__tabs { width: 100%; min-width: 340px; }
+  .pyn-fe__tab { font-size: 14px; letter-spacing: .01em; min-height: 52px; gap: 10px; }
+  .pyn-fe__look { grid-column: 1; grid-row: 5; width: 100%; margin-top: 18px; touch-action: pan-y; }
+  .pyn-fe__say { grid-row: 6; margin-top: 22px; gap: 10px; }
+  .pyn-fe .pyn-dayline { font-size: 17px; }
+  .pyn-fe__giant { margin-bottom: -22px; }
+  .pyn-fe__pic { width: 100%; }
+  .pyn-fe__pill { height: 44px; padding: 0 3px 0 12px; gap: 2px; }
+  .pyn-fe__chiplink { font-size: 13.5px; min-height: 44px; padding-right: 4px; }
+  .pyn-fe__pill .pn-heart, .pyn-fe__pill .pyn-bagbtn { width: 34px; height: 34px; }
+  .pyn-fe__pill .pn-heart svg, .pyn-fe__pill .pyn-bagbtn svg { width: 17px; height: 17px; }
+  .pyn-fe__pill .pn-heart::after, .pyn-fe__pill .pyn-bagbtn::after { inset: -5px; }
+  .pyn-fe__day.is-next .pyn-fe__pic { transform: translateX(60px); }
+  .pyn-fe__day.is-past .pyn-fe__pic { transform: translateX(-60px); }
 }

@@ -1,15 +1,72 @@
-/* Pynora store · the footer (chunk 23 §8): crimson deep, below the crimson band of section 8, a 1 px gold-light hairline
-   between them. Laptop: four columns in a centred 1240 px row. Phone: the logo,
-   Shop and Help side by side, the email field, the bottom line. */
-.pyn-footer { position: relative; background: var(--crimson-deep); color: #FBF2E6; padding: 88px var(--side) 0;
-  box-shadow: inset 0 1px 0 rgb(230 211 166 / .55); }
-.pyn-footer__in { max-width: 1240px; margin-inline: auto; display: grid; grid-template-columns: 1.15fr .85fr .85fr 1.35fr; gap: 48px; align-items: start; }
+/* Pynora store · the footer (chunk 23b §5.9): the pitch site's living lattice at its own strength, ported
+   from 0005-website/00000-source-code (backgrounds.css .bg--lattice / .bg--footer, backgrounds.js). Her crimson-deep,
+   the lattice tone on tone over the whole footer (112 px, .62) sliding sideways one tile every 22 s, the row of gold
+   flowers along the top (it is also the edge from the Karnal section above; it rolls in once as the footer arrives),
+   a warm lamp (760 px) that follows the pointer on laptops and lights the lattice gold outside the words, soft darkening
+   at the edges. Only the flower's line weight is finer than the pitch site's (Divi's note). Words cream / champagne at 7:1
+   or better on the patterned ground. Phone: the sliding pattern and the flower row, no lamp.
+   The slide and the lamp's wandering run only through the ambient arbiter (PynAmbient.register, .is-living). */
+.pyn-footer {
+  --lattice: 112px; --lattice-y: 48px; --lamp: 760px; --lamp-near: .15;
+  --clear-fx: 90px; --clear-fy: 70px; --clear-l: 4%; --clear-r: 96%; --clear-t: 96px; --clear-b: calc(100% - 24px);
+  position: relative; isolation: isolate; overflow: clip; background: var(--crimson-deep); color: #FBF2E6;
+  padding: 136px var(--side) 0;
+}
+/* ---------- The living ground ---------- */
+.pyn-footer__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; }
+.pyn-footer__bg > * { position: absolute; pointer-events: none; }
+.pyn-footer__pat { inset: 0 calc(var(--lattice) * -1) 0 0; opacity: .62;
+  background: url("pyn-lattice-flower-tone.svg") 0 var(--lattice-y) / var(--lattice) var(--lattice) repeat;
+  animation: pyn-ft-slide 22s linear infinite paused; }
+.pyn-footer.is-living .pyn-footer__pat { animation-play-state: running; will-change: transform; }
+@keyframes pyn-ft-slide { to { transform: translateX(calc(var(--lattice) * -1)); } }
+/* the whole first row of flowers in gold; its window ends in the empty gaps between rows */
+.pyn-footer__row { position: absolute; inset: 0; opacity: .8;
+  background: url("pyn-lattice-flower-gold.svg") 0 var(--lattice-y) / var(--lattice) var(--lattice) repeat;
+  -webkit-mask: linear-gradient(180deg, transparent calc(var(--lattice-y) - var(--lattice) * .26), #000 calc(var(--lattice-y) - var(--lattice) * .24), #000 calc(var(--lattice-y) + var(--lattice) * .24), transparent calc(var(--lattice-y) + var(--lattice) * .26));
+  mask: linear-gradient(180deg, transparent calc(var(--lattice-y) - var(--lattice) * .26), #000 calc(var(--lattice-y) - var(--lattice) * .24), #000 calc(var(--lattice-y) + var(--lattice) * .24), transparent calc(var(--lattice-y) + var(--lattice) * .26)); }
+/* it rolls in once, from the centre outwards, as the footer arrives (finished without script) */
+html.js .pyn-footer:not(.is-rolled) .pyn-footer__row { clip-path: inset(0 50% 0 50%); opacity: 0; }
+.pyn-footer.is-rolled .pyn-footer__row { transition: clip-path 1600ms var(--ease-travel), opacity 700ms var(--ease); }
+.pyn-footer.is-rolled.is-instant .pyn-footer__row { transition: none; }
+/* the words follow the flower row in (each block 10 px up and in; readable within about a second) */
+html.js .pyn-footer:not(.is-rolled) :is(.pyn-footer__join, .pyn-footer__brand, .pyn-footer__col, .pyn-footer__base) { opacity: 0; }
+.pyn-footer.is-rolled:not(.is-instant) :is(.pyn-footer__join, .pyn-footer__brand, .pyn-footer__col, .pyn-footer__base) { animation: a3-small 520ms var(--ease) var(--fd, 200ms) both; }
+.pyn-footer__brand { --fd: 320ms; } .pyn-footer__col { --fd: 400ms; } .pyn-footer__col + .pyn-footer__col { --fd: 470ms; }
+.pyn-footer__col + .pyn-footer__col + .pyn-footer__col { --fd: 540ms; } .pyn-footer__base { --fd: 620ms; }
+
+/* the lamp: its warm light (never cut, only fainter over the words) and a window of gold thread kept out of the words */
+.pyn-footer__lamp, .pyn-footer__glow { left: calc(24% - var(--lamp) / 2); top: calc(36% - var(--lamp) / 2); width: var(--lamp); height: var(--lamp); }
+.pyn-footer__glow { background: radial-gradient(closest-side, rgb(255 214 168 / .18), rgb(255 209 162 / .138) 18%, rgb(255 206 158 / .093) 30%, rgb(255 203 154 / .057) 42%, rgb(255 200 150 / .027) 55%, rgb(255 200 150 / .012) 70%, rgb(255 200 150 / .003) 85%, rgb(255 200 150 / 0) 100%); }
+.pyn-footer__lamp { position: absolute; -webkit-mask: radial-gradient(closest-side, #000 18%, transparent 100%); mask: radial-gradient(closest-side, #000 18%, transparent 100%); overflow: hidden; }
+.pyn-footer__gold { position: absolute; left: 0; top: 0; width: calc(var(--lamp) + var(--lattice)); height: calc(var(--lamp) + var(--lattice)); opacity: .6;
+  background: url("pyn-lattice-flower-gold.svg") 0 0 / var(--lattice) var(--lattice) repeat; }
+html:not(.js) .pyn-footer__lampwrap { display: none; }
+/* the clear zone: a soft-edged hole around the words (measured by section-pyn-footer.js), so the gold never sits
+   behind a word; eased stops, so there is never an edge */
+.pyn-footer__bg {
+  --clear-x: linear-gradient(90deg, transparent calc(var(--clear-l) - var(--clear-fx)), rgb(0 0 0 / .1) calc(var(--clear-l) - var(--clear-fx) * .8), rgb(0 0 0 / .35) calc(var(--clear-l) - var(--clear-fx) * .6), rgb(0 0 0 / .65) calc(var(--clear-l) - var(--clear-fx) * .4), rgb(0 0 0 / .9) calc(var(--clear-l) - var(--clear-fx) * .2), #000 var(--clear-l), #000 var(--clear-r), rgb(0 0 0 / .9) calc(var(--clear-r) + var(--clear-fx) * .2), rgb(0 0 0 / .65) calc(var(--clear-r) + var(--clear-fx) * .4), rgb(0 0 0 / .35) calc(var(--clear-r) + var(--clear-fx) * .6), rgb(0 0 0 / .1) calc(var(--clear-r) + var(--clear-fx) * .8), transparent calc(var(--clear-r) + var(--clear-fx)));
+  --clear-y: linear-gradient(180deg, transparent calc(var(--clear-t) - var(--clear-fy)), rgb(0 0 0 / .1) calc(var(--clear-t) - var(--clear-fy) * .8), rgb(0 0 0 / .35) calc(var(--clear-t) - var(--clear-fy) * .6), rgb(0 0 0 / .65) calc(var(--clear-t) - var(--clear-fy) * .4), rgb(0 0 0 / .9) calc(var(--clear-t) - var(--clear-fy) * .2), #000 var(--clear-t), #000 var(--clear-b), rgb(0 0 0 / .9) calc(var(--clear-b) + var(--clear-fy) * .2), rgb(0 0 0 / .65) calc(var(--clear-b) + var(--clear-fy) * .4), rgb(0 0 0 / .35) calc(var(--clear-b) + var(--clear-fy) * .6), rgb(0 0 0 / .1) calc(var(--clear-b) + var(--clear-fy) * .8), transparent calc(var(--clear-b) + var(--clear-fy)));
+}
+.pyn-footer__lampwrap { position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(#000, #000), var(--clear-x), var(--clear-y); -webkit-mask-composite: xor, source-in;
+  mask-image: linear-gradient(#000, #000), var(--clear-x), var(--clear-y); mask-composite: exclude, intersect; }
+.pyn-footer__scrim { inset: 0; background: radial-gradient(120% 120% at 50% 30%, rgb(58 6 20 / 0) 45%, rgb(58 6 20 / .42) 100%); }
+
+/* ---------- The words ---------- */
+.pyn-footer__in { position: relative; max-width: 1240px; margin-inline: auto; }
+.pyn-footer__join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 32px 64px; align-items: center;
+  padding-bottom: 56px; margin-bottom: 64px; border-bottom: 1px solid rgb(230 211 166 / .28); }
+.pyn-footer__title { font: 400 32px/1.2 var(--f-display); color: var(--gold-light); text-wrap: balance; }
+.pyn-footer__cols { display: grid; grid-template-columns: 1.15fr .8fr .8fr 1.25fr; gap: 48px; align-items: start; }
 .pyn-footer__logo { display: inline-block; line-height: 0; border-radius: 6px; }
 .pyn-footer__logo img { width: 200px; height: auto; }
-.pyn-footer__h { font: 400 22px/1.25 var(--f-display); color: var(--gold-light); margin: 0 0 16px; }
+.pyn-footer__h { font: 400 22px/1.25 var(--f-display); color: var(--gold-light); margin: 0 0 12px; }
 .pyn-footer__links { margin: 0; padding: 0; list-style: none; display: grid; }
 .pyn-footer__links a, .pyn-footer__base a { color: #FBF2E6; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font: 400 16px/1.5 var(--f-text);
   background: linear-gradient(var(--gold-light), var(--gold-light)) 0 calc(50% + 13px) / 0 1px no-repeat; transition: background-size .22s var(--ease-out), color .2s; }
+.pyn-footer__text { display: block; padding: 10px 0; font: 400 16px/1.5 var(--f-text); font-style: normal; color: #F6EBDA; }
+.pyn-footer__keep { white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
   .pyn-footer__links a:hover, .pyn-footer__base a:hover { background-size: 100% 1px; color: #FFF8EE; }
 }
@@ -18,11 +75,11 @@
 .pyn-footer__form { display: flex; gap: 10px; align-items: center; }
 .pyn-footer__field { position: relative; flex: 1; min-width: 0; }
 .pyn-footer__input { width: 100%; min-height: 48px; padding: 12px 44px 12px 20px; border: 0; border-radius: 999px; font: 400 16px/1.4 var(--f-text);
-  background: rgb(255 248 238 / .08); color: #FFF8EE; box-shadow: inset 0 0 0 1px rgb(230 211 166 / .55); -webkit-appearance: none; appearance: none;
+  background: rgb(58 6 20 / .32); color: #FFF8EE; box-shadow: inset 0 0 0 1px rgb(230 211 166 / .6); -webkit-appearance: none; appearance: none;
   transition: box-shadow .2s var(--ease-out), background-color .2s var(--ease-out); }
-.pyn-footer__input::placeholder { color: rgb(251 242 230 / .72); opacity: 1; }
+.pyn-footer__input::placeholder { color: rgb(251 242 230 / .78); opacity: 1; }
 .pyn-footer__input:hover { box-shadow: inset 0 0 0 1px var(--gold-light); }
-.pyn-footer__input:focus { outline: none; background: rgb(255 248 238 / .12); box-shadow: inset 0 0 0 1.5px var(--gold-light), 0 0 0 4px rgb(230 211 166 / .16); }
+.pyn-footer__input:focus { outline: none; background: rgb(58 6 20 / .42); box-shadow: inset 0 0 0 1.5px var(--gold-light), 0 0 0 4px rgb(230 211 166 / .16); }
 .pyn-footer__input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px #F2A7A0; }
 .pyn-footer__input[readonly] { opacity: .8; }
 .pyn-footer__ok { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--gold-light); opacity: 0; scale: .6;
@@ -32,7 +89,7 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 8px 16px -10px rgb(0 0 0 / .6); }
 .pyn-footer__btn:not([aria-disabled="true"]):hover { background: #EFDFB8; }
 /* until the address is valid the pill is an outline; it fills once "Join" can work */
-.pyn-footer__btn[aria-disabled="true"] { background: transparent; color: var(--gold-light); box-shadow: inset 0 0 0 1px rgb(230 211 166 / .7); cursor: default; opacity: 1; }
+.pyn-footer__btn[aria-disabled="true"] { background: rgb(58 6 20 / .32); color: var(--gold-light); box-shadow: inset 0 0 0 1px rgb(230 211 166 / .7); cursor: default; opacity: 1; }
 .pyn-footer__form.is-done .pyn-footer__btn { background: var(--gold-light); color: var(--crimson); }
 .pyn-footer__btn[aria-disabled="true"]:active { scale: 1; }
 .pyn-footer__btn .pyn-ico { width: 20px; height: 20px; }
@@ -40,23 +97,30 @@
 .pyn-footer__social .pyn-iconbtn { color: var(--gold-light); }
 .pyn-footer__social .pyn-iconbtn:hover { background: rgb(230 211 166 / .12); }
 
-.pyn-footer__base { max-width: 1240px; margin: 72px auto 0; padding: 18px 0 calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(230 211 166 / .28);
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; font: 400 14px/1.4 var(--f-text); color: rgb(251 242 230 / .86); }
-.pyn-footer__base a { font-size: 14px; min-height: 44px; color: rgb(251 242 230 / .86); }
+.pyn-footer__base { margin: 72px 0 0; padding: 18px 0 calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(230 211 166 / .28);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; font: 400 14px/1.4 var(--f-text); color: #F6EBDA; }
+.pyn-footer__base a { font-size: 14px; min-height: 44px; color: #F6EBDA; }
 .pyn-footer__dot { color: var(--gold-light); }
 
-@media (max-width: 1239px) and (min-width: 900px) { .pyn-footer__in { gap: 32px; grid-template-columns: 1fr .8fr .8fr 1.4fr; } .pyn-footer__logo img { width: 170px; } }
+@media (max-width: 1239px) and (min-width: 900px) {
+  .pyn-footer__cols { gap: 32px; grid-template-columns: 1fr .8fr .8fr 1.3fr; } .pyn-footer__logo img { width: 170px; }
+  .pyn-footer__join { gap: 24px 40px; }
+}
+/* ---------- Phone: the sliding pattern and the flower row; no lamp (no pointer) ---------- */
 @media (max-width: 899px) {
-  .pyn-footer { padding: 64px var(--side) 0; }
-  .pyn-footer__in { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
-  .pyn-footer__brand { grid-column: 1 / -1; justify-self: center; }
+  .pyn-footer { padding: 120px var(--side) 0; }
+  .pyn-footer__join { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 40px; margin-bottom: 40px; text-align: center; }
+  .pyn-footer__title { font-size: 25px; }
+  .pyn-footer__cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .pyn-footer__visit { grid-column: 1 / -1; }
+  .pyn-footer__brand { grid-column: 1 / -1; order: 4; display: grid; justify-items: center; }
   .pyn-footer__logo img { width: 176px; }
-  .pyn-footer__join { grid-column: 1 / -1; }
-  .pyn-footer__h { font-size: 20px; margin-bottom: 8px; }
-  .pyn-footer__links a { min-height: 44px; }
-  .pyn-footer__social { justify-content: center; margin-left: 0; }
+  .pyn-footer__h { font-size: 20px; margin-bottom: 4px; }
+  .pyn-footer__social { justify-content: center; margin: 12px 0 0; }
   .pyn-footer__base { margin-top: 40px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   /* the copyright takes its own line; the dot that would hang at its end goes (Privacy · Terms keep theirs) */
   .pyn-footer__copy { flex-basis: 100%; text-align: center; }
   .pyn-footer__dot--lead { display: none; }
 }
+@media (max-width: 899px), (hover: none) { .pyn-footer__lampwrap, .pyn-footer__glow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pyn-footer__pat { animation: none; } }

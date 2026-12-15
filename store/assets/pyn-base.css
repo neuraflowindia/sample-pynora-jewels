@@ -30,9 +30,10 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .pyn-section[data-ground="ivory"] { --ground: var(--ivory); }
 .pyn-section[data-ground="parchment"] { --ground: var(--parchment); }
 .pyn-section[data-ground="pearl"] { --ground: var(--pearl); }
-.pyn-section[data-ground="sage"] { --ground: var(--sage-mist);
-  background: radial-gradient(90% 70% at 10% 0%, rgb(250 252 246 / .7), rgb(250 252 246 / 0) 60%), var(--pat-lattice-sagedeep), var(--sage-mist);
-  background-size: auto, var(--pat-size), auto; }
+.pyn-section[data-ground="silk"] { --ground: var(--silk); }
+.pyn-section[data-ground="champagne"] { --ground: var(--champagne); }
+.pyn-section[data-ground="sandstone"] { --ground: var(--sandstone); }
+.pyn-section[data-ground="band"] { --ground: var(--sage-band); background: var(--sage-band); color: #FBF2E6; }
 .pyn-section[data-ground="crimson"] { --ground: var(--crimson); color: #FBF2E6;
   background: radial-gradient(110% 90% at 15% 0%, rgb(255 214 200 / .16), rgb(255 214 200 / 0) 60%), linear-gradient(170deg, rgb(0 0 0 / 0) 50%, rgb(63 10 22 / .18)),
     var(--pat-lattice-crimson), var(--crimson);
@@ -51,16 +52,50 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .pyn-small { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 .pyn-mto { color: var(--navy); }
 [data-ground="crimson"] .pyn-h2, [data-ground="crimson"] .pyn-name { color: var(--gold-light); }
-[data-ground="sage"] .pyn-h2 { color: var(--ink); }
 @media (max-width: 899px) {
   .pyn-h1 { font-size: 34px; } .pyn-h2 { font-size: 31px; } .pyn-name { font-size: 18px; } .pyn-name--feature { font-size: 21px; }
   .pyn-price { font-size: 17.5px; } .pyn-caps { font-size: 13px; }
 }
 
+/* ---------- The heading block (chunk 23b §9): rule, eyebrow, heading, line ----------
+   <div class="pyn-head" data-arrive="a3"> <span class="pn-rule">…motif…</span>
+     <p class="pyn-eyebrow">Shop by</p>  (or <p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi">हर गहने की एक कहानी</p>)
+     <h2 class="pyn-h2">Find your piece</h2> <p class="pyn-line">Pieces from ₹2,950.</p> </div>
+   .pyn-head--start: aligned to the start (left). On a dark ground the section carries data-tone="dark". */
+.pyn-eyebrow { font: 600 13px/1.35 var(--f-text); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 12px; }
+.pyn-eyebrow--hi { font: italic 400 24px/1.3 var(--f-display); letter-spacing: 0; text-transform: none; color: var(--crimson); margin-bottom: 6px; }
+.pyn-line { font: 400 19px/1.5 var(--f-text); color: var(--ink-2); max-width: 44ch; margin: 14px 0 0; text-wrap: pretty; }
+.pyn-head .pyn-line { margin-inline: auto; }
+.pyn-quote, .pyn-dayline { font: italic 400 18px/1.5 var(--f-text); color: var(--ink-2); }
+.pyn-giant { font: 400 140px/1 var(--f-display); letter-spacing: -.01em; }
+.pyn-head--start { justify-items: start; text-align: start; }
+.pyn-head--start .pn-rule { margin-inline: 0; width: min(160px, 60%); }
+.pyn-head--start .pyn-line { margin-inline: 0; }
+[data-tone="dark"] { color: #FBF2E6; }
+[data-tone="dark"] .pyn-eyebrow { color: var(--gold-light); }
+[data-tone="dark"] .pyn-eyebrow--hi { color: var(--gold-light); }
+[data-tone="dark"] :is(.pyn-h1, .pyn-h2, .pyn-name) { color: var(--gold-light); }
+[data-tone="dark"] :is(.pyn-line, .pyn-quote, .pyn-dayline, .pyn-small) { color: #F6EBDA; }
+[data-tone="dark"] .pn-rule::before { background: linear-gradient(90deg, rgb(230 211 166 / 0), rgb(230 211 166 / .85)); }
+[data-tone="dark"] .pn-rule::after { background: linear-gradient(90deg, rgb(230 211 166 / .85), rgb(230 211 166 / 0)); }
+@media (max-width: 899px) {
+  .pyn-eyebrow { font-size: 12px; margin-bottom: 10px; } .pyn-eyebrow--hi { font-size: 21px; }
+  .pyn-line { font-size: 17px; margin-top: 10px; } .pyn-quote, .pyn-dayline { font-size: 16px; } .pyn-giant { font-size: 72px; }
+}
+
+/* ---------- The gold seam between two light grounds (chunk 23b §5.10): a hairline with the lattice flower at its centre
+   <div class="pyn-seam" aria-hidden="true"><svg class="pn-motif" viewBox="0 0 68 68"><use href="#m-lat"/></svg></div>
+   placed as the first child of the lower section (it sits on that section's top edge). ---------- */
+.pyn-seam { position: absolute; left: var(--side); right: var(--side); top: 0; z-index: 2; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(180 142 82 / 0), var(--gold) 22%, var(--gold-hi) 50%, var(--gold) 78%, rgb(180 142 82 / 0)); }
+.pyn-seam .pn-motif { --motif-size: 26px; position: absolute; left: 50%; top: 0; translate: -50% -50%; padding: 6px; box-sizing: content-box;
+  background: var(--seam-bg, var(--ground, var(--ivory))); border-radius: 50%; }
+
 /* ---------- Motifs and the heading rule (A3) ---------- */
 .pn-motif { width: var(--motif-size, 18px); height: var(--motif-size, 18px); overflow: visible; stroke: url(#g-gold); color: var(--gold); flex: none; display: block; }
 .pn-motif * { vector-effect: non-scaling-stroke; }
-[data-ground="crimson"] .pn-motif, [data-ground="sage"] .pn-motif.is-plain { stroke: currentColor; }
+[data-ground="crimson"] .pn-motif, [data-tone="dark"] .pn-motif { stroke: currentColor; }
+[data-tone="dark"] .pn-motif { color: var(--gold-light); }
 [data-ground="crimson"] .pn-motif { color: var(--gold-light); }
 .pn-rule { display: flex; align-items: center; gap: 10px; width: min(220px, 70%); margin: 0 auto 14px; color: var(--gold); }
 .pn-rule::before, .pn-rule::after { content: ""; flex: 1; height: 1px; }

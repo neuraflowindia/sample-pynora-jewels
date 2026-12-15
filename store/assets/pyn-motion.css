@@ -1,4 +1,4 @@
-/* Pynora store · motion (chunk 23 §10). One family: arrivals ease-out, travel ease-in-out.
+/* Pynora store · motion (chunk 23 §10; chunk 23b §7: arrivals start as an element's top passes 80 % of the view). One family: arrivals ease-out, travel ease-in-out.
    Every element is finished by default. Its "not played yet" state applies only under html.js and only until the script
    marks it .is-in (play) or .is-done (show the end state at once: fast scroll, reduced motion). Delays: --d. */
 
@@ -33,6 +33,10 @@ html.js [data-arrive="a3"]:not(.is-in):not(.is-done) :is(.pyn-h1, .pyn-h2) { opa
 [data-arrive="a3"].is-in .pn-rule .pn-motif { animation: a3-motif 420ms var(--ease) calc(var(--d, 0ms) + 100ms) both; }
 [data-arrive="a3"].is-in .pn-rule::before, [data-arrive="a3"].is-in .pn-rule::after { animation: a3-line 500ms var(--ease) calc(var(--d, 0ms) + 200ms) both; }
 [data-arrive="a3"].is-in :is(.pyn-h1, .pyn-h2) { animation: a3-head 480ms var(--ease) calc(var(--d, 0ms) + 160ms) both; }
+html.js [data-arrive="a3"]:not(.is-in):not(.is-done) :is(.pyn-eyebrow, .pyn-line, .pyn-quote) { opacity: 0; }
+[data-arrive="a3"].is-in .pyn-eyebrow { animation: a3-small 420ms var(--ease) calc(var(--d, 0ms) + 80ms) both; }
+[data-arrive="a3"].is-in :is(.pyn-line, .pyn-quote) { animation: a3-small 480ms var(--ease) calc(var(--d, 0ms) + 320ms) both; }
+@keyframes a3-small { from { opacity: 0; translate: 0 10px; } }
 @keyframes a3-motif { from { opacity: 0; scale: .6; rotate: -45deg; } }
 @keyframes a3-line { from { transform: scaleX(0); } }
 @keyframes a3-head { from { opacity: 0; clip-path: inset(0 0 100% 0); translate: 0 16px; } 30% { opacity: 1; } to { opacity: 1; clip-path: inset(0 0 -20% 0); translate: 0 0; } }
@@ -54,24 +58,9 @@ html.js [data-arrive="draw"]:not(.is-in):not(.is-done) .pn-line { stroke-dasharr
 [data-arrive="draw"].is-in .pn-line { stroke-dasharray: 100 100; animation: pyn-draw var(--pt, 800ms) var(--ease-travel) var(--pd, 0ms) both; }
 @keyframes pyn-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 
-/* ---------- Hand-overs: they change only the section's ground; words and pictures sit above them ---------- */
-.pyn-handover { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+/* ---------- Hand-overs (chunk 23b): T2 into Vantara, T3 into Decode and T1 into the Karnal section are built inside the
+   receiving section's own files (section-pyn-vantara, -decode, -visit). Layers that only exist for a hand-over use
+   class "pyn-handover" so they are hidden without script and under reduced motion. ---------- */
 .pyn-section > .pyn-wrap { position: relative; z-index: 1; }
-/* T2 · lattice bloom (into Vantara): a cover in the colour of the section above, and one canvas of blooming discs */
-.pyn-handover--t2 { background: var(--from, var(--parchment)); }
-.pyn-handover--t2 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 html:not(.js) .pyn-handover, .pyn-handover.is-gone { display: none; }
-.pyn-handover.is-fading { opacity: 0; transition: opacity 420ms var(--ease); }
-/* T1 · gold thread (into Decode): two panels in the colour of the section above part from a gold line */
-.pyn-handover--t1 .p1, .pyn-handover--t1 .p2 { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--from, var(--ivory)); }
-.pyn-handover--t1 .p1 { top: 0; } .pyn-handover--t1 .p2 { bottom: 0; }
-.pyn-handover--t1 .thread { position: absolute; left: 6%; right: 6%; top: 50%; height: 1px; transform: scaleX(0); transform-origin: 0 50%;
-  background: linear-gradient(90deg, rgb(176 144 90 / 0), var(--gold) 18%, #D9BF86 50%, var(--gold) 82%, rgb(176 144 90 / 0)); }
-.pyn-handover--t1.is-playing .thread { animation: t1-thread 1200ms var(--ease-travel) both; }
-.pyn-handover--t1.is-playing .p1 { animation: t1-up 700ms var(--ease) 300ms both; }
-.pyn-handover--t1.is-playing .p2 { animation: t1-down 700ms var(--ease) 300ms both; }
-@keyframes t1-thread { 0% { transform: scaleX(0); opacity: 1; } 35% { transform: scaleX(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-@keyframes t1-up { to { transform: translateY(-101%); } }
-@keyframes t1-down { to { transform: translateY(101%); } }
-
 @media (prefers-reduced-motion: reduce) { .pyn-handover { display: none; } }

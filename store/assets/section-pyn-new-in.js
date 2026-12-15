@@ -1,9 +1,16 @@
-/* Section 3 · the travelling strip (chunk 23 §7 section 3, timeline S).
-   Drifts left (22 px/s laptop, 16 px/s phone) once it has arrived; stops (300 ms) only for real pointer movement over a
-   card, a finger, keyboard focus inside, or an open sheet, and starts again 1.6 s after; a pointer resting still for 2 s
-   lets it go on. A finger or the mouse can drag it (direction lock after 8 px; a drag of more than 6 px cancels the
-   click). Copies: as many sets as the screen needs, hidden from screen readers and the keyboard. Runs only while it is
-   on screen and the tab is shown. Reduced motion, or fewer than six pieces: a still row, resting centred. */
+/* Section 3 · New in: her lit vitrine (chunk 23b §5.3), around the travelling strip (chunk 23 §7 section 3, timeline S).
+   - The line "8 pieces added this month." counts the pieces in this rail, so it stays true.
+   - Entrance, timeline V (once, as the strip's top passes 80 % of the view):
+       1. 0–600 ms: the lamp switches on (a short flicker to full light; linear);
+       2. from 600 ms: the cards in view slide along the rail from the right into the case, one after another
+          (90 ms apart, 760 ms each, about 600 px of travel, soft deceleration), each with its reflection;
+       3. then the drift starts. Reduced motion or a fast flick: the finished case at once.
+   - The lamp's light breathes (10 s) only while this section owns the view (PynAmbient.register).
+   - The strip drifts left (22 px/s laptop, 16 px/s phone); stops (300 ms) only for real pointer movement over a card, a
+     finger, keyboard focus inside, or an open sheet, and starts again 1.6 s after; a pointer resting still for 2 s lets
+     it go on. A finger or the mouse can drag it (direction lock after 8 px; a drag of more than 6 px cancels the click).
+     Copies: as many sets as the screen needs, hidden from screen readers and the keyboard. Runs only while it is on
+     screen and the tab is shown. Reduced motion, or fewer than six pieces: a still row, resting centred. */
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -12,6 +19,8 @@
   function setup(strip) {
     var view = strip.querySelector(".pyn-strip__view"), track = strip.querySelector(".pyn-strip__track");
     var originals = Array.prototype.slice.call(track.children), n = originals.length;
+    var sec = strip.closest(".pyn-newin"), vit = strip.closest("[data-vitrine]");
+    if (sec) sec.querySelectorAll("[data-newin-count]").forEach(function (c) { c.textContent = String(n); });
 
     if (n < 6) { strip.classList.add("is-still", "is-few"); return; }
     if (reduce) {
@@ -32,7 +41,7 @@
       while (have < need) {
         originals.forEach(function (el) {
           var c = el.cloneNode(true);
-          c.classList.add("is-copy"); c.classList.remove("is-in"); c.classList.add("is-done"); c.removeAttribute("data-arrive");
+          c.classList.add("is-copy"); c.classList.remove("is-sliding");
           c.setAttribute("aria-hidden", "true");
           c.querySelectorAll("a, button").forEach(function (b) { b.setAttribute("tabindex", "-1"); });
           track.appendChild(c);
@@ -47,11 +56,6 @@
       var mid = originals[Math.floor(n / 2) - 1];
       x = view.offsetWidth / 2 - (mid.offsetLeft + mid.offsetWidth / 2);
       norm(); paint();
-      var c = view.offsetWidth / 2;
-      originals.forEach(function (el) {
-        var d = Math.abs(el.offsetLeft + x + el.offsetWidth / 2 - c) / (el.offsetWidth + gap());
-        el.style.setProperty("--d", Math.round(120 + 70 * d) + "ms");
-      });
     }
     function norm() { if (!setW) return; while (x <= -setW) x += setW; while (x > 0) x -= setW; }
     function paint() { track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)"; }
@@ -139,7 +143,6 @@
     /* Runs only while on screen and the tab is shown; starts 900 ms after it first arrives */
     new IntersectionObserver(function (es) {
       visible = es[0].intersectionRatio >= 0.4 || (es[0].isIntersecting && es[0].intersectionRect.height > window.innerHeight * 0.4);
-      if (visible && startAt === Infinity) startAt = performance.now() + 900;
       if (visible) run();
     }, { threshold: [0, 0.4] }).observe(strip);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) run(); });
@@ -148,9 +151,41 @@
     var rw = window.innerWidth;
     window.addEventListener("resize", function () { if (window.innerWidth === rw) return; rw = window.innerWidth; ensureCopies(); norm(); paint(); });
     ensureCopies(); centre();
+
+    /* The vitrine's entrance: the lamp, then the cards in view slide in from the right, then the drift */
+    function place(o) {
+      if (!vit || o.instant) { if (vit) vit.classList.remove("is-waiting"); startAt = performance.now() + 300; run(); return; }
+      var w = view.getBoundingClientRect(), inView = [];
+      Array.prototype.forEach.call(track.children, function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.right > w.left && r.left < w.right) inView.push(el);
+      });
+      inView.sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
+      var slide = window.innerWidth < 900 ? 320 : 600;
+      inView.forEach(function (el, i) {
+        el.classList.add("is-sliding");
+        el.style.setProperty("--pd", (600 + i * 90) + "ms");
+        el.style.setProperty("--slide", slide + "px");
+      });
+      vit.classList.add("is-placing"); vit.classList.remove("is-waiting");
+      var total = 600 + inView.length * 90 + 760;
+      startAt = performance.now() + total + 200; run();
+      setTimeout(function () {
+        vit.classList.remove("is-placing");
+        inView.forEach(function (el) { el.classList.remove("is-sliding"); });
+      }, total + 100);
+    }
+    if (vit) vit.classList.add("is-waiting");
+    if (window.PynMotion) window.PynMotion.onArrive(view, place); else place({ instant: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); norm(); paint(); });
   }
 
-  function init() { document.querySelectorAll("[data-strip]").forEach(setup); }
+  /* The lamp's slow breath, only while this section owns the view (the arbiter adds .is-living) */
+  function lamp() {
+    document.querySelectorAll(".pyn-newin").forEach(function (sec) {
+      if (window.PynAmbient && window.PynAmbient.register) window.PynAmbient.register(sec, { start: function () {}, stop: function () {} });
+    });
+  }
+  function init() { document.querySelectorAll("[data-strip]").forEach(setup); lamp(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

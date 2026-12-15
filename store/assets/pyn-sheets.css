@@ -262,3 +262,6 @@ html.js .pyn-askdivi:not(.is-shown) { opacity: 0; translate: 0 8px; visibility: 
 
 /* the page behind an open sheet keeps its width (no jump when the scroll bar goes) */
 html.is-locked body { padding-right: var(--pyn-sbw, 0px); }
+/* Without script the pill cannot hide over the first screen, so it sits at the end of the page instead of floating
+   over the hero's buttons (chunk 23b). */
+html:not(.js) .pyn-askdivi { position: static; margin: 24px auto; width: max-content; }
