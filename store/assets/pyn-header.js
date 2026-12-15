@@ -6,7 +6,8 @@
      (search starts on its field, [data-autofocus]); closing returns focus to the button that opened it.
    - Every open and close sends a "pyn:sheet" event on document with detail { open, name, opener }.
    - The header: 84 px, 64 px once the page scrolls (laptops); 56 px on phones (CSS). Counts follow PynStore.
-   - Ask Divi: shown once about two-thirds of the first screen has scrolled away; hidden while any [data-hide-askdivi]
+   - Ask Divi: shown once about two-thirds of the first screen has scrolled away (its sweep of light follows the
+     header chain's, session 30); hidden while any [data-hide-askdivi]
      element is at least partly on screen or a sheet is open. On phones it shows its words for 2.8 s the first time,
      then folds into a round button with only the WhatsApp mark (is-folded; CSS) and stays round. */
 (function () {
@@ -282,10 +283,26 @@
 
   /* ---------- Ask Divi ---------- */
   var ask = $("[data-askdivi]"), hiding = [], foldTimer = 0;
+  /* Session 30: its sweep of light follows the header chain's sweep. Both run on 9 s; each time the button shows (or
+     the tab comes back) its sweep is set to the chain's own point in time, so the light crosses the chain and then the
+     button. Only while it shows and the tab is visible; never under reduced motion (the CSS hides the sweep). */
+  var askReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function syncGleam() {
+    if (!ask) return;
+    var on = ask.classList.contains("is-shown") && !document.hidden && !askReduce.matches;
+    ask.classList.toggle("is-gleaming", on);
+    if (!on || !ask.getAnimations) return;
+    var foil = doc.querySelector(".pyn-hdr__trim.is-foil"), fa = foil && foil.getAnimations ? foil.getAnimations()[0] : null;
+    var sheen = $(".pyn-askdivi__sheen", ask), sa = sheen && sheen.getAnimations ? sheen.getAnimations()[0] : null;
+    if (fa && sa && fa.currentTime != null) sa.currentTime = fa.currentTime;
+  }
+  document.addEventListener("visibilitychange", syncGleam);
   function updateAsk() {
     if (!ask) return;
     var show = window.scrollY > window.innerHeight * 0.66 && hiding.length === 0 && !current;
+    var was = ask.classList.contains("is-shown");
     ask.classList.toggle("is-shown", show);
+    if (show !== was) syncGleam();
     /* the first time it appears: the words for 2.8 s, then the round button (CSS folds it on phones only) */
     if (show && !foldTimer) foldTimer = setTimeout(function () { ask.classList.add("is-folded"); }, 2800);
   }

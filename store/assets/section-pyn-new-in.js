@@ -5,9 +5,11 @@
        2. from 1100 ms: the pieces in view appear one by one, left to right (rise 16 px + fade, 80 ms apart);
        3. then the row starts moving; its speed eases up over 800 ms.
      Reduced motion, a fast flick or arriving from below: the open runner and a still or moving row at once.
-   - The row moves left at 80 px/s on laptops, 56 px/s on phones. It slows to a stop only for real pointer movement over
-     a piece (a pointer resting still for 2 s lets it go on, so a parked mouse never leaves the row standing), a finger,
-     keyboard focus inside, or an open sheet, and starts again 1.6 s after. A finger or the mouse can drag it (direction
+   - The row moves left at 80 px/s on laptops, 56 px/s on phones. It slows to a stop while the mouse is anywhere over
+     the row (it stays stopped for as long as the mouse is there, moving or still) and starts again the moment the mouse
+     leaves it (session 30, the owner's words: "It should only move when the mouse shifts from over it, as soon as the
+     mouse goes away"). A finger, keyboard focus inside or an open sheet also stop it; after those it starts again 1.6 s
+     later. A finger or the mouse can drag it (direction
      lock after 8 px; a drag of more than 6 px cancels the click). Copies: as many sets as the screen needs, hidden from
      screen readers and the keyboard. Runs only while it is on screen and the tab is shown. Reduced motion, or fewer than
      six pieces: a still row, resting centred, that scrolls sideways by hand.
@@ -35,7 +37,7 @@
     }
 
     var setW = 0, x = 0, speed = 0, glide = 0, last = 0, raf = 0, visible = false, startAt = Infinity;
-    var causes = {}, resumeAt = 0, drag = null, suppressClick = false, lastMouse = { x: -1, y: -1 }, restTimer = 0;
+    var causes = {}, resumeAt = 0, drag = null, suppressClick = false;
     function base() { return window.innerWidth < 900 ? 56 : 80; }
     function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
     function measure() { var g = gap(); setW = 0; originals.forEach(function (el) { setW += el.offsetWidth + g; }); }
@@ -68,9 +70,9 @@
       for (var k in causes) if (causes[k]) return true;
       return now < resumeAt || document.documentElement.classList.contains("is-locked") || now < startAt;
     }
-    function cause(name, on) {
+    function cause(name, on, now) {
       if (on) causes[name] = true;
-      else if (causes[name]) { causes[name] = false; resumeAt = performance.now() + 1600; }
+      else if (causes[name]) { causes[name] = false; if (!now) resumeAt = performance.now() + 1600; }
     }
 
     /* Speed eases towards its target: up over about 800 ms, down over about 300 ms */
@@ -90,18 +92,16 @@
     }
     function run() { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
 
-    /* Real pointer movement over a piece stops it; scroll-made events (same coordinates) are ignored */
+    /* The mouse anywhere over the row stops it for as long as it stays there; leaving starts it again at once (no wait,
+       and any earlier wait is cancelled, so the row moves the moment the mouse is away) */
     if (finePointer) {
-      view.addEventListener("pointermove", function (e) {
-        if (e.pointerType !== "mouse" || drag) return;
-        if (e.clientX === lastMouse.x && e.clientY === lastMouse.y) return;
-        lastMouse = { x: e.clientX, y: e.clientY };
-        var onPiece = e.target.closest && e.target.closest(".pyn-ni");
-        cause("hover", !!onPiece);
-        clearTimeout(restTimer);
-        if (onPiece) restTimer = setTimeout(function () { cause("hover", false); }, 2000);
+      var overRow = function (e) { if (e.pointerType === "mouse") cause("hover", true); };
+      view.addEventListener("pointerenter", overRow);
+      view.addEventListener("pointermove", overRow);   // a mouse already over the row when the page settles
+      view.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;
+        cause("hover", false, true); resumeAt = 0; run();
       });
-      view.addEventListener("pointerleave", function () { clearTimeout(restTimer); cause("hover", false); });
     }
 
     /* Keyboard focus: stop, and bring the focused piece fully into view */

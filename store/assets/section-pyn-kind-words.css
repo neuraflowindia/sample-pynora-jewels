@@ -1,7 +1,7 @@
 /* Section 8 · Kind words (chunk 23c §5.8, §17 rows 1 and 16): her box of notes, with what customers say in numbers.
    Left (about 5/12): the heading block (From our customers · Kind words · Rated 4.9 by 128 customers.), four ratings with
    thin gold bars that fill on arrival (2 × 2), "Loved in" with six cities (the city of the note on show lights in
-   crimson), then the two arrows (the next arrow carries a thin gold ring that fills while the note is on show).
+   crimson), then the two arrows (session 30: no timer ring, at the owner's word; the arrows drawn heavier).
    Right (about 7/12): her open crimson Pynora box, 15 % smaller than round 2 and sized by the view's height too, with six
    pearl notes fanned out of it (Review A). The note on show carries a short pull-quote (10 words or fewer, large
    italic), name · city · occasion beneath and its piece; a click on the quote opens the full note (held 5 s).
@@ -54,16 +54,14 @@ html.js .pyn-kw__ratings:not(.is-filled) .pyn-kw__bar i { transform: scaleX(0); 
 .pyn-kw__cities li.is-on { color: var(--crimson); }
 .pyn-kw__cities li.is-on::before { background: var(--crimson); scale: 1.35; }
 
-/* the arrows; the next one carries the timer ring */
+/* the arrows (session 30: the owner asked for the timer ring to go and the arrows to be bolder: 22 px, 2.25 stroke) */
 .pyn-kw__arrows { display: flex; gap: 14px; margin-top: 30px; }
 .pyn-kw__arrow { position: relative; appearance: none; border: 0; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
   background: rgb(255 253 248 / .92); color: var(--crimson); box-shadow: 0 0 0 1px rgb(176 144 90 / .6), 0 6px 14px -8px rgb(var(--oxblood) / .35);
   transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), scale .12s var(--ease-out); }
-.pyn-kw__arrow .pyn-ico { width: 20px; height: 20px; }
+.pyn-kw__arrow .pyn-ico { width: 22px; height: 22px; stroke-width: 2.25; }
 .pyn-kw__arrow:active { scale: .95; }
 @media (hover: hover) and (pointer: fine) { .pyn-kw__arrow:hover { background: var(--pearl); box-shadow: 0 0 0 1px var(--gold), 0 8px 18px -8px rgb(var(--oxblood) / .45); } }
-.pyn-kw__ring { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); rotate: -90deg; pointer-events: none; overflow: visible; }
-.pyn-kw__ring circle { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
 
 /* ---------- The stage: her box, and the notes rising out of it ---------- */
 .pyn-kw__stage { position: relative; justify-self: center; width: min(var(--box-w), 100%); aspect-ratio: 988 / 1106; touch-action: pan-y; }

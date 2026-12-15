@@ -5,7 +5,7 @@
    - Timing: PynMotion.cycle, a new note every 2 s; after a visitor's choice (the arrows, a swipe, a tap on a side note,
      opening the full note) the chosen note stays 5 s, then the 2 s steps go on. No waiting under a resting pointer (the
      owner saw "not auto-switching" in round 2); keyboard focus waits only when it is visible focus. Only in view and on
-     a visible tab; never by itself under reduced motion. The next arrow's thin gold ring shows the wait.
+     a visible tab; never by itself under reduced motion. (Session 30: the timer ring on the next arrow is gone, at the owner's word.)
    - The city of the note on show lights in "Loved in"; the four rating bars fill once on arrival.
    - Entrance, once, as the stage's top passes 80 % of the view: the box settles (420 ms), the notes rise out of it one
      after another and fan into place (about 1.6 s in all). Reduced motion or a fast flick: the finished fan at once. */
@@ -17,7 +17,7 @@
     var stage = sec.querySelector("[data-kw-stage]"), notes = $$(".pyn-note", sec);
     if (!stage || !notes.length) return;
     var n = notes.length, active = 0, M = window.PynMotion;
-    var cities = $$("[data-city-name]", sec), ring = sec.querySelector(".pyn-kw__ring circle");
+    var cities = $$("[data-city-name]", sec);
     notes.forEach(function (el, i) { el.style.setProperty("--i", String(i)); if (el.getAttribute("data-slot") === "0") active = i; });
 
     function slotOf(i) { var d = ((i - active) % n + n) % n; if (d > n / 2) d -= n; return d; }
@@ -53,8 +53,7 @@
     if (M && M.cycle) {
       api = M.cycle(sec, {
         count: n, step: 2000, hold: 5000, start: active,
-        show: function (i) { show(i); },
-        progress: ring ? function (p) { ring.style.strokeDashoffset = String(100 - p * 100); } : null
+        show: function (i) { show(i); }
       });
     }
     function go(i) { if (api) api.go(i); else show(i); }
