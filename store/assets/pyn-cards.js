@@ -9,7 +9,10 @@
      active(state)         → how many filter values are chosen
      read(query) · write(state) → the address's query, so a filtered page can be shared on WhatsApp
      match(p, words)       → the header search's rule (every word somewhere in the piece's words)
-     card(p, o)            → one Card A <li> (o.deal: the card is dealt in as it arrives; o.i: its place)
+     card(p, o)            → one Card A <li> (o.deal: the card is dealt in as it arrives; o.i: its place). The category
+                             template's rich card (o.rich): one tag (New, else Divi's pick), a short descriptor, Add to
+                             bag on the picture (hover), Ask Divi under the price (o.wa makes its WhatsApp link), two dots
+                             for the phone's swipe between the piece and the worn picture; o.reveal: it opens from an arch
      price(n)              → "₹24,500" (Indian grouping)
    }
    Shopify (chunk 27): Search & Discovery filters (price, stone, function, made to order, product type) replace
@@ -19,17 +22,19 @@
   var PAGE = 24;
   var LABELS = {
     price: { u5: "Under ₹5,000", "5-10": "₹5,000–₹10,000", "10-20": "₹10,000–₹20,000", o20: "Over ₹20,000" },
-    stone: { polki: "Polki", kundan: "Kundan", pearl: "Pearl", emerald: "Emerald", ruby: "Ruby", amethyst: "Amethyst",
-      aqua: "Aqua", sapphire: "Sapphire", crystal: "Crystal" },
+    /* honest words: these are kundan-style glass, polki-style stones, coloured glass and shell pearls on brass */
+    stone: { kundan: "Kundan-style", polki: "Polki-style", ruby: "Ruby-red", emerald: "Emerald-green", pearl: "Shell pearl", pink: "Pink",
+      amethyst: "Amethyst-purple", aqua: "Aqua-blue", sapphire: "Sapphire-blue", crystal: "Crystal-clear" },
+    place: { head: "Head", ears: "Ears", neck: "Neck", wrists: "Wrists", hands: "Hands", carry: "To carry" },
     fn: { haldi: "Haldi", mehndi: "Mehndi", sangeet: "Sangeet", wedding: "Wedding", reception: "Reception" },
     coll: { rangmahal: "Rangmahal", "high-jewels": "High Jewels", vantara: "Vantara" },
     kind: { necklaces: "Necklaces", earrings: "Earrings", bangles: "Bangles", rings: "Rings", bags: "Bags", gifts: "Gifts" }
   };
   /* Each stone's own small dot (gem colours, read as the stone at a glance) */
   var GEMS = { polki: "#E9E1CF", kundan: "#D8B66E", pearl: "#F4EEE2", emerald: "#2E7A55", ruby: "#A51F3B", amethyst: "#7A4E9C",
-    aqua: "#86C3CF", sapphire: "#2B4A8A", crystal: "#DCE5EC" };
-  var GROUP_NAMES = { price: "Price", stone: "Stone", fn: "Function", coll: "Collection", kind: "Kind" };
-  var KEYS = ["price", "stone", "fn", "coll", "kind"];
+    aqua: "#86C3CF", sapphire: "#2B4A8A", crystal: "#DCE5EC", pink: "#E7A9B4" };
+  var GROUP_NAMES = { price: "Price", stone: "Stone", fn: "Function", coll: "Collection", kind: "Kind", place: "Worn on" };
+  var KEYS = ["place", "price", "stone", "fn", "coll", "kind"];
   var SORTS = [["featured", "Featured"], ["new", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -43,6 +48,7 @@
     if (g === "fn") return p.functions || [];
     if (g === "coll") return p.collections || [];
     if (g === "kind") return [p.kind];
+    if (g === "place") return p.place ? [p.place] : [];
     return [];
   }
 
@@ -64,7 +70,7 @@
     return KEYS.filter(function (g) {
       if (g === "fn") return t !== "function";
       if (g === "coll") return t !== "collection";
-      if (g === "kind") return t !== "kind";
+      if (g === "kind") return t !== "kind" && t !== "collection";
       return true;
     });
   }
@@ -77,7 +83,7 @@
     });
   }
 
-  function blank() { return { price: [], stone: [], fn: [], coll: [], kind: [], mto: false, sort: "featured", n: PAGE }; }
+  function blank() { return { place: [], price: [], stone: [], fn: [], coll: [], kind: [], mto: false, sort: "featured", n: PAGE }; }
   function active(s) { var k = 0; KEYS.forEach(function (g) { k += s[g].length; }); return k + (s.mto ? 1 : 0); }
 
   function passes(p, s, skip) {
@@ -144,14 +150,35 @@
   }
 
   function src(name, w) { return "assets/pyn-" + name + "-" + w + ".webp"; }
-  function pic(name, cls, alt, eager) {
+  function pic(name, cls, alt, eager, sizes) {
     return '<img class="' + cls + '" src="' + src(name, 400) + '" srcset="' + src(name, 400) + " 400w, " + src(name, 800) + ' 800w" ' +
-      'sizes="(max-width: 899px) 46vw, 300px" width="400" height="500" alt="' + esc(alt) + '"' +
+      'sizes="' + (sizes || "(max-width: 899px) 46vw, 300px") + '" width="400" height="500" alt="' + esc(alt) + '"' +
       (eager ? "" : ' loading="lazy"') + ' decoding="async">';
   }
   /* Card A (README "Card A"), with the page's notes: New, Made to order, Sold out */
+  function rich(p, o) {
+    var name = esc(p.name), second = !!p.img2, sz = "(max-width: 899px) 46vw, (max-width: 1439px) 22vw, 260px";
+    var d = o.reveal ? ' data-arrive="reveal" style="--d:' + (o.d || 0) + 'ms"' : "";
+    var tag = p.isNew ? '<span class="pyn-ccard__new">New</span>' : p.pick ? '<span class="pyn-ccard__pick">Divi\u2019s pick</span>' : "";
+    var wa = o.wa ? o.wa("Hi Divi, I'm looking at the " + p.name + " (" + price(p.price) + ").") : "";
+    return '<li class="pyn-card pyn-ccard is-rich' + (p.soldOut ? " is-sold" : "") + '" data-id="' + esc(p.id) + '"' + (second ? " data-second" : "") + d + ">" +
+      '<a class="pyn-card__link" href="' + esc(p.url) + '"><span class="pn-pic">' + pic(p.img, "pn-img", "", o.eager, sz) +
+      (second ? pic(p.img2, "pn-img2", "", false, sz) : "") + "</span>" +
+      (tag ? '<span class="pyn-ccard__tags">' + tag + "</span>" : "") +
+      (second ? '<span class="pyn-ccard__dots" aria-hidden="true"><i></i><i></i></span>' : "") +
+      '<span class="pyn-name pyn-card__name">' + name + "</span>" +
+      (p.desc ? '<span class="pyn-ccard__desc">' + esc(p.desc) + "</span>" : "") + "</a>" +
+      '<button class="pn-heart" type="button" aria-pressed="false" data-save="' + esc(p.id) + '" aria-label="Save ' + name + '">' +
+      '<svg class="pyn-ico" aria-hidden="true"><use href="#i-heart"/></svg><svg class="pn-motif pn-bloom" viewBox="0 0 68 68" aria-hidden="true"><use href="#m-lat"/></svg></button>' +
+      (p.soldOut ? "" : '<button class="pyn-bagbtn pyn-ccard__add" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + name + ' to bag"><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="pyn-ccard__addt" aria-hidden="true">Add to bag</span></button>') +
+      '<div class="pyn-card__line"><span class="pyn-price">' + price(p.price) + "</span>" +
+      (p.soldOut ? '<span class="pyn-ccard__sold">Sold out</span>' : "") +
+      (wa ? '<a class="pyn-ccard__ask" href="' + esc(wa) + '" target="_blank" rel="noopener"><svg class="pyn-ico" aria-hidden="true"><use href="#i-wa"/></svg>Ask Divi</a>' : "") +
+      "</div></li>";
+  }
   function card(p, o) {
     o = o || {};
+    if (o.rich) return rich(p, o);
     var name = esc(p.name), second = !!p.img2;
     var d = o.deal ? ' data-arrive="deal" style="--d:' + (o.d || 0) + 'ms"' : "";
     return '<li class="pyn-card pyn-ccard' + (p.soldOut ? " is-sold" : "") + '" data-id="' + esc(p.id) + '"' + (second ? " data-second" : "") + d + ">" +

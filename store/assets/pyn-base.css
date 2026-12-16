@@ -187,6 +187,9 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .pyn-btn--ivory:hover { background: #FFF5E8; }
 .pyn-btn--line { background: transparent; color: #FFF8EE; box-shadow: inset 0 0 0 1px rgb(255 248 238 / .85); }
 .pyn-btn--line:hover { background: rgb(255 248 238 / .08); box-shadow: inset 0 0 0 1.5px #FFF8EE; }
+/* the line button on light grounds (ivory, parchment, pictures behind a veil) */
+.pyn-btn--line-dark { background: rgb(255 253 248 / .86); color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson); }
+.pyn-btn--line-dark:hover { background: #FBF1EA; }
 .pyn-btn[aria-disabled="true"] { opacity: .55; }
 .pyn-link { display: inline-flex; align-items: center; gap: 8px; color: var(--crimson); font: 600 16.5px/1.4 var(--f-text); text-decoration: none;
   background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size .22s var(--ease-out); min-height: 44px; }

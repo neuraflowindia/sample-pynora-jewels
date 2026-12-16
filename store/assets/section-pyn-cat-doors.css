@@ -1,0 +1,108 @@
+/* S7 · Two more worlds (chunk 24b §9 S7): two painted doors in Mughal arches, opening onto the next collections.
+   High Jewels: champagne lacquer leaves with a statement collar in crimson line (split down the meeting line);
+   Vantara: deep sage lacquer with two elephants in gold line, facing each other. Behind each pair, the collection's
+   photograph. Arrival (data-arrive="doors", played by pyn-motion.js): the arch's gold lines draw (0–600 ms), then the
+   leaves swing inwards around their outer edges (400–1200 ms, --ease-travel, perspective) while the photograph brightens.
+   Hover or focus on the item parts the leaves a further 4° and brightens the photograph. Scrolling: the photograph
+   moves a little slower than the arch (--py, section-pyn-cat-doors.js), a room behind the doorway. Finished by default: the
+   closed state exists only under html.js until the arch plays. Ground: ivory (the crimson footer follows; the High
+   Jewels door is champagne, not crimson). Phone: two rows, arch and words side by side, the second row mirrored. */
+.pyn-cd { --arch-mask: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 200 300%22 preserveAspectRatio%3D%22none%22%3E%3Cpath d%3D%22M0 300V112C0 64 30 36 70 22C88 15 96 9 100 0C104 9 112 15 130 22C170 36 200 64 200 112V300Z%22%2F%3E%3C%2Fsvg%3E");
+  --arch-h: clamp(340px, calc(100svh - 64px - 572px), 480px); --open: 76deg; --seam-bg: var(--ivory); }
+.pyn-cd .pyn-head { margin-bottom: clamp(30px, 4.4svh, 56px); }
+
+.pyn-cd__list { display: flex; justify-content: center; gap: clamp(64px, 9vw, 180px); margin: 0; padding: 0; list-style: none; }
+.pyn-cd__item { display: grid; justify-items: center; text-align: center; width: calc(var(--arch-h) * 2 / 3 + 80px); }
+
+/* ---------- The arch ---------- */
+.pyn-cd__arch { position: relative; display: block; width: calc(var(--arch-h) * 2 / 3); aspect-ratio: 2 / 3; margin-top: 30px; color: var(--gold); }
+.pyn-cd__open { position: absolute; inset: 0; overflow: hidden; background: #3B2A22;
+  -webkit-mask: var(--arch-mask) center / 100% 100% no-repeat; mask: var(--arch-mask) center / 100% 100% no-repeat; }
+.pyn-cd__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+  filter: brightness(1); scale: 1.1; translate: 0 var(--py, 0%); transition: filter .6s var(--ease-out), scale .8s var(--ease-out); }
+.pyn-cd__leaves { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 46%; }
+.pyn-cd__leaf { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; backface-visibility: hidden;
+  transition: transform .6s var(--ease-out); }
+.pyn-cd__leaf--l { left: 0; transform-origin: 0 50%; transform: rotateY(var(--open)); }
+.pyn-cd__leaf--r { right: 0; transform-origin: 100% 50%; transform: rotateY(calc(var(--open) * -1)); }
+.pyn-cd__face { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; }
+.pyn-cd__leaf--l .pyn-cd__face { left: 0; } .pyn-cd__leaf--r .pyn-cd__face { right: 0; }
+/* the leaf turning from the light: a shade that deepens as it opens */
+.pyn-cd__leaf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(40 18 10 / .3), rgb(40 18 10 / .1)); opacity: 1; transition: opacity .6s var(--ease-out); }
+.pyn-cd__leaf--r::after { background: linear-gradient(270deg, rgb(40 18 10 / .3), rgb(40 18 10 / .1)); }
+
+/* the lacquers */
+.pyn-cd__item[data-tone="champagne"] .pyn-cd__leaf { background:
+  radial-gradient(80% 50% at 50% 38%, rgb(255 250 236 / .55), rgb(255 250 236 / 0) 70%),
+  linear-gradient(100deg, rgb(255 255 255 / 0) 30%, rgb(255 251 238 / .35) 46%, rgb(255 255 255 / 0) 60%), linear-gradient(180deg, #EEE0C1, #E5D2AC); }
+.pyn-cd__item[data-tone="champagne"] .pyn-cd__mould { stroke: #A88550; }
+.pyn-cd__item[data-tone="champagne"] :is(.pyn-cd__studs, .pyn-cd__pulls) { fill: #B48E52; stroke: #8C6A35; }
+.pyn-cd__item[data-tone="sage"] .pyn-cd__leaf { background:
+  radial-gradient(80% 50% at 50% 38%, rgb(120 140 108 / .45), rgb(120 140 108 / 0) 70%),
+  linear-gradient(100deg, rgb(255 255 255 / 0) 30%, rgb(220 230 205 / .12) 46%, rgb(255 255 255 / 0) 60%), linear-gradient(180deg, #4C5D45, #3D4B37); }
+.pyn-cd__item[data-tone="sage"] .pyn-cd__mould { stroke: #C9A96C; }
+.pyn-cd__item[data-tone="sage"] :is(.pyn-cd__studs, .pyn-cd__pulls) { fill: #D9BC80; stroke: #C9A96C; }
+.pyn-cd__pulls { fill: none !important; }
+
+/* the gold frame round the arch */
+.pyn-cd__frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--gold); }
+.pyn-cd__frame path { vector-effect: non-scaling-stroke; }
+
+/* the words under the arch */
+.pyn-cd__words { display: grid; justify-items: center; margin-top: 34px; }
+.pyn-cd__name { font: 400 30px/1.2 var(--f-display); color: var(--ink); }
+.pyn-cd__line { margin: 8px 0 0; font: 500 18px/1.5 var(--f-text); color: var(--ink-2); max-width: 30ch; text-wrap: balance; }
+.pyn-cd__btn { margin-top: 20px; font-size: 15px; }
+.pyn-cd__btn svg { width: 17px; height: 17px; transition: translate .22s var(--ease-out); }
+
+/* hover or focus: the leaves part a little further, the photograph brightens */
+@media (hover: hover) and (pointer: fine) {
+  .pyn-cd__item:hover { --open: 80deg; }
+  .pyn-cd__item:hover .pyn-cd__img { filter: brightness(1.06); scale: 1.13; }
+  .pyn-cd__item:hover .pyn-cd__btn svg { translate: 3px 0; }
+}
+.pyn-cd__item:focus-within { --open: 80deg; }
+.pyn-cd__item:focus-within .pyn-cd__img { filter: brightness(1.06); }
+
+/* ---------- Arrival (closed only with script, until played) ---------- */
+html.js .pyn-cd__arch[data-arrive="doors"]:not(.is-in):not(.is-done) .pyn-cd__leaf { transform: rotateY(0deg); }
+html.js .pyn-cd__arch[data-arrive="doors"]:not(.is-in):not(.is-done) .pyn-cd__leaf::after { opacity: 0; }
+html.js .pyn-cd__arch[data-arrive="doors"]:not(.is-in):not(.is-done) .pyn-cd__img { filter: brightness(.45); scale: 1.16; }
+html.js .pyn-cd__arch[data-arrive="doors"]:not(.is-in):not(.is-done) .pyn-cd__fl { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+.pyn-cd__arch.is-in .pyn-cd__fl { stroke-dasharray: 100 100; animation: cd-draw 600ms var(--ease-travel) var(--d, 0ms) both; }
+.pyn-cd__arch.is-in .pyn-cd__leaf--l { animation: cd-open-l 800ms var(--ease-travel) calc(var(--d, 0ms) + 400ms) both; }
+.pyn-cd__arch.is-in .pyn-cd__leaf--r { animation: cd-open-r 800ms var(--ease-travel) calc(var(--d, 0ms) + 400ms) both; }
+.pyn-cd__arch.is-in .pyn-cd__leaf::after { animation: cd-shade 800ms var(--ease-travel) calc(var(--d, 0ms) + 400ms) both; }
+.pyn-cd__arch.is-in .pyn-cd__img { animation: cd-light 900ms var(--ease) calc(var(--d, 0ms) + 400ms) both; }
+@keyframes cd-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes cd-open-l { from { transform: rotateY(0deg); } to { transform: rotateY(var(--open)); } }
+@keyframes cd-open-r { from { transform: rotateY(0deg); } to { transform: rotateY(calc(var(--open) * -1)); } }
+@keyframes cd-shade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cd-light { from { filter: brightness(.45); scale: 1.16; } to { filter: brightness(1); scale: 1.1; } }
+
+/* ---------- Phone: two rows, arch beside its words, the second mirrored ---------- */
+@media (max-width: 899px) {
+  .pyn-cd { --arch-h: 204px; }
+  .pyn-cd__list { flex-direction: column; gap: 40px; }
+  .pyn-cd .pyn-cd__list { padding-inline: 12px; }   /* (beats the shared ul[role=list] reset) the arches' gold frames stay 20 px from the edges (fit review 2) */
+  .pyn-cd__item { width: 100%; grid-template-columns: 136px minmax(0, 1fr); column-gap: 20px; align-items: center; justify-items: start; text-align: start; }
+  .pyn-cd__item:nth-child(2) { grid-template-columns: minmax(0, 1fr) 136px; }
+  .pyn-cd__item:nth-child(2) .pyn-cd__arch { order: 2; }
+  .pyn-cd__arch { margin: 26px 0 8px 0; }
+  .pyn-cd__words { justify-items: start; margin-top: 0; }
+  .pyn-cd__name { font-size: 24px; }
+  .pyn-cd__line { font-size: 16px; }
+  .pyn-cd__btn { margin-top: 14px; padding: 0 18px; white-space: nowrap; }
+  .pyn-cd__btn svg { display: none; }
+}
+
+/* ---------- A gold clasp where the page meets the crimson footer (fit review 2: the page now hands over instead of
+   stopping at a straight cut): a hairline that fades out both ways, a small lozenge in the middle ---------- */
+.pyn-cd::after { content: ""; position: absolute; left: 50%; bottom: 22px; width: min(560px, 64%); height: 14px; translate: -50% 0; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M14 1 L21 7 L14 13 L7 7 Z' fill='%23FAF6EE' stroke='%23B48E52' stroke-width='1.2'/%3E%3Ccircle cx='14' cy='7' r='1.6' fill='%23B48E52'/%3E%3C/svg%3E") center / 28px 14px no-repeat,
+    linear-gradient(90deg, transparent, rgb(180 142 82 / .75) 28%, rgb(180 142 82 / .75) 72%, transparent) center / 100% 1px no-repeat; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pyn-cd *, .pyn-cd *::after { animation: none !important; transition: none !important; }
+}

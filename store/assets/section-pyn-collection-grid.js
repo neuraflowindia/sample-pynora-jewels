@@ -12,7 +12,13 @@
    - The interlude stays after the eighth card (or after the last when a page has fewer than 12), and steps aside while
      any filter is on.
    - Search (search.html?q=): the same grid for the pieces matching every word; filters only above 12 results; none:
-     "No pieces found. Try another word." and three loved pieces. */
+     "No pieces found. Try another word." and three loved pieces.
+   - The category template (data-template, chunk 24b S3): the rich card; the six place tiles above the bar open the
+     grid at that place (and close it again); the bar holds the place chips (laptops from 1440 px; below that a "Worn
+     on" chip), Stone, Function (only values with three or more pieces) and Price; the three moments (the look, Divi's
+     note, the try-on) sit at their places for 5, 4, 3 or 2 columns, are placed again when the columns change, and
+     step aside under a filter or another sort; the look's dots open small cards; on phones a sideways swipe on a
+     card's picture moves between the piece and the worn picture. */
 (function () {
   "use strict";
   var sec = document.querySelector(".pyn-cgrid");
@@ -31,6 +37,14 @@
   var sheet = document.querySelector("[data-sheet='filters']"), sheetGroups = sheet && $("[data-fsheet-groups]", sheet);
   var showBtn = sheet && $("[data-show]", sheet), filterN = $("[data-filter-n]");
   var interEl = $("[data-inter]");
+  var tpl = sec.hasAttribute("data-template");
+  var WA = Store.whatsapp ? function (t) { return "https://wa.me/" + Store.whatsapp + "?text=" + encodeURIComponent(t); } : null;
+  var moments = {}, placeTiles = $$("[data-place]");
+  if (tpl) $$("[data-moment]", grid).forEach(function (m) { moments[m.getAttribute("data-moment")] = m; });
+  /* where the moments sit, by columns: [moment, number of cards before it] (no empty cells; README "The category template") */
+  var SPOTS = { 5: [["look", 5], ["note", 13], ["tryon", 18]], 4: [["look", 4], ["note", 10], ["tryon", 10]],
+    3: [["look", 3], ["note", 9], ["tryon", 12]], 2: [["look", 2], ["note", 8], ["tryon", 14]] };
+  function cols() { return parseInt(getComputedStyle(grid).getPropertyValue("--cols"), 10) || 4; }
 
   var state = C.read(window.location.search);
   var base;
@@ -41,13 +55,20 @@
   } else {
     base = C.lead(C.inList({ type: type, handle: handle }, Store.pieces), (sec.getAttribute("data-lead") || "").split(",").filter(Boolean));
   }
-  var groups = C.groups(isSearch ? null : { type: type }).filter(function (g) { return C.options(base, g).length > 1; });
+  /* the template's Function filter offers only the functions with three pieces or more */
+  function opts(g) {
+    var o = C.options(base, g);
+    if (tpl && g === "fn") o = o.filter(function (x) { return base.filter(function (p) { return C.valuesOf(p, "fn").indexOf(x.v) !== -1; }).length >= 3; });
+    return o;
+  }
+  var groups = C.groups(isSearch ? null : { type: type }).filter(function (g) { return opts(g).length > 1; });
+  if (tpl) groups.sort(function (a, b) { var o = ["place", "stone", "fn", "price"]; return (o.indexOf(a) + 1 || 9) - (o.indexOf(b) + 1 || 9); });
   var mtoOn = base.some(function (p) { return p.madeToOrder; }) && !base.every(function (p) { return p.madeToOrder; });
   var canFilter = (!isSearch || base.length > 12) && (groups.length > 0 || mtoOn);
   /* Values in the address that this page cannot show are dropped */
   C.KEYS.forEach(function (g) {
     if (groups.indexOf(g) === -1) { state[g] = []; return; }
-    var have = C.options(base, g).map(function (o) { return o.v; });
+    var have = opts(g).map(function (o) { return o.v; });
     state[g] = state[g].filter(function (v) { return have.indexOf(v) !== -1; });
   });
   if (!mtoOn) state.mto = false;
@@ -59,7 +80,7 @@
   function el(p) {
     if (!els[p.id]) {
       var t = document.createElement("template");
-      t.innerHTML = C.card(p, { hideNew: type === "new" });
+      t.innerHTML = C.card(p, tpl ? { rich: true, wa: WA } : { hideNew: type === "new" });
       els[p.id] = t.content.firstElementChild;
     }
     return els[p.id];
@@ -72,7 +93,7 @@
   /* ---------- Filter controls ---------- */
   var caret = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-down"/></svg>';
   function optButtons(g) {
-    return C.options(base, g).map(function (o) {
+    return opts(g).map(function (o) {
       return '<button class="pyn-chip pyn-opt" type="button" aria-pressed="false" data-g="' + g + '" data-v="' + C.esc(o.v) + '">' +
         (o.gem ? '<i class="pyn-gem" style="--gem:' + o.gem + '" aria-hidden="true"></i>' : "") + C.esc(o.label) +
         ' <span class="pyn-opt__n"></span></button>';
@@ -82,11 +103,13 @@
     return '<button class="pyn-chip ' + cls + '" type="button" aria-pressed="false" data-mto>Made to order</button>';
   }
   if (canFilter && filtersEl) {
-    filtersEl.innerHTML = groups.map(function (g) {
+    filtersEl.innerHTML = (tpl && groups.indexOf("place") !== -1 ? '<div class="pyn-fplaces" role="group" aria-label="' + C.GROUP_NAMES.place + '">' + optButtons("place") + "</div>" : "") +
+      groups.map(function (g) {
       return '<div class="pyn-fgroup"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-' + g + '" data-open="' + g + '">' +
         C.GROUP_NAMES[g] + '<span class="pyn-fchip__n" data-n="' + g + '"></span>' + caret + "</button>" +
         '<div class="pyn-pop" id="pop-' + g + '" role="group" aria-label="' + C.GROUP_NAMES[g] + '" hidden>' + optButtons(g) + "</div></div>";
-    }).join("") + (mtoOn ? mtoButton("pyn-fchip") : "");
+    }).join("").replace('<div class="pyn-fgroup"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-place"', '<div class="pyn-fgroup pyn-fgroup--place"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-place"') +
+      (mtoOn ? mtoButton("pyn-fchip") : "");
   }
   if (canFilter && sheetGroups) {
     sheetGroups.innerHTML = groups.map(function (g) {
@@ -115,6 +138,7 @@
       var span = $('[data-n="' + g + '"]'), k = state[g].length;
       if (span) { span.textContent = k ? " · " + k : ""; span.parentNode.classList.toggle("is-on", k > 0); }
     });
+    placeTiles.forEach(function (b) { b.setAttribute("aria-pressed", state.place.length === 1 && state.place[0] === b.getAttribute("data-place") ? "true" : "false"); });
     var all = C.active(state);
     if (filterN) filterN.textContent = all ? String(all) : "";
     if (showBtn) showBtn.textContent = n ? "Show " + words(n) : "No pieces match";
@@ -141,7 +165,13 @@
   function update(how) {
     var res = C.apply(base, state), n = res.length;
     var shown = res.slice(0, state.n).map(el);
-    if (interEl && !C.active(state) && n) shown.splice(n >= 12 ? Math.min(8, shown.length) : shown.length, 0, interEl);
+    if (tpl) {
+      var withMoments = !C.active(state) && state.sort === "featured";
+      if (withMoments) (SPOTS[cols()] || SPOTS[4]).slice().reverse().forEach(function (m) {
+        if (moments[m[0]] && m[1] <= shown.length) shown.splice(m[1], 0, moments[m[0]]);
+      });
+      grid.classList.toggle("is-plain", !withMoments);
+    } else if (interEl && !C.active(state) && n) shown.splice(n >= 12 ? Math.min(8, shown.length) : shown.length, 0, interEl);
     var animate = (how === "anim" || how === "more") && !reduce;
 
     var before = Array.prototype.slice.call(grid.children), first = new Map();
@@ -158,7 +188,11 @@
       if (F) F.watch(grid);
       if (how === "first" && M && M.arrivals) {
         /* a shared, filtered link: deal its cards in like the build's own */
-        shown.forEach(function (c, i) { if (!c.hasAttribute("data-arrive") && c !== interEl) { c.setAttribute("data-arrive", "deal"); c.style.setProperty("--d", ((i % 4) * 60 + (i < 8 ? Math.floor(i / 4) * 240 : 0)) + "ms"); } });
+        shown.forEach(function (c, i) {
+          if (c.hasAttribute("data-arrive") || c === interEl || c.hasAttribute("data-moment")) return;
+          c.setAttribute("data-arrive", tpl ? "reveal" : "deal");
+          c.style.setProperty("--d", (tpl ? (i % 5) * 40 : (i % 4) * 60 + (i < 8 ? Math.floor(i / 4) * 240 : 0)) + "ms");
+        });
         M.arrivals(grid);
       }
       if (!animate) return;
@@ -192,7 +226,7 @@
     moreWrap.hidden = left <= 0;
     if (left > 0) moreBtn.textContent = "Show " + Math.min(C.PAGE, left) + " more";
     refreshControls(n);
-    if (how !== "first") {
+    if (how !== "first" && how !== "cols") {
       var q = C.write(state);
       try { history.replaceState(history.state, "", window.location.pathname + (q ? "?" + q : "") + window.location.hash); } catch (e) {}
     }
@@ -206,6 +240,11 @@
     if (window.scrollY > top + 4) window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
   }
   function changed() { state.n = C.PAGE; update("anim"); toTop(); }
+  /* a place tile: the grid opens at that place, with the bar held under the header */
+  function toBar() {
+    var top = $(".pyn-cgrid__in").getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(sec).getPropertyValue("--tools-top")) || 64) - $(".pyn-tools").offsetHeight;
+    window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+  }
 
   /* ---------- Popovers (laptops) ---------- */
   var openPop = null;
@@ -228,13 +267,42 @@
     btn.setAttribute("aria-expanded", "true");
     openPop = { pop: pop, btn: btn };
   }
-  document.addEventListener("pointerdown", function (e) { if (openPop && !e.target.closest(".pyn-fgroup")) closePop(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && openPop) { e.preventDefault(); closePop(true); } });
+  document.addEventListener("pointerdown", function (e) {
+    if (openPop && !e.target.closest(".pyn-fgroup")) closePop(false);
+    if (openSpot && !e.target.closest(".pyn-clook__pic")) closeSpot(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && openPop) { e.preventDefault(); closePop(true); }
+    else if (e.key === "Escape" && openSpot) { e.preventDefault(); closeSpot(true); }
+  });
+
+  /* ---------- The look's dots (template) ---------- */
+  var openSpot = null;
+  function closeSpot(focus) {
+    if (!openSpot) return;
+    openSpot.setAttribute("aria-expanded", "false");
+    document.getElementById(openSpot.getAttribute("aria-controls")).hidden = true;
+    if (focus) openSpot.focus();
+    openSpot = null;
+  }
   window.addEventListener("resize", function () { if (openPop && window.innerWidth < 900) closePop(false); });
 
   /* ---------- Every control, by delegation (the toolbar, the pills, the sheet) ---------- */
   function onClick(e) {
     var t = e.target;
+    var tile = t.closest("[data-place]");
+    if (tile) {
+      var pv = tile.getAttribute("data-place");
+      state.place = state.place.length === 1 && state.place[0] === pv ? [] : [pv];
+      state.n = C.PAGE; update("anim"); toBar(); return;
+    }
+    var spot = t.closest("[data-spot]");
+    if (spot) {
+      var was = openSpot === spot;
+      closeSpot(false);
+      if (!was) { spot.setAttribute("aria-expanded", "true"); document.getElementById(spot.getAttribute("aria-controls")).hidden = false; openSpot = spot; }
+      return;
+    }
     var opener = t.closest("[data-open]");
     if (opener) { togglePop(opener); return; }
     var opt = t.closest(".pyn-opt");
@@ -309,8 +377,75 @@
     }, { rootMargin: "-" + (tt + 36) + "px 0px 0px 0px" }).observe(mark);
   }
 
+  /* ---------- The template's living parts ---------- */
+  if (tpl) {
+    /* the dori draws itself and the six tiles drop onto it */
+    var dori = $("[data-dori]");
+    if (dori && M && M.onArrive) M.onArrive(dori, function (o) { dori.classList.add(o.instant ? "is-done" : "is-in"); });
+    else if (dori) dori.classList.add("is-done");
+    /* leaving (fit review 2): as the shop scrolls up, the tiles lift away one after another (scroll-tied, laptops) */
+    if (dori && !reduce) {
+      var dt = false, topLine = (parseFloat(getComputedStyle(sec).getPropertyValue("--tools-top")) || 64) + 70;
+      var lift = function () {
+        dt = false;
+        if (window.innerWidth < 900) { dori.style.removeProperty("--out"); dori.classList.remove("is-lifted"); return; }
+        var r = dori.getBoundingClientRect(), from = window.innerHeight * 0.42;
+        var out = Math.max(0, Math.min(1, (from - r.bottom) / Math.max(1, from - topLine)));
+        dori.style.setProperty("--out", out.toFixed(3));
+        dori.classList.toggle("is-lifted", out > 0.6);
+      };
+      window.addEventListener("scroll", function () { if (!dt) { dt = true; requestAnimationFrame(lift); } }, { passive: true });
+      window.addEventListener("resize", lift);
+      lift();
+    }
+    /* each moment plays once as it arrives; its slow loop (the look's drift, the note's sheen) runs only in view */
+    Object.keys(moments).forEach(function (k) {
+      var m = moments[k];
+      if (M && M.onArrive) M.onArrive(m, function (o) { m.classList.add(o.instant ? "is-done" : "is-in"); });
+      else m.classList.add("is-done");
+    });
+    if ("IntersectionObserver" in window && !reduce) {
+      var mio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting && !document.hidden); });
+      });
+      Object.keys(moments).forEach(function (k) { mio.observe(moments[k]); });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) Object.keys(moments).forEach(function (k) { moments[k].classList.remove("is-live"); });
+      });
+    }
+    /* phones: a sideways swipe on a card's picture moves between the piece and the worn picture */
+    var sx = 0, sy = 0, sCard = null;
+    grid.addEventListener("touchstart", function (e) {
+      var pic = e.target.closest(".pyn-ccard[data-second] .pn-pic");
+      sCard = pic ? pic.closest(".pyn-ccard") : null;
+      if (sCard) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, { passive: true });
+    grid.addEventListener("touchend", function (e) {
+      if (!sCard) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        sCard.classList.toggle("is-second", dx < 0);
+        var c = sCard; c.setAttribute("data-swiped", "");
+        setTimeout(function () { c.removeAttribute("data-swiped"); }, 400);
+      }
+      sCard = null;
+    }, { passive: true });
+    /* a swipe is not a tap: the link does not open */
+    grid.addEventListener("click", function (e) {
+      var c = e.target.closest(".pyn-ccard[data-swiped]");
+      if (c && e.target.closest(".pyn-card__link")) { e.preventDefault(); c.removeAttribute("data-swiped"); }
+    }, true);
+    /* the moments move when the number of columns changes */
+    var lastCols = cols(), rt = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { var c = cols(); if (c !== lastCols) { lastCols = c; update("cols"); } }, 150);
+    });
+  }
+
   /* ---------- Start: take over the build's cards, or draw the address's own view ---------- */
   var plain = !C.active(state) && state.sort === "featured" && state.n === C.PAGE && !isSearch;
-  if (plain) refreshControls(base.length);
+  if (plain && tpl && cols() !== 5) { update("cols"); }
+  else if (plain) refreshControls(base.length);
   else update("first");
 })();
