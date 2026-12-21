@@ -80,7 +80,7 @@
   function el(p) {
     if (!els[p.id]) {
       var t = document.createElement("template");
-      t.innerHTML = C.card(p, tpl ? { rich: true, wa: WA } : { hideNew: type === "new" });
+      t.innerHTML = C.card(p, tpl ? { rich: true, wa: WA, from: handle } : { hideNew: type === "new", from: isSearch ? "" : handle });
       els[p.id] = t.content.firstElementChild;
     }
     return els[p.id];

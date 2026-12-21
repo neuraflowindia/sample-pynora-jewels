@@ -155,6 +155,12 @@
       'sizes="' + (sizes || "(max-width: 899px) 46vw, 300px") + '" width="400" height="500" alt="' + esc(alt) + '"' +
       (eager ? "" : ' loading="lazy"') + ' decoding="async">';
   }
+  /* A piece's link. A piece with its own page (chunk 25: url "piece-<id>.html") carries the list it was opened from
+     (?from=<handle>), so its breadcrumb leads back there; the others keep their #piece- anchor. */
+  function link(p, o) {
+    var u = p.url || "";
+    return o && o.from && u && u.charAt(0) !== "#" ? u + (u.indexOf("?") === -1 ? "?" : "&") + "from=" + encodeURIComponent(o.from) : u;
+  }
   /* Card A (README "Card A"), with the page's notes: New, Made to order, Sold out */
   function rich(p, o) {
     var name = esc(p.name), second = !!p.img2, sz = "(max-width: 899px) 46vw, (max-width: 1439px) 22vw, 260px";
@@ -162,7 +168,7 @@
     var tag = p.isNew ? '<span class="pyn-ccard__new">New</span>' : p.pick ? '<span class="pyn-ccard__pick">Divi\u2019s pick</span>' : "";
     var wa = o.wa ? o.wa("Hi Divi, I'm looking at the " + p.name + " (" + price(p.price) + ").") : "";
     return '<li class="pyn-card pyn-ccard is-rich' + (p.soldOut ? " is-sold" : "") + '" data-id="' + esc(p.id) + '"' + (second ? " data-second" : "") + d + ">" +
-      '<a class="pyn-card__link" href="' + esc(p.url) + '"><span class="pn-pic">' + pic(p.img, "pn-img", "", o.eager, sz) +
+      '<a class="pyn-card__link" href="' + esc(link(p, o)) + '"><span class="pn-pic">' + pic(p.img, "pn-img", "", o.eager, sz) +
       (second ? pic(p.img2, "pn-img2", "", false, sz) : "") + "</span>" +
       (tag ? '<span class="pyn-ccard__tags">' + tag + "</span>" : "") +
       (second ? '<span class="pyn-ccard__dots" aria-hidden="true"><i></i><i></i></span>' : "") +
@@ -182,7 +188,7 @@
     var name = esc(p.name), second = !!p.img2;
     var d = o.deal ? ' data-arrive="deal" style="--d:' + (o.d || 0) + 'ms"' : "";
     return '<li class="pyn-card pyn-ccard' + (p.soldOut ? " is-sold" : "") + '" data-id="' + esc(p.id) + '"' + (second ? " data-second" : "") + d + ">" +
-      '<a class="pyn-card__link" href="' + esc(p.url) + '"><span class="pn-pic">' + pic(p.img, "pn-img", "", o.eager) +
+      '<a class="pyn-card__link" href="' + esc(link(p, o)) + '"><span class="pn-pic">' + pic(p.img, "pn-img", "", o.eager) +
       (second ? pic(p.img2, "pn-img2", "", false) : "") + "</span>" +
       ((p.isNew && !o.hideNew) || p.madeToOrder ? '<span class="pyn-ccard__tags">' +
         (p.isNew && !o.hideNew ? '<span class="pyn-ccard__new">New</span>' : "") +
@@ -196,9 +202,28 @@
       "</div></li>";
   }
 
+  /* The list's full address, kept as she opens a piece from it (chunk 25 §21): a click on a link carrying ?from=<handle>
+     saves { from, href } in sessionStorage "pyn-list"; href is this page's file with its search (the filters the grid
+     wrote there) and, from inside the grid, #pieces. The product page's breadcrumb leads back to it when its own
+     ?from= is the same handle (section-pyn-piece-opening.js). Shopify's own route later: within: collection. */
+  function remember(a) {
+    try {
+      var u = new URL(a.href, location.href), from = u.searchParams.get("from");
+      if (!from || u.pathname === location.pathname) return;
+      var file = location.pathname.split("/").pop() || "index.html", inGrid = a.closest && a.closest("#pieces");
+      sessionStorage.setItem("pyn-list", JSON.stringify({ from: from, href: file + location.search + (inGrid ? "#pieces" : "") }));
+    } catch (e) { /* private mode: the breadcrumb leads to the list's own page */ }
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href*="from="]');
+      if (a) remember(a);
+    }, true);
+  }
+
   var api = { PAGE: PAGE, LABELS: LABELS, GROUP_NAMES: GROUP_NAMES, SORTS: SORTS, KEYS: KEYS, esc: esc, price: price,
     inList: inList, lead: lead, groups: groups, options: options, blank: blank, active: active, apply: apply, read: read, write: write,
-    words: words, match: match, card: card, band: band, valuesOf: valuesOf, passes: passes };
+    words: words, match: match, card: card, link: link, remember: remember, band: band, valuesOf: valuesOf, passes: passes };
   root.PynCards = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);

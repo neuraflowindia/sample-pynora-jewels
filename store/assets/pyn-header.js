@@ -11,7 +11,8 @@
      element is at least partly on screen or a sheet is open. On phones it shows its words for 2.8 s the first time,
      then folds into a round button with only the WhatsApp mark (is-folded; CSS) and stays round.
      While the visitor scrolls down it tucks away (is-tucked; CSS) so it never sits over words she is reading, and it
-     comes back as soon as she scrolls up, or near the top or the foot of the page (session 35, every page and width). */
+     comes back as soon as she scrolls up, or near the top or the foot of the page (session 35, every page and width).
+     A page whose <body> carries data-no-askdivi (the product pages, chunk 25: they have their own Ask Divi) never shows it. */
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement, Store = window.PynStore;
@@ -23,7 +24,11 @@
   var WA = "https://wa.me/" + ((Store && Store.whatsapp) || "919991263699");
   function waUrl(text) { return WA + "?text=" + encodeURIComponent(text); }
   function pageUrl() { return location.href.split("#")[0]; }
-  function pieceLink(p) { return pageUrl() + (p.url || ""); }
+  /* a piece's full address: its own page where it has one (chunk 25), else this page with its #piece- anchor */
+  function pieceLink(p) {
+    var u = p.url || "";
+    try { return new URL(u, location.href).href; } catch (e) { return u.charAt(0) === "#" ? pageUrl() + u : u; }
+  }
   function thumb(p, size) {
     return '<span class="pyn-thumb"><img src="assets/pyn-' + esc(p.img) + '-120.webp" width="' + size + '" height="' + Math.round(size * 1.25) +
       '" alt="" loading="lazy" decoding="async"></span>';
@@ -288,7 +293,7 @@
   });
 
   /* ---------- Ask Divi ---------- */
-  var ask = $("[data-askdivi]"), hiding = [], foldTimer = 0;
+  var ask = $("[data-askdivi]"), hiding = [], foldTimer = 0, noAsk = doc.body.hasAttribute("data-no-askdivi");
   /* Session 30: its sweep of light follows the header chain's sweep. Both run on 9 s; each time the button shows (or
      the tab comes back) its sweep is set to the chain's own point in time, so the light crosses the chain and then the
      button. Only while it shows and the tab is visible; never under reduced motion (the CSS hides the sweep). */
@@ -305,7 +310,7 @@
   document.addEventListener("visibilitychange", syncGleam);
   function updateAsk() {
     if (!ask) return;
-    var show = window.scrollY > window.innerHeight * 0.66 && hiding.length === 0 && !current;
+    var show = !noAsk && window.scrollY > window.innerHeight * 0.66 && hiding.length === 0 && !current;
     var was = ask.classList.contains("is-shown");
     ask.classList.toggle("is-shown", show);
     if (show !== was) syncGleam();

@@ -1,0 +1,141 @@
+/* Pynora store · the product page, P3 "Wear it three ways" and T1 "the dori" (chunk 25 §9 P3 and T1, as changed by §21).
+   P3 on sandstone, mirrored: Divi's words, three look tabs, the caption and the parts tray on the left half; on the right a
+   tall round-topped gilt arch with a small carved crest holding the worn picture of the chosen look (460 × 640 at 1920,
+   380 × 520 at 1210). Choosing a look crossfades the picture (400 ms); in the tray the parts not worn sink 8 px and fade to
+   30 % (300 ms), the worn ones lift 4 px; the crest glints once. Arrival (section-pyn-piece-looks.js): the arch's line
+   traces (0–600 ms), the picture rises (200–800), the words (300–900), the parts drop in 100 ms apart from 600 ms; when
+   H2 flies the parts in (laptops), only the tray's parts wait for it (the words never do). Settled: still, but for the crest's glint every
+   12 s (stopped off-screen and on a hidden tab). Settled is the default (no script, reduced motion, a jump).
+   T1: at P4's top a fine gold thread draws across the screen left to right as P4 arrives (900 ms), once per visit. */
+
+.pyn-ppl .pyn-h2 { font-size: 40px; }
+.pyn-ppl { --aw: 460px; --ah: 640px; --band: 14px; --gap: 96px; --tw: 504px; --th: 180px; --w0: 300ms; }
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) {
+  .pyn-ppl { --aw: 380px; --ah: 520px; --band: 12px; --gap: 56px; --tw: 448px; --th: 160px; }
+  .pyn-ppl .pyn-h2 { font-size: 36px; }
+}
+/* short laptop windows: the arch steps down so the section still fits one view below the header and the bar */
+@media (min-width: 900px) and (max-height: 800px) { .pyn-ppl { --aw: 340px; --ah: 460px; } }
+
+/* the section fits one view below the scrolled header and the laptop bar (64 + 64 px) */
+@media (min-width: 900px) { .pyn-ppl { min-height: calc(100svh - 128px); padding-block: clamp(28px, 4svh, 56px); } }
+
+/* ---------- The row: words left, the arch right (equal halves) ---------- */
+.pyn-ppl__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--gap); }
+.pyn-ppl__side { justify-self: center; width: min(100%, 540px); display: grid; justify-items: start; }
+.pyn-ppl__head { margin-bottom: 26px; }
+
+/* Divi's words, her name in Parisienne */
+.pyn-ppl__quote { margin: 0 0 30px; padding-left: 22px; border-left: 1px solid rgb(180 142 82 / .55); }
+.pyn-ppl__quote blockquote { margin: 0; }
+.pyn-ppl__quote p { margin: 0; font: italic 400 19px/1.5 var(--f-text); color: var(--ink-2); max-width: 40ch; text-wrap: pretty; }
+.pyn-ppl__quote figcaption { margin-top: 6px; }
+.pyn-ppl__sign { font: 400 34px/1.1 var(--f-script); color: var(--gold-text); }
+
+/* the look tabs: three pills, the chosen one gold */
+.pyn-ppl__tabs { display: flex; gap: 10px; }
+.pyn-ppl__tab { appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 22px; border-radius: var(--r-btn);
+  font: 600 15px/1 var(--f-text); letter-spacing: .02em; color: var(--ink); background: rgb(255 253 248 / .55);
+  box-shadow: inset 0 0 0 1px rgb(176 144 90 / .6); transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), color .2s, scale .12s var(--ease-out); }
+.pyn-ppl__tab:hover { background: var(--pearl); box-shadow: inset 0 0 0 1px var(--gold); }
+.pyn-ppl__tab:active { scale: .97; }
+.pyn-ppl__tab[aria-selected="true"] { color: var(--gold-text); background: linear-gradient(180deg, #F7EBCD, #EAD4A2);
+  box-shadow: inset 0 0 0 1px var(--gold), 0 1px 1px rgb(var(--oxblood) / .14), 0 6px 12px -8px rgb(var(--oxblood) / .4); }
+.pyn-ppl__tab:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.pyn-ppl__cap { margin: 14px 0 0; font: 500 17px/1.45 var(--f-text); color: var(--ink-2); min-height: 2.9em; max-width: 42ch; }
+
+/* the parts tray: ivory silk in a gold edge; the parts lie as the set lies */
+.pyn-ppl__tray { position: relative; width: var(--tw); height: var(--th); margin: 0 0 24px; padding: 0; list-style: none; border-radius: 14px;
+  background: radial-gradient(70% 90% at 30% 20%, rgb(255 255 255 / .75), rgb(255 255 255 / 0) 60%),
+    linear-gradient(115deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / .55) 42%, rgb(255 255 255 / 0) 55%),
+    linear-gradient(160deg, #FBF6EA, #F1E6D0 55%, #F7EFDF);
+  box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 4px rgb(255 252 242 / .9), inset 0 0 0 5px rgb(180 142 82 / .45),
+    inset 0 10px 18px -12px rgb(var(--oxblood) / .25), 0 1px 1px rgb(var(--oxblood) / .12), 0 14px 24px -18px rgb(var(--oxblood) / .4); }
+.pyn-ppl__part { position: absolute; transition: translate .3s var(--ease), opacity .3s var(--ease); }
+.pyn-ppl__part img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 2px rgb(var(--oxblood) / .28)); }
+.pyn-ppl__part.is-worn { translate: 0 -4px; }
+.pyn-ppl__part.is-off { translate: 0 8px; opacity: .3; }
+
+/* ---------- The arch: a round-topped gilt moulding, a small carved crest at its top ---------- */
+.pyn-ppl__arch { position: relative; justify-self: center; width: var(--aw); height: var(--ah); margin: 28px 0 0;
+  --r: calc(var(--aw) / 2); filter: drop-shadow(0 16px 22px rgb(var(--oxblood) / .18)) drop-shadow(0 2px 3px rgb(var(--oxblood) / .16)); }
+.pyn-ppl__gilt { position: absolute; inset: 0; border-radius: var(--r) var(--r) 6px 6px / var(--r) var(--r) 6px 6px;
+  background: linear-gradient(100deg, #E9D3A0, #C9A266 22%, #F4E4BC 46%, #B8925A 70%, #E6CD98); }
+.pyn-ppl__gilt::after { content: ""; position: absolute; inset: calc(var(--band) * .45); border-radius: inherit;
+  box-shadow: 0 0 0 1px rgb(255 248 226 / .7), inset 0 0 0 1px rgb(140 106 53 / .55); }
+.pyn-ppl__window { position: absolute; inset: var(--band); overflow: hidden; background: var(--parchment);
+  border-radius: calc(var(--r) - var(--band)) calc(var(--r) - var(--band)) 3px 3px / calc(var(--r) - var(--band)) calc(var(--r) - var(--band)) 3px 3px;
+  box-shadow: 0 0 0 1px var(--gold-lo); }
+.pyn-ppl__layer { position: absolute; inset: 0; opacity: 0; transition: opacity .4s var(--ease); }
+.pyn-ppl__layer.is-on { opacity: 1; }
+.pyn-ppl__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; }
+.pyn-ppl__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.pyn-ppl__line path { fill: none; vector-effect: non-scaling-stroke; }
+.pyn-ppl__lo { stroke: var(--gold-lo); stroke-width: 1.5; }
+.pyn-ppl__li { stroke: var(--gold); stroke-width: 1; }
+.pyn-ppl__glint { stroke: #FFF6DA; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 9 200; stroke-dashoffset: 9; opacity: 0; }
+.pyn-ppl__crest { position: absolute; z-index: 3; left: 50%; top: 0; width: 64px; height: 44px; translate: -50% -66%; overflow: visible;
+  filter: drop-shadow(0 2px 2px rgb(var(--oxblood) / .25)); }
+.pyn-ppl__crest-b { stroke: #8C6A35; stroke-width: .8; }
+.pyn-ppl__crest-c { stroke: #8C6A35; stroke-width: .9; stroke-linecap: round; opacity: .75; }
+.pyn-ppl__shine { transform: translateX(0); }
+/* the glint: a short light runs over the arch, left to right, and across the crest */
+.pyn-ppl.is-glint .pyn-ppl__glint { animation: ppl-glint 1100ms var(--ease-travel) both; }
+.pyn-ppl.is-glint .pyn-ppl__shine { animation: ppl-shine 700ms var(--ease-travel) 380ms both; }
+@keyframes ppl-glint { 0% { opacity: 0; stroke-dashoffset: 9; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
+@keyframes ppl-shine { from { transform: translateX(0); } to { transform: translateX(120px); } }
+
+/* ---------- Arrival (only under html.js, only until .is-done; reduced motion and jumps show it settled) ---------- */
+html.js .pyn-ppl.is-waiting:not(.is-done):not(.ppl-arch) :is(.pyn-ppl__gilt, .pyn-ppl__crest, .pyn-ppl__window) { opacity: 0; }
+html.js .pyn-ppl.is-waiting:not(.is-done):not(.ppl-arch) .pyn-ppl__line path:not(.pyn-ppl__glint) { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+html.js .pyn-ppl.is-waiting:not(.is-done):not(.ppl-words) .pyn-ppl__w { opacity: 0; }
+html.js .pyn-ppl.is-waiting:not(.is-done):not(.ppl-parts) .pyn-ppl__part { opacity: 0; }
+.pyn-ppl.ppl-arch:not(.is-done) .pyn-ppl__line path:not(.pyn-ppl__glint) { stroke-dasharray: 100 100; animation: ppl-trace 600ms var(--ease-travel) both; }
+.pyn-ppl.ppl-arch:not(.is-done) .pyn-ppl__gilt { animation: ppl-fade 500ms var(--ease) 200ms both; }
+.pyn-ppl.ppl-arch:not(.is-done) .pyn-ppl__crest { animation: ppl-crest 420ms var(--ease-out) 420ms both; }
+.pyn-ppl.ppl-arch:not(.is-done) .pyn-ppl__window { animation: ppl-rise 600ms var(--ease-out) 200ms both; }
+.pyn-ppl.ppl-words:not(.is-done) .pyn-ppl__w { animation: ppl-words 420ms var(--ease-out) calc(var(--w0) + var(--wd, 0ms)) both; }
+.pyn-ppl.ppl-h2 { --w0: 0ms; }
+.pyn-ppl__head { --wd: 0ms; } .pyn-ppl__quote { --wd: 80ms; } .pyn-ppl__tabs { --wd: 160ms; } .pyn-ppl__cap { --wd: 200ms; }
+.pyn-ppl.ppl-parts:not(.is-done):not(.ppl-h2) .pyn-ppl__part { animation: ppl-drop 300ms var(--ease-out) calc(600ms + var(--i) * 100ms) both; }
+/* H2 scrolled back (pyn:h2undo): the parts are flying back to Decode, so the tray waits empty */
+.pyn-ppl.is-h2away .pyn-ppl__part { opacity: 0; transition: none; }
+@keyframes ppl-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes ppl-fade { from { opacity: 0; } }
+@keyframes ppl-crest { from { opacity: 0; scale: .6; } }
+@keyframes ppl-rise { from { opacity: 0; translate: 0 16px; } }
+@keyframes ppl-words { from { opacity: 0; translate: 0 12px; } }
+@keyframes ppl-drop { from { opacity: 0; translate: 0 -18px; } }
+
+/* ---------- Phone: the heading, the arch full width, the three tabs in one row, the caption, the tray ---------- */
+@media (max-width: 899px) {
+  .pyn-ppl { --band: 10px; }
+  .pyn-ppl__in { display: flex; flex-direction: column; align-items: stretch; }
+  .pyn-ppl__side { display: contents; }
+  .pyn-ppl__head { order: 1; margin-bottom: 18px; }
+  .pyn-ppl .pyn-h2 { font-size: 30px; }
+  .pyn-ppl__quote { order: 2; margin-bottom: 30px; padding-left: 16px; }
+  .pyn-ppl__quote p { font-size: 16.5px; }
+  .pyn-ppl__sign { font-size: 30px; }
+  .pyn-ppl__arch { order: 3; width: 100%; height: auto; aspect-ratio: 460 / 600; margin: 26px 0 0; --r: calc(50vw - var(--side)); }
+  .pyn-ppl__tabs { order: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+  .pyn-ppl__tray { margin: 0; }
+  .pyn-ppl__tab { padding: 0 8px; }
+  .pyn-ppl__cap { order: 5; margin: 14px 0 18px; font-size: 16px; min-height: 0; }
+  .pyn-ppl__tray { order: 6; width: 100%; height: auto; aspect-ratio: 420 / 150; }
+}
+
+/* ---------- T1 · the dori: a fine gold thread across P4's top edge ---------- */
+.pyn-ppb__dori { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 40px; pointer-events: none; }
+.pyn-ppb__dori svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pyn-ppb__thread { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pyn-ppb__thread--hi { stroke: #F3E2B6; stroke-width: .8; opacity: .9; }
+/* the sliding bead on the dori */
+.pyn-ppb__bead { position: absolute; left: 62%; top: 23px; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF4D2, #D7B676 45%, #8C6A35); box-shadow: 0 1px 2px rgb(var(--oxblood) / .35); }
+.pyn-ppb__dori.is-waiting .pyn-ppb__thread { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+.pyn-ppb__dori.is-waiting .pyn-ppb__bead { opacity: 0; scale: .4; }
+.pyn-ppb__dori.is-drawing .pyn-ppb__thread { stroke-dasharray: 100 100; animation: ppl-trace 900ms var(--ease-travel) both; }
+.pyn-ppb__dori.is-drawing .pyn-ppb__bead { animation: ppl-bead 320ms var(--ease-out) 560ms both; }
+@keyframes ppl-bead { from { opacity: 0; scale: .4; } }
+@media (max-width: 899px) { .pyn-ppb__dori { height: 28px; } .pyn-ppb__bead { top: 16px; } }

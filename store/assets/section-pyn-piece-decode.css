@@ -1,0 +1,207 @@
+/* Pynora store · the product page, P2 "Decode, front and back" (chunk 25 §9 P2, centred as §21 sets it), with the
+   landing of T3 and the start of H2 ("It comes apart").
+   On the deep sage velvet (--sage-band, a faint woven texture in CSS and one very slow light, which moves only while this
+   is the one living ground): the eyebrows, the heading and the line centred above; the piece in a gilt mount (Frame A)
+   in the middle; the front's points listed to its left (1–2) and right (3–4), the back's the same way (5–6, 7); the
+   turn button on the mount under the piece, so it never moves.
+   Sizes (laptop): the picture's height is the view below the scrolled header and the laptop bar (100svh − 128 px) less
+   the words above and the air (280 px), between 400 and 700 px; 4:5. At 1920 × 1080 that is 538 × 672 (the plan's
+   560 × 700 would not fit the 952 px view under the words); at 1210 × 880 it is 378 × 472 (the plan's 420 × 525 would not
+   fit 752 px). Phone: the picture full width, the points as numbered chips under it with the chosen one's note.
+   Arrival (.is-arriving, set by the script): the mount's gold line traces (0–600 ms), the words rise (0–700 ms), the
+   list's lines (200–740 ms), the picture settles (80–600 ms; not after T3, whose travelling copy lands on it), the pins
+   drop in 120 ms apart from 560 ms, each with a small ring; the first point is chosen at 900 ms. Settled by default
+   (without script, under reduced motion, on a fast flick). */
+
+.pyn-ppd {
+  --ph: clamp(400px, calc(100svh - 408px), 700px); --pw: min(calc(var(--ph) * .8), 36vw);
+  --lens: 180px; --fm-mount: 6px; --mount-bg: #FBF4E6;
+  --t-ink: #F6EBDA; --t-soft: #E7DCC6;
+  padding-block: 24px; overflow: clip;
+}
+@media (min-width: 900px) { .pyn-ppd { min-height: calc(100svh - 128px); } }
+.pyn-ppd .pyn-wrap { position: relative; z-index: 1; }
+
+/* ---------- The velvet: weave, nap and one slow light ---------- */
+.pyn-ppd__velvet { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(58% 52% at 50% 58%, rgb(122 140 104 / .30), rgb(122 140 104 / 0) 72%),
+    radial-gradient(130% 100% at 50% 50%, rgb(18 26 16 / 0) 52%, rgb(18 26 16 / .38)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 1.5h6M0 4.5h6' stroke='%23F4EBD6' stroke-opacity='.045'/%3E%3Cpath d='M1.5 0v6M4.5 0v6' stroke='%23101a0e' stroke-opacity='.10'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M0 14L14 0' stroke='%23F4EBD6' stroke-opacity='.025' stroke-width='2'/%3E%3C/svg%3E"),
+    var(--sage-band); }
+.pyn-ppd__light { position: absolute; top: -30%; bottom: -30%; left: -50%; width: 200%;
+  background: radial-gradient(22% 46% at 50% 50%, rgb(246 230 192 / .10), rgb(246 230 192 / 0) 70%);
+  transform: translateX(-22%); animation: ppd-light 30s cubic-bezier(.45, .05, .55, .95) infinite alternate; animation-play-state: paused; }
+.pyn-ppd.is-living .pyn-ppd__light { animation-play-state: running; }
+@keyframes ppd-light { from { transform: translateX(-22%); } to { transform: translateX(22%); } }
+
+/* ---------- The words above ---------- */
+.pyn-ppd__head { margin-bottom: 28px; }
+.pyn-ppd .pyn-eyebrow { font-size: 15px; margin-bottom: 10px; }
+.pyn-ppd .pyn-eyebrow--hi { font-size: 24px; margin-bottom: 6px; }
+.pyn-ppd .pyn-h2 { font-size: 40px; }
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) { .pyn-ppd .pyn-h2 { font-size: 36px; } }
+.pyn-ppd .pyn-line { font-size: 19px; max-width: 58ch; color: var(--t-ink); }
+
+/* ---------- The stage: left points · the mount · right points ---------- */
+.pyn-ppd__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: clamp(40px, 4.2vw, 80px); align-items: center; }
+.pyn-ppd__col { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.pyn-ppd__col--l { align-items: flex-end; text-align: end; }
+.pyn-ppd__col--r { align-items: flex-start; text-align: start; }
+.pyn-ppd__pt { width: 100%; max-width: 340px; }
+
+.pyn-ppd__ptb { appearance: none; border: 0; background: none; cursor: pointer; color: inherit; display: flex; align-items: center; gap: 14px;
+  min-height: 44px; padding: 4px 6px; border-radius: 12px; font: inherit; text-align: inherit; transition: background-color .25s var(--ease-out); }
+.pyn-ppd__col--l .pyn-ppd__ptb { flex-direction: row-reverse; margin-inline-start: auto; }
+.pyn-ppd__ptb:hover { background: rgb(255 248 230 / .06); }
+.pyn-ppd__ptb:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.pyn-ppd__n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 600 15px/1 var(--f-text); font-variant-numeric: lining-nums;
+  color: var(--gold-light); box-shadow: inset 0 0 0 1px rgb(226 199 142 / .8); transition: background-color .25s var(--ease-out), color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.pyn-ppd__t { font: 400 18px/1.25 var(--f-display); color: var(--t-ink); transition: color .25s var(--ease-out); }
+.pyn-ppd__pt.is-on .pyn-ppd__n { background: linear-gradient(160deg, var(--gold-hi), var(--gold) 60%, #A07C43); color: var(--ink); box-shadow: 0 0 0 3px rgb(226 199 142 / .18); }
+.pyn-ppd__pt.is-on .pyn-ppd__t { color: var(--gold-light); }
+
+/* the note opens under its line (one open at a time) */
+.pyn-ppd__note { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease-travel); }
+.pyn-ppd__note > * { min-height: 0; overflow: hidden; }
+.pyn-ppd__nt { display: none; }
+.pyn-ppd__s { margin: 0; padding: 6px 56px 0; font: 400 16px/1.5 var(--f-text); color: var(--t-soft); text-wrap: pretty; transition: opacity .3s var(--ease-out); }
+.pyn-ppd__col--l .pyn-ppd__s { padding-left: 0; }
+.pyn-ppd__col--r .pyn-ppd__s { padding-right: 0; }
+/* every note keeps its room (laptops), so no line moves as the points change; the notes not chosen rest dim */
+html.js .pyn-ppd__pt:not(.is-on) .pyn-ppd__s { opacity: .4; }
+html.js .pyn-ppd__pt.is-on .pyn-ppd__s { transition: opacity .4s var(--ease-out) .08s; }
+
+/* the leader: a thin gold line from the chosen line's number to its pin (laptops) */
+.pyn-ppd__leader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none;
+  opacity: var(--h2-ui, 1); transition: opacity .25s var(--ease); }
+/* gold reads on both the sage and the cream picture; a faint dark halo keeps it clear over the piece */
+.pyn-ppd__leader path { fill: none; stroke: #C9A266; stroke-width: 1.25; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1px rgb(30 22 10 / .35)); }
+.pyn-ppd__leader circle { fill: #C9A266; }
+.pyn-ppd__leader.is-draw path { stroke-dasharray: 100 100; animation: ppd-lead 420ms var(--ease-travel) both; }
+.pyn-ppd__leader.is-draw circle { animation: ppd-fade 200ms var(--ease) 320ms both; }
+.pyn-ppd.is-turning .pyn-ppd__leader, .pyn-ppd:not(.has-lens) .pyn-ppd__leader { opacity: 0; }
+@keyframes ppd-lead { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* one side at a time (with script) */
+html.js .pyn-ppd:not(.is-back) .pyn-ppd__pt[data-face="back"],
+html.js .pyn-ppd.is-back .pyn-ppd__pt[data-face="front"] { display: none; }
+.pyn-ppd.is-swap .pyn-ppd__pt > * { animation: ppd-rise 360ms var(--ease-out) calc(var(--k, 0) * 60ms) both; }
+
+/* ---------- The mount, the picture, the pins ---------- */
+.pyn-ppd__mount { margin: 0; position: relative; }
+.pyn-ppd__pic { width: calc(var(--pw) + 2 * var(--fm-mount));
+  background: radial-gradient(60% 50% at 50% 45%, #F6EEDD, #E4D5B8); /* the mount's bed, seen while the piece turns */
+  box-shadow: 0 1px 1px rgb(0 0 0 / .25), 0 8px 18px -8px rgb(0 0 0 / .45), 0 40px 60px -34px rgb(0 0 0 / .7); }
+.pyn-ppd__turnbox { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: calc(var(--r-pic) - 4px); overflow: hidden;
+  background: var(--parchment); transform-origin: 50% 50%; }
+.pyn-ppd__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pyn-ppd__img--back { opacity: 0; }
+.pyn-ppd.is-back .pyn-ppd__img--back { opacity: 1; }
+.pyn-ppd.is-back .pyn-ppd__img--front { opacity: 0; }
+html:not(.js) :is(.pyn-ppd__img--back, .pyn-ppd__pin[data-face="back"], .pyn-ppd__turn, .pyn-ppd__lens) { display: none; }
+
+.pyn-ppd__over { position: absolute; inset: var(--fm-mount); z-index: 3; pointer-events: none; }
+/* the pins sit over the lens, so the lens never hides one */
+.pyn-ppd__pin { position: absolute; z-index: 3; width: 32px; height: 32px; translate: -50% -50%; border-radius: 50%; border: 0; padding: 0; cursor: pointer; pointer-events: auto;
+  background: rgb(255 253 248 / .96); color: var(--ink); font: 600 14.5px/1 var(--f-text); font-variant-numeric: lining-nums; display: grid; place-items: center;
+  box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 4px rgb(255 253 248 / .45), 0 3px 8px -1px rgb(40 20 10 / .45);
+  transition: background-color .22s var(--ease-out), color .22s var(--ease-out), scale .22s var(--ease-out), box-shadow .22s var(--ease-out); }
+.pyn-ppd__pin::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.pyn-ppd__pin::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--gold-hi); opacity: 0; pointer-events: none; }
+.pyn-ppd__pin:hover { scale: 1.08; }
+.pyn-ppd__pin:focus-visible { outline: 2px solid #FFF8EE; outline-offset: 3px; }
+.pyn-ppd__pin[aria-pressed="true"] { z-index: 4; background: linear-gradient(160deg, var(--gold-hi), var(--gold) 60%, #A07C43); color: var(--ink);
+  box-shadow: 0 0 0 1.5px #FFF8EE, 0 0 0 5px rgb(226 199 142 / .45), 0 4px 10px -1px rgb(40 20 10 / .5); }
+html.js .pyn-ppd__pin:not(.is-shown) { display: none; }
+
+/* ---------- The guided lens: 180 px, 1.6×, a gold rim, beside the chosen pin ---------- */
+.pyn-ppd__lens { position: absolute; left: 0; top: 0; z-index: 2; width: var(--lens); height: var(--lens); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 1px #D9B878, 0 0 0 4px #FBF4E6, 0 0 0 5.5px #A8834A, 0 24px 36px -14px rgb(0 0 0 / .6), 0 4px 10px -2px rgb(0 0 0 / .35);
+  transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(var(--ls, .6)); opacity: 0;
+  transition: transform .7s var(--ease-travel), opacity .35s var(--ease); }
+.pyn-ppd.has-lens .pyn-ppd__lens { --ls: 1; opacity: 1; }
+.pyn-ppd__lensin { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #F1E9DA; }
+.pyn-ppd__lensin img { position: absolute; left: 0; top: 0; max-width: none; width: var(--liw, 900px); height: auto;
+  transform: translate(var(--lix, 0px), var(--liy, 0px)); transition: transform .7s var(--ease-travel); }
+.pyn-ppd__lensin::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(70% 60% at 30% 22%, rgb(255 255 255 / .26), rgb(255 255 255 / 0) 55%), radial-gradient(circle, rgb(0 0 0 / 0) 72%, rgb(60 40 10 / .22)); }
+
+/* ---------- The turn button, on the mount under the piece ---------- */
+.pyn-ppd__turn { position: absolute; z-index: 4; left: 50%; bottom: calc(var(--fm-mount) + 16px); translate: -50% 0; min-height: 44px; padding: 0 20px; gap: 8px;
+  font-size: 15px; background: rgb(255 253 248 / .94); color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson), 0 6px 14px -8px rgb(40 20 10 / .55); white-space: nowrap; }
+.pyn-ppd__turn:hover { background: #FFF6EC; }
+.pyn-ppd__turn:active { scale: .97; }
+.pyn-ppd__turn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.pyn-ppd__turnico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: rotate .52s var(--ease-travel); }
+.pyn-ppd.is-turning .pyn-ppd__turnico { rotate: 180deg; }
+
+/* ---------- The turn: pins leave and arrive 80 ms apart (the squash itself runs in the script) ---------- */
+.pyn-ppd__pin.is-out { animation: ppd-pin-out 160ms var(--ease) calc(var(--k, 0) * 80ms) both; pointer-events: none; }
+.pyn-ppd__pin.is-in { animation: ppd-pin-in 300ms var(--ease) calc(var(--k, 0) * 80ms) both; }
+.pyn-ppd__pin.is-in::before { animation: ppd-ring 520ms var(--ease-out) calc(var(--k, 0) * 80ms + 120ms) both; }
+@keyframes ppd-pin-out { to { opacity: 0; transform: scale(.4); } }
+@keyframes ppd-pin-in { from { opacity: 0; transform: translateY(-12px) scale(.6); } 70% { opacity: 1; transform: translateY(1px) scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes ppd-ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
+@keyframes ppd-rise { from { opacity: 0; translate: 0 12px; } }
+
+/* ---------- Arrival ---------- */
+html.js .pyn-ppd:not(.is-arriving):not(.is-arrived) :is(.pyn-ppd__head > *, .pyn-ppd__pt > *, .pyn-ppd__pin, .pyn-ppd__turn) { opacity: 0; }
+html.js .pyn-ppd:not(.is-arriving):not(.is-arrived):not(.via-t3) .pyn-ppd__turnbox { opacity: 0; }
+html.js .pyn-ppd:not(.is-arriving):not(.is-arrived) .pyn-ppd__pic .pn-fsvg .fo { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+html.js .pyn-ppd:not(.is-arriving):not(.is-arrived) .pyn-ppd__pic .pn-fsvg :is(.fi, .fc) { opacity: 0; }
+.pyn-ppd.is-arriving .pyn-ppd__pic .pn-fsvg .fo { animation: ppd-trace 600ms var(--ease-travel) both; }
+.pyn-ppd.is-arriving .pyn-ppd__pic .pn-fsvg :is(.fi, .fc) { animation: ppd-fade 320ms var(--ease) 420ms both; }
+.pyn-ppd.is-arriving:not(.via-t3) .pyn-ppd__turnbox { animation: ppd-photo 520ms var(--ease-out) 80ms both; }
+.pyn-ppd.is-arriving .pyn-ppd__head > * { animation: ppd-rise 380ms var(--ease-out) both; }
+.pyn-ppd.is-arriving .pyn-ppd__head > :nth-child(2) { animation-delay: 60ms; }
+.pyn-ppd.is-arriving .pyn-ppd__head > :nth-child(3) { animation-duration: 480ms; animation-delay: 120ms; }
+.pyn-ppd.is-arriving .pyn-ppd__head > :nth-child(4) { animation-duration: 480ms; animation-delay: 220ms; }
+.pyn-ppd.is-arriving .pyn-ppd__pt > * { animation: ppd-rise 360ms var(--ease-out) calc(200ms + var(--k, 0) * 60ms) both; }
+.pyn-ppd.is-arriving .pyn-ppd__pin { animation: ppd-pin-in 300ms var(--ease) calc(560ms + var(--k, 0) * 120ms) both; }
+.pyn-ppd.is-arriving .pyn-ppd__pin::before { animation: ppd-ring 520ms var(--ease-out) calc(680ms + var(--k, 0) * 120ms) both; }
+.pyn-ppd.is-arriving .pyn-ppd__turn { animation: ppd-fade 360ms var(--ease) 700ms both; }
+@keyframes ppd-trace { from { stroke-dasharray: 100 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100 100; stroke-dashoffset: 0; } }
+@keyframes ppd-fade { from { opacity: 0; } }
+@keyframes ppd-photo { from { opacity: 0; scale: 1.03; } to { opacity: 1; scale: 1; } }
+
+/* ---------- T3's hand-off: while its travelling copy is on its way, the mount's own picture waits ---------- */
+.pyn-ppd.is-t3-wait :is(.pyn-ppd__turnbox, .pyn-ppd__over, .pyn-ppd__lens, .pyn-ppd__turn) { visibility: hidden; }
+
+/* ---------- H2 · it comes apart: one fixed layer over the page; the tray's own parts wait under it ---------- */
+.pyn-ppd.is-h2-on :is(.pyn-ppd__over, .pyn-ppd__turn) { opacity: var(--h2-ui, 1); }
+#looks.is-h2 [data-part] img { visibility: hidden; }
+.pyn-ppd-h2 { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.pyn-ppd-h2[hidden] { display: none; }
+.pyn-ppd-h2__part { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.pyn-ppd-h2__part img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pyn-ppd-h2__part .pyn-ppd-h2__sh { filter: brightness(0) blur(9px); opacity: 0; transform: translate(0, 16px); }
+
+/* ---------- Phone: the picture full width, chips under it, the chosen one's note ---------- */
+@media (max-width: 899px) {
+  .pyn-ppd { --lens: 120px; --fm-mount: 5px; padding: 56px var(--side) 64px; min-height: 0; }
+  .pyn-ppd__head { margin-bottom: 24px; }
+  .pyn-ppd .pyn-eyebrow { font-size: 13px; }
+  .pyn-ppd .pyn-eyebrow--hi { font-size: 20px; }
+  .pyn-ppd .pyn-h2 { font-size: 30px; }
+  .pyn-ppd .pyn-line { font-size: 16.5px; }
+  .pyn-ppd__stage { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; row-gap: 18px; }
+  .pyn-ppd__col, .pyn-ppd__pt { display: contents; }
+  .pyn-ppd__mount { order: 1; flex: 0 0 100%; display: flex; justify-content: center; }
+  .pyn-ppd__pic { width: min(100%, 420px); }
+  .pyn-ppd__ptb { order: 2; padding: 0; min-height: 44px; min-width: 44px; justify-content: center; }
+  .pyn-ppd__col--l .pyn-ppd__ptb { flex-direction: row; margin: 0; }
+  .pyn-ppd__n { width: 44px; height: 44px; font-size: 16px; }
+  .pyn-ppd__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pyn-ppd__note { order: 3; flex: 0 0 100%; display: block; text-align: center; }
+  .pyn-ppd__nt { display: block; margin: 0 0 6px; font: 400 16px/1.3 var(--f-display); color: var(--gold-light); }
+  .pyn-ppd__nt span { margin-right: 8px; font: 600 14px/1 var(--f-text); color: var(--gold-hi); }
+  .pyn-ppd__s { padding: 0; font-size: 15px; max-width: 36ch; margin-inline: auto; }
+  html.js .pyn-ppd__pt:not(.is-on) .pyn-ppd__note { display: none; }
+  html.js .pyn-ppd__pt .pyn-ppd__s { opacity: 1; }
+  .pyn-ppd__leader { display: none; }
+  .pyn-ppd__turn { bottom: calc(var(--fm-mount) + 10px); }
+}
+/* laptops between 900 and 1099 px: the mount and its columns a little tighter */
+@media (min-width: 900px) and (max-width: 1099px) { .pyn-ppd__stage { column-gap: 32px; } .pyn-ppd__pt { max-width: 260px; } }

@@ -1,0 +1,326 @@
+/* Pynora store · the product page, P1 "the piece in the light" (chunk 25 §9 P1, as §21 sets it), and T3 "Through the
+   frame". The gallery in a mirror-inlaid arch on an ivory ground of tiny mirror tiles, the buy box beside it, the
+   laptop's sticky bar, the phone's bottom bar and the full-screen viewer.
+   Sizes (the header is 110 px on every window 900 px and wider): 1920 × 1080 picture 560 × 700 in a 24 px tile border,
+   thumbs 80 × 100, buy box 520, 88 apart; 1210 × 880 picture 440 × 550, border 20, thumbs 64 × 80, buy box 392, 56
+   apart; between 900 and 1209 px every size scales down with the window; on short windows the picture shrinks so the
+   frame fits the stage. Thumbs 12 px apart and 12 px from the frame. The gallery and the buy box are one group, centred
+   with equal side space; the buy box is a column the frame's height, its delivery line on the frame's bottom line, the
+   gaps between its groups growing from 16 to 40 px. Phone: a swipe strip, the framed picture's height
+   clamp(300px, 100svh − 84px − 64px − 120px, 441px), its dots over the picture's lower edge.
+   Arrival (html.pp-play, set before the first paint once per visit): the frame's gold line traces from the keystone,
+   the tiles light as a band (canvas, section-pyn-piece-opening.js), the picture settles, the words rise, the thumbnails
+   land. Settled is the default (without script, on the second visit, under reduced motion).
+   T3 (.pyn-pp.is-t3, laptops at least 1024 × 700, not under reduced motion): the stage is a full-screen sticky layer in a
+   run of 100 vh + 50 vh; the run's foot is pulled up so P2 (#decode) waits behind the pinned stage and reaches the
+   scrolled header's foot exactly as T3 ends. The script drives --t3-ui (the buy box, thumbs and heart lift and fade)
+   and the layer .pyn-pp-t3 (the sage opening, its rim, the travelling photograph). */
+
+/* the product page has its own Ask Divi in the buy box and the bars: the floating one never shows here */
+body[data-no-askdivi] .pyn-askdivi { display: none !important; }
+
+.pyn-pp {
+  --pw: 560px; --ph: 700px; --bw: 24px; --tw: 80px; --th: 100px; --tgap: 12px; --tside: 12px; --gap: 88px; --buy: 520px;
+  --ry: calc(var(--pw) * .36);
+  --h1: 48px; --price: 28px; --line: 19px; --eyebrow: 15px; --small: 14px;
+  padding: 0; align-content: start; background: var(--ivory);
+}
+/* 900–1499 px wide, or a laptop window under 980 px tall: the 1210 sizes, scaled down with the window below 1210 px
+   and with the window's height on short windows (the frame always fits the stage with 60 px above and below) */
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) {
+  .pyn-pp {
+    --ph: min(550px, 45.4545vw, calc(100svh - var(--hdr-h) - 120px - 2 * var(--bw)));
+    --pw: calc(var(--ph) * .8); --bw: 20px;
+    --tw: calc(var(--pw) * .14545); --th: calc(var(--tw) * 1.25);
+    --gap: min(56px, 4.628vw); --buy: min(392px, 32.4vw);
+    --h1: 44px; --price: 26px; --line: 17.5px;
+  }
+}
+/* windows 1600 px and wider: the buy box's price, line, buttons and links grow about 15 % so the box holds its own
+   beside the picture */
+@media (min-width: 1600px) {
+  .pyn-pp { --price: 32px; --line: 21.5px; --btn-fs: 17px; --btn-h: 60px; --link-fs: 17.5px; --small: 15px; }
+}
+
+/* ---------- The stage and its ground: a sheesh lattice, lit where the pointer moves ---------- */
+.pyn-pp-stage-run { position: relative; }
+.pyn-pp__stage { position: relative; isolation: isolate; min-height: calc(100svh - var(--hdr-h)); display: grid; align-items: center;
+  padding: clamp(28px, 4.4svh, 56px) var(--side) clamp(36px, 5svh, 64px); box-sizing: border-box; overflow: clip; }
+.pyn-pp__ground { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(90% 70% at 30% 40%, rgb(255 253 246 / .95), rgb(255 253 246 / 0) 70%), var(--ivory); }
+/* two stacked lattice layers: the ground at rest, and the same lattice lit, shown through a soft round mask where the
+   pointer is (CSS variables --mx, --my), with the buy box's rectangle cut out of it (--bx, --by, --bxw, --bxh; its
+   edge towards the frame feathered over 48 px) */
+.pyn-pp__lattice, .pyn-pp__light { position: absolute; inset: 0; background-image: var(--pp-lattice); background-size: 76px 76px; background-position: center top; }
+.pyn-pp__lattice { opacity: .14; }
+.pyn-pp__light { opacity: 0; transition: opacity .6s var(--ease);
+  -webkit-mask-image: radial-gradient(280px circle at var(--mx, 30%) var(--my, 40%), #000 0, rgb(0 0 0 / .55) 45%, transparent 100%), linear-gradient(to right, transparent, #000 48px);
+          mask-image: radial-gradient(280px circle at var(--mx, 30%) var(--my, 40%), #000 0, rgb(0 0 0 / .55) 45%, transparent 100%), linear-gradient(to right, transparent, #000 48px);
+  -webkit-mask-size: 100% 100%, var(--bxw, 0px) var(--bxh, 0px); mask-size: 100% 100%, var(--bxw, 0px) var(--bxh, 0px);
+  -webkit-mask-position: 0 0, var(--bx, 0px) var(--by, 0px); mask-position: 0 0, var(--bx, 0px) var(--by, 0px);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-out; mask-composite: subtract; }
+.pyn-pp__light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(280px circle at var(--mx, 30%) var(--my, 40%), rgb(255 244 214 / .55), transparent 70%); }
+.pyn-pp.is-lit .pyn-pp__light { opacity: .5; }
+/* phones: a slow light drifts across once every 12 s instead (only while this ground is the one living ground) */
+@media (max-width: 899px) {
+  .pyn-pp.is-living .pyn-pp__light { opacity: .5; animation: pp-drift 12s var(--ease-travel) infinite; }
+}
+@keyframes pp-drift { 0% { --mx: -20%; --my: 20%; } 50% { --mx: 60%; --my: 45%; } 100% { --mx: 130%; --my: 70%; } }
+@property --mx { syntax: "<percentage>"; inherits: true; initial-value: 30%; }
+@property --my { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+.pyn-pp {
+  /* 76 px repeat: gold-line lozenges with a tiny mirror tile at each knot: pale gold, and silver kept warm
+     (#E9E4D8 to #CFC6B4) */
+  --pp-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E9E4D8'/%3E%3Cstop offset='1' stop-color='%23CFC6B4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='%23B48E52' stroke-width='1'%3E%3Cpath d='M0 38 38 0l38 38-38 38Z'/%3E%3C/g%3E%3Cg stroke='%238C6A35' stroke-width='.6'%3E%3Cpath d='M38-4l4 4-4 4-4-4Z' fill='%23E6D3A6'/%3E%3Cpath d='M38 72l4 4-4 4-4-4Z' fill='%23E6D3A6'/%3E%3Cpath d='M0 34l4 4-4 4-4-4Z' fill='url(%23s)'/%3E%3Cpath d='M76 34l4 4-4 4-4-4Z' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- The row: gallery left, buy box right, one group centred with equal side space ---------- */
+/* the row's feet line up: the delivery line sits on the frame's bottom line; on a narrow or short window where the buy
+   box's words need more than the frame's height, the column grows upward and the row stays centred in the stage */
+.pyn-pp__in { display: flex; align-items: flex-end; justify-content: center; gap: var(--gap); }
+.pyn-pp__gallery { position: relative; display: flex; align-items: flex-end; gap: var(--tside); flex: none; outline: none; border-radius: 12px; }
+.pyn-pp__gallery:focus-visible { outline: 2px solid var(--navy); outline-offset: 8px; }
+
+/* thumbnails: a column (the film, when there is one, takes the first place), level with the picture's foot */
+.pyn-pp__thumbs { display: grid; gap: var(--tgap); margin: 0 0 var(--bw); padding: 0; list-style: none; }
+.pyn-pp__thumb { appearance: none; position: relative; display: block; width: var(--tw); height: var(--th); padding: 2px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), var(--sh-card); transition: box-shadow .2s var(--ease-out), translate .2s var(--ease-out); }
+.pyn-pp__thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.pyn-pp__thumb.is-film::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; translate: -35% -50%;
+  border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent rgb(255 253 248 / .95); filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); }
+.pyn-pp__thumb:hover { translate: 0 -2px; box-shadow: 0 0 0 1px var(--gold), var(--sh-hover); }
+.pyn-pp__thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px rgb(230 211 166 / .7), var(--sh-card); }
+.pyn-pp__thumb:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+/* the mirror arch: the picture under a round top, in a border of tiny mirror tiles set in a fine gold line */
+.pyn-pp__arch { position: relative; flex: none; width: calc(var(--pw) + 2 * var(--bw)); height: calc(var(--ph) + 2 * var(--bw));
+  --ro: calc(var(--ry) + var(--bw)); filter: drop-shadow(0 14px 22px rgb(var(--oxblood) / .16)) drop-shadow(0 2px 3px rgb(var(--oxblood) / .14)); }
+/* the ring (seen without script too): pale gold ground with tiles as a pattern; the canvas paints the real tiles over it */
+.pyn-pp__arch::before { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 8px 8px / var(--ro) var(--ro) 8px 8px;
+  background: var(--pp-ring), linear-gradient(160deg, #F2E6C9, #E3CD9C 48%, #F0E2C2); background-size: 9px 9px, auto;
+  box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 3px rgb(255 250 236 / .7); }
+.pyn-pp__arch.has-tiles::before, html.pp-play .pyn-pp__arch::before { background: linear-gradient(160deg, #F2E6C9, #E3CD9C 48%, #F0E2C2); }
+.pyn-pp { --pp-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9'%3E%3Cpath d='M4.5 1.2 7.8 4.5 4.5 7.8 1.2 4.5Z' fill='%23E9E4D8' stroke='%23B48E52' stroke-width='.5'/%3E%3C/svg%3E"); }
+.pyn-pp__tiles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.pyn-pp__frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible; pointer-events: none; }
+.pyn-pp__frame path { fill: none; stroke: var(--gold); vector-effect: non-scaling-stroke; }
+.pyn-pp__frame .pyn-pp__lo { stroke-width: 1.5; }
+.pyn-pp__frame .pyn-pp__li { stroke-width: 1; stroke: var(--gold-lo); }
+.pyn-pp__window { position: absolute; z-index: 2; inset: var(--bw); overflow: hidden; background: var(--pearl);
+  border-radius: 50% 50% 4px 4px / var(--ry) var(--ry) 4px 4px; box-shadow: 0 0 0 1px var(--gold-lo); }
+.pyn-pp__arch.has-lines .pyn-pp__window { box-shadow: none; }
+.pyn-pp__arch.has-lines::before { box-shadow: inset 0 0 0 3px rgb(255 250 236 / .7); }
+.pyn-pp__slides { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pyn-pp__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .42s var(--ease); }
+.pyn-pp__slide.is-on { opacity: 1; z-index: 1; }
+/* the picture is a button: it opens the viewer on every size */
+.pyn-pp__open { appearance: none; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
+.pyn-pp__open:focus-visible { outline: 2px solid var(--navy); outline-offset: -6px; }
+.pyn-pp__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the heart sits on the tile border at the arch's right shoulder (40° up the curve) */
+.pyn-pp__heart { position: absolute; z-index: 4; width: 44px; height: 44px;
+  left: calc(50% + (var(--pw) / 2 + var(--bw) / 2) * .766 - 22px);
+  top: calc(var(--ry) + var(--bw) - (var(--ry) + var(--bw) / 2) * .643 - 22px);
+  background: rgb(255 253 248 / .96); box-shadow: 0 0 0 1px rgb(176 144 90 / .7), 0 0 0 3px rgb(255 250 236 / .8), 0 6px 12px -4px rgb(var(--oxblood) / .35); }
+
+/* Zoom A, the loupe: a 150 px round glass that follows the pointer, reading the sharpest copy */
+.pyn-pp__loupe { position: absolute; z-index: 3; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; pointer-events: none;
+  background-color: var(--pearl); background-repeat: no-repeat; opacity: 0; scale: .9; translate: var(--lx, 0) var(--ly, 0);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 3px rgb(255 248 230 / .8), 0 14px 28px -10px rgb(var(--oxblood) / .5); transition: opacity .16s var(--ease-out), scale .16s var(--ease-out); }
+.pyn-pp__loupe.is-on { opacity: 1; scale: 1; }
+.pyn-pp__dots { display: none; }
+
+/* ---------- The buy box: a column the frame's height, its delivery line on the frame's bottom line ---------- */
+.pyn-pp__buy { flex: none; width: var(--buy); min-height: calc(var(--ph) + 2 * var(--bw)); display: flex; flex-direction: column; justify-content: flex-end;
+  box-sizing: border-box; padding: 0; }
+/* the gaps between the groups grow from 16 to 40 px with the room the frame gives; any room beyond sits above the
+   breadcrumb, beside the arch's curved top */
+.pyn-pp__gap { display: block; flex: 1 1 0; min-height: 16px; max-height: 40px; }
+.pyn-pp__id, .pyn-pp__offer, .pyn-pp__do { display: grid; justify-items: start; }
+.pyn-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 500 var(--small)/1.3 var(--f-text); color: var(--ink-2); }
+.pyn-crumbs a { color: inherit; text-decoration: none; padding: 4px 0; }
+.pyn-crumbs a:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+.pyn-pp__eyebrow { font-size: var(--eyebrow); margin-bottom: 10px; }
+.pyn-pp__name { font: 400 var(--h1)/1.12 var(--f-display); color: var(--ink); text-wrap: balance; margin: 0; }
+.pyn-pp__rating { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 4px; font: 600 15px/1.3 var(--f-text); color: var(--ink-2); text-decoration: none; }
+.pyn-pp__rating:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+.pyn-pp__stars { color: var(--gold); font-size: 17px; }
+.pyn-pp__price { display: grid; gap: 2px; margin: 0; }
+.pyn-pp__price .pyn-price { font-size: var(--price); font-weight: 600; }
+.pyn-pp__tax { font: 400 var(--small)/1.3 var(--f-text); color: var(--ink-2); }
+.pyn-pp__line { font-size: var(--line); max-width: 30em; margin-top: 14px; }
+.pyn-pp__art { width: 22px; height: 22px; color: var(--gold-text); flex: none; }
+.pyn-pp__acts { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; width: 100%; margin: 0; }
+.pyn-pp__acts .pyn-btn { min-height: var(--btn-h, 52px); padding-inline: 18px; font-size: var(--btn-fs, 15px); white-space: nowrap; }
+.pyn-pp__ask { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: rgb(255 253 248 / .9); }
+.pyn-pp__ask:hover { background: #FBF4EA; color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson); }
+.pyn-pp__ask svg { color: #1F7A4D; }
+.pyn-pp__add.is-in { background: var(--pearl); color: var(--crimson); box-shadow: inset 0 0 0 1.5px var(--crimson); }
+.pyn-pp__add.is-in:hover { background: #FBF1EA; }
+.pyn-pp__made { margin-top: 10px; font: 500 15px/1.4 var(--f-text); color: var(--navy); }
+.pyn-pp__links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pyn-pp__links .pyn-link { font-size: var(--link-fs, 15.5px); }
+.pyn-pp__delivery { display: flex; align-items: flex-start; gap: 10px; margin: 0;
+  font: 400 15px/1.5 var(--f-text); color: var(--ink-2); max-width: 32em; }
+.pyn-pp__delivery .pyn-pp__art { margin-top: -1px; }
+
+/* ---------- Arrival (once per visit; html.pp-play is set before the first paint) ---------- */
+html.pp-play .pyn-pp__arch.has-lines .pyn-pp__frame path { stroke-dasharray: 100 100; animation: pp-trace 500ms var(--ease-travel) both; }
+html.pp-play .pyn-pp__arch:not(.has-lines)::before { box-shadow: none; }
+html.pp-play .pyn-pp__slide.is-on .pyn-pp__img { animation: pp-settle 500ms var(--ease-out) 200ms both; }
+html.pp-play .pyn-pp__heart { animation: pp-pop 400ms var(--ease) 700ms both; }
+html.pp-play .pyn-pp__crumbs, html.pp-play .pyn-pp__eyebrow { animation: pp-rise 350ms var(--ease) 100ms both; }
+html.pp-play .pyn-pp__name { animation: pp-rise 400ms var(--ease) 150ms both; }
+html.pp-play .pyn-pp__rating, html.pp-play .pyn-pp__price { animation: pp-rise 400ms var(--ease) 250ms both; }
+html.pp-play .pyn-pp__line { animation: pp-rise 400ms var(--ease) 300ms both; }
+html.pp-play .pyn-pp__acts, html.pp-play .pyn-pp__made { animation: pp-rise 400ms var(--ease) 350ms both; }
+html.pp-play .pyn-pp__links, html.pp-play .pyn-pp__delivery { animation: pp-rise 400ms var(--ease) 400ms both; }
+html.pp-play .pyn-pp__thumbs li { animation: pp-land 500ms var(--ease) calc(600ms + var(--i, 0) * 60ms) both; }
+html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(--ease) calc(600ms + var(--i, 0) * 60ms) both; }
+@keyframes pp-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes pp-settle { from { opacity: 0; scale: 1.04; } to { opacity: 1; scale: 1; } }
+@keyframes pp-rise { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pp-pop { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+@keyframes pp-land { from { opacity: 0; translate: 0 -14px; } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
+@keyframes pp-shadow { from { box-shadow: 0 0 0 1px rgb(176 144 90 / 0), 0 26px 30px -14px rgb(var(--oxblood) / .2); } }
+.pyn-pp__thumbs li { list-style: none; }
+.pyn-pp__thumbs li .pyn-pp__thumb[aria-pressed="true"] { animation-name: none; }
+
+/* ---------- T3 "Through the frame" (laptops at least 1024 × 700, not under reduced motion; the script sets .is-t3) ---------- */
+/* the stage is a full-screen sticky layer: the first 110 px scroll normally (the header settles), then it pins for
+   50 vh. The run's foot is pulled up by 100 vh − 64 px, so P2 waits behind the pinned stage and its top meets the
+   scrolled header's foot as T3 ends. The section itself has no ground (the stage carries it), so P2 shows once the
+   stage is hidden. */
+.pyn-pp.is-t3 { background: none; position: relative; z-index: 1; min-height: 0; overflow: visible; }
+.pyn-pp.is-t3 .pyn-pp-stage-run { height: 150vh; margin-bottom: calc(128px - 100vh); pointer-events: none; }
+.pyn-pp.is-t3:not(.is-t3-landed) .pyn-pp__stage { pointer-events: auto; }
+.pyn-pp.is-t3 .pyn-pp__stage { position: sticky; top: 0; height: 100vh; min-height: 0;
+  padding-bottom: calc(clamp(36px, 5svh, 64px) + var(--hdr-h)); }
+.pyn-pp.is-t3 .pyn-pp__buy, .pyn-pp.is-t3 .pyn-pp__thumbs, .pyn-pp.is-t3 .pyn-pp__heart {
+  opacity: calc(1 - var(--t3-ui, 0)); translate: 0 calc(var(--t3-ui, 0) * -24px); }
+.pyn-pp.is-t3 .pyn-pp__buy, .pyn-pp.is-t3 .pyn-pp__thumbs { pointer-events: var(--t3-pe, auto); }
+/* while T3 runs, its own layer shows the frame and the photograph; the arch in the stage waits */
+.pyn-pp.is-t3-run .pyn-pp__arch { visibility: hidden; }
+.pyn-pp.is-t3-run .pyn-pp__heart { visibility: visible; }
+.pyn-pp.is-t3-run .pyn-pp__light { opacity: 0; }
+/* landed: P2 has taken over; the stage (moving up out of the view) is no longer drawn */
+.pyn-pp.is-t3-landed .pyn-pp__stage { visibility: hidden; }
+
+.pyn-pp-t3 { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; contain: strict; }
+.pyn-pp-t3[hidden] { display: none; }
+.pyn-pp-t3__sage { position: absolute; inset: 0; background: var(--sage-band); clip-path: var(--t3-clip, inset(50%)); }
+.pyn-pp-t3__rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: var(--t3-rim, 1);
+  filter: drop-shadow(0 14px 22px rgb(var(--oxblood) / .16)); }
+.pyn-pp-t3.is-wide .pyn-pp-t3__rim { filter: none; }
+.pyn-pp-t3__rim path { fill: none; }
+.pyn-pp-t3__band { stroke: #E9D6A8; }
+.pyn-pp-t3__tg, .pyn-pp-t3__tg2 { stroke: #E4CA92; }
+.pyn-pp-t3__ts, .pyn-pp-t3__ts2 { stroke: #DCD5C5; }
+.pyn-pp-t3__lo { stroke: var(--gold); stroke-width: 1.5; }
+.pyn-pp-t3__li { stroke: var(--gold-lo); stroke-width: 1; }
+.pyn-pp-t3__pic { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--pearl); will-change: transform; transform-origin: 0 0; }
+.pyn-pp-t3__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- The laptop's sticky bar (under the header) and the phone's bottom bar ---------- */
+.pyn-pp-bar { position: fixed; z-index: 45; left: 0; right: var(--pyn-sbw, 0px); top: var(--pp-bar-top, 64px); height: 64px;
+  background: var(--pearl); box-shadow: 0 1px 0 rgb(176 144 90 / .45), 0 10px 24px -16px rgb(var(--oxblood) / .45);
+  translate: 0 -110%; opacity: 0; visibility: hidden; transition: translate .28s var(--ease-travel), opacity .2s var(--ease), visibility 0s .28s; }
+.pyn-pp-bar.is-shown { translate: 0 0; opacity: 1; visibility: visible; transition: translate .32s var(--ease-travel), opacity .2s var(--ease), visibility 0s; }
+.pyn-pp-bar__in { height: 100%; max-width: var(--content); margin-inline: auto; padding-inline: var(--side); box-sizing: content-box;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 16px; }
+.pyn-pp-bar__pic { width: 40px; height: 50px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgb(176 144 90 / .6); }
+.pyn-pp-bar__name { font: 400 20px/1.2 var(--f-display); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.pyn-pp-bar__price .pyn-price { font-size: 19px; }
+.pyn-pp-bar__acts { display: flex; gap: 10px; }
+.pyn-pp-bar__acts .pyn-btn { min-height: 44px; padding-inline: 20px; font-size: 15px; white-space: nowrap; }
+.pyn-pp-bar__ask { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pyn-pp-bar__ask svg { color: #1F7A4D; }
+/* the name stays clear of the header's medallion, which hangs over the bar's middle */
+@media (min-width: 900px) { .pyn-pp-bar__in { column-gap: 16px; } .pyn-pp-bar__name { max-width: min(360px, calc(50vw - var(--side) - 260px)); } }
+
+/* ---------- Phone ---------- */
+@media (max-width: 899px) {
+  /* the framed picture's height: clamp(300px, 100svh − 84px (header) − 64px (bottom bar) − 120px (the words down to
+     the name), 441px), the tile border inside it, so the name sits in the first view above the bar */
+  .pyn-pp { --pw: min(353px, calc(100vw - 40px)); --ph: calc(clamp(300px, calc(100svh - 84px - 64px - 120px), 441px) - 2 * var(--bw)); --bw: 12px;
+    --h1: 30px; --price: 24px; --line: 16.5px; --eyebrow: 13px; --small: 13px; }
+  .pyn-pp__stage { min-height: 0; padding: 8px 0 40px; display: block; overflow: visible; }
+  .pyn-pp__in { display: block; }
+  .pyn-pp__gallery { display: grid; justify-items: center; }
+  .pyn-pp__thumbs { display: none; }
+  .pyn-pp__arch { filter: drop-shadow(0 10px 16px rgb(var(--oxblood) / .14)); }
+  .pyn-pp__open { cursor: pointer; }
+  /* the swipe strip: the pictures side by side inside the arch's window, snapping one at a time */
+  .pyn-pp__slides { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pyn-pp__slides::-webkit-scrollbar { display: none; }
+  .pyn-pp__slide { position: relative; inset: auto; flex: 0 0 100%; height: 100%; opacity: 1; scroll-snap-align: center; transition: none; }
+  .pyn-pp__loupe { display: none; }
+  /* the dots sit over the picture's lower edge, on a small pearl pill so they read on any picture */
+  .pyn-pp__dots { position: absolute; z-index: 4; left: 50%; bottom: calc(var(--bw) + 10px); translate: -50% 0; display: flex; justify-content: center; gap: 8px;
+    margin: 0; padding: 6px 10px; border-radius: 999px; background: rgb(255 253 248 / .82); box-shadow: 0 0 0 1px rgb(176 144 90 / .35); pointer-events: none; }
+  .pyn-pp__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(112 79 37 / .35); transition: background-color .2s, scale .2s; }
+  .pyn-pp__dots i.is-on { background: var(--gold-text); scale: 1.3; }
+  .pyn-pp__buy { width: auto; height: auto; margin: 14px 0 0; padding: 0 var(--side); justify-content: start; }
+  .pyn-pp__gap { flex: none; min-height: 0; height: 22px; }
+  .pyn-pp__crumbs + .pyn-pp__gap { height: 4px; }
+  .pyn-pp__eyebrow { margin-bottom: 6px; }
+  .pyn-pp__acts { grid-template-columns: 3fr 2fr; gap: 10px; }
+  .pyn-pp__acts .pyn-btn { padding-inline: 12px; }
+  .pyn-pp__links { gap: 0 22px; }
+  .pyn-pp__delivery { font-size: 14px; }
+  /* the bottom bar: the price, Add to bag and a round WhatsApp button, whenever the page's own buttons are off screen;
+     it pads for the phone's own home bar (safe area) and hides while the crimson footer is in view */
+  .pyn-pp-bar { top: auto; bottom: 0; height: auto; translate: 0 110%; padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -1px 0 rgb(176 144 90 / .45), 0 -10px 24px -16px rgb(var(--oxblood) / .45); }
+  .pyn-pp-bar__in { grid-template-columns: auto minmax(0, 1fr); padding: 10px 16px; gap: 12px; }
+  .pyn-pp-bar__pic, .pyn-pp-bar__name { display: none; }
+  .pyn-pp-bar__price .pyn-price { font-size: 19px; }
+  .pyn-pp-bar__acts { justify-content: flex-end; gap: 8px; }
+  .pyn-pp-bar__acts .pyn-btn { min-height: 46px; padding-inline: 16px; }
+  .pyn-pp-bar__ask { width: 46px; min-width: 46px; padding: 0 !important; border-radius: 50%; }
+  .pyn-pp-bar__askt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* room for the bottom bar at the page's foot */
+  body[data-page="piece"] .pyn-footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- The full-screen viewer (every size): each picture fills the screen; a tap or Enter shows it at full
+   size, panned by scrolling; the page's pinch is off inside, so ✕ stays put ---------- */
+.pyn-pp-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
+  background: var(--pearl); color: var(--ink); overflow: hidden; touch-action: pan-x pan-y; }
+.pyn-pp-viewer::backdrop { background: rgb(42 28 31 / .4); }
+.pyn-pp-viewer[open] { display: block; animation: pp-view .24s var(--ease-out) both; }
+@keyframes pp-view { from { opacity: 0; } }
+.pyn-pp-viewer__x { position: absolute; z-index: 3; top: calc(12px + env(safe-area-inset-top)); right: 12px; background: rgb(255 253 248 / .94);
+  box-shadow: 0 0 0 1px rgb(176 144 90 / .5); }
+.pyn-pp-viewer__go { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; background: rgb(255 253 248 / .94); box-shadow: 0 0 0 1px rgb(176 144 90 / .5); }
+.pyn-pp-viewer__go--prev { left: 16px; }
+.pyn-pp-viewer__go--next { right: 16px; }
+.pyn-pp-viewer__go[disabled] { opacity: 0; pointer-events: none; }
+.pyn-pp-viewer.is-full .pyn-pp-viewer__go { display: none; }
+@media (hover: none), (pointer: coarse) { .pyn-pp-viewer__go { display: none; } }
+.pyn-pp-viewer__strip { position: absolute; inset: 0; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+.pyn-pp-viewer__strip::-webkit-scrollbar { display: none; }
+.pyn-pp-viewer.is-full .pyn-pp-viewer__strip { overflow-x: hidden; scroll-snap-type: none; }
+.pyn-pp-viewer__item { position: relative; flex: 0 0 100%; height: 100%; display: grid; place-items: center; scroll-snap-align: center; overflow: hidden; }
+.pyn-pp-viewer__item > video { width: 100%; height: 100%; object-fit: contain; }
+.pyn-pp-viewer__zoom { appearance: none; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pyn-pp-viewer__zoom:focus-visible { outline: 2px solid var(--navy); outline-offset: -4px; }
+.pyn-pp-viewer__zoom img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* full size: the picture at its own size inside its slide, which scrolls both ways to pan */
+.pyn-pp-viewer__item.is-full { display: block; place-items: start; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.pyn-pp-viewer__item.is-full::-webkit-scrollbar { display: none; }
+.pyn-pp-viewer__item.is-full .pyn-pp-viewer__zoom { width: var(--vz-w); height: var(--vz-h); cursor: zoom-out; }
+.pyn-pp-viewer__item.is-full .pyn-pp-viewer__zoom img { object-fit: fill; }
+.pyn-pp-viewer__dots { position: absolute; z-index: 3; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; gap: 8px; margin: 0;
+  padding: 7px 12px; border-radius: 999px; background: rgb(255 253 248 / .88); box-shadow: 0 0 0 1px rgb(176 144 90 / .35); }
+.pyn-pp-viewer__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(112 79 37 / .35); }
+.pyn-pp-viewer__dots i.is-on { background: var(--gold-text); scale: 1.3; }
+.pyn-pp-viewer.is-full .pyn-pp-viewer__dots { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pyn-pp__light { display: none; }
+  .pyn-pp__slide { transition: none; }
+  .pyn-pp-viewer[open] { animation: none; }
+}

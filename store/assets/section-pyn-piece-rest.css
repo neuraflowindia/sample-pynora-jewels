@@ -1,0 +1,251 @@
+/* Pynora store · the product page, P4 "What comes home with you", P5 "Brides who wore it", P6 "Complete her look"
+   (chunk 25 §9 P4–P6, as changed by §21).
+   P4 side by side, on champagne silk with a faint Pynora lattice and a sheen that drifts very slowly (the view's one
+   living ground): left, the box picture (3:2, as large as the column) in Frame A with four small numbered gold markers,
+   the three answers in three short columns under it; right, the heading block (left-aligned), the numbered list of what
+   is in the box and Details A in two columns of four rows. Arrival: the photo rises (A1), the markers pop in turn.
+   Phones: one column, Details A shows four rows and "More details" opens the rest in place.
+   P5 on ivory under a slow candle-light haze (the living ground): three thank-you cards (pearl, with a fine stitched gold
+   zari edge, tilted at most 1°) standing on a thin gold
+   ledge (1100 px at 1920, 960 at 1210), each with a 140 px photo medallion in a thin mirror-tile ring; the ledge draws,
+   the cards drop onto it 150 ms apart with their shadows landing; a slow light runs along the ledge every 10 s.
+   P6 on champagne: a narrow heading block (320 px at 1920, 260 at 1210) and a wide jeweller's tray with four
+   sandstone-velvet compartments in gold edges, each the piece's picture, a tick box, its name (15 px, at most two lines)
+   and price; under it one button
+   that follows the ticks. Phones: one column (P4), the cards stacked (P5), the tray 2 × 2 and the button full width (P6). */
+
+/* ============================================================== P4 What comes home with you */
+/* this page's sections (P3–P6) fit one view below the scrolled header and the laptop bar (64 + 64 px) */
+@media (min-width: 900px) {
+  .pyn-ppb, .pyn-ppc, .pyn-ppk { min-height: calc(100svh - 128px); padding-block: clamp(28px, 4svh, 56px); }
+}
+.pyn-ppb { --colgap: 88px; --lcol: 1.12fr; --rcol: 1fr; }
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) {
+  .pyn-ppb { --colgap: 52px; --lcol: .94fr; --rcol: 1.06fr; }
+  :is(.pyn-ppb, .pyn-ppc, .pyn-ppk) .pyn-h2 { font-size: 36px; }
+}
+/* the ground: champagne silk with a faint Pynora lattice; a soft sheen drifts across it very slowly, only while this is
+   the view's one living ground (PynAmbient; stopped off-screen, on a hidden tab and under reduced motion) */
+.pyn-ppb { background: linear-gradient(165deg, var(--silk), var(--champagne) 52%, var(--silk)); }
+.pyn-ppb__silk { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background-image: var(--pat-lattice-ivory); background-size: 76px 76px; background-position: center top; }
+.pyn-ppb__silk::before { content: ""; position: absolute; inset: 0; background: var(--parchment); opacity: .45; }
+.pyn-ppb__sheen { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 220%;
+  background: linear-gradient(112deg, rgb(255 253 248 / 0) 18%, rgb(255 253 248 / .55) 30%, rgb(255 253 248 / 0) 42%,
+    rgb(255 253 248 / 0) 58%, rgb(255 253 248 / .38) 68%, rgb(255 253 248 / 0) 78%);
+  transform: translateX(-8%); animation: ppb-sheen 48s cubic-bezier(.45, .05, .55, .95) infinite alternate; animation-play-state: paused; }
+.pyn-ppb.is-living .pyn-ppb__sheen { animation-play-state: running; }
+@keyframes ppb-sheen { from { transform: translateX(-8%); } to { transform: translateX(14%); } }
+
+/* the row: the box picture and the three answers left; the heading, what is in the box and Details A right */
+.pyn-ppb__in { display: grid; grid-template-columns: minmax(0, var(--lcol)) minmax(0, var(--rcol)); column-gap: var(--colgap); align-items: center; }
+.pyn-ppb__left, .pyn-ppb__right { min-width: 0; }
+.pyn-ppb__head { margin-bottom: 20px; }
+.pyn-ppb .pyn-h2 { font-size: 40px; }
+.pyn-ppb__head .pyn-line { max-width: 40ch; }
+
+/* the box picture, with its four small numbered gold markers */
+.pyn-ppb__box { position: relative; margin: 0; }
+.pyn-ppb__pic { display: block; width: 100%; }
+.pyn-ppb__pic .pn-img { aspect-ratio: auto; height: auto; }
+.pyn-ppb__marks { position: absolute; inset: var(--fm-mount, 5px); margin: 0; padding: 0; list-style: none; pointer-events: none; z-index: 3; }
+.pyn-ppb__mark { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); translate: -50% -50%; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 13.5px/1 var(--f-text); font-variant-numeric: lining-nums; color: var(--ink);
+  background: linear-gradient(160deg, var(--gold-hi), var(--gold) 62%, #A07C43);
+  box-shadow: 0 0 0 1.5px var(--pearl), 0 0 0 3px rgb(180 142 82 / .55), 0 3px 8px -2px rgb(var(--oxblood) / .5); }
+html.js .pyn-ppb__box.is-waiting .pyn-ppb__mark { opacity: 0; }
+.pyn-ppb__box.is-drawing .pyn-ppb__mark { animation: ppb-mark 320ms var(--ease-out) calc(420ms + var(--i) * 140ms) both; }
+@keyframes ppb-mark { from { opacity: 0; scale: .4; } 70% { opacity: 1; scale: 1.1; } }
+
+/* what is in the box: a numbered list, its numbers the markers' */
+.pyn-ppb__list { display: grid; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.pyn-ppb__item { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 12px; align-items: start; font: 500 16px/1.45 var(--f-text); color: var(--ink); }
+.pyn-ppb__num { display: grid; place-items: center; width: 24px; height: 24px; margin-top: -1px; border-radius: 50%; font: 600 13px/1 var(--f-text);
+  font-variant-numeric: lining-nums; color: var(--gold-text); box-shadow: inset 0 0 0 1px var(--gold); background: rgb(255 253 248 / .7); }
+
+/* Details A: two columns of four rows, each with a small gold drawing */
+.pyn-ppb__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column;
+  column-gap: 28px; row-gap: 12px; margin: 0; padding: 16px 0 0; border-top: 1px solid rgb(180 142 82 / .45); }
+.pyn-ppb__fact { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 8px; align-content: start; align-items: center; }
+.pyn-ppb__art { width: 20px; height: 20px; color: var(--gold); }
+.pyn-ppb__fact dd { grid-column: 1 / -1; }
+.pyn-ppb__fact dt { font: 600 13px/1.35 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
+.pyn-ppb__fact dd { margin: 3px 0 0; font: 400 16px/1.4 var(--f-text); color: var(--ink); text-wrap: balance; }
+.pyn-ppb__more { display: none; }
+
+/* the three answers: three short columns under the picture */
+.pyn-ppb__answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; margin-top: 22px; }
+.pyn-ppb__q { margin: 0; font: 600 17px/1.35 var(--f-text); color: var(--ink); }
+.pyn-ppb__a { margin: 6px 0 0; font: 400 16px/1.5 var(--f-text); color: var(--ink-2); text-wrap: pretty; }
+.pyn-ppb__alink { color: var(--crimson); font: inherit; }
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) {
+  .pyn-ppb__head { margin-bottom: 14px; }
+  .pyn-ppb__list { margin-bottom: 14px; gap: 4px; }
+  .pyn-ppb__facts { column-gap: 22px; row-gap: 8px; padding-top: 12px; }
+  .pyn-ppb__answers { column-gap: 22px; margin-top: 18px; }
+  .pyn-ppb__q { font-size: 16.5px; }
+}
+
+/* phone: the heading, the picture with its markers, the list, four facts ("More details" opens the rest), the answers */
+@media (max-width: 899px) {
+  .pyn-ppb .pyn-h2 { font-size: 30px; }
+  .pyn-ppb__in { display: flex; flex-direction: column; align-items: stretch; }
+  .pyn-ppb__left, .pyn-ppb__right { display: contents; }
+  .pyn-ppb__head { order: 1; margin-bottom: 24px; }
+  .pyn-ppb__box { order: 2; }
+  .pyn-ppb__mark { width: 24px; height: 24px; font-size: 12.5px; }
+  .pyn-ppb__list { order: 3; margin: 20px 0 0; }
+  .pyn-ppb__item { font-size: 15.5px; }
+  .pyn-ppb__facts { order: 4; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; row-gap: 14px; margin-top: 24px; }
+  .pyn-ppb__fact dd { font-size: 15.5px; }
+  html.js .pyn-ppb__facts:not(.is-open) .pyn-ppb__fact.is-more { display: none; }
+  html.js .pyn-ppb__more { order: 5; display: inline-flex; align-self: flex-start; margin-top: 6px; }
+  .pyn-ppb__answers { order: 6; grid-template-columns: minmax(0, 1fr); row-gap: 18px; margin-top: 30px; }
+}
+
+/* ============================================================== P5 Brides who wore it */
+.pyn-ppc { --cw: 320px; --ch: 400px; --lw: 1100px; --cg: 44px; --mo: 48px; }
+/* the ground: ivory under a soft, warm candle-light haze that drifts slowly, only while this is the view's one living
+   ground (PynAmbient; stopped off-screen, on a hidden tab and under reduced motion) */
+.pyn-ppc__haze { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.pyn-ppc__haze span { position: absolute; border-radius: 50%; filter: blur(8px); animation: ppc-haze 34s cubic-bezier(.45, .05, .55, .95) infinite alternate; animation-play-state: paused; }
+.pyn-ppc__haze span:nth-child(1) { left: -8%; top: 6%; width: 52%; height: 78%; background: radial-gradient(closest-side, rgb(226 199 142 / .42), rgb(226 199 142 / 0)); }
+.pyn-ppc__haze span:nth-child(2) { right: -6%; top: 22%; width: 46%; height: 72%; background: radial-gradient(closest-side, rgb(226 199 142 / .36), rgb(226 199 142 / 0)); animation-duration: 41s; animation-direction: alternate-reverse; }
+.pyn-ppc__haze span:nth-child(3) { left: 30%; bottom: -24%; width: 44%; height: 60%; background: radial-gradient(closest-side, rgb(255 244 214 / .6), rgb(255 244 214 / 0)); animation-duration: 29s; }
+.pyn-ppc.is-living .pyn-ppc__haze span { animation-play-state: running; }
+@keyframes ppc-haze { 0% { translate: 0 0; scale: 1; opacity: .85; } 50% { opacity: 1; } 100% { translate: 7% -5%; scale: 1.08; opacity: .9; } }
+.pyn-ppc .pyn-h2 { font-size: 40px; }
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) { .pyn-ppc { --cw: 288px; --ch: 360px; --lw: 960px; --cg: 40px; } }
+.pyn-ppc__shelf { position: relative; width: min(100%, var(--lw)); margin: 0 auto; padding-top: var(--mo); }
+.pyn-ppc__cards { display: flex; justify-content: center; align-items: flex-end; gap: var(--cg); margin: 0; padding: 0; list-style: none; position: relative; z-index: 1; }
+.pyn-ppc__card { position: relative; width: var(--cw); height: var(--ch); transform-origin: 50% 100%; rotate: var(--tilt);
+  filter: drop-shadow(0 1px 1px rgb(var(--oxblood) / .14)) drop-shadow(0 12px 14px rgb(var(--oxblood) / .14)); }
+.pyn-ppc__paper { position: relative; isolation: isolate; height: 100%; margin: 0; box-sizing: border-box; display: flex; flex-direction: column;
+  padding: calc(156px - var(--mo) + 18px) 26px 22px; text-align: center; border-radius: 6px; background: var(--pearl);
+  /* the zari edge: a fine gold braid (gold, pale gold, gold) round the card */
+  box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 3px #EADBB4, inset 0 0 0 4px rgb(180 142 82 / .7); }
+/* and a line of small gold stitches just inside it */
+.pyn-ppc__paper::before { content: ""; position: absolute; z-index: -1; inset: 9px; border-radius: 3px; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--gold) 0 5px, transparent 5px 9px) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--gold) 0 5px, transparent 5px 9px) bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(180deg, var(--gold) 0 5px, transparent 5px 9px) left / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--gold) 0 5px, transparent 5px 9px) right / 1px 100% no-repeat;
+  opacity: .75; }
+.pyn-ppc__medal { position: absolute; left: 50%; top: calc(-1 * var(--mo)); translate: -50% 0; width: 156px; height: 156px; padding: 8px; box-sizing: border-box;
+  border-radius: 50%; background: var(--ppc-tiles), linear-gradient(150deg, #F4E6C6, #D9BC82 50%, #F0DFB8); background-size: 8px 8px, auto;
+  box-shadow: 0 0 0 1px var(--gold-lo), inset 0 0 0 1px rgb(255 250 232 / .8), 0 8px 14px -8px rgb(var(--oxblood) / .45); }
+.pyn-ppc { --ppc-tiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M4 1 7 4 4 7 1 4Z' fill='%23F5F2EA' stroke='%23B48E52' stroke-width='.45'/%3E%3C/svg%3E"); }
+.pyn-ppc__img { display: block; width: 140px; height: 140px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--gold); background: var(--parchment); }
+.pyn-ppc__words { margin: auto 0 0; }
+.pyn-ppc__words p { margin: 0; font: italic 400 18px/1.5 var(--f-text); color: var(--ink); text-wrap: pretty; }
+.pyn-ppc__by { margin: 0 0 auto; padding-top: 14px; display: grid; justify-items: center; gap: 2px; }
+.pyn-ppc__name { font: 400 26px/1.25 var(--f-script); color: var(--crimson); }
+.pyn-ppc__meta { font: 400 14px/1.4 var(--f-text); color: var(--ink-2); text-wrap: balance; }
+/* the contact shadow under each card on the ledge */
+.pyn-ppc__shadow { position: absolute; z-index: -1; left: 10%; right: 10%; bottom: -5px; height: 12px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--oxblood) / .34), rgb(var(--oxblood) / 0)); }
+/* the ledge: a thin gold shelf; a slow light runs along it every 10 s (only while on screen and the tab is shown) */
+.pyn-ppc__ledge { position: relative; display: block; height: 10px; margin-top: -1px; border-radius: 2px; overflow: hidden;
+  background: linear-gradient(180deg, #F6E7C1, #D2B072 38%, #A9844A 74%, #8C6A35);
+  box-shadow: inset 0 1px 0 rgb(255 250 230 / .85), 0 12px 16px -10px rgb(var(--oxblood) / .5); }
+.pyn-ppc__ledge::after { content: ""; position: absolute; top: 0; bottom: 0; left: -20%; width: 14%; opacity: 0;
+  background: linear-gradient(90deg, rgb(255 248 224 / 0), rgb(255 248 224 / .95), rgb(255 248 224 / 0)); }
+.pyn-ppc.is-live .pyn-ppc__ledge::after { animation: ppc-light 10s var(--ease-travel) 1.2s infinite; }
+@keyframes ppc-light { 0% { left: -20%; opacity: 0; } 2% { opacity: 1; } 20% { left: 106%; opacity: 1; } 21%, 100% { left: 106%; opacity: 0; } }
+
+html.js .pyn-ppc.is-waiting:not(.is-in) .pyn-ppc__ledge { transform: scaleX(0); }
+html.js .pyn-ppc.is-waiting:not(.is-in) .pyn-ppc__card { opacity: 0; }
+html.js .pyn-ppc.is-waiting:not(.is-in) .pyn-ppc__shadow { opacity: 0; }
+.pyn-ppc.is-in .pyn-ppc__ledge { animation: ppc-ledge 500ms var(--ease-travel) both; }
+.pyn-ppc.is-in .pyn-ppc__card { animation: ppc-drop 460ms var(--ease-out) calc(250ms + var(--i) * 150ms) both; }
+.pyn-ppc.is-in .pyn-ppc__shadow { animation: ppc-shadow 460ms var(--ease-out) calc(250ms + var(--i) * 150ms) both; }
+@keyframes ppc-ledge { from { transform: scaleX(0); } }
+@keyframes ppc-drop { from { opacity: 0; translate: 0 -34px; } 40% { opacity: 1; } }
+@keyframes ppc-shadow { from { opacity: 0; scale: 1.6 2; } }
+
+@media (max-width: 899px) {
+  .pyn-ppc { --cw: 100%; --mo: 40px; }
+  .pyn-ppc .pyn-h2 { font-size: 30px; }
+  .pyn-ppc__shelf { padding-top: 14px; }
+  .pyn-ppc__cards { flex-direction: column; align-items: center; gap: calc(var(--mo) + 34px); padding-top: var(--mo); }
+  .pyn-ppc__card { width: min(100%, 360px); height: auto; }
+  .pyn-ppc__paper { padding: calc(140px - var(--mo) + 16px) 22px 20px; }
+  .pyn-ppc__medal { width: 140px; height: 140px; padding: 7px; }
+  .pyn-ppc__img { width: 126px; height: 126px; }
+  .pyn-ppc__words p { font-size: 16px; }
+  .pyn-ppc__name { font-size: 22px; }
+  /* each card stands on its own short ledge */
+  .pyn-ppc__ledge { display: none; }
+  .pyn-ppc__card::after { content: ""; position: absolute; z-index: -2; left: -12px; right: -12px; bottom: -8px; height: 8px; border-radius: 2px;
+    background: linear-gradient(180deg, #F6E7C1, #D2B072 38%, #A9844A 74%, #8C6A35); box-shadow: 0 10px 14px -10px rgb(var(--oxblood) / .5); }
+}
+
+/* ============================================================== P6 Complete her look */
+.pyn-ppk .pyn-h2 { font-size: 40px; }
+.pyn-ppk { --colgap: 64px; --hw: 320px; }
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) { .pyn-ppk { --colgap: 36px; --hw: 260px; } }
+/* the heading block narrow, the tray wide (its pieces about a fifth larger) */
+.pyn-ppk__in { display: grid; grid-template-columns: minmax(0, var(--hw)) minmax(0, 1fr); column-gap: var(--colgap); align-items: center; }
+.pyn-ppk__head { margin-bottom: 0; }
+/* the tray: a warm rim with a gold line, four sandstone-velvet compartments in gold edges */
+.pyn-ppk .pyn-ppk__tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 14px; list-style: none; border-radius: 18px;
+  background: linear-gradient(170deg, #EAD9BA, #DCC59D 55%, #E6D2AE);
+  box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 5px rgb(255 248 230 / .45), inset 0 0 0 6px rgb(180 142 82 / .5),
+    0 1px 1px rgb(var(--oxblood) / .14), 0 18px 30px -20px rgb(var(--oxblood) / .45); }
+.pyn-ppk__comp { position: relative; display: flex; flex-direction: column; padding: 12px 12px 14px; border-radius: 12px;
+  background: radial-gradient(120% 80% at 50% 0%, #FAF2E5, #F1E3CC 60%, #EADAC0);
+  box-shadow: inset 0 0 0 1px rgb(180 142 82 / .9), inset 0 0 0 3px rgb(255 250 236 / .5), inset 0 10px 16px -12px rgb(var(--oxblood) / .35); }
+.pyn-ppk__pic { display: block; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 4px 10px -6px rgb(var(--oxblood) / .4);
+  transition: translate .3s var(--ease-out), box-shadow .3s var(--ease-out), opacity .25s var(--ease-out), filter .25s var(--ease-out); }
+.pyn-ppk__pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--parchment); }
+@media (hover: hover) and (pointer: fine) { a.pyn-ppk__pic:hover { translate: 0 -3px; box-shadow: 0 0 0 1px var(--gold), var(--sh-hover); } }
+.pyn-ppk__pick { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 8px; justify-items: start; margin-top: 12px; cursor: pointer; }
+.pyn-ppk__tick { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.pyn-ppk__box { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 2px; border-radius: 6px; background: var(--pearl);
+  box-shadow: inset 0 0 0 1.5px var(--gold); color: #FFF8EA; transition: background-color .18s var(--ease-out), box-shadow .18s var(--ease-out); }
+.pyn-ppk__box svg { width: 15px; height: 15px; stroke-width: 2.4; opacity: 0; scale: .6; transition: opacity .18s var(--ease-out), scale .18s var(--ease-out); }
+.pyn-ppk__tick:checked + .pyn-ppk__box { background: linear-gradient(180deg, #C39A5C, var(--gold-lo)); box-shadow: inset 0 0 0 1px var(--gold-lo); }
+.pyn-ppk__tick:checked + .pyn-ppk__box svg { opacity: 1; scale: 1; }
+.pyn-ppk__tick:focus-visible + .pyn-ppk__box { outline: 2px solid var(--navy); outline-offset: 2px; }
+.pyn-ppk__tick:disabled, .pyn-ppk__tick:disabled + .pyn-ppk__box { cursor: default; }
+.pyn-ppk__text { display: grid; gap: 2px; }
+.pyn-ppk__name { font: 400 15px/1.3 var(--f-display); color: var(--ink); text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: 2.6em; }
+.pyn-ppk__price { font-size: 17px; }
+.pyn-ppk__comp:not(.is-inbag):not(.is-sold):has(.pyn-ppk__tick:not(:checked)) .pyn-ppk__pic { opacity: .55; filter: saturate(.7); }
+/* in the bag already: no tick, a short note instead */
+.pyn-ppk__inbag { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font: 600 14px/1.3 var(--f-text); color: var(--gold-text); }
+.pyn-ppk__inbag[hidden] { display: none; }
+.pyn-ppk__inbag svg { width: 16px; height: 16px; stroke-width: 2; }
+.pyn-ppk__comp.is-inbag :is(.pyn-ppk__tick, .pyn-ppk__box) { display: none; }
+.pyn-ppk__comp.is-inbag .pyn-ppk__pic { opacity: 1; filter: none; }
+/* sold out: unticked, cannot be ticked, Ask Divi instead */
+.pyn-ppk__comp.is-sold .pyn-ppk__pic { opacity: .5; filter: grayscale(.35); }
+.pyn-ppk__comp.is-sold .pyn-ppk__box { background: rgb(255 253 248 / .5); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .45); }
+.pyn-ppk__comp.is-sold .pyn-ppk__name { color: var(--ink-2); }
+.pyn-ppk__sold { display: inline-block; margin: 8px 0 0; font: 600 14px/1.3 var(--f-text); color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(158 27 50 / .35); }
+.pyn-ppk__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 22px; padding-inline: 4px; }
+.pyn-ppk__add { min-height: 52px; font-variant-numeric: lining-nums tabular-nums; }
+.pyn-ppk__add:disabled { opacity: .5; cursor: default; }
+.pyn-ppk__add:disabled:active { scale: 1; }
+
+html.js .pyn-ppk.is-waiting:not(.is-in) .pyn-ppk__comp { box-shadow: inset 0 0 0 1px rgb(180 142 82 / 0), inset 0 0 0 3px rgb(255 250 236 / 0), inset 0 10px 16px -12px rgb(var(--oxblood) / .35); }
+html.js .pyn-ppk.is-waiting:not(.is-in) .pyn-ppk__pic { opacity: 0; }
+.pyn-ppk.is-in .pyn-ppk__comp { animation: ppk-edge 500ms var(--ease) both; }
+.pyn-ppk.is-in .pyn-ppk__pic { animation: ppk-settle 420ms var(--ease-out) calc(200ms + var(--i) * 100ms) both; }
+@keyframes ppk-edge { from { box-shadow: inset 0 0 0 1px rgb(180 142 82 / 0), inset 0 0 0 3px rgb(255 250 236 / 0), inset 0 10px 16px -12px rgb(var(--oxblood) / .35); } }
+@keyframes ppk-settle { from { opacity: 0; scale: 1.04; } }
+
+@media (max-width: 899px) {
+  .pyn-ppk__in { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .pyn-ppk .pyn-h2 { font-size: 30px; }
+  .pyn-ppk__head { margin-bottom: 28px; }
+  .pyn-ppk .pyn-ppk__tray { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+  .pyn-ppk__comp { padding: 12px; }
+  .pyn-ppk__name { font-size: 15px; }
+  .pyn-ppk__price { font-size: 16px; }
+  .pyn-ppk__foot { flex-direction: column; align-items: stretch; gap: 16px; padding: 0; }
+  .pyn-ppk__add { width: 100%; }
+  .pyn-ppk__more { align-self: center; }
+}
