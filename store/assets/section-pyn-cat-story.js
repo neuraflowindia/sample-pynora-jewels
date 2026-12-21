@@ -222,25 +222,12 @@
   });
 
   /* ---------- Ask Divi: on phones kept away while the entry is on screen (its words and "What she wears" sit low on
-     the screen there) and round from the start; below 1600 px wide it tucks away while the visitor scrolls down
-     (fit review 2: it covered words and card names while reading) and comes back as soon as she scrolls up, or near
-     the top or the foot of the page. At 1920 the grid ends well clear of it, so it stays as on the other pages. ---------- */
+     the screen there) and round from the start. Its tucking while the visitor scrolls down now lives in
+     pyn-header.js, for every page (session 35). ---------- */
   var adBtn = document.querySelector("[data-askdivi]");
   if (window.innerWidth < 900) {
     stage.setAttribute("data-hide-askdivi", "");
     if (adBtn) adBtn.classList.add("is-folded");
-  }
-  if (adBtn) {
-    var lastY = window.scrollY, acc = 0;
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY, d = y - lastY; lastY = y;
-      if (window.innerWidth >= 1600) { adBtn.classList.remove("is-tucked"); return; }
-      if ((d > 0) !== (acc > 0)) acc = 0;
-      acc += d;
-      var nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 240;
-      if (y < 40 || nearEnd || acc < -24) adBtn.classList.remove("is-tucked");
-      else if (acc > 24) adBtn.classList.add("is-tucked");
-    }, { passive: true });
   }
 
   /* ---------- start ---------- */

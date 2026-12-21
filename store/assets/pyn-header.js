@@ -9,7 +9,9 @@
    - Ask Divi: shown once about two-thirds of the first screen has scrolled away (its sweep of light follows the
      header chain's, session 30); hidden while any [data-hide-askdivi]
      element is at least partly on screen or a sheet is open. On phones it shows its words for 2.8 s the first time,
-     then folds into a round button with only the WhatsApp mark (is-folded; CSS) and stays round. */
+     then folds into a round button with only the WhatsApp mark (is-folded; CSS) and stays round.
+     While the visitor scrolls down it tucks away (is-tucked; CSS) so it never sits over words she is reading, and it
+     comes back as soon as she scrolls up, or near the top or the foot of the page (session 35, every page and width). */
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement, Store = window.PynStore;
@@ -329,6 +331,20 @@
     watch(); window.addEventListener("load", watch);
   }
   updateAsk();
+  /* Tucked while scrolling down: 24 px of travel one way decides (so a jitter of the trackpad does nothing); back
+     within 40 px of the top, within 240 px of the foot, or after 24 px of scrolling up. Moved here from the category
+     page's own script in session 35 (the home page's button covered words at 1,210 px and a piece's price at 1,920). */
+  if (ask) {
+    var tuckY = window.scrollY, tuckRun = 0;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, d = y - tuckY; tuckY = y;
+      if ((d > 0) !== (tuckRun > 0)) tuckRun = 0;
+      tuckRun += d;
+      var nearEnd = y + window.innerHeight > root.scrollHeight - 240;
+      if (y < 40 || nearEnd || tuckRun < -24) ask.classList.remove("is-tucked");
+      else if (tuckRun > 24) ask.classList.add("is-tucked");
+    }, { passive: true });
+  }
 
   /* ---------- Footer: the email field checks the address as it is typed ---------- */
   var form = $("[data-join]");

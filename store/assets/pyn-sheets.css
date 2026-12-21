@@ -272,6 +272,11 @@ html.js .pyn-askdivi:not(.is-shown) .pyn-askdivi__seal { rotate: -24deg; }
   .pyn-askdivi.is-shown:hover .pyn-askdivi__seal { scale: 1.06; }
 }
 
+/* Tucked away while the visitor scrolls down (pyn-header.js; every page and width): it slides down past the screen's
+   edge and fades (the same 420 ms ease-out as its rise), and comes straight back when she scrolls up. Keyboard focus
+   brings it back at once. */
+html.js .pyn-askdivi.is-tucked:not(:focus-visible) { opacity: 0; translate: 0 calc(100% + 32px); pointer-events: none; }
+
 /* Phones: 16 px from the edges; the first time it appears it shows its words for 2.8 s, then folds (300 ms) into a
    56 × 56 round jewel with only the seal, and stays round (it opens out again only while it has keyboard focus).
    The fold runs on the words' measured width (--ad-words, set by pyn-header.js). */
@@ -294,6 +299,7 @@ html.js .pyn-askdivi:not(.is-shown) .pyn-askdivi__seal { rotate: -24deg; }
   html.js .pyn-askdivi:not(.is-shown) .pyn-askdivi__seal { rotate: none; }
   .pyn-askdivi__seal, .pyn-askdivi__words { transition: none; }
   .pyn-askdivi__sheen { display: none; }
+  html.js .pyn-askdivi.is-tucked:not(:focus-visible) { translate: none; }   /* only fades */
 }
 
 /* the page behind an open sheet keeps its width (no jump when the scroll bar goes) */
