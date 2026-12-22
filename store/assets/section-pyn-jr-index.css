@@ -1,0 +1,63 @@
+/* Pynora store · journal.html (chunk 28 G): the questions, each with its short answer, and a crimson silk scroll that
+   hangs from a cord and unrolls the picture and two pieces of the question under her pointer (laptops). On a phone each
+   question unrolls in place. --u: how far the scroll is open (0 to 1; section-pyn-jr-index.js). Prefix pyn-jrx. */
+@property --u { syntax: "<number>"; inherits: true; initial-value: 1; }
+.pyn-section.pyn-jrx { align-content: start; padding-block: clamp(34px, 5svh, 64px) clamp(56px, 8svh, 96px); overflow: visible;
+  background: radial-gradient(60% 46% at 86% 8%, rgb(255 250 236 / .95), rgb(255 250 236 / 0) 70%), var(--pat-lattice-ivory), var(--silk); background-size: auto, var(--pat-size), auto; }
+.pyn-jrx__in { position: relative; }
+.pyn-jrx__head .pyn-eyebrow { margin-bottom: 10px; } .pyn-jrx__head .pyn-eyebrow--hi { margin-bottom: 2px; }
+.pyn-jrx__h { font: 400 clamp(27px, 2.35vw, 42px)/1.16 var(--f-display); text-wrap: balance; }
+.pyn-jrx__q { text-decoration: none; color: inherit; transition: color .3s var(--ease); }
+.pyn-jrx__a { margin-top: 5px; font: 500 clamp(18px, 1.22vw, 21px)/1.45 var(--f-text); color: var(--ink-2); text-wrap: pretty; }
+.pyn-jrx__wa { margin-top: 14px; }
+.pyn-jrx__two { display: grid; gap: 12px; }
+.pyn-jrx__silk { background: linear-gradient(90deg, rgb(63 10 22 / .22), rgb(63 10 22 / 0) 7% 93%, rgb(63 10 22 / .22)), var(--pat-lattice-crimson), var(--crimson); background-size: auto, 50px 50px, auto; }
+.pyn-jrx__pic { display: block; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px var(--gold-light), 0 0 0 5px var(--crimson-deep), 0 0 0 6px rgb(230 211 166 / .7); }
+.pyn-jrx__img { width: 100%; height: 100%; object-fit: cover; }
+.pyn-jrx .pyn-jrb__mini { padding: 8px 10px 8px 8px; border-radius: 14px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(230 211 166 / .8); }
+/* each question's own picture, in a small arch */
+.pyn-jrx__thumb { flex: none; overflow: hidden; border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px; box-shadow: 0 0 0 3px var(--pearl), 0 0 0 4px rgb(176 144 90 / .75), 0 10px 12px -8px rgb(63 10 22 / .45); transition: box-shadow .3s var(--ease); } .pyn-jrx__timg { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease); }
+.is-on .pyn-jrx__thumb { box-shadow: 0 0 0 3px var(--pearl), 0 0 0 5px var(--crimson), 0 12px 14px -8px rgb(63 10 22 / .5); } .is-on .pyn-jrx__timg { scale: 1.08; }
+@media (min-width: 900px) {
+  .pyn-jrx__row:not(.pyn-jrx__row--ask) { display: grid; grid-template-columns: clamp(62px, 5.2vw, 92px) minmax(0, 1fr); column-gap: clamp(20px, 1.8vw, 32px); align-items: center; } .pyn-jrx__thumb { aspect-ratio: 5 / 6; }
+  .pyn-jrx__in { --sw: clamp(440px, 36vw, 640px); min-height: calc(var(--sh, 640px) + 60px); padding-right: calc(var(--sw) + clamp(40px, 5vw, 104px)); }
+  .pyn-jrx .pyn-jrx__list { margin-top: clamp(18px, 3svh, 36px); padding-left: 36px; }
+  .pyn-jrx__row { padding: clamp(11px, 1.75svh, 21px) 0; } .pyn-jrx__row + .pyn-jrx__row { border-top: 1px solid rgb(176 144 90 / .32); }
+  .pyn-jrx__words { position: relative; transition: translate .4s var(--ease); } .pyn-jrx__q::after { content: ""; position: absolute; inset: -14px 0; }
+  .pyn-jrx__row.is-on .pyn-jrx__q { color: var(--crimson); } .pyn-jrx__row.is-on .pyn-jrx__a { color: var(--ink); }
+  .pyn-jrx__row--ask .pyn-jrx__words { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 20px; } .pyn-jrx__row--ask .pyn-jrx__wa { grid-area: 1 / 2 / 3; margin: 0; } .pyn-jrx__row--ask .pyn-jrx__h { font-size: 25px; }
+  /* the dori down the left of the questions, its flower at the question she is on */
+  .pyn-jrx__rail { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; pointer-events: none; }
+  .pyn-jrx__rail::before { content: ""; position: absolute; left: 0; top: var(--r0, 0px); height: var(--rh, 100%); width: 2px; background: linear-gradient(180deg, rgb(180 142 82 / 0), var(--gold) 6%, var(--gold-hi) 50%, var(--gold) 94%, rgb(180 142 82 / 0)); }
+  .pyn-jrx__bead { --motif-size: 24px; position: absolute; left: -16px; top: 0; width: 34px; height: 34px; padding: 5px; border-radius: 50%; background: var(--silk); translate: 0 var(--by, 0px); transition: translate .55s var(--ease); }
+  .pyn-jrx__bead::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 0 2px var(--gold-hi); }
+  /* the scroll */
+  .pyn-jrx__scroll, .pyn-jrx__stage { position: absolute; right: 0; top: var(--st, 40px); width: var(--sw); height: var(--sh, 640px); }
+  .js .pyn-jrx__row:not(.is-shown) .pyn-jrx__scroll { visibility: hidden; } html:not(.js) .pyn-jrx__row:not(.is-on) .pyn-jrx__scroll { display: none; }
+  .pyn-jrx__scroll { z-index: 1; clip-path: inset(0 -30px calc((1 - var(--u)) * 100%) -30px); filter: drop-shadow(0 24px 22px rgb(63 10 22 / .26)); }
+  .pyn-jrx__silk { display: grid; grid-template-rows: auto auto auto; gap: 18px; padding: 34px 30px 26px; }
+  .pyn-jrx__pic { aspect-ratio: 3 / 2; }
+  .pyn-jrx__two { grid-template-columns: 1fr; } .pyn-jrx__read { justify-self: center; color: var(--gold-light); box-shadow: inset 0 -1px 0 rgb(230 211 166 / .5); }
+  .pyn-jrx__stage { z-index: 2; pointer-events: none; }
+  .pyn-jrx__cord { position: absolute; left: 50%; bottom: 100%; width: 62%; height: 52px; translate: -50% 0; background: linear-gradient(to top left, transparent calc(50% - 1.2px), var(--gold) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.2px)) 0 0 / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 1.2px), var(--gold) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.2px)) 100% 0 / 50% 100% no-repeat; }
+  .pyn-jrx__cord::after { content: ""; position: absolute; left: 50%; top: -8px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F8E9BF, #C79F5C 50%, #8C6A35); box-shadow: 0 2px 4px rgb(63 10 22 / .35); }
+  .pyn-jrx__rod { position: absolute; left: -18px; right: -18px; height: 16px; border-radius: 8px; background: linear-gradient(180deg, #8C6A35, #F3DDA6 32%, #C79F5C 58%, #7A5A2B); box-shadow: 0 6px 10px -4px rgb(63 10 22 / .5); }
+  .pyn-jrx__rod::before, .pyn-jrx__rod::after { content: ""; position: absolute; top: -4px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F8E9BF, #C79F5C 48%, #7A5A2B); } .pyn-jrx__rod::before { left: -10px; } .pyn-jrx__rod::after { right: -10px; }
+  .pyn-jrx__rod--top { top: -8px; }
+  .pyn-jrx__rod--low { top: 8px; height: 22px; border-radius: 11px; translate: 0 calc(var(--u) * (var(--sh, 640px) - 18px)); } .pyn-jrx__rod--low::before, .pyn-jrx__rod--low::after { top: -1px; }
+  .pyn-jrx__rod--low b { position: absolute; top: 20px; width: 12px; height: 46px; border-radius: 5px 5px 2px 2px; background: repeating-linear-gradient(90deg, #7C1426 0 2px, #B5283F 2px 4px); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); } .pyn-jrx__rod--low b:first-child { left: 16px; } .pyn-jrx__rod--low b:last-child { right: 16px; }
+  .pyn-jrx__in { transition: --u .62s var(--ease); } .pyn-jrx__in.is-rolling { transition: --u .3s cubic-bezier(.5, 0, .8, .4); }
+}
+@media (min-width: 900px) and (max-width: 1399px) { .pyn-jrx__silk { padding: 28px 22px 18px; gap: 12px; } .pyn-jrx__two { gap: 8px; } .pyn-jrx .pyn-jrb__mpic { width: 52px; } .pyn-jrx__h { font-size: 25px; } .pyn-jrx .pyn-jrx__a { font-size: 17.5px; } .pyn-jrx__head .pyn-h1 { font-size: 44px; } }
+@media (max-width: 899px) {
+  .pyn-jrx__head .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .12em; } .pyn-section.pyn-jrx { padding-block: 26px 64px; } .pyn-jrx__rail, .pyn-jrx__stage { display: none; } .pyn-jrx__list { margin-top: 16px; }
+  .pyn-jrx__row:not(.pyn-jrx__row--ask) { display: grid; grid-template-columns: 62px minmax(0, 1fr); column-gap: 16px; align-items: start; } .pyn-jrx__thumb { width: 62px; height: 76px; margin-top: 2px; } .pyn-jrx__row .pyn-jrx__scroll { grid-column: 1 / -1; } .is-open .pyn-jrx__thumb { box-shadow: 0 0 0 3px var(--pearl), 0 0 0 5px var(--crimson); }
+  .pyn-jrx__row { padding: 20px 0; border-top: 1px solid rgb(176 144 90 / .4); } .pyn-jrx__h { font-size: 22.5px; } .pyn-jrx .pyn-jrx__a { font-size: 17px; } .pyn-jrx__row--ask .pyn-jrx__h { font-size: 25px; } .pyn-jrx__words { position: relative; } .pyn-jrx__row:not(.pyn-jrx__row--ask) .pyn-jrx__words { padding-right: 46px; }
+  .pyn-jrx__q::after { content: ""; position: absolute; inset: -20px 0; }
+  .js .pyn-jrx__pm { position: absolute; right: 0; top: 2px; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--gold); } .js .pyn-jrx__pm::before, .js .pyn-jrx__pm::after { content: ""; position: absolute; left: 11px; right: 11px; top: 16.25px; height: 1.5px; background: var(--crimson); transition: rotate .35s var(--ease); } .js .pyn-jrx__pm::after { rotate: 90deg; }
+  .is-open .pyn-jrx__pm::after { rotate: 0deg !important; } .is-open .pyn-jrx__q { color: var(--crimson); }
+  .pyn-jrx__scroll { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .5s var(--ease); margin-inline: -4px; } .js .pyn-jrx__row:not(.is-open) .pyn-jrx__scroll { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .32s var(--ease), visibility 0s .32s; }
+  .pyn-jrx__silk { min-height: 0; overflow: hidden; border-radius: 4px; } .pyn-jrx__row .pyn-jrx__scroll { margin-top: 0; } .is-open .pyn-jrx__scroll { margin-top: 18px; }
+  .pyn-jrx__pic { height: 210px; margin: 20px 18px 18px; } .pyn-jrx__two { margin: 0 14px; gap: 8px; } .pyn-jrx__read { display: flex; justify-content: center; margin: 10px auto 12px; width: max-content; color: var(--gold-light); }
+  .is-open .pyn-jrx__scroll::before, .is-open .pyn-jrx__scroll::after { content: ""; } .pyn-jrx__row--ask .pyn-jrx__wa { margin-top: 14px; }
+}

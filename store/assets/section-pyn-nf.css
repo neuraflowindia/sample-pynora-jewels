@@ -1,0 +1,33 @@
+/* Section · 404.html (chunk 28): the frog sits on the right on silk that runs into the ground; the words, the search and
+   three ways on stand in the calm on the left. The loose stones glint one after the other, towards him.
+   Type (1920 / 1210 / 393): H1 58 / 46 / 33; line 21 / 19 / 18; field 19 / 18 / 17. */
+.nf { background: linear-gradient(180deg, #F1E3D3, #F3E7D8 58%, #EBDCC6 74%, #EADBC4) !important; }
+.nf-pic { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 3 / 2; max-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.nf-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-pic i { position: absolute; left: var(--x); top: var(--y); width: 34px; height: 34px; translate: -50% -50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, #FFF 0 7%, rgb(255 255 255 / 0) 22%), linear-gradient(90deg, transparent 6%, rgb(255 255 255 / .95) 50%, transparent 94%) 50% 50% / 100% 2px no-repeat, linear-gradient(180deg, transparent 6%, rgb(255 255 255 / .95) 50%, transparent 94%) 50% 50% / 2px 100% no-repeat; }
+.nf.is-living .nf-pic i { animation: nf-glint 5.200s var(--d) var(--ease-travel) infinite; }
+@keyframes nf-glint { 0%, 4% { opacity: 0; scale: .3; rotate: 0deg; } 10% { opacity: 1; scale: 1.200; } 18%, 100% { opacity: 0; scale: .5; rotate: 40deg; } }
+.nf-in { position: relative; z-index: 1; width: 100%; }
+.nf-head .pyn-h1 { max-width: 12ch; font-size: clamp(44px, 3vw, 58px); }
+.nf-head .pyn-line { font-size: clamp(19px, 1.1vw, 21px); }
+.nf-act { max-width: 540px; }
+.nf-form { position: relative; display: flex; align-items: center; margin-top: 30px; padding: 6px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1.500px var(--gold), 0 24px 28px -24px rgb(var(--oxblood) / .55); }
+.nf-form:focus-within { box-shadow: 0 0 0 2px var(--crimson), 0 24px 28px -24px rgb(var(--oxblood) / .55); }
+.nf-form > .pyn-ico { position: absolute; left: 24px; width: 24px; height: 24px; color: var(--crimson); pointer-events: none; }
+.nf-form input { flex: 1; min-width: 0; height: 52px; padding: 0 12px 0 58px; border: 0; outline: 0; background: none; font: 400 19px/1 var(--f-text); color: var(--ink); -webkit-appearance: none; }
+.nf-form input::placeholder { color: var(--ink-2); opacity: 1; }
+.nf-form .pyn-btn { min-height: 52px; padding-inline: 28px; }
+.nf-ways { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 24px 0 0; padding: 0; list-style: none; }
+.nf-ways .pyn-link { min-height: 44px; font-size: 18px; } .pyn-ico--fill { fill: currentColor; stroke: none; }
+@media (min-width: 900px) { .nf { display: flex; align-items: center; min-height: min(900px, calc(100svh - var(--hdr-h))); padding-block: 60px; } }
+@media (min-width: 900px) and (max-width: 1500px) { .nf { min-height: min(680px, calc(100svh - var(--hdr-h))); } .nf-act { max-width: 460px; } .nf-form input { font-size: 18px; } .nf-form .pyn-btn { padding-inline: 20px; } }
+@media (max-width: 899px) {
+  .nf { padding-block: 34px 44px; background: linear-gradient(180deg, #F3E9DC, #EFE2D2 40%, #EADBC4 74%) !important; }
+  .nf-in { display: grid; } .nf-head .pyn-h1 { font-size: 33px; max-width: none; } .nf-head .pyn-line { font-size: 18px; } .nf-head .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .13em; }
+  .nf-pic { position: relative; height: auto; width: 114vw; margin-top: -46px; right: auto; -webkit-mask: linear-gradient(180deg, transparent, #000 13% 84%, transparent); mask: linear-gradient(180deg, transparent, #000 13% 84%, transparent); }
+  .nf { display: flex; flex-direction: column; } .nf-in { display: contents; } .nf-head { order: 0; padding-inline: 0; position: relative; z-index: 1; } .nf-pic { order: 1; } .nf-act { order: 2; max-width: none; }
+  .nf { padding-inline: var(--side); } .nf-pic { margin-left: calc(-14vw - var(--side)); }
+  .nf-form { margin-top: -8px; } .nf-form input { font-size: 17px; height: 48px; padding-left: 52px; } .nf-form > .pyn-ico { left: 20px; } .nf-form .pyn-btn { min-height: 48px; padding-inline: 20px; }
+  .nf-ways { justify-content: space-between; gap: 4px 14px; margin-top: 16px; } .nf-ways .pyn-link { font-size: 16.500px; }
+}

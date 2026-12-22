@@ -1,0 +1,20 @@
+/* Pynora store · the journal, shared by its seven pages (chunk 28 G): the crumbs, the question and its answer, and the
+   small piece (picture, name, price, bag). Prefix pyn-jrb. */
+.pyn-jrb__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 clamp(14px, 2.4svh, 26px); font: 500 15px/1.3 var(--f-text); color: var(--ink-2); }
+.pyn-jrb__crumbs a { color: inherit; text-decoration: none; padding: 13px 4px; margin: -13px -4px; } .pyn-jrb__crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
+[data-tone="dark"] .pyn-jrb__crumbs { color: #F6EBDA; }
+.pyn-jrb__top .pyn-eyebrow { margin-bottom: 12px; } .pyn-jrb__top .pyn-eyebrow--hi { margin-bottom: 2px; }
+.pyn-jrb__q { max-width: 17ch; }
+.pyn-jrb__a { margin-top: 16px; max-width: 34ch; font: 500 clamp(19px, 1.35vw, 22px)/1.5 var(--f-text); color: var(--ink); text-wrap: pretty; }
+[data-tone="dark"] .pyn-jrb__a { color: #FFF8EE; }
+@media (min-width: 900px) and (max-width: 1399px) { .pyn-jrb__q { font-size: 46px; } }
+@media (max-width: 899px) { .pyn-jrb__crumbs { margin-bottom: 14px; } .pyn-jrb__top .pyn-eyebrow { margin-bottom: 8px; } .pyn-jrb__top .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .12em; } .pyn-jrb__a { font-size: 18.5px; margin-top: 12px; max-width: none; } .pyn-jrb__q { max-width: none; } }
+.pyn-jrb__mini { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ink); }
+.pyn-jrb__mlink { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+.pyn-jrb__mpic { flex: none; width: 64px; padding: 2px; border-radius: 11px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .7); overflow: hidden; }
+.pyn-jrb__mimg { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9px; transition: scale .5s var(--ease); }
+.pyn-jrb__mlink:hover .pyn-jrb__mimg { scale: 1.06; }
+.pyn-jrb__mt { display: grid; gap: 2px; min-width: 0; } .pyn-jrb__mname { font: 400 18px/1.25 var(--f-display); text-wrap: balance; } .pyn-jrb__mlink:hover .pyn-jrb__mname { color: var(--crimson); }
+.pyn-jrb__mini .pyn-price { font-size: 17px; }
+.pyn-jrb__mini .pyn-bagbtn { width: 44px; height: 44px; }
+.pyn-ico--fill { fill: currentColor; stroke: none; }

@@ -1,0 +1,17 @@
+/* Pynora store · the journal's one reading column (chunk 28 G): short paragraphs under subheads that answer.
+   data-col: "left" or "right" (the column's side; its picture or drawing stands on the other), "three" (three short
+   answers side by side). Prefix pyn-jrr. */
+.pyn-section.pyn-jrr { min-height: 0; padding-block: clamp(64px, 9svh, 116px); }
+.pyn-jrr__h { position: relative; font: 400 28px/1.22 var(--f-display); color: var(--ink); text-wrap: balance; padding-top: 18px; margin-bottom: 10px; }
+.pyn-jrr__h::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-hi) 60%, rgb(226 199 142 / 0)); }
+.pyn-jrr__b p { font: 400 19px/1.62 var(--f-text); color: #43363A; max-width: 58ch; text-wrap: pretty; } .pyn-jrr__b p + p { margin-top: 10px; }
+.pyn-jrr__b .pyn-link { margin: 8px 26px 0 0; }
+.pyn-jrr__col { display: grid; gap: clamp(30px, 4.6svh, 46px); align-content: center; }
+.pyn-jrr__fig { position: relative; margin: 0; } .pyn-jrr__fig figcaption { margin-top: 14px; font: italic 400 17px/1.4 var(--f-text); color: var(--ink-2); text-align: center; }
+@media (min-width: 900px) {
+  .pyn-jrr__in { display: grid; align-items: center; gap: clamp(56px, 7vw, 128px); }
+  .pyn-jrr[data-col="left"] .pyn-jrr__in { grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); } .pyn-jrr[data-col="left"] .pyn-jrr__side { order: 2; }
+  .pyn-jrr[data-col="right"] .pyn-jrr__in { grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); }
+  .pyn-jrr__three, .pyn-jrr[data-col="three"] .pyn-jrr__col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 64px); align-content: start; }
+}
+@media (max-width: 899px) { .pyn-section.pyn-jrr { padding-block: 60px; } .pyn-jrr__h { font-size: 25px; } .pyn-jrr__b p { font-size: 18px; } .pyn-jrr__side { margin-bottom: 44px; } .pyn-jrr__three { display: grid; gap: 34px; } }

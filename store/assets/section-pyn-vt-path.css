@@ -1,0 +1,47 @@
+/* Vantara · the eight pieces (chunk 28): two loose columns, large and small in turn, with a path of sandstone stepping stones
+   winding between them. The stones are laid as she walks down the page (the script draws them between the cards). */
+.pyn-section.pyn-vtp { align-content: start; padding-block: clamp(72px, 9svh, 110px) clamp(90px, 12svh, 140px);
+  background: radial-gradient(50% 24% at 20% 8%, rgb(255 251 238 / .8), rgb(255 251 238 / 0) 70%), radial-gradient(46% 26% at 84% 60%, rgb(255 251 238 / .7), rgb(255 251 238 / 0) 70%), var(--champagne); }
+.pyn-vtp__walk { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(72px, 9vw, 168px); }
+.pyn-vtp__stones { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pyn-vtp__stones .st { fill: #E3CFA9; stroke: #C9AD7A; stroke-width: 1; transform-box: fill-box; transform-origin: 50% 50%; transition: opacity .45s var(--ease-out), scale .5s var(--ease-out); }
+.pyn-vtp__stones .st:nth-of-type(3n) { fill: #EAD9B8; } .pyn-vtp__stones .st:nth-of-type(4n+1) { fill: #DCC598; }
+.pyn-vtp__stones .st.is-off, .pyn-vtp__stones .fl.is-off { opacity: 0; scale: .4; }
+.pyn-vtp__stones .fl { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity .5s var(--ease-out) .1s, scale .6s var(--ease-out) .1s; }
+.pyn-vtp__stones { filter: drop-shadow(0 2.5px 0 #C6A972); }
+.pyn-vtp__col { position: relative; margin: 0; display: grid; align-content: start; justify-items: start; gap: clamp(64px, 9svh, 104px); }
+.pyn-vtp__col.is-right { margin-top: clamp(-150px, -13svh, -90px); justify-items: end; }
+.pyn-vtp__card { position: relative; width: 100%; }
+.pyn-vtp__col.is-right .pyn-vtp__card.is-big { justify-self: end; }
+.pyn-vtp__card.is-big { max-width: min(520px, 62svh); } .pyn-vtp__card.is-small { width: min(66%, 350px); }
+/* the small ones stand at the outer sides, so the path has room to wind */
+.pyn-vtp__col .pyn-vtp__card.is-small { justify-self: start; } .pyn-vtp__col.is-right .pyn-vtp__card.is-small { justify-self: end; }
+.pyn-vtp__link { display: block; border-radius: var(--r-pic); }
+.pyn-vtp__pic { overflow: clip; overflow-clip-margin: 2px; transition: box-shadow .32s var(--ease-out); }
+.pyn-vtp__pic .pn-img { transition: scale .7s var(--ease-out); }
+.pyn-vtp__card { scroll-margin-top: 100px; }
+.pyn-vtp__card .pyn-vtp__heart { position: absolute; top: 18px; right: 18px; z-index: 3; width: 44px; height: 44px; }
+.pyn-vtp__w { padding: 18px 6px 0; }
+.pyn-vtp__name { display: inline-block; text-decoration: none; font-size: 25px; line-height: 1.2; } .is-small .pyn-vtp__name { font-size: 22px; }
+.pyn-vtp__facts { margin-top: 5px; font: 400 16.5px/1.45 var(--f-text); color: var(--ink-2); font-variant-numeric: lining-nums; }
+.pyn-vtp__when { font: 500 15.5px/1.45 var(--f-text); color: var(--gold-text); } .pyn-vtp__when.is-made { color: var(--sage-deep); font-weight: 600; }
+.pyn-vtp__when.is-made::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 0 100% 0 100%; background: var(--sage-deep); vertical-align: 0; }
+.pyn-vtp__buy { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; } .pyn-vtp__buy .pyn-price { font-size: 21px; }
+@media (hover: hover) and (pointer: fine) { .pyn-vtp__card:hover .pn-img { scale: 1.035; } .pyn-vtp__card:hover .pyn-vtp__pic { box-shadow: var(--sh-hover); } .pyn-vtp__name:hover { color: var(--crimson); } }
+html.js [data-arrive="step"]:not(.is-in):not(.is-done) { opacity: 0; translate: 0 34px; }
+[data-arrive="step"].is-in { animation: vtp-step 800ms var(--ease) var(--d, 0ms) both; }
+@keyframes vtp-step { from { opacity: 0; translate: 0 34px; } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
+.pyn-vt-sold { font: 600 16px/1 var(--f-text); color: var(--ink-2); }
+@media (max-width: 899px) {
+  .pyn-section.pyn-vtp { padding-block: 60px 72px; }
+  /* one path: the two columns become one, big and small in turn by --o */
+  .pyn-vtp__walk { display: flex; flex-direction: column; gap: 46px; } .pyn-vtp__col { display: contents; }
+  .pyn-vtp__col .pyn-vtp__card:nth-child(1) { order: 1; } .pyn-vtp__col .pyn-vtp__card:nth-child(2) { order: 3; } .pyn-vtp__col .pyn-vtp__card:nth-child(3) { order: 5; } .pyn-vtp__col .pyn-vtp__card:nth-child(4) { order: 7; }
+  .pyn-vtp__col.is-right .pyn-vtp__card:nth-child(1) { order: 2; } .pyn-vtp__col.is-right .pyn-vtp__card:nth-child(2) { order: 4; } .pyn-vtp__col.is-right .pyn-vtp__card:nth-child(3) { order: 6; } .pyn-vtp__col.is-right .pyn-vtp__card:nth-child(4) { order: 8; }
+  .pyn-vtp__card.is-big { max-width: none; } .pyn-vtp__col .pyn-vtp__card.is-small { width: 100%; display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .pyn-vtp__card.is-small .pyn-vtp__w { padding: 0; } .pyn-vtp__card.is-small .pyn-vtp__heart { top: 12px; right: auto; left: 104px; width: 40px; height: 40px; }
+  .pyn-vtp__col.is-right .pyn-vtp__card.is-small { grid-template-columns: minmax(0, 1fr) 158px; } .pyn-vtp__col.is-right .pyn-vtp__card.is-small .pyn-vtp__link { order: 2; } .pyn-vtp__col.is-right .pyn-vtp__card.is-small .pyn-vtp__heart { left: auto; right: 12px; }
+  .pyn-vtp__name { font-size: 23px; } .is-small .pyn-vtp__name { font-size: 20px; } .pyn-vtp__facts { font-size: 16px; line-height: 1.38; } .pyn-vtp__when { font-size: 15px; line-height: 1.35; margin-top: 3px; } .is-small .pyn-vtp__buy { gap: 8px 14px; margin-top: 8px; }
+  .is-big .pyn-vtp__buy { justify-content: space-between; } .pyn-vtp__buy .pyn-price { font-size: 19px; }
+}
+@media (max-width: 899px) { .pyn-vtp .pyn-vtp__name { padding-block: 10px; margin-block: -10px; } }

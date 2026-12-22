@@ -118,38 +118,45 @@ html.js .pyn-hdr__trim.is-foil { display: block;
 .pyn-hdr.is-shining .pyn-hdr__trim.is-foil { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { html.js .pyn-hdr__trim.is-foil { display: none; } .pyn-hdr__bar, .pyn-hdr__main, .pyn-hdr__logo img, .pyn-hdr__swag, .pyn-hdr__pend, .pyn-hdr__hang { transition: none; } }
 
-/* ---------- "Collections": a small list of the three (chunk 23c §17 row 24) ----------
+/* ---------- "Collections": the three as small arched pictures, the other ways in along one row beneath (chunk 28, A9) ----------
    A disclosure button (section-pyn-header.js): opens on click, tap, Enter, Space or the down arrow, and on hover with a
    mouse; Escape, a click outside or leaving it with Tab closes it. Without script it opens on hover and keyboard focus. */
-.pyn-hdr__more { position: relative; }
+/* as wide as it can be between the page's side and the medallion under the logo */
+.pyn-hdr__more { position: relative; --drop-w: clamp(484px, 30vw, 576px); --drop-x: min(0px, calc(246px - var(--drop-w) / 2)); }
 .pyn-hdr__morebtn { appearance: none; border: 0; background-color: transparent; cursor: pointer; gap: 6px; }
 .pyn-hdr__caret { width: 12px; height: 8px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
   transition: rotate .22s var(--ease-out); }
 .pyn-hdr__morebtn[aria-expanded="true"] { color: var(--crimson); background-size: 100% 1px; }
 .pyn-hdr__morebtn[aria-expanded="true"] .pyn-hdr__caret { rotate: 180deg; }
-.pyn-hdr__drop { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 2; width: max-content; min-width: 272px; translate: -50% -6px; padding: 8px;
+.pyn-hdr__drop { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 2; width: var(--drop-w); translate: calc(-50% + var(--drop-x)) -6px; padding: 16px 16px 10px;
   background: var(--pearl); border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--card-edge), var(--sh-hover);
   opacity: 0; visibility: hidden; pointer-events: none; transform-origin: 50% 0;
   transition: opacity .14s var(--ease-out), translate .14s var(--ease-out), visibility 0s .14s; }
 /* a fine gold notch pointing at "Collections" */
-.pyn-hdr__drop::before { content: ""; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px; translate: -50% 0; rotate: 45deg;
+.pyn-hdr__drop::before { content: ""; position: absolute; left: calc(50% - var(--drop-x)); top: -6px; width: 11px; height: 11px; translate: -50% 0; rotate: 45deg;
   background: var(--pearl); box-shadow: -1px -1px 0 0 var(--card-edge); border-radius: 2px 0 0 0; }
 /* the hover gap is bridged so the pointer can travel from the word to the list */
 .pyn-hdr__drop::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
 html.js .pyn-hdr__more.is-open .pyn-hdr__drop,
-html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity: 1; visibility: visible; pointer-events: auto; translate: -50% 0;
+html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity: 1; visibility: visible; pointer-events: auto; translate: calc(-50% + var(--drop-x)) 0;
   transition: opacity .18s var(--ease-out), translate .18s var(--ease-out), visibility 0s; }
-.pyn-hdr__droplist { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-.pyn-hdr__dropitem { display: grid; gap: 0; padding: 9px 16px 8px; min-height: 44px; border-radius: 10px; color: var(--ink); text-decoration: none;
-  transition: background-color .18s var(--ease-out), color .18s var(--ease-out); }
+/* the pictures are asked for only once she points at the word or tabs to it */
+.pyn-hdr__more:not(.is-open, :hover, :focus-within) .pyn-hdr__drop img { display: none; }
+.pyn-hdr__doors { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pyn-hdr__door { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; color: var(--ink); text-decoration: none; border-radius: 16px; }
+.pyn-hdr__arch { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 10px; border-radius: 999px 999px 12px 12px; background: var(--champagne);
+  border: 3px solid var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .75); transition: box-shadow .2s var(--ease-out); }
+.pyn-hdr__arch img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
 .pyn-hdr__dropname { font: 400 19px/1.25 var(--f-display); transition: color .18s var(--ease-out); }
-.pyn-hdr__dropkind { font-size: 21px; line-height: 1.15; }
+.pyn-hdr__dropkind { font-size: 20px; line-height: 1.1; white-space: nowrap; }
+.pyn-hdr__dropmore { margin: 12px 0 0; padding: 4px 6px 0; list-style: none; display: flex; justify-content: space-between; border-top: 1px solid rgb(176 144 90 / .4); }
+.pyn-hdr__dropitem--more { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font: 500 15.5px/1.3 var(--f-text); color: var(--crimson); text-decoration: none; border-radius: 6px; white-space: nowrap; }
+.pyn-hdr__dropitem--more .pyn-ico { width: 17px; height: 17px; transition: translate .18s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .pyn-hdr__dropitem:hover { background: rgb(176 144 90 / .1); }
-  .pyn-hdr__dropitem:hover .pyn-hdr__dropname { color: var(--crimson); }
+  .pyn-hdr__door:hover .pyn-hdr__dropname { color: var(--crimson); } .pyn-hdr__door:hover .pyn-hdr__arch { box-shadow: 0 0 0 1.5px var(--gold-text); } .pyn-hdr__door:hover img { scale: 1.04; }
+  .pyn-hdr__dropitem--more:hover .pyn-ico { translate: 3px 0; }
 }
-.pyn-hdr__dropitem:focus-visible { outline-offset: -2px; }
-.pyn-hdr__dropitem:active { background: rgb(176 144 90 / .16); }
+.pyn-hdr__door:focus-visible { outline-offset: 2px; }
 
 .pyn-hdr .pyn-iconbtn { color: var(--ink); }
 .pyn-hdr .pyn-iconbtn:active svg { scale: .92; }
@@ -195,7 +202,7 @@ html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity:
   .pyn-hdr__chain { background: linear-gradient(90deg, rgb(180 142 82 / 0), rgb(180 142 82 / .9) 16%, #C9A368 60%, #B48E52) 0 0 / 100% 1px no-repeat; }
   .pyn-hdr__chain--l { right: calc(50% + 111px); } .pyn-hdr__chain--r { left: calc(50% + 111px); }
   .pyn-hdr__notes { display: grid; gap: 0; padding: 0 12px; }
-  .pyn-hdr__note { grid-area: 1 / 1; justify-self: center; font-size: 12.5px; letter-spacing: .05em;
+  .pyn-hdr__note { grid-area: 1 / 1; justify-self: center; font-size: 15px; letter-spacing: .02em;
     opacity: 0; translate: 0 70%; transition: opacity .38s var(--ease-out), translate .5s var(--ease-out); }
   .pyn-hdr__note.is-on { opacity: 1; translate: 0 0; }
   .pyn-hdr__note.is-off { opacity: 0; translate: 0 -70%; }
@@ -204,23 +211,10 @@ html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity:
 /* short laptop windows (720 px high or less): no ribbon, so the first screen keeps its air */
 @media (min-width: 900px) and (max-height: 720px) { .pyn-hdr { --rib-h: 0px; } .pyn-hdr__ribbon { display: none; } }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .pyn-hdr__note { transition: none; translate: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .pyn-count.is-pop { animation: none; } .pyn-hdr__drop, .pyn-hdr__caret { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pyn-count.is-pop { animation: none; } .pyn-hdr__drop, .pyn-hdr__drop img, .pyn-hdr__caret { transition: none !important; } }
 
 /* ---------- The phone menu sheet (its list lives in src/sheets.html): Shop all, the six categories, the three
    collections with their kinds in the logo's script, then Visit us ---------- */
-.pyn-menu__group { padding-top: 14px; }
-.pyn-menu__label { margin: 0 0 2px; font: 600 12.5px/1.4 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
-.pyn-menu__sub { margin: 0; padding: 0; list-style: none; display: grid; }
-.pyn-menu__sub--cats { grid-template-columns: 1fr 1fr; column-gap: 16px; }
-.pyn-menu__link--sub { min-height: 46px; font-size: 21px; border-bottom: 0; }
-.pyn-menu__list .pyn-menu__sub li:first-child .pyn-menu__link { color: var(--ink); }
-.pyn-menu__sub--colls .pyn-menu__link { gap: 10px; justify-content: space-between; }
-.pyn-menu__kind { font-size: 21px; white-space: nowrap; }
-.pyn-menu__link--sub:active { color: var(--crimson); }
-.pyn-menu__visit { margin-top: 14px; }
-/* "Delivery and returns" sits under "Visit us" (chunk 26 review 8), one faint hairline between them */
-.pyn-menu__help .pyn-menu__link { border-bottom: 0; border-top: 1px solid rgb(176 144 90 / .2); border-radius: 0 0 6px 6px; }
-/* only the single items and the links inside the groups slide in, never a group as a whole */
 .pyn-sheet.is-open .pyn-menu__list > li.pyn-menu__group { animation: none; }
 .pyn-sheet.is-open .pyn-menu__label { animation: pyn-menu-in .42s var(--ease) both; animation-delay: calc(60ms + var(--i, 0) * 30ms); }
 @media (prefers-reduced-motion: reduce) { .pyn-sheet.is-open .pyn-menu__label { animation: none; } }

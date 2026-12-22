@@ -1,0 +1,18 @@
+/* Vantara · the other two collections (chunk 28): two wide panes over the garden wall, half behind leaves that part as they
+   arrive (the entry's movement again, smaller) and open wider under the pointer. */
+.pyn-vtd__list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
+.pyn-vtd__link { display: block; text-decoration: none; color: inherit; border-radius: 18px; }
+.pyn-vtd__pane { position: relative; display: block; overflow: hidden; height: clamp(260px, 44svh, 500px); border-radius: 18px; box-shadow: 0 0 0 5px var(--ivory), 0 0 0 6px var(--gold), 0 28px 40px -28px rgb(var(--oxblood) / .6); }
+.pyn-vtd__img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.1s var(--ease-out); }
+.pyn-vtd__leaves { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transform: translateX(var(--open)); transition: transform 1.2s cubic-bezier(.5, 0, .2, 1); }
+.pyn-vtd__leaves .lf { transform-origin: 0 0; transform: rotate(var(--turn)); transition: transform 1.2s cubic-bezier(.5, 0, .2, 1) calc((var(--i) - 3) * 30ms); }
+.pyn-vtd__leaves.is-l { --open: -23%; --turn: -30deg; } .pyn-vtd__leaves.is-r { --open: 38%; --turn: 42deg; }
+.pyn-vtd__item:nth-child(2) .is-r { --open: 50%; --turn: 52deg; }
+.pyn-vtd__item.is-shut .is-l { --open: 6%; --turn: 0deg; } .pyn-vtd__item.is-shut .pyn-vtd__leaves.is-r { --open: -6%; --turn: 0deg; }
+.pyn-vtd__w { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 20px; padding: 24px 6px 0; }
+.pyn-vtd__name { font: 400 32px/1.15 var(--f-display); } .pyn-vtd__w .pyn-kind { grid-column: 1; font-size: 27px; } .pyn-vtd__line { grid-column: 1 / -1; margin-top: 6px; font: 500 18px/1.45 var(--f-text); color: var(--ink-2); }
+.pyn-vtd__w .pyn-link { grid-column: 2; grid-row: 1; }
+@media (hover: hover) and (pointer: fine) { .pyn-vtd__link:hover .is-l { --open: -32%; --turn: -42deg; } .pyn-vtd__item .pyn-vtd__link:hover .is-r { --open: 56%; --turn: 60deg; } .pyn-vtd__link:hover .pyn-vtd__img { scale: 1.04; } .pyn-vtd__link:hover .pyn-link { background-size: 100% 1px; } .pyn-vtd__link:hover .pyn-vtd__name { color: var(--crimson); } }
+.pyn-vtd__link:focus-visible { outline: 2px solid var(--navy); outline-offset: 10px; }
+@media (max-width: 899px) { .pyn-vtd__list { grid-template-columns: minmax(0, 1fr); gap: 40px; } .pyn-vtd__pane { height: 250px; } .pyn-vtd__w { padding-top: 18px; grid-template-columns: 1fr; } .pyn-vtd__w .pyn-link { grid-column: 1; grid-row: auto; } .pyn-vtd__name { font-size: 27px; } .pyn-vtd__line { font-size: 17px; margin-top: 2px; } }
+@media (prefers-reduced-motion: reduce) { .pyn-vtd__leaves, .pyn-vtd__leaves .lf { transition: none; } }

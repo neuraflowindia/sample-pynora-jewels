@@ -1,0 +1,74 @@
+/* Section · help-size-guide.html (chunk 28): a bangle, a ring and a strip of paper beside a brass ruler, with three doors;
+   then bangles, rings and necklaces, each with its own true drawing beside a wide, clear table. A size she taps is kept for
+   every ring and bangle in the store. "Print" gives one sheet with circles in real millimetres and a 5 cm line to check
+   them by; nothing else of the page is printed. */
+.dks { min-height: 0 !important; }
+.dks__in { display: grid; justify-items: start; gap: 34px; }
+.dks-jump { display: flex; gap: clamp(14px, 1.5vw, 28px); }
+.dks-jump a { display: grid; justify-items: center; gap: 8px; width: clamp(124px, 7.6vw, 148px); padding: 18px 12px 14px; border-radius: 999px 999px 16px 16px; text-decoration: none; color: var(--ink); font: 400 20px/1.2 var(--f-display); background: linear-gradient(180deg, #FFFDF8, #F8EDDA); box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 6px rgb(255 253 248 / .85), 0 0 0 7px rgb(180 142 82 / .6), 0 24px 30px -22px rgb(var(--oxblood) / .55); transition: translate .28s var(--ease-out), color .2s; }
+.dks-jump span { display: grid; place-items: center; width: 100%; height: clamp(96px, 6.6vw, 124px); }
+.dks-jump__img { display: block; max-width: 86%; max-height: 100%; width: auto; height: auto; min-height: 0; filter: drop-shadow(0 7px 7px rgb(var(--oxblood) / .26)); }
+.dks-jump a:hover { translate: 0 -4px; color: var(--crimson); }
+.dks-print .pyn-link { appearance: none; border: 0; background-color: transparent; padding: 0; min-height: 44px; cursor: pointer; }
+@media (min-width: 900px) { .dk-open.dks { padding-block: 84px 72px; min-height: min(760px, calc(100svh - var(--hdr-h) - 58px)) !important; } .dks .dk-scene { background: #F3E3CD; } .dks .dk-scene__img { object-position: 50% 42%; translate: 7% 0; -webkit-mask: linear-gradient(90deg, transparent, #000 22%); mask: linear-gradient(90deg, transparent, #000 22%); } .dks .dk-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(250 240 224 / .72), rgb(250 240 224 / 0) 46%); } }
+
+.dks-g { scroll-margin-top: -8px; }
+@media (min-width: 900px) { .dks-g .pyn-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 0 clamp(52px, 5vw, 96px); align-items: center; } .dks-g--flip .pyn-wrap { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } .dks-g--flip .dks-how { order: 2; } }
+.dks-note { margin: 20px 0 10px; font-size: 17px !important; color: var(--ink-2); }
+.dks-see { position: relative; padding: 36px 38px 50px; border-radius: 26px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 0 0 8px rgb(255 253 248 / .5), 0 0 0 9px rgb(180 142 82 / .35), 0 36px 40px -34px rgb(var(--oxblood) / .55); }
+@media (min-width: 900px) { .dks-see--bangles { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: 0 44px; align-items: center; } }
+.dks-rings { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 1.2px 1px rgb(63 10 22 / .25)); }
+.dks-rings circle { fill: none; stroke: url(#dks-au); stroke-width: 1.5; transition: stroke-width .25s var(--ease-out); }
+.dks-rings circle.is-on { stroke: var(--crimson); stroke-width: 2.4; }
+.dks-rule path { fill: none; stroke: var(--crimson); stroke-width: .5; stroke-linecap: round; } .dks-rings text { font: 400 7.5px/1 var(--f-display); fill: var(--crimson); font-variant-numeric: lining-nums; }
+.dks-tbl { width: 100%; border-collapse: collapse; font-size: 19px; font-variant-numeric: lining-nums tabular-nums; }
+.dks-tbl :is(th, td) { padding: 8px 10px 8px 0; text-align: left; font-weight: 400; vertical-align: middle; } .dks-tbl td { white-space: nowrap; }
+.dks-tbl thead th { font: 600 16px/1.25 var(--f-text); color: var(--gold-text); vertical-align: bottom; padding-bottom: 11px; }
+.dks-tbl tbody tr { box-shadow: inset 0 1px 0 rgb(180 142 82 / .4); transition: background-color .2s; }
+.dks-tbl tbody tr.is-on { background: linear-gradient(90deg, rgb(158 27 50 / .11), rgb(158 27 50 / 0)); }
+.dks-pick { appearance: none; cursor: pointer; border: 0; min-width: 60px; height: 44px; padding: 0 12px; border-radius: 999px; font: 600 18px/1 var(--f-text); font-variant-numeric: lining-nums; color: var(--crimson); background: #FFF; box-shadow: inset 0 0 0 1.5px var(--gold); transition: background-color .2s, color .2s, box-shadow .2s; }
+.dks-pick:hover { box-shadow: inset 0 0 0 2px var(--crimson); }
+.dks-pick[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; box-shadow: none; }
+.dks-num { display: grid; place-items: center; width: 60px; height: 34px; color: var(--ink-2); }
+.dks-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 44px); align-items: start; }
+.dks-three .dks-tbl { font-size: 18px; } .dks-three .dks-tbl tbody tr { height: 52px; } .dks-three .dks-tbl :is(th, td) { padding-block: 3px; }
+.dk-sec .dks-kept { position: absolute; left: 38px; right: 38px; bottom: 14px; font: 600 17px/1.5 var(--f-text); color: var(--crimson); }
+
+/* ---------- Necklaces: the four lengths on her ---------- */
+.dks-her { position: relative; margin: 0; overflow: clip; border-radius: 999px 999px 26px 26px; aspect-ratio: 1 / 1.06; box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 9px var(--pearl), 0 0 0 10.5px var(--gold), 0 40px 46px -36px rgb(var(--oxblood) / .6); }
+.dks-her > * { position: absolute; left: -17%; width: 134%; height: auto; max-width: none; margin-top: -33%; }
+.dks-len path { fill: none; stroke-linecap: round; }
+.dks-len .is-shade { stroke: rgb(74 30 14 / .3); stroke-width: 6; transform: translate(1px, 5px); filter: blur(2px); } .dks-len .is-cord { stroke: #C49A55; stroke-width: 3; }
+.dks-len :is(.is-beads, .is-lit, .is-shine) { opacity: 0; transition: opacity .3s; stroke-dasharray: .1 12.6; }
+.dks-len .is-beads { stroke: #A8742F; stroke-width: 12.6; } .dks-len .is-lit { stroke: #E6BE73; stroke-width: 9; transform: translate(-1px, -1.2px); } .dks-len .is-shine { stroke: #FFF6DA; stroke-width: 3.6; transform: translate(-1.6px, -2.2px); }
+.dks-len .is-drop { fill: #C49A55; stroke: #FFF6E0; stroke-width: 1.5; } .dks-len:not(.is-on) { opacity: .62; }
+.dks-len.is-on :is(.is-beads, .is-lit, .is-shine) { opacity: 1; } .dks-len.is-on .is-shade { stroke-width: 12; } .dks-len.is-on .is-drop { fill: var(--crimson); stroke: var(--gold-hi); stroke-width: 2.5; scale: 1.35; }
+@media (min-width: 900px) { .dks-g--neck .pyn-wrap { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); } }
+.dks-tbl--neck { margin-top: 24px; } .dks-tbl--neck td:nth-child(3) { white-space: normal; color: var(--ink-2); } .dks-tbl--neck tbody tr { cursor: pointer; }
+.dks-at { appearance: none; border: 0; background: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 0 0 12px; font: 400 22px/1.25 var(--f-display); color: var(--ink); text-align: left; }
+.dks-at::before { content: ""; width: 13px; height: 13px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--gold); } .dks-at[aria-pressed="true"] { color: var(--crimson); } .dks-at[aria-pressed="true"]::before { background: var(--crimson); box-shadow: 0 0 0 3px var(--pearl), 0 0 0 4px var(--crimson); }
+.dks-sheet { display: none; }
+
+@media (min-width: 900px) and (max-width: 1500px) {
+  .dk-open.dks { padding-block: 60px 44px; } .dks__in { gap: 24px; } .dks-jump { gap: 16px; } .dks-jump a { width: 112px; font-size: 18px; padding: 14px 8px 12px; } .dks-jump span { height: 86px; }
+  .dks-see { padding: 24px 26px 44px; } .dk-sec .dks-kept { left: 26px; bottom: 10px; } .dks-see--bangles { gap: 0 28px; } .dks-tbl, .dks-three .dks-tbl { font-size: 17px; } .dks-g .pyn-wrap { gap: 0 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); } .dks-g--flip .pyn-wrap { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); } .dks-g--neck .pyn-wrap { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); } .dks-num, .dks-pick { min-width: 50px; width: auto; } .dks-num { justify-content: center; width: 50px; } .dks-three { gap: 0 24px; } .dks-three .dks-tbl td { font-size: 16px; } .dks-three .dks-tbl :is(th, td) { padding-right: 10px; } .dks-three .dks-tbl :is(th, td):last-child { padding-right: 0; } .dks-in { font-size: 16px; }
+  .dks-at { font-size: 20px; }
+}
+@media (max-width: 899px) {
+  .dk-open.dks { padding-top: 0; } .dks .dk-scene { position: relative; inset: auto; height: 226px; margin: 0 calc(-1 * var(--side)) 18px; -webkit-mask: linear-gradient(#000 76%, transparent); mask: linear-gradient(#000 76%, transparent); } .dks .dk-scene__img { width: 140%; max-width: none; margin-left: -40%; object-position: 50% 46%; }
+  .dks__in { gap: 20px; }
+  .dks-jump { gap: 13px; width: 100%; padding-inline: 6px; } .dks-jump a { flex: 1; width: auto; padding: 14px 4px 11px; font-size: 18px; box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 4px var(--pearl), 0 0 0 5px rgb(180 142 82 / .6), 0 18px 20px -16px rgb(var(--oxblood) / .5); } .dks-jump span { height: 74px; }
+  .dks-print { display: none; }
+  .dks-see { margin: 30px -6px 0; padding: 20px 16px 18px; border-radius: 20px; } .dk-sec .dks-kept { position: static; margin-top: 12px; } .dk-sec .dks-kept:empty { display: none; }
+  .dks-rings { width: 76%; margin: 0 auto 16px; } .dks-tbl { font-size: 18px; }
+  .dks-three { grid-template-columns: minmax(0, 1fr); } .dks-three .dks-tbl + .dks-tbl thead { display: none; }
+  .dks-three .dks-tbl { table-layout: fixed; font-size: 17.5px; } .dks-three .dks-tbl tbody tr { height: 50px; } .dks-three .dks-tbl tbody tr:not(:has(.dks-pick)) { height: 40px; }
+  .dks-g--neck .dks-how { margin-top: 32px; } .dks-her { margin-inline: 8px; } .dks-tbl--neck { font-size: 17px; margin-top: 18px; } .dks-tbl--neck tbody th { width: 38%; } .dks-tbl--neck td:nth-child(2) { width: 29%; } .dks-at { font-size: 18.5px; padding-left: 5px; gap: 9px; } .dks-tbl--neck td:nth-child(3) { font-size: 16px; line-height: 1.35; }
+}
+@media print {
+  @page { size: A4; margin: 9mm 14mm; }
+  body:has(.dks-sheet) > *:not(.dks-sheet) { display: none !important; }
+  .dks-sheet { display: block; font: 11pt/1.4 var(--f-text); color: #000; background: #FFF; }
+  .dks-sheet h1 { font: 400 20pt/1.2 var(--f-display); } .dks-sheet h2 { font: 400 14pt/1.2 var(--f-display); margin: 3mm 0 1mm; } .dks-sheet p { margin: 1.5mm 0; }
+  .dks-sheet svg text { font-family: var(--f-text); }
+}

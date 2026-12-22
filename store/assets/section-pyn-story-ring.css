@@ -1,0 +1,53 @@
+/* Pynora store · Our story, how a kundan-style ring is made (chunk 28 F). The ring sits at one point (50% across, 44% down
+   the plate) in all five pictures; only the scene round it changes.
+   --sw/--sh: the plate; --fx/--fy: the ring's centre in the picture; --wf: its width in the picture; --w: its width on the plate. */
+.pyn-sr { display: block; align-content: start; padding: 0; --sw: calc(var(--sh) * .8); --rx: .5; --ry: .44; }
+.pyn-section.pyn-sr[data-ground] { background: radial-gradient(62% 70% at 24% 42%, #A21E37, rgb(162 30 55 / 0) 72%), linear-gradient(178deg, #8F1830, #7A1325 62%, #6E1021); }
+.pyn-sr__scene { position: relative; overflow: hidden; margin: 0; width: var(--sw); height: var(--sh); border-radius: 6px; background: #E9D9C0; }
+.pyn-sr__scene .pyn-sr__img { --pw: calc(var(--w) / var(--wf) * var(--sw)); position: absolute; max-width: none; width: var(--pw); height: auto; aspect-ratio: 2 / 3; left: calc(var(--rx) * var(--sw) - var(--fx) * var(--pw)); top: calc(var(--ry) * var(--sh) - var(--fy) * 1.5 * var(--pw)); transform-origin: calc(var(--fx) * 100%) calc(var(--fy) * 100%); }
+.pyn-sr__n { font: 400 clamp(92px, 7.6vw, 150px)/.8 var(--f-display); color: var(--gold-light); display: block; }
+.pyn-sr__words h3 { font: 400 clamp(30px, 2.1vw, 40px)/1.15 var(--f-display); color: #FFF6E6; margin-top: 20px; }
+.pyn-sr__words p { font: 500 clamp(18.500px, 1.15vw, 22px)/1.5 var(--f-text); color: #F6E7D6; margin-top: 10px; max-width: 21em; text-wrap: pretty; }
+.pyn-sr__words .pyn-link { margin-top: 14px; min-height: 44px; }
+.pyn-sr__steps { list-style: none; margin: 0; padding: 0; } .pyn-sr__nb { white-space: nowrap; } .pyn-sr__head .pyn-h2 { max-width: 9.6em; }
+.pyn-sr__mount, .pyn-sr__count { display: none; }
+@media (min-width: 900px) {
+  .pyn-sr { --sh: min(calc(100svh - 64px - clamp(56px, 11svh, 132px)), 880px); min-height: calc(100svh - 64px); }
+  .pyn-sr__in { position: relative; }
+  /* laid flat: without the script, or when the device asks for less movement */
+  .pyn-sr:not(.is-pinned) { --sh: calc(var(--sw) * 1.25); --sw: min(17vw, 250px); padding: clamp(40px, 6svh, 90px) var(--side); display: grid; align-content: center; }
+  .pyn-sr:not(.is-pinned) .pyn-sr__steps { display: grid; grid-template-columns: repeat(5, var(--sw)); justify-content: space-between; margin-top: 34px; }
+  .pyn-sr:not(.is-pinned) .pyn-sr__n { font-size: 54px; margin-top: 18px; } .pyn-sr:not(.is-pinned) .pyn-sr__words h3 { font-size: 22px; margin-top: 10px; } .pyn-sr:not(.is-pinned) .pyn-sr__words p { font-size: 17px; }
+  /* pinned: the scroll turns the scenes */
+  .pyn-sr.is-pinned { height: calc(100svh - 64px + 282svh); padding: 0; }
+  .is-pinned .pyn-sr__stick { position: sticky; top: 64px; height: calc(100svh - 64px); padding-inline: var(--side); }
+  .is-pinned .pyn-sr__in { height: 100%; --tx: calc(var(--sw) + clamp(48px, 6.6vw, 128px)); --top: calc((100% - var(--sh)) / 2); }
+  .is-pinned .pyn-sr__scene, .pyn-sr.is-pinned .pyn-sr__mount { position: absolute; left: 0; top: var(--top); z-index: var(--z); }
+  .is-pinned .pyn-sr__scene { will-change: clip-path; }
+  .is-pinned .pyn-sr__scene:not(.is-near) { visibility: hidden; }
+  .pyn-sr.is-pinned .pyn-sr__mount { display: block; z-index: 9; width: var(--sw); height: var(--sh); overflow: hidden; border-radius: 6px; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(230 211 166 / .55); }
+  .pyn-sr__mount svg { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); fill: none; stroke: #F3E2BA; } .pyn-sr__mount path { vector-effect: non-scaling-stroke; stroke-width: 1.500px; }
+  .pyn-sr__mount i { position: absolute; left: 50%; top: 44%; width: calc(var(--r, 0) * 2px); height: calc(var(--r, 0) * 2px); translate: -50% -50%; border-radius: 50%; opacity: var(--ho, 0); box-shadow: 0 0 0 1.500px #FFF3CF, 0 0 0 5px #D9B56C, 0 0 0 6.500px #8C6A35, 0 0 26px 8px rgb(255 226 160 / .55); }
+  .is-pinned .pyn-sr__in::before { content: ""; position: absolute; left: 0; top: var(--top); width: var(--sw); height: var(--sh); border-radius: 6px; box-shadow: 0 0 0 9px #FFF9EE, 0 0 0 10px rgb(63 10 22 / .4), 0 34px 44px -18px rgb(30 4 9 / .7), 0 10px 14px -6px rgb(30 4 9 / .4); }
+  .is-pinned .pyn-sr__head { position: absolute; left: var(--tx); right: 0; top: calc(var(--top) + 1.5svh); }
+  .is-pinned .pyn-sr__words { position: absolute; left: var(--tx); right: 0; top: calc(var(--top) + var(--sh) * .45); opacity: 0; visibility: hidden; }
+  /* the new words rise into place as the old ones go: readable from the first frame, never an empty column */
+  .is-pinned .is-now .pyn-sr__words { opacity: 1; visibility: visible; animation: sr-words 460ms var(--ease-out) both; } .is-pinned.is-quick .is-now .pyn-sr__words { animation: none; }
+  @keyframes sr-words { from { translate: 0 var(--from, 14px); opacity: .72; } } .is-pinned.is-back { --from: -14px; }
+  /* the lotus opens one petal with each stage */
+  .pyn-sr.is-pinned .pyn-sr__count { display: block; position: absolute; right: 0; bottom: var(--top); width: clamp(84px, 7vw, 128px); overflow: visible; fill: rgb(230 211 166 / 0); stroke: var(--gold-light); stroke-width: 2; }
+  .pyn-sr__count path { transition: fill .6s var(--ease); } .pyn-sr__count path.is-lit { fill: #E2C78E; }
+}
+@media (min-width: 900px) and (max-width: 1279px) { .is-pinned .pyn-sr__head .pyn-h2 { font-size: 36px; } .is-pinned .pyn-sr__words { top: calc(var(--top) + var(--sh) * .42); } }
+@media (max-width: 899px) {
+  .pyn-sr { --sw: calc(100vw - 40px); --sh: calc(var(--sw) * 1.12); padding: 72px 20px 64px; }
+  .pyn-sr__steps { margin-top: 26px; display: grid; gap: 38px; position: relative; }
+  .pyn-sr__step { position: relative; } .pyn-sr__scene { box-shadow: 0 0 0 5px #FFF9EE, 0 18px 24px -12px rgb(30 4 9 / .6); }
+  .pyn-sr__words { display: grid; grid-template-columns: 62px 1fr; padding: 20px 0 0; } .pyn-sr__n { grid-row: 1 / 4; font-size: 74px; line-height: .86; } .pyn-sr__words h3 { font-size: 25px; margin: 0; } .pyn-sr__words p { font-size: 17.5px; margin-top: 5px; } .pyn-sr__words .pyn-link { margin-top: 6px; justify-self: start; }
+  /* a sheet of silk lies over each picture with a gold hoop round the ring, and the hoop opens: the plate is never empty */
+  html.js .pyn-sr__scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; --hoop: 130%; transition: --hoop 1100ms var(--ease-travel);
+    background: radial-gradient(circle farthest-corner at 50% 44%, rgb(243 230 208 / 0) var(--hoop), #D9B56C calc(var(--hoop) + .3%), #FFF3CF calc(var(--hoop) + .8%), #B98F4B calc(var(--hoop) + 1.300%), rgb(243 230 208 / .74) calc(var(--hoop) + 1.700%)); }
+  html.js .pyn-sr__scene.is-shut::after { --hoop: 42%; } html.js .pyn-sr__scene.is-quick::after { transition: none; }
+}
+@property --hoop { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
+@media (prefers-reduced-motion: reduce) { html.js .pyn-sr__scene::after { display: none; } }

@@ -1,7 +1,8 @@
 /* Pynora store · the product page, P3 "Wear it three ways" and T1 "the dori" (chunk 25 §9 P3 and T1, as changed by §21).
    - The arch's gold lines are drawn to the arch's own size (round top, concentric outer and inner line, the glint's path).
    - The look tabs are a real tab list: a click, or Left / Right / Home / End, chooses a look. Choosing crossfades the
-     picture (400 ms, CSS), dims the parts not worn and lifts the worn ones (300 ms, CSS), and the crest glints once.
+     picture (400 ms, CSS), dims the parts not worn and lifts the worn ones (300 ms, CSS), and the crest glints once. A tap
+     while the section is still arriving ends the arrival at once.
    - The arrival (once, as P3's top passes 80 % of the view): the arch's line traces, the picture rises, the words rise and
      the parts drop into the tray. When H2 runs (window.PynH2.active(), section-pyn-piece-decode.js flies the four parts
      from Decode into this tray on laptops), the arch, the picture and the words arrive as usual and only the tray's
@@ -92,7 +93,13 @@
     if (focus) tabs[i].focus();
     if (was !== i) glint();
   }
-  tabs.forEach(function (t, k) { t.addEventListener("click", function () { choose(k, false); }); });
+  // a tap before everything has arrived ends the arrival at once: the look she asked for, with its parts in the tray (and
+  // the parts H2 may still be flying there are taken away, see .is-tapped in the styles)
+  function finish() {
+    if (sec.classList.contains("is-done") && !sec.classList.contains("is-h2") && !sec.classList.contains("is-h2away")) return;
+    clearTimeout(doneT); landed = true; tapped = true; sec.classList.add("is-tapped"); sec.classList.remove("is-h2away"); settle();
+  }
+  tabs.forEach(function (t, k) { t.addEventListener("click", function () { finish(); choose(k, false); }); });
   var list = $("[data-look-tabs]");
   if (list) list.addEventListener("keydown", function (e) {
     var n = tabs.length, i = null;
@@ -100,11 +107,11 @@
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") i = (cur - 1 + n) % n;
     else if (e.key === "Home") i = 0; else if (e.key === "End") i = n - 1;
     if (i === null) return;
-    e.preventDefault(); choose(i, true);
+    e.preventDefault(); finish(); choose(i, true);
   });
 
   /* ---------- The arrival, and the hand-over from H2 ---------- */
-  var waiting = false, landed = false, doneT = 0;
+  var waiting = false, landed = false, doneT = 0, tapped = false;
   function settle() {
     waiting = false;
     sec.classList.remove("ppl-arch", "ppl-words", "ppl-parts", "ppl-h2", "is-waiting");
@@ -121,7 +128,7 @@
     clearTimeout(doneT); doneT = setTimeout(settle, 900);
   }
   sec.addEventListener("pyn:h2done", land);
-  sec.addEventListener("pyn:h2undo", function () { landed = false; if (!waiting) sec.classList.add("is-h2away"); });
+  sec.addEventListener("pyn:h2undo", function () { if (tapped) return; landed = false; if (!waiting) sec.classList.add("is-h2away"); });
   function trayUp() {
     if (!waiting || !tray) return;
     var r = tray.getBoundingClientRect(), vh = window.innerHeight;
@@ -132,7 +139,7 @@
   if (reduce || !M.onArrive) { settle(); return; }
   sec.classList.add("is-waiting");
   M.onArrive(sec, function (o) {
-    if (o.instant) { settle(); return; }
+    if (o.instant || tapped) { settle(); return; }
     var h2 = false;
     try { h2 = !!(window.PynH2 && typeof window.PynH2.active === "function" && window.PynH2.active()); } catch (e) { h2 = false; }
     // the words always come with the section (readable within about a second); only the tray's parts wait for H2

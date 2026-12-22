@@ -1,0 +1,68 @@
+/* Pynora store · the product page, "Under the loupe" (chunk 28 J; tools/piece-decode-more.mjs, loupe()): bangles, bags,
+   hair pieces and gifts on gold silk. The piece stands in the middle; from every spot a jeweller's glass opens beside it,
+   tied to it by a fine gold line (section-pyn-piece-loupe.js draws the lines and sets --fx, --fy: where each glass
+   starts from). Settled is the default. */
+.pyn-ppg { --g: 190px; --pw: 520px; --ph: 650px; --colw: 330px; --colgap: 72px; background: #EBD9B0; padding-block: 42px 46px; overflow: clip; }
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) {
+  .pyn-ppg { --g: 128px; --ph: min(476px, calc(100svh - 128px - 276px)); --pw: calc(var(--ph) * .8); --colw: 252px; --colgap: 44px; padding-block: 32px 36px; }
+  .pyn-ppg .pyn-ppg__head { margin-bottom: 20px; }
+  .pyn-ppg .pyn-h2 { font-size: 36px; }
+  .pyn-ppg .pyn-ppg__col { gap: 18px; }
+  .pyn-ppg .pyn-ppg__item { gap: 8px; }
+  .pyn-ppg .pyn-ppg__note { margin-top: 2px; }
+}
+@media (min-width: 900px) { .pyn-ppg { min-height: calc(100svh - 128px); } }
+.pyn-ppg__silk { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(44% 60% at 50% 58%, rgb(255 250 232 / .95), rgb(255 246 220 / 0) 74%), radial-gradient(40% 70% at 0% 0%, rgb(255 251 238 / .55), transparent 70%), radial-gradient(40% 80% at 100% 100%, rgb(176 130 62 / .3), transparent 70%),
+    linear-gradient(104deg, rgb(176 130 62 / .2), rgb(255 250 232 / .35) 22%, rgb(188 146 78 / .16) 41%, rgb(255 250 232 / .25) 60%, rgb(176 130 62 / .18) 82%, rgb(255 250 232 / .2)); }
+.pyn-ppg__silk::after { content: ""; position: absolute; inset: 0; background: var(--pat-lattice-ivory) 50% 0 / 76px 76px; opacity: .5; }
+.pyn-ppg__in { position: relative; z-index: 1; }
+.pyn-ppg__head { margin-bottom: 30px; }
+.pyn-ppg__table { position: relative; display: grid; grid-template-columns: var(--colw) var(--pw) var(--colw); column-gap: var(--colgap); align-items: center; justify-content: center; }
+.pyn-ppg__piece { position: relative; margin: 0; width: var(--pw); height: var(--ph); grid-column: 2; }
+.pyn-ppg__img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 999px / 999px; border-radius: calc(var(--pw) * .5) calc(var(--pw) * .5) 14px 14px / calc(var(--pw) * .34) calc(var(--pw) * .34) 14px 14px;
+  box-shadow: 0 0 0 5px var(--pearl), 0 0 0 6.5px var(--gold), 0 30px 44px -22px rgb(var(--oxblood) / .55); }
+.pyn-ppg__spot { position: absolute; z-index: 3; translate: -50% -50%; width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 2px var(--pearl), 0 0 0 3px var(--gold-lo), inset 0 0 0 1px var(--gold-lo); }
+.pyn-ppg__col { display: grid; align-content: space-evenly; gap: 26px; height: 100%; margin: 0; padding: 0; list-style: none; }
+.pyn-ppg__item { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.pyn-ppg__glass { position: relative; z-index: 4; display: block; width: var(--g); height: var(--g); border-radius: 50%; padding: 5px; box-sizing: border-box;
+  background: linear-gradient(145deg, #F6E7BF, var(--gold) 46%, #F0DCA8 60%, var(--gold-lo)); box-shadow: 0 2px 3px rgb(var(--oxblood) / .3), 0 20px 30px -14px rgb(var(--oxblood) / .5); }
+.pyn-ppg__lens { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; background-color: var(--pearl); background-repeat: no-repeat; box-shadow: inset 0 0 0 1.5px var(--gold-lo), inset 0 8px 18px rgb(var(--oxblood) / .22); overflow: hidden; }
+/* the glass: a still highlight, and while the section lives a glint that crosses one glass after another */
+.pyn-ppg__lens::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(60% 40% at 32% 16%, rgb(255 255 255 / .55), transparent 70%); }
+.pyn-ppg__lens::after { content: ""; position: absolute; inset: -10% 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .6) 50%, transparent 60%); translate: -110% 0; }
+.pyn-ppg.is-living .pyn-ppg__lens::after { animation: ppg-glint 9s var(--ease-travel) calc(var(--i) * 1.6s + 1s) infinite; }
+@keyframes ppg-glint { 0% { translate: -110% 0; } 16%, 100% { translate: 110% 0; } }
+.pyn-ppg__title { margin: 0; font: 400 21px/1.3 var(--f-display); color: var(--ink); text-wrap: balance; }
+.pyn-ppg__note { margin: 4px 0 0; font: 400 16.5px/1.45 var(--f-text); color: #4A3B36; text-wrap: balance; }
+@media (min-width: 1600px) { .pyn-ppg__title { font-size: 25px; } .pyn-ppg__note { font-size: 18.5px; } }
+.pyn-ppg__lines { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; }
+.pyn-ppg__lines path { stroke: var(--gold-lo); stroke-width: 1.5; }
+.pyn-ppg__lines path.is-hi { stroke: #FFF6DC; stroke-width: 3.5; opacity: .9; }
+
+/* arrival: each glass lifts out of its spot, grows and settles beside the piece; its line and its words follow */
+html.js .pyn-ppg.is-waiting :is(.pyn-ppg__glass, .pyn-ppg__spot, .pyn-ppg__words) { opacity: 0; }
+html.js .pyn-ppg.is-waiting .pyn-ppg__lines path { opacity: 0; }
+.pyn-ppg.is-opening .pyn-ppg__glass { animation: ppg-open 900ms var(--ease-travel) calc(120ms + var(--i) * 340ms) both; }
+.pyn-ppg.is-opening .pyn-ppg__spot { animation: ppg-spot 420ms var(--ease-out) calc(var(--i) * 340ms) both; }
+.pyn-ppg.is-opening .pyn-ppg__words { animation: ppg-words 460ms var(--ease) calc(620ms + var(--i) * 340ms) both; }
+.pyn-ppg.is-opening .pyn-ppg__lines path { stroke-dasharray: 100 100; animation: ppg-line 700ms var(--ease-travel) calc(320ms + var(--i) * 340ms) both; }
+@keyframes ppg-open { from { translate: var(--fx, 0) var(--fy, 0); scale: .16; opacity: 0; } 18% { opacity: 1; } to { translate: 0 0; scale: 1; opacity: 1; } }
+@keyframes ppg-spot { from { scale: 2.4; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes ppg-words { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes ppg-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* phones: the piece first, then every glass with its words beside it, left and right in turn */
+@media (max-width: 899px) {
+  .pyn-ppg { --g: 128px; --pw: calc(100vw - 52px); --ph: calc(var(--pw) * 1.1); padding-block: 56px 52px; }
+  .pyn-ppg__head { margin-bottom: 26px; }
+  .pyn-ppg__table { display: flex; flex-direction: column; align-items: center; }
+  .pyn-ppg__piece { order: 1; }
+  .pyn-ppg__spot, .pyn-ppg__lines { display: none; }
+  .pyn-ppg__col { display: contents; }
+  .pyn-ppg__item { order: 2; width: 100%; grid-template-columns: var(--g) minmax(0, 1fr); align-items: center; justify-items: start; gap: 18px; margin-top: 24px; text-align: start; }
+  .pyn-ppg__item:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--g); }
+  .pyn-ppg__item:nth-child(even) .pyn-ppg__glass { order: 2; }
+  .pyn-ppg__title { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-ppg__glass, .pyn-ppg__spot, .pyn-ppg__words, .pyn-ppg__lines path { animation: none !important; } }

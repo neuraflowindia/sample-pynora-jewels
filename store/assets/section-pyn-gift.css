@@ -1,0 +1,64 @@
+/* Section · "Who is it for?" (Gifts, chunk 28 B8): the choices on the wall at the left, the hands and the crimson box at
+   the right, three answers along the table. */
+.pyn-section.pyn-gift1 { min-height: calc(100svh - 112px); padding-block: 26px 18px; align-content: stretch; --ground: #EBDCC4; background: linear-gradient(180deg, #EFE3CF 0%, #EBDCC4 58%, #E6D3B4 100%); }
+.pyn-gift1__scene { position: absolute; z-index: -1; right: 0; top: -4%; width: 82%; height: 96%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%), linear-gradient(180deg, #000 72%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 30%), linear-gradient(180deg, #000 72%, transparent 100%); mask-composite: intersect; }
+.pyn-gift1__pic { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.pyn-gift1__in { display: grid; grid-template-rows: 1fr auto; gap: 26px; }
+.pyn-gift1__tool { align-self: center; width: min(100%, 580px); }
+.pyn-gift1__tool .pyn-eyebrow--hi { margin-bottom: 2px; }
+/* gift tags: a punched hole and a gold thread */
+.pyn-gift1__tags { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 18px; }
+.pyn-gift1__tag { appearance: none; border: 0; cursor: pointer; position: relative; min-height: 48px; padding: 0 20px 0 38px; font: 600 17px/1.2 var(--f-text); color: var(--ink); text-align: start;
+  background: radial-gradient(circle at 20px 50%, transparent 0 4.5px, #B48E52 4.8px 6.2px, var(--pearl) 6.6px); clip-path: polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 70%, 0 30%); border-radius: 0 9px 9px 0; transition: background-color .2s, color .2s, translate .2s var(--ease-out); }
+.pyn-gift1__tag[aria-pressed="true"] { color: #FFF8EE; background: radial-gradient(circle at 20px 50%, transparent 0 4.5px, var(--gold-hi) 4.8px 6.2px, var(--crimson) 6.6px); }
+.pyn-gift1__tag:focus-visible { outline: none; box-shadow: inset 0 0 0 2.5px var(--navy); }
+@media (hover: hover) and (pointer: fine) { .pyn-gift1__tag:hover { translate: 0 -2px; } .pyn-gift1__tag:not([aria-pressed="true"]):hover { color: var(--crimson); } }
+.pyn-gift1__how { font: 400 24px/1.25 var(--f-display); margin: 20px 0 10px; }
+.pyn-gift1__chips .pyn-chip { font-variant-numeric: lining-nums; }
+.pyn-gift1__chips .pyn-chip[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; }
+.pyn-gift1__many { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 16px; } .pyn-gift1__many[hidden] { display: none; }
+.pyn-gift1__guests { display: flex; align-items: center; gap: 12px; font: 600 16.5px/1.2 var(--f-text); }
+.pyn-gift1__step { display: inline-flex; align-items: center; background: var(--pearl); border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(176 144 90 / .8); }
+.pyn-gift1__step button { appearance: none; border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: var(--crimson); border-radius: 50%; } .pyn-gift1__step svg { width: 18px; height: 18px; }
+.pyn-gift1__step input { width: 52px; border: 0; background: none; text-align: center; font: 600 18px/1 var(--f-text); height: 44px; -moz-appearance: textfield; appearance: textfield; } .pyn-gift1__step input::-webkit-inner-spin-button { display: none; }
+
+.is-short { display: none; }
+
+/* the three answers, together on one pearl tray with a gold rim */
+.pyn-gift3__tray { padding: 14px 22px 18px; border-radius: 26px; background: linear-gradient(180deg, #FFFEFA, #FBF4E6); box-shadow: 0 0 0 1px rgb(180 142 82 / .85), 0 0 0 7px rgb(255 253 246 / .62), 0 0 0 8px rgb(180 142 82 / .5), 0 30px 40px -26px rgb(80 40 10 / .6); }
+.pyn-gift3__top { display: flex; align-items: center; gap: 6px 24px; min-height: 44px; margin-bottom: 8px; }
+.pyn-gift3__title { font: 400 26px/1.25 var(--f-display); margin-right: auto; }
+.pyn-gift3__done { font: 600 16.5px/1.3 var(--f-text); display: flex; align-items: center; gap: 14px; } .pyn-gift3__done[hidden] { display: none; }
+.pyn-gift3__send[hidden] { display: none; }
+.pyn-gift3__send { min-height: 44px; }
+.pyn-linkbtn { appearance: none; border: 0; cursor: pointer; background-color: transparent; }
+.pyn-gift3__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pyn-gift3__card { display: grid; grid-template-columns: clamp(104px, 9vw, 158px) minmax(0, 1fr); gap: 16px; padding-inline: 20px; border-left: 1px solid rgb(180 142 82 / .45); } .pyn-gift3__card:first-child { padding-left: 0; border-left: 0; } .pyn-gift3__card:last-child { padding-right: 0; }
+.pyn-gift3__pic { display: block; border-radius: 12px; overflow: hidden; } .pyn-gift3__pic img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.pyn-gift3__say { display: grid; grid-template-rows: auto 1fr auto; padding: 4px 4px 2px 0; }
+.pyn-gift3__name { font: 400 19px/1.25 var(--f-display); } .pyn-gift3__name a { text-decoration: none; } .pyn-gift3__name a:hover { color: var(--crimson); }
+.pyn-gift3__why { font: 400 16px/1.4 var(--f-text); color: var(--ink-2); margin-top: 4px; text-wrap: pretty; }
+.pyn-gift3__line { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; margin-top: 8px; }
+.pyn-gift3__add { min-height: 44px; padding: 0 17px; gap: 7px; } .pyn-gift3__add.is-in { background: var(--crimson); color: #FFF8EE; }
+.pyn-gift3__rings { font: 400 16px/1.4 var(--f-text); color: var(--ink-2); margin-top: 20px; } .pyn-gift3__rings span { white-space: nowrap; } .pyn-gift3__rings a { color: var(--crimson); font-weight: 600; text-underline-offset: 3px; padding-block: 10px; }
+.pyn-gift3__list.is-new .pyn-gift3__card { animation: gift-deal .52s var(--ease-out) calc(var(--i) * 90ms) backwards; }
+@keyframes gift-deal { from { opacity: 0; translate: 40px -46px; rotate: 3deg; scale: .94; } }
+@media (min-width: 900px) and (max-width: 1320px) { .pyn-gift3__card { gap: 14px; padding-inline: 16px; } .pyn-gift3__add { padding-inline: 13px; } }
+@media (min-width: 900px) and (max-width: 1100px) { .pyn-gift3__card { grid-template-columns: 78px minmax(0, 1fr); } }
+
+@media (max-width: 899px) {
+  .is-long { display: none; } .is-short { display: inline; }
+  /* the hands and the box behind the title; who, how much and the first answer share the first view */
+  .pyn-section.pyn-gift1 { padding: 34px 20px 44px; min-height: 0; background: linear-gradient(180deg, #EFE3CF 0, #EFE3CF 120px, #EBDCC4 420px, #E6D3B4); }
+  .pyn-gift1__scene { top: 0; right: auto; left: 74px; width: 400px; height: 222px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(180deg, #000 70%, transparent 100%); } .pyn-gift1__pic { object-position: 0 34%; }
+  .pyn-gift1__in { gap: 18px; } .pyn-gift1__tool { width: 100%; } .pyn-gift1__tool .pyn-h1 { max-width: 7ch; font-size: 34px; line-height: 1.08; }
+  .pyn-gift1__tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 26px; } .pyn-gift1__tag { padding: 0 4px 0 31px; font-size: 15.5px; line-height: 1.14; }
+  .pyn-gift1__tag { background: radial-gradient(circle at 17px 50%, transparent 0 4px, #B48E52 4.3px 5.6px, var(--pearl) 6px); } .pyn-gift1__tag[aria-pressed="true"] { background: radial-gradient(circle at 17px 50%, transparent 0 4px, var(--gold-hi) 4.3px 5.6px, var(--crimson) 6px); }
+  .pyn-gift1__how { font-size: 20px; margin: 14px 0 7px; } .pyn-gift1__chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .pyn-gift1__chips .pyn-chip { padding-inline: 4px; min-width: 0; justify-content: center; }
+  .pyn-gift1__many .pyn-btn { width: 100%; } .pyn-gift1__guests { width: 100%; justify-content: space-between; }
+  .pyn-gift3__tray { margin-inline: -6px; padding: 12px 14px 8px; border-radius: 22px; display: flex; flex-direction: column; } .pyn-gift3__top { display: contents; } .pyn-gift3__title { font-size: 22px; margin: 0 0 8px; }
+  .pyn-gift3__send { order: 3; align-self: center; } .pyn-gift3__done { grid-column: 1 / -1; justify-content: space-between; padding-top: 6px; }
+  .pyn-gift3__list { grid-template-columns: minmax(0, 1fr); } .pyn-gift3__card, .pyn-gift3__card:first-child, .pyn-gift3__card:last-child { grid-template-columns: 112px minmax(0, 1fr); padding: 14px 0; border: 0; border-top: 1px solid rgb(180 142 82 / .45); } .pyn-gift3__card:first-child { border-top: 0; padding-top: 0; }
+  .pyn-gift3__rings span { white-space: normal; display: block; }
+}

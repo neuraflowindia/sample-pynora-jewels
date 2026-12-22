@@ -1,0 +1,161 @@
+/* Vantara · the garden (chunk 28): the painting is a map. Each animal and flower is a real button over its own place, with a
+   gold lattice flower on it, and a plain button with its face above. The light in the painting goes to the one she picks,
+   its tag says its name in Hindi and English, and its pieces fly out of the painting into the tray.
+   The cut-outs (tools/make-vantara-garden.py) lie exactly over their places and move a little: idle while the section is
+   living (.is-living, the arbiter), once more strongly when picked (.is-hello). Under reduced motion all lie still.
+   Phone: the painting is taller than wide on screen; it pans sideways and goes to the animal she picks. */
+@property --sx { syntax: "<percentage>"; inherits: true; initial-value: 8%; }
+@property --sy { syntax: "<percentage>"; inherits: true; initial-value: 52%; }
+.pyn-section.pyn-vtg { --ground: #F6EDDD; padding-block: clamp(30px, 4.4svh, 56px) clamp(34px, 5svh, 64px);
+  background: radial-gradient(60% 46% at 74% 8%, rgb(255 252 240 / .85), rgb(255 252 240 / 0) 70%), linear-gradient(180deg, #F6EDDD, var(--sandstone-2)); }
+.pyn-vtg__in { max-width: 1440px; }
+.pyn-vtg__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: clamp(18px, 2.6svh, 30px); }
+.pyn-vtg .pyn-vtg__head { margin: 0; }
+.pyn-vtg__head .pyn-eyebrow { margin-bottom: 8px; } .pyn-vtg__head .pyn-eyebrow--hi { margin-bottom: 2px; }
+.pyn-vtg__head .pn-rule { margin-bottom: 10px; }
+
+.pyn-vtg__chips { display: flex; gap: clamp(6px, 1vw, 18px); }
+.pyn-vtg__chip { appearance: none; border: 0; background: none; cursor: pointer; padding: 4px 4px 2px; min-width: 66px; display: grid; justify-items: center; gap: 6px; font: 500 16px/1.2 var(--f-text); color: var(--ink); border-radius: 14px; }
+.pyn-vtg__chip img { width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 0 0 2px #F6EDDD, 0 0 0 3px rgb(180 142 82 / .7), 0 6px 12px -6px rgb(var(--oxblood) / .4); transition: box-shadow .25s var(--ease-out), scale .25s var(--ease-out); }
+.pyn-vtg__chip span { padding-bottom: 2px; background: linear-gradient(var(--crimson), var(--crimson)) 50% 100% / 0 2px no-repeat; transition: background-size .25s var(--ease-out), color .2s; }
+.pyn-vtg__chip[aria-pressed="true"] { color: var(--crimson); font-weight: 600; }
+.pyn-vtg__chip[aria-pressed="true"] img { box-shadow: 0 0 0 2px #F6EDDD, 0 0 0 5px var(--crimson), 0 8px 14px -6px rgb(var(--oxblood) / .5); }
+.pyn-vtg__chip[aria-pressed="true"] span { background-size: 100% 2px; }
+@media (hover: hover) and (pointer: fine) { .pyn-vtg__chip:hover img { scale: 1.06; } .pyn-vtg__chip:hover span { background-size: 100% 2px; } }
+
+/* the painting and the tray; the painting is as large as the view allows */
+.pyn-vtg__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 25vw, 400px); gap: clamp(22px, 2vw, 34px); max-width: calc((100svh - 64px - 232px) * 1.5 + clamp(290px, 25vw, 400px) + 34px); margin-inline: auto; }
+.pyn-vtg__frame { position: relative; padding: 7px; border-radius: 22px; background: var(--pearl); box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px #F6EDDD, 0 0 0 6px rgb(180 142 82 / .55), 0 30px 44px -30px rgb(var(--oxblood) / .55); align-self: start; }
+.pyn-vtg__pan { position: relative; overflow: hidden; border-radius: 16px; }
+.pyn-vtg__paint { position: relative; aspect-ratio: 3 / 2; transition: --sx .8s var(--ease-travel), --sy .8s var(--ease-travel); }
+.pyn-vtg__plate { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pyn-vtg__life { position: absolute; pointer-events: none; display: block; }
+.pyn-vtg__life img { width: 100%; height: 100%; }
+/* a soft sage shade everywhere but on the one she picked: the light moves through the garden */
+.pyn-vtg__light { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--sx) var(--sy), rgb(255 244 205 / .20) 0, rgb(255 244 205 / .06) 13%, rgb(47 60 42 / .04) 22%, rgb(47 60 42 / .16) 60%); }
+
+.pyn-vtg__spot { appearance: none; border: 0; background: none; cursor: pointer; position: absolute; padding: 0; min-width: 44px; min-height: 44px; border-radius: 26px; }
+.pyn-vtg__spot:focus-visible { outline: 3px solid var(--pearl); outline-offset: 0; box-shadow: 0 0 0 6px var(--navy); }
+.pyn-vtg__pip { position: absolute; left: 50%; top: -6px; translate: -50% -50%; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 253 248 / .96); box-shadow: 0 0 0 1px var(--gold), 0 4px 10px -3px rgb(20 30 16 / .6); transition: opacity .2s, scale .25s var(--ease-out); }
+.pyn-vtg__pip .pn-motif { --motif-size: 18px; stroke: var(--crimson); color: var(--crimson); }
+[data-vt-go="peacock"] .pyn-vtg__pip { left: 0; top: 40%; } [data-vt-go="elephant"] .pyn-vtg__pip { left: 78%; top: -2%; } [data-vt-go="deer"] .pyn-vtg__pip { left: 26%; top: -8%; }
+[data-vt-go="frog"] .pyn-vtg__pip { left: 87%; top: 52%; } [data-vt-go="lotus"] .pyn-vtg__pip { left: 100%; top: 8%; } [data-vt-go="pansy"] .pyn-vtg__pip { left: 8%; top: 8%; }
+.pyn-vtg__tag { position: absolute; top: 50%; translate: 0 -50%; display: grid; justify-items: start; padding: 7px 16px 8px; border-radius: 5px 20px 5px 20px; background: rgb(255 253 248 / .97); color: var(--ink); font: 600 15px/1.2 var(--f-text); white-space: nowrap; box-shadow: 0 0 0 1px var(--gold), 0 12px 20px -10px rgb(20 30 16 / .65); opacity: 0; transition: opacity .25s, transform .35s var(--ease-out); pointer-events: none; }
+.pyn-vtg__tag b { font: italic 400 22px/1.2 var(--f-display); color: var(--crimson); }
+.pyn-vtg__spot[data-tag="r"] .pyn-vtg__tag { left: calc(100% + 10px); transform: translateX(-10px); } .pyn-vtg__spot[data-tag="l"] .pyn-vtg__tag { right: calc(100% + 10px); transform: translateX(10px); }
+.pyn-vtg__spot[aria-pressed="true"] .pyn-vtg__tag { opacity: 1; transform: none; }
+.pyn-vtg__spot[aria-pressed="true"] .pyn-vtg__pip { opacity: 0; scale: .4; }
+@media (hover: hover) and (pointer: fine) { .pyn-vtg__spot:hover .pyn-vtg__tag { opacity: 1; transform: none; } .pyn-vtg__spot:hover { z-index: 2; } }
+
+.pyn-vtg__sprig { position: absolute; left: -62px; bottom: -34px; width: 172px; overflow: visible; pointer-events: none; z-index: 3; filter: drop-shadow(0 10px 10px rgb(30 40 24 / .3)); }
+
+/* ---------- The tray ---------- */
+.pyn-vtg__tray { position: relative; min-width: 0; }
+.pyn-vtg__list { height: 100%; margin: 0; display: grid; align-content: stretch; gap: 14px; }
+.pyn-vtg__card { position: relative; display: grid; grid-template-columns: clamp(98px, 8.2vw, 158px) minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px; border-radius: 18px; background: var(--pearl); box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); }
+.pyn-vtg__card[hidden] { display: none; }
+.pyn-vtg__cpic { display: block; aspect-ratio: 4 / 5; position: relative; border-radius: 12px; overflow: hidden; background: var(--parchment); }
+.pyn-vtg__cimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
+.pyn-vtg__cw { display: grid; justify-items: start; min-width: 0; padding-right: 4px; }
+.pyn-vtg__cname { text-decoration: none; font-size: 20px; line-height: 1.22; }
+.pyn-vtg__made { font: 400 15.5px/1.36 var(--f-text); color: var(--ink-2); margin-top: 4px; text-wrap: pretty; }
+.pyn-vtg__pay { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 6px; }
+.pyn-vtg__mto { font: 500 15px/1.3 var(--f-text); color: var(--sage-deep); }
+.pyn-vt-add.pyn-bagbtn { width: auto; height: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; display: inline-flex; color: #FFF8EE; background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); font: 600 15.5px/1 var(--f-text);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 1px 1px rgb(var(--oxblood) / .2), 0 8px 16px -10px rgb(158 27 50 / .9); }
+.pyn-vt-add.pyn-bagbtn::after { display: none; }
+.pyn-vt-add.pyn-bagbtn:hover { background: linear-gradient(180deg, #96192F, var(--crimson-deep) 60%); }
+.pyn-vt-add.pyn-bagbtn.is-added { color: #FFF8EE; }
+.pyn-vtg .pyn-vtg__add { margin-top: 8px; min-height: 40px; padding: 0 16px; }
+@media (hover: hover) and (pointer: fine) { .pyn-vtg__card:hover .pyn-vtg__cimg { scale: 1.05; } .pyn-vtg__cname:hover { color: var(--crimson); } }
+/* two or three pieces: the button becomes the round bag button beside the price, so all of them fit beside the painting */
+@media (max-width: 1360px) {
+  .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__cw { grid-template-columns: minmax(0, 1fr) 44px; align-items: center; }
+  .pyn-vtg__list:not([data-n="1"]) :is(.pyn-vtg__cname, .pyn-vtg__made, .pyn-vtg__mto) { grid-column: 1 / -1; }
+  .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__pay { display: contents; } .pyn-vtg__list:not([data-n="1"]) .pyn-price { grid-column: 1; grid-row: 4; } .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__mto { grid-row: 3; margin-top: 2px; }
+  .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__add.pyn-bagbtn { grid-column: 2; grid-row: 4; width: 44px; min-height: 44px; padding: 0; margin: 0; } .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__add span { display: none; }
+}
+/* one piece alone: its picture large above its words */
+.pyn-vtg__list[data-n="1"] .pyn-vtg__card { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 14px; padding: 12px 12px 18px; }
+.pyn-vtg__list[data-n="1"] .pyn-vtg__cpic { aspect-ratio: auto; height: 100%; min-height: 200px; }
+.pyn-vtg__list[data-n="1"] .pyn-vtg__cw { padding: 0 8px; }
+.pyn-vtg__list[data-n="1"] .pyn-vtg__cname { font-size: 25px; }
+.pyn-vtg__list[data-n="1"] .pyn-vtg__made { font-size: 16.5px; }
+.pyn-vtg__list[data-n="1"] .pyn-vtg__add { width: 100%; min-height: 46px; margin-top: 12px; }
+
+/* ---------- Signs of life ---------- */
+.pyn-vtg__life .lid { position: absolute; border-radius: 50%; opacity: 0; }
+[data-life="elephant"] .lid { left: 31%; top: 35.6%; width: 21%; height: 5.6%; background: linear-gradient(180deg, #96887C 62%, #6A5C52 63% 76%, #96887C 77%); }
+[data-life="deer"] .lid { left: 43%; top: 44%; width: 14%; height: 9%; background: linear-gradient(180deg, #DB9A5C 62%, #7A4A22 63% 78%, #E9B783 79%); }
+[data-life="elephant"] { transform-origin: 40% 100%; } [data-life="deer"] { transform-origin: 78% 100%; } [data-life="peacock"] { transform-origin: 46% 100%; } [data-life="frog"] { transform-origin: 45% 100%; }
+[data-life="lotus"] { transform-origin: 50% 96%; } [data-life="mango"] { transform-origin: 50% 0; } [data-life="bee"] { transform-origin: 60% 60%; }
+.is-living [data-life="elephant"] { animation: vtg-peek 9s ease-in-out infinite; }
+.is-living [data-life="elephant"] .lid { animation: vtg-blink 5.4s linear infinite; }
+.is-living [data-life="deer"] { animation: vtg-look 8s ease-in-out -3s infinite; }
+.is-living [data-life="deer"] .lid { animation: vtg-blink 4.3s linear -2s infinite; }
+.is-living [data-life="peacock"] { animation: vtg-bow 7.4s ease-in-out -1s infinite; }
+.is-living [data-life="frog"] { animation: vtg-hop 6.6s linear -2.6s infinite; }
+.is-living [data-life="lotus"] { animation: vtg-sway 6s ease-in-out infinite alternate; }
+.is-living [data-life="mango"] { animation: vtg-swing 4.6s ease-in-out infinite alternate; }
+.is-living [data-life="bee"] { animation: vtg-buzz 7s ease-in-out infinite; }
+.is-living .pyn-vtg__sprig .lf { animation: vtg-swing 5.6s ease-in-out calc(var(--i) * -.8s) infinite alternate; }
+@keyframes vtg-peek { 0%, 52%, 100% { transform: none; } 64%, 86% { transform: translate(6%, -.4%) rotate(1.1deg); } }
+@keyframes vtg-blink { 0%, 95.4%, 100% { opacity: 0; } 96.4%, 98.4% { opacity: 1; } }
+@keyframes vtg-look { 0%, 40%, 100% { transform: none; } 50%, 74% { transform: rotate(3.4deg) translate(0, -1%); } 80% { transform: rotate(-1.2deg); } }
+@keyframes vtg-bow { 0%, 46%, 100% { transform: none; } 56% { transform: rotate(-4deg); } 66% { transform: rotate(3deg); } 78% { transform: rotate(-1.6deg); } }
+@keyframes vtg-hop { 0%, 87%, 100% { transform: none; } 89% { transform: scale(1.05, .9); } 93% { transform: translate(-3%, -24%) scale(.97, 1.05) rotate(-3deg); } 97% { transform: scale(1.05, .92); } }
+@keyframes vtg-sway { from { transform: rotate(-1.3deg); } to { transform: rotate(1.4deg) scale(1.012); } }
+@keyframes vtg-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes vtg-buzz { 0%, 62%, 100% { transform: none; } 66% { transform: translate(-3%, -7%) rotate(-3deg); } 72% { transform: translate(5%, -11%) rotate(4deg); } 80% { transform: translate(-4%, -9%) rotate(-3deg); } 90% { transform: translate(2%, -4%) rotate(2deg); } }
+/* picked: one clear hello */
+.is-hello[data-life="elephant"] { animation: vtg-hi-elephant 1.7s ease-in-out both !important; } .is-hello[data-life="elephant"] .lid, .is-hello[data-life="deer"] .lid { animation: vtg-hi-blink 1.5s linear both !important; }
+.is-hello[data-life="deer"] { animation: vtg-hi-deer 1.6s ease-in-out both !important; } .is-hello[data-life="peacock"] { animation: vtg-hi-peacock 1.7s ease-in-out both !important; }
+.is-hello[data-life="frog"] { animation: vtg-hi-frog 1.1s linear both !important; } .is-hello[data-life="lotus"] { animation: vtg-hi-lotus 1.6s var(--ease) both !important; } .is-hello[data-life="bee"] { animation: vtg-hi-bee 1.9s ease-in-out both !important; }
+@keyframes vtg-hi-elephant { 35%, 60% { transform: translate(11%, -.6%) rotate(2deg); } 48% { transform: translate(10%, .3%) rotate(.6deg); } }
+@keyframes vtg-hi-blink { 0%, 42%, 54%, 64%, 76%, 100% { opacity: 0; } 45%, 51%, 67%, 73% { opacity: 1; } }
+@keyframes vtg-hi-deer { 25% { transform: rotate(5deg); } 45% { transform: rotate(-3deg); } 65% { transform: rotate(4deg); } }
+@keyframes vtg-hi-peacock { 22% { transform: rotate(-6deg); } 46% { transform: rotate(4.5deg); } 70% { transform: rotate(-3deg); } }
+@keyframes vtg-hi-frog { 14% { transform: scale(1.09, .82); } 46% { transform: translate(-3%, -52%) scale(.95, 1.09) rotate(-5deg); } 78% { transform: scale(1.08, .86); } }
+@keyframes vtg-hi-lotus { 45% { transform: scale(1.075); } }
+@keyframes vtg-hi-bee { 20% { transform: translate(-14%, -34%) rotate(-10deg); } 45% { transform: translate(26%, -58%) rotate(12deg); } 70% { transform: translate(8%, -30%) rotate(-6deg); } }
+.pyn-vtg__ripple { position: absolute; left: 35.4%; top: 77%; width: 10.6%; overflow: visible; pointer-events: none; }
+.pyn-vtg__ripple ellipse { fill: none; stroke: #F3E2B4; stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: 0; transform-origin: 50px 17px; }
+.pyn-vtg__ripple.is-on ellipse { animation: vtg-ripple 1.5s var(--ease-out) .8s both; } .pyn-vtg__ripple.is-on ellipse + ellipse { animation-delay: 1.05s; }
+@keyframes vtg-ripple { 0% { opacity: 0; transform: scale(.5); } 20% { opacity: .9; } 100% { opacity: 0; transform: scale(1.45); } }
+
+@media (min-width: 900px) and (max-width: 1360px) {
+  .pyn-vtg__card { gap: 12px; padding: 8px; }
+  .pyn-vtg__list { gap: 10px; }
+  .pyn-vtg__cname { font-size: 19px; }
+  .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__made { font-size: 15px; line-height: 1.3; }
+  .pyn-vtg__sprig { width: 140px; left: -46px; bottom: -30px; }
+  .pyn-vtg__chip { min-width: 62px; } .pyn-vtg__chip img { width: 54px; height: 54px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 899px) {
+  .pyn-section.pyn-vtg { padding-block: 44px 56px; }
+  .pyn-vtg__top { display: contents; }
+  .pyn-vtg__in { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .pyn-vtg .pyn-vtg__head { margin-bottom: 16px; }
+  .pyn-vtg__stage { display: contents; }
+  .pyn-vtg__frame { order: 1; padding: 5px; border-radius: 18px; }
+  .pyn-vtg__pan { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 13px; -webkit-overflow-scrolling: touch; }
+  .pyn-vtg__pan::-webkit-scrollbar { display: none; }
+  .pyn-vtg__paint { width: 522px; height: 348px; }
+  .pyn-vtg__chips { order: 2; margin-top: 13px; justify-content: space-between; gap: 0; }
+  .pyn-vtg__chip { min-width: 44px; padding: 0; gap: 5px; font-size: 15px; } .pyn-vtg__chip img { width: 46px; height: 46px; }
+  .pyn-vtg__tray { order: 3; margin-top: 12px; scroll-margin-top: 72px; }
+  .pyn-vtg__list { height: auto; gap: 12px; }
+  .pyn-vtg__card, .pyn-vtg__list[data-n="1"] .pyn-vtg__card { grid-template-columns: 100px minmax(0, 1fr); grid-template-rows: auto; gap: 14px; padding: 8px; }
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__cpic { aspect-ratio: 4 / 5; height: auto; min-height: 0; }
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__cw { padding: 0; } .pyn-vtg__list[data-n="1"] .pyn-vtg__cname, .pyn-vtg__cname { font-size: 19px; }
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__made, .pyn-vtg__made { font-size: 15.5px; }  
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__cw { grid-template-columns: minmax(0, 1fr) 44px; align-items: center; } .pyn-vtg__list[data-n="1"] :is(.pyn-vtg__cname, .pyn-vtg__made, .pyn-vtg__mto) { grid-column: 1 / -1; }
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__pay { display: contents; } .pyn-vtg__list[data-n="1"] .pyn-price { grid-column: 1; grid-row: 4; } .pyn-vtg__list[data-n="1"] .pyn-vtg__mto { grid-row: 3; margin-top: 2px; }
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__add.pyn-bagbtn { grid-column: 2; grid-row: 4; width: 44px; min-height: 44px; padding: 0; margin: 0; } .pyn-vtg__list[data-n="1"] .pyn-vtg__add span { display: none; }
+  .pyn-vtg__pip { width: 27px; height: 27px; } .pyn-vtg__sprig { display: none; }
+  .pyn-vtg__tag { padding: 5px 12px 6px; } .pyn-vtg__tag b { font-size: 20px; }
+}
+@media (max-width: 899px) { .pyn-vtg .pyn-vtg__cname { padding-block: 11px; margin-block: -11px; } }

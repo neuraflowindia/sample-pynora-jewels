@@ -1,0 +1,175 @@
+/* Five days (chunk 28, D): the opening, one silk sash through five scenes, and the tray of five pouches.
+   .dj holds the five days; the sash (.dj-sash, drawn by section-pyn-days.js) lies over their grounds and under everything
+   that stands on them, so the days are not stacking contexts of their own. */
+.dz-pouch { width: auto; height: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.dz-defs { position: absolute; }
+
+/* ---------- The opening ---------- */
+.dz-open { padding-top: 36px; padding-bottom: 36px; min-height: min(calc(100svh - var(--hdr-h)), 1000px); }
+.dz-open__pic { position: absolute; inset: 0; z-index: -1; }
+.dz-open__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 250 240 / .95) 26%, rgb(255 250 240 / .72) 42%, rgb(255 250 240 / 0) 58%); }
+.dz-open__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 22%; }
+.dz-open__img--tall { display: none; }
+.dz-open__in { display: grid; justify-items: start; }
+.dz-open .pyn-eyebrow:not(.pyn-eyebrow--hi) { margin-bottom: 0; color: var(--crimson); }
+.dz-open__h { font-size: clamp(60px, 5.3vw, 100px); line-height: 1.02; margin: 10px 0 14px; }
+.dz-open__l { max-width: 27ch; font-size: clamp(19px, 1.4vw, 24px); text-wrap: balance; }
+.dz-open__date { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 0 16px; margin-top: clamp(20px, 3.4svh, 40px); font: 600 17.5px/1.3 var(--f-text); }
+.dz-open__date .pyn-input { width: 190px; }
+.dz-open__when { grid-column: 1 / -1; font: 500 17px/1.4 var(--f-text); color: var(--crimson); max-width: 46ch; text-wrap: balance; } .dz-open__when a { display: inline-block; font-weight: 600; text-underline-offset: 4px; padding: 10px 0; margin: -10px 0; } .dz-open__when:not(:empty) { margin-top: 10px; }
+.dz-open__days { margin-top: clamp(16px, 2.6svh, 30px); } .dz-open__days p { font: 600 17.5px/1.3 var(--f-text); }
+.dz-togs { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; gap: 6px; margin: 8px 0 0 -10px; }
+.dz-tog { appearance: none; border: 0; background: none; cursor: pointer; padding: 8px 2px 6px; white-space: nowrap; width: clamp(96px, 6.8vw, 126px); border-radius: 16px; display: grid; justify-items: center; gap: 8px; color: var(--ink); font: 600 16.5px/1.2 var(--f-text); }
+.dz-tog .dz-pouch { height: clamp(96px, 12.6svh, 142px); transition: scale .35s var(--ease-out), filter .3s, opacity .3s, translate .35s var(--ease-out); filter: drop-shadow(0 8px 6px rgb(var(--oxblood) / .3)); }
+.dz-tog span::before { content: ""; display: inline-block; width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; border-radius: 50%; border: 1.5px solid var(--crimson); background: var(--crimson) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.2l2.4 2.4 4.4-5' fill='none' stroke='%23FFFDF8' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50% / 100%; }
+.dz-tog[aria-pressed="false"] .dz-pouch { filter: grayscale(.9) contrast(.7) brightness(1.18); opacity: .5; scale: .86; translate: 0 8px; }
+.dz-tog[aria-pressed="false"] span { color: var(--ink-2); } .dz-tog[aria-pressed="false"] span::before { background: transparent; }
+.dz-tog:hover .dz-pouch { translate: 0 -4px; }
+.dz-tog.is-no { animation: dz-no .3s; } @keyframes dz-no { 30% { translate: -5px 0; } 70% { translate: 5px 0; } }
+.dz-open__go { margin-top: clamp(16px, 2.8svh, 34px); }
+
+/* ---------- The journey ---------- */
+.dj { position: relative; isolation: isolate; overflow: clip; --sash: 62px; --edge: max(var(--side), calc((100vw - var(--content)) / 2)); }
+.dz { isolation: auto; padding: 104px var(--edge) 128px; overflow: visible; scroll-margin-top: -8px; background: var(--dz); --dz: var(--day-haldi); }
+.dz[hidden] { display: none; }
+.dj-sash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.dj-bell { position: absolute; left: 0; top: 0; width: 34px; height: 42px; margin: -21px 0 0 -17px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 42'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.8'%3E%3Cstop stop-color='%23FFF6DC'/%3E%3Cstop offset='.35' stop-color='%23E2C78E'/%3E%3Cstop offset='.75' stop-color='%23A67F40'/%3E%3Cstop offset='1' stop-color='%236E4E1E'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='17' cy='5' r='3.6' fill='none' stroke='%238C6A35' stroke-width='2'/%3E%3Ccircle cx='17' cy='23' r='14.5' fill='url(%23g)'/%3E%3Cpath d='M3 24c8 3.4 20 3.4 28 0' fill='none' stroke='%236E4E1E' stroke-width='1.4'/%3E%3Cpath d='M17 26v9' stroke='%234A3210' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='26' r='2' fill='%234A3210'/%3E%3C/svg%3E") 50% / contain no-repeat; filter: drop-shadow(0 4px 3px rgb(var(--oxblood) / .4)); }
+.dj-bell.is-on { opacity: 1; }
+.dz-in { position: relative; z-index: 2; width: 100%; max-width: var(--content); margin: 0 auto; display: grid; align-items: center; gap: clamp(28px, 4vw, 84px); }
+.dz-pic { position: relative; margin: 0; } .dz-pic__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dz .pyn-h2 { font-size: clamp(50px, 4.8vw, 84px); line-height: 1.02; } .dz .pyn-line { margin-top: 10px; max-width: 34ch; font-size: clamp(18px, 1.25vw, 21px); }
+.dz-match { margin-top: 14px; position: relative; } .dz-match::after { content: ""; position: absolute; inset: -10px -8px; }
+.dz[data-tone="dark"] { color: #FFF3E2; } .dz[data-tone="dark"] .dz-match { color: var(--gold-light); }
+
+/* a piece, its reason, and the one tap */
+.dz-p { min-width: 0; position: relative; } .dz-p__pic { display: block; } .dz-p__pic img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 1px rgb(70 36 16 / .45)) drop-shadow(0 12px 10px rgb(70 36 16 / .3)); transition: scale .4s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .dz-p__pic:hover img { scale: 1.05; } }
+.dz-p h3 { font: 400 23px/1.2 var(--f-display); } .dz-p h3 a { text-decoration: none; } .dz-p h3 a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.dz-p__why { font: 500 17px/1.42 var(--f-text); margin-top: 3px; text-wrap: balance; } .dz-p__price { margin-top: 3px; font-size: 18px; } .dz[data-tone="dark"] .dz-p__price b { color: #FBEBC8; } .dz-p__price em { display: block; font: 500 16px/1.35 var(--f-text); }
+.dz-put { appearance: none; border: 0; cursor: pointer; margin-top: 8px; min-height: 46px; padding: 0 20px 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; background: var(--pearl); color: var(--crimson); font: 600 16px/1.15 var(--f-text); text-align: left; white-space: nowrap; box-shadow: 0 0 0 1.5px rgb(158 27 50 / .85), 0 8px 14px -10px rgb(var(--oxblood) / .6); transition: background .25s, color .25s; }
+.dz-put .dz-pouch { height: 34px; margin: -2px 0; } .dz-put:hover { background: #FFF5E8; }
+.dz-put--ask { padding-left: 16px; text-decoration: none; } .dz-put--ask .pyn-ico { width: 20px; height: 20px; }
+.dz-put[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; } .dz[data-tone="dark"] .dz-put { box-shadow: 0 0 0 1.5px var(--gold-hi), 0 8px 14px -8px rgb(20 4 6 / .7); } .dz[data-tone="dark"] .dz-put[aria-pressed="true"] { background: #6E1023; }
+.dz-again { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 4px; display: flex; align-items: center; gap: 7px; font: 600 16px/1.2 var(--f-text); color: var(--crimson); text-align: left; } .dz-again .pyn-ico { width: 18px; height: 18px; }
+.dz-again span { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; } .dz[data-tone="dark"] .dz-again, .dz[data-tone="dark"] .dz-had { color: var(--gold-light); }
+.dz-again[hidden], .dz-had[hidden] { display: none; }
+.dz-had { font: 600 16px/1.35 var(--f-text); color: var(--crimson); margin-top: 6px; }
+
+/* 1 · haldi: a scalloped arch, three brass thalis, petals */
+.dz--haldi { --dz: radial-gradient(60% 70% at 78% 18%, #FFF4D2, transparent 70%), linear-gradient(180deg, #F9EBC4, var(--day-haldi) 60%, #F0D590); }
+.dz--haldi .dz-in { row-gap: 26px; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); grid-template-rows: auto auto; }
+.dz--haldi .dz-pic { grid-row: 1 / 3; height: min(72svh, 740px); padding: 8px; background: linear-gradient(160deg, #F6E6BC, #C9A05B 45%, #EFD9A0 60%, #A67F40); border-radius: 999px 999px 20px 20px; box-shadow: 0 30px 40px -26px rgb(110 70 10 / .7); }
+.dz--haldi .dz-pic__img { border-radius: inherit; object-position: 50% 20%; }
+.dz--haldi .dz-head { align-self: end; }
+.dz--haldi .dz-ps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 40px); align-self: start; }
+@media (min-width: 900px) { .dz--haldi .dz-ps { grid-template-rows: auto auto auto auto auto auto auto; row-gap: 0; } .dz--haldi .dz-p { display: grid; grid-row: 1 / span 7; grid-template-rows: subgrid; } .dz--haldi .dz-p__w { display: grid; justify-items: start; grid-row: 2 / span 6; grid-template-rows: subgrid; } }
+.dz--haldi .dz-p__pic { width: min(100%, 23.5svh); aspect-ratio: 1; border-radius: 50%; padding: 15%; margin-bottom: 14px;
+  background: radial-gradient(circle at 50% 50%, transparent 60.5%, rgb(110 70 20 / .5) 61.5%, transparent 63%), repeating-radial-gradient(circle at 50% 50%, rgb(255 246 214 / .22) 0 1px, transparent 1px 5px), radial-gradient(circle at 32% 24%, #FFF3CC, #EBCB80 30%, #CFA24E 62%, #A8792E 88%, #8C6120);
+  box-shadow: inset 0 0 0 3px rgb(255 240 196 / .75), inset 0 0 0 6px rgb(130 88 30 / .35), 0 22px 26px -16px rgb(100 60 10 / .7); }
+.dz-petals, .dz-glints { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.dz-petals i { position: absolute; left: calc(var(--x) * 1%); top: -30px; width: calc(20px * var(--s)); height: calc(26px * var(--s)); border-radius: 60% 40% 62% 38% / 78% 70% 30% 22%; background: radial-gradient(circle at 40% 24%, #FFD766, #F0A81C 60%, #D6800C); opacity: 0; box-shadow: 0 3px 4px -2px rgb(120 70 0 / .4); }
+.dz--haldi.is-living .dz-petals i { animation: dz-petal var(--t) linear var(--d) infinite; }
+@keyframes dz-petal { 0% { opacity: 0; transform: translate(0, 0) rotate(0) rotateY(0); } 6% { opacity: .95; } 50% { transform: translate(var(--w), 48svh) rotate(190deg) rotateY(160deg); } 92% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(var(--w) * -.4), 104svh) rotate(400deg) rotateY(340deg); } }
+
+/* 2 · mehndi: the picture leans in from the right with a curved edge, a vine draws itself along it */
+.dz--mehndi { --dz: linear-gradient(90deg, #ECEED8, var(--day-mehndi) 60%, #D3D8B0); min-height: 0; }
+.dz--mehndi .dz-in { max-width: none; row-gap: 26px; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); }
+.dz--mehndi { padding-top: 88px; padding-bottom: 104px; } .dz--mehndi .dz-pic { grid-column: 2; grid-row: 1 / 3; margin-right: calc(var(--edge) * -1); height: min(76svh, 820px); }
+.dz--mehndi .dz-pic__img { border-radius: 50% 0 0 50% / 50% 0 0 50%; object-position: 50% 40%; box-shadow: -18px 26px 44px -30px rgb(50 40 10 / .8); }
+.dz-vine { position: absolute; left: -90px; top: -40px; overflow: visible; color: #7A3E1C; }
+.dz-vine path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; } .dz-vine .is-fill { fill: currentColor; fill-opacity: .16; }
+.dz-vine.is-wait path { stroke-dashoffset: 1; } .dz-vine.is-draw path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t, .5s) var(--ease-travel) var(--d, 0s); } .dz-vine.is-wait .is-fill { fill-opacity: 0; } .dz-vine.is-draw .is-fill { fill-opacity: .16; transition: stroke-dashoffset .5s var(--d, 0s), fill-opacity .6s var(--d, 0s); }
+.dz--mehndi .dz-head, .dz--mehndi .dz-ps { grid-column: 1; } .dz--mehndi .dz-head { align-self: end; } .dz--mehndi .dz-ps { align-self: start; display: grid; gap: 14px; }
+.dz--mehndi .dz-p { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: center; } .dz--mehndi .dz-p__pic { height: clamp(112px, 12.4svh, 138px); }
+.dz--mehndi .dz-p__w { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; max-width: 590px; } .dz--mehndi .dz-p__w > * { grid-column: 1; } .dz--mehndi .dz-put { grid-column: 2; grid-row: 1 / 4; margin: 0; } .dz--mehndi .dz-again, .dz--mehndi .dz-had { grid-column: 1 / -1; margin: 0; }
+
+/* 3 · sangeet: she dances in the middle, two dupattas swing behind her */
+.dz--sangeet { --dz: radial-gradient(50% 60% at 50% 40%, #FFF1EC, transparent 75%), linear-gradient(180deg, #F8E6E1, var(--day-sangeet)); }
+.dz--sangeet .dz-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: clamp(60px, 7vw, 130px); row-gap: 20px; }
+.dz--sangeet .dz-pic { grid-column: 2; grid-row: 1 / 4; justify-self: center; height: min(78svh, 800px); aspect-ratio: 5 / 8; max-width: 100%; }
+.dz--sangeet .dz-pic__img { border-radius: 50%; position: relative; box-shadow: 0 0 0 6px var(--pearl), 0 0 0 9px var(--gold), 0 34px 40px -24px rgb(120 20 50 / .6); object-position: 50% 12%; }
+.dz-dup { position: absolute; top: -17%; width: 50%; height: 88%; transform-origin: 50% 0; --c: #C02367; background: repeating-linear-gradient(90deg, rgb(60 6 26 / .3) 0, rgb(255 255 255 / .2) 13px, rgb(60 6 26 / .02) 25px, rgb(60 6 26 / .3) 37px), linear-gradient(0deg, transparent 10px, #E2C78E 10px 12px, #8C6A35 12px 13px, #DDBD7C 13px 28px, #8C6A35 28px 29px, #E2C78E 29px 31px, transparent 31px), url("pyn-mt-booti-760.webp") 0 0 / 420px, url("pyn-mt-folds-760.webp") 20% 0 / 500px 120%, var(--c); background-blend-mode: normal, normal, normal, multiply, normal; clip-path: polygon(6% 0, 94% 0, 90% 30%, 100% 96%, 84% 100%, 66% 97%, 50% 100%, 32% 97%, 14% 100%, 0 96%, 10% 30%); }
+.dz-dup--a { left: -10%; } .dz-dup--b { right: -10%; --c: #EB9A2A; height: 80%; }
+.dz--sangeet.is-living .dz-dup--a { animation: dz-swing 3.6s ease-in-out infinite alternate; } .dz--sangeet.is-living .dz-dup--b { animation: dz-swing 4.2s ease-in-out -1.7s infinite alternate-reverse; }
+@keyframes dz-swing { from { transform: rotate(-1deg) skewX(-2.4deg); } to { transform: rotate(2.4deg) skewX(3deg); } }
+.dz--sangeet .dz-ps { display: contents; } .dz--sangeet .dz-head { grid-column: 1; grid-row: 1; align-self: end; }
+.dz--sangeet .dz-p:nth-child(1) { grid-column: 1; grid-row: 2 / 4; align-self: start; } .dz--sangeet .dz-p:nth-child(2) { grid-column: 3; grid-row: 1 / 3; align-self: end; } .dz--sangeet .dz-p:nth-child(3) { grid-column: 3; grid-row: 3; align-self: start; }
+.dz--sangeet .dz-p__pic { height: clamp(150px, 21svh, 230px); } .dz--sangeet .dz-p__pic img { object-position: 0 50%; } .dz--sangeet .dz-p__pic { margin-bottom: 8px; }
+.dz--sangeet .dz-p:nth-child(1) .dz-p__pic { height: clamp(190px, 27svh, 300px); }
+
+/* 4 · the wedding: her pieces hang from the garland */
+.dz--wedding { --dz: radial-gradient(46% 60% at 32% 46%, #B3243F, transparent 76%), linear-gradient(180deg, #8C1429, var(--crimson) 40%, #8A1328); padding-top: 0; min-height: max(calc(100svh - 64px), 780px); align-content: stretch; }
+.dz-garland { position: absolute; left: 0; right: 0; top: -12px; width: 100%; height: clamp(230px, 20.6vw, 400px); z-index: 2; pointer-events: none; filter: drop-shadow(0 8px 6px rgb(50 0 10 / .5)); }
+.dz--wedding.is-living .dz-tail { animation: dz-hang 4.4s ease-in-out var(--d) infinite alternate; } @keyframes dz-hang { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.dz--wedding .dz-in { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.42fr); grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: 0 clamp(20px, 2.2vw, 44px); }
+.dz--wedding .dz-pic { grid-column: 4; grid-row: 1 / 3; height: min(76svh, 780px); padding: 7px; border-radius: 48% 48% 14px 14px / 30% 30% 14px 14px; background: linear-gradient(160deg, #F6E6BC, #C9A05B 45%, #EFD9A0 60%, #A67F40); align-self: start; margin-top: clamp(96px, 7vw, 132px); box-shadow: 0 34px 44px -24px rgb(30 0 8 / .9); }
+.dz--wedding .dz-pic__img { border-radius: inherit; object-position: 60% 40%; }
+.dz--wedding .dz-ps { display: contents; } .dz--wedding .dz-p:nth-child(1) { grid-column: 1; grid-row: 2; } .dz--wedding .dz-p:nth-child(2) { grid-column: 2; grid-row: 1 / 3; } .dz--wedding .dz-p:nth-child(3) { grid-column: 3; grid-row: 1 / 3; }
+.dz--wedding .dz-p__pic { position: relative; transform-origin: 50% -120px; height: var(--h); margin: var(--m) auto 10px; } .dz--wedding .dz-p__pic::before, .dz--wedding .dz-p__pic::after { content: ""; position: absolute; left: calc(50% + var(--h) * var(--a)); bottom: calc(100% - 7px); width: 2px; height: calc(var(--m) + 7px); background: repeating-linear-gradient(180deg, #E2C78E 0 5px, #A67F40 5px 7px); z-index: -1; } .dz--wedding .dz-p__pic::after { left: calc(50% + var(--h) * var(--b)); }
+.dz--wedding .dz-p:nth-child(1) { --h: clamp(224px, 31svh, 384px); --m: 10px; --a: 0; --b: 0; } .dz--wedding .dz-p:nth-child(1) .dz-p__pic::before, .dz--wedding .dz-p:nth-child(1) .dz-p__pic::after { display: none; } .dz--wedding .dz-p:nth-child(2) { --h: clamp(190px, 31svh, 330px); --m: clamp(190px, 27svh, 310px); --a: .27; --b: .27; } .dz--wedding .dz-p:nth-child(3) { --h: clamp(230px, 36svh, 390px); --m: clamp(150px, 22svh, 250px); --a: -.13; --b: .125; }
+.dz--wedding.is-living .dz-p__pic { animation: dz-sway 5.4s ease-in-out infinite alternate; } .dz--wedding.is-living .dz-p:nth-child(2) .dz-p__pic { animation-duration: 4.3s; animation-delay: -2s; } .dz--wedding.is-living .dz-p:nth-child(3) .dz-p__pic { animation-duration: 4.8s; animation-delay: -1s; }
+@keyframes dz-sway { from { transform: rotate(-.9deg); } to { transform: rotate(.9deg); } }
+.dz--wedding .dz-p__pic img { filter: drop-shadow(0 2px 2px rgb(20 0 6 / .6)) drop-shadow(0 16px 14px rgb(20 0 6 / .5)); }
+.dz--wedding { padding-bottom: 92px; } .dz--wedding .dz-head { grid-column: 1; grid-row: 1; padding-top: clamp(96px, min(8.2vw, 14svh), 156px); position: relative; z-index: 3; } .dz--wedding .dz-match { margin-top: 4px; }
+.dz--wedding .pyn-eyebrow--hi { color: var(--gold-light); } .dz--wedding .pyn-h2 { color: #FBEBC8; }
+
+/* 5 · the reception: marble steps climb away from her, light moves over the crystal */
+.dz--reception { --dz: linear-gradient(115deg, #FBF5E6, var(--day-reception) 50%, #E3D2AE); padding-bottom: 0; min-height: max(calc(100svh - 64px), 800px); align-content: stretch; }
+.dz--reception .dz-in { max-width: none; height: 100%; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); grid-template-rows: auto 1fr; align-items: end; column-gap: 0; }
+.dz--reception .dz-pic { grid-row: 1 / 3; align-self: stretch; margin: -30px 0 0 calc(var(--edge) * -1); min-height: 660px; } .dz--reception .dz-pic__img { position: absolute; inset: 0; border-radius: 0 220px 0 0; object-position: 50% 30%; }
+.dz--reception .dz-head { align-self: start; padding-left: clamp(30px, 4vw, 80px); max-width: 640px; }
+.dz--reception .dz-ps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; margin-right: calc(var(--edge) * -1); }
+.dz--reception .dz-p { display: grid; } .dz--reception .dz-p__pic { height: clamp(150px, 22svh, 240px); margin: 0 18% -16px; position: relative; z-index: 1; }
+.dz--reception .dz-p__w { padding: 34px clamp(18px, 1.8vw, 34px) 116px; background: linear-gradient(180deg, #FFFDF8 0 15px, rgb(140 106 53 / .34) 15px 17px, transparent 34px), linear-gradient(100deg, #FBF6EA, #EFE4CD 60%, #E6D7B8); box-shadow: -14px 0 24px -18px rgb(90 60 20 / .55); min-height: 262px; }
+.dz--reception .dz-p:nth-child(2) .dz-p__w { min-height: 312px; } .dz--reception .dz-p:nth-child(3) .dz-p__w { min-height: 362px; }
+.dz-glints i { position: absolute; width: calc(46px * var(--s)); height: calc(46px * var(--s)); background: radial-gradient(circle, #fff 0 5%, rgb(255 250 232 / .85) 9%, transparent 26%), conic-gradient(from 0deg, transparent 0 2%, rgb(255 255 255 / 0) 4%, transparent); opacity: 0; }
+.dz-glints i::before, .dz-glints i::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 100%; translate: -50% 0; background: linear-gradient(180deg, transparent, #fff 46% 54%, transparent); border-radius: 50%; box-shadow: 0 0 6px rgb(255 240 200 / .9); } .dz-glints i::after { rotate: 90deg; }
+.dz--reception::before { content: ""; position: absolute; inset: 0; z-index: 0; opacity: .75; background: conic-gradient(from 150deg at 84% -14%, transparent 0 4%, rgb(255 255 255 / .75) 7%, transparent 11%, rgb(255 255 255 / .55) 16%, transparent 20%, rgb(255 255 255 / .7) 25%, transparent 30%); pointer-events: none; }
+.dz--reception.is-living::before { animation: dz-light 9s ease-in-out infinite alternate; } @keyframes dz-light { from { transform: translateX(-4%); opacity: .4; } to { transform: translateX(3%); opacity: .95; } }
+.dz--reception.is-living .dz-glints i { animation: dz-glint 7.7s ease-in-out var(--d) infinite; } @keyframes dz-glint { 0%, 30%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 12% { opacity: 1; transform: scale(1) rotate(24deg); } }
+
+/* ---------- The tray: five pouches on a thread ---------- */
+.dz-tray { position: fixed; left: 50%; bottom: 14px; z-index: 60; transform: translateX(-50%); transition: translate .5s var(--ease), visibility .5s; max-width: calc(100vw - 20px); } .dz-tray[hidden], .dz-tray.is-aside { display: block; visibility: hidden; translate: 0 140%; } .dz-tray.is-aside { transition: translate .26s var(--ease), visibility .26s; }
+.dz-tray__in { display: flex; align-items: center; gap: 20px; height: 76px; padding: 0 12px 0 20px; border-radius: 999px; background: linear-gradient(180deg, #FFFDF8, #F8EEDB); box-shadow: 0 0 0 1px rgb(176 144 90 / .8), inset 0 0 0 4px rgb(255 253 248 / .9), inset 0 0 0 5px rgb(176 144 90 / .35), 0 20px 34px -14px rgb(30 6 10 / .6); }
+.dz-tray ul { display: flex; gap: 4px; position: relative; } .dz-tray ul::before { content: ""; position: absolute; left: 20px; right: 20px; top: 21px; height: 2px; background: repeating-linear-gradient(90deg, #C9A05B 0 6px, #8C6A35 6px 8px); }
+.dz-tray li a { position: relative; display: grid; place-items: center; width: 52px; height: 66px; } .dz-tray li a .dz-pouch { height: 56px; scale: .86; transform-origin: 50% 100%; transition: scale .4s var(--ease-out); filter: drop-shadow(0 3px 3px rgb(var(--oxblood) / .35)); } .dz-tray li a.is-full .dz-pouch { scale: 1.02; } .dz-tray li a:hover .dz-pouch { scale: 1.1; } .dz-tray li[hidden] { display: none; }
+.dz-tray li b { position: absolute; right: 0; top: 4px; min-width: 21px; height: 21px; border-radius: 11px; display: grid; place-items: center; background: var(--crimson); color: #FFF8EE; font: 700 15px/1 var(--f-text); font-variant-numeric: lining-nums; box-shadow: 0 0 0 2px #FFFDF8; } .dz-tray li b[hidden] { display: none; }
+.dz-tray li a.is-now::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 22px; height: 3px; border-radius: 2px; translate: -50% 0; background: var(--gold); }
+.dz-tray__sum { font: 600 18px/1 var(--f-text); font-variant-numeric: lining-nums; padding-right: 14px; margin-right: 2px; border-right: 1px solid rgb(255 240 210 / .5); } .dz-tray__sum:empty { display: none; } .dz-tray .pyn-btn { min-height: 50px; padding: 0 22px; white-space: nowrap; }
+.dz-tray li a.is-bump .dz-pouch { animation: dz-bump .5s var(--ease-out); } @keyframes dz-bump { 35% { transform: scale(1.24, .92); } 65% { transform: scale(.95, 1.1); } }
+.dz-fly { position: fixed; z-index: 70; pointer-events: none; object-fit: contain; filter: drop-shadow(0 12px 10px rgb(30 6 10 / .45)); }
+
+@media (min-width: 900px) and (max-width: 1320px) { .dz-p h3 { font-size: 21px; } .dz-p__why { font-size: 16.5px; } .dz-put { font-size: 15.5px; padding: 0 16px 0 8px; }
+  .dj { --sash: 50px; } .dz { padding: 62px var(--side) 98px; } .dz .dz-in { row-gap: 20px; } .dz .pyn-h2 { font-size: 54px; } .dz .pyn-line { font-size: 17.5px; margin-top: 6px; } .dz-match { margin-top: 8px; }
+  .dz--haldi .dz-p__pic { width: 20svh; } .dz--haldi .dz-pic { height: 600px; }
+  .dz--mehndi { min-height: 0; } .dz--mehndi .dz-p__pic { height: 112px; } .dz--mehndi .dz-ps { gap: 8px; } .dz--mehndi .dz-pic { height: 640px; }
+  .dz--sangeet .dz-p__pic { height: 126px; } .dz--sangeet .dz-p:nth-child(1) .dz-p__pic { height: 190px; }
+  .dz--reception .dz-p__pic { height: 146px; } .dz--reception .dz-pic { margin-top: -10px; }  .dz--reception, .dz--wedding { min-height: 816px; } .dz--reception { padding-bottom: 0; } .dz--wedding { padding-top: 0; padding-bottom: 88px; } .dz--wedding .dz-p:nth-child(1) { --h: 226px; --m: 6px; } .dz--wedding .dz-p:nth-child(2) { --h: 190px; --m: 196px; } .dz--wedding .dz-p:nth-child(3) { --h: 226px; --m: 160px; } .dz--wedding .dz-head { padding-top: 100px; }
+  .dz--mehndi .dz-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); } .dz--mehndi .dz-p { grid-template-columns: 116px minmax(0, 1fr); gap: 20px; } .dz--mehndi .dz-p__w { max-width: 456px; column-gap: 14px; }
+  .dz--sangeet .dz-in { column-gap: 74px; } .dz--sangeet .dz-pic { height: 580px; } .dz--sangeet .dz-in { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .dz--wedding .dz-pic { height: 560px; margin-top: 118px; } .dz--reception .dz-p__w { padding: 26px 16px 98px; min-height: 270px; } .dz--reception .dz-p:nth-child(2) .dz-p__w { min-height: 310px; } .dz--reception .dz-p:nth-child(3) .dz-p__w { min-height: 350px; } }
+
+/* ---------- Phone ---------- */
+@media (max-width: 899px) {
+  .dz-open { padding: 0 0 30px; min-height: 0; } .dz-open__pic { position: relative; height: 47svh; min-height: 290px; z-index: 0; } .dz-open__img--wide { display: none; } .dz-open__img--tall { display: block; object-position: 50% 12%; }
+  .dz-open__pic::after { background: linear-gradient(180deg, transparent 62%, var(--ivory)); }
+  .dz-open__in { padding: 0 var(--side); margin-top: -34px; position: relative; } .dz-open__h { font-size: 49px; margin: 4px 0 8px; } .dz-open .pyn-eyebrow { margin-bottom: 4px; } .dz-open__l { font-size: 18px; max-width: 30ch; }
+  .dz-open__date { width: 100%; grid-template-columns: auto minmax(0, 1fr); margin-top: 18px; } .dz-open__date .pyn-input { width: 100%; } .dz-open__days { width: 100%; margin-top: 18px; }
+  .dz-togs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 8px -8px 0; } .dz-tog { width: 100%; padding: 4px 0; font-size: 15px; } .dz-tog .dz-pouch { height: 82px; } .dz-tog span { display: grid; justify-items: center; gap: 4px; } .dz-tog span::before { margin: 0; width: 18px; height: 18px; }
+  .dz-open__go { width: 100%; margin-top: 18px; }
+  .dj { --sash: 34px; } .dz-petals { bottom: auto; height: 480px; } .dz { padding: 66px var(--side) 92px; } .dz, .dz-plan.pyn-section, .dz-sit.pyn-section { scroll-margin-top: -14px; } .dz .dz-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; } .dz .dz-in > * { grid-column: 1; grid-row: auto; min-width: 0; }
+  .dz .pyn-h2 { font-size: 50px; } .dz .pyn-line { font-size: 18px; margin-top: 6px; } .dz-p h3 { font-size: 20px; } .dz-p__why { font-size: 16px; } .dz-put { font-size: 15.5px; padding: 0 14px 0 8px; } .dj-bell { width: 26px; height: 32px; margin: -16px 0 0 -13px; }
+  .dz--haldi .dz-pic { width: 82%; height: 380px; margin: 0 auto; }
+  .dz--haldi .dz-ps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; } .dz--haldi .dz-p:nth-child(1) { grid-column: 1 / -1; display: grid; grid-template-columns: 46% minmax(0, 1fr); gap: 16px; align-items: center; } .dz--haldi .dz-p__pic { width: 100%; margin-bottom: 10px; }
+  .dz--mehndi { min-height: 0; } .dz--mehndi .dz-pic { margin: 0 calc(var(--side) * -1) 0 44px; height: 400px; } .dz--mehndi .dz-pic__img { object-position: 50% 40%; } .dz-vine { left: -44px; top: -16px; }
+  .dz--mehndi .dz-p, .dz--mehndi .dz-p:nth-child(n) { margin: 0; grid-template-columns: 118px minmax(0, 1fr); gap: 16px; } .dz--mehndi .dz-p__w { display: block; } .dz--mehndi .dz-put { margin-top: 8px; } .dz--mehndi .dz-ps { gap: 24px; }
+  .dz--sangeet .dz-pic { height: 430px; width: auto; } .dz--sangeet .dz-in > * { grid-column: 1; } .dz--sangeet .dz-ps { display: grid; gap: 24px; } .dz--sangeet .dz-p:nth-child(n) { grid-column: 1; grid-row: auto; display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: center; } .dz--sangeet .dz-p:nth-child(2) { grid-template-columns: minmax(0, 1fr) 128px; } .dz--sangeet .dz-p:nth-child(2) .dz-p__pic { order: 1; } .dz--sangeet .dz-p:nth-child(n) .dz-p__pic { height: 150px; } .dz--sangeet .dz-p__pic img { object-position: 50%; } .dz-dup--a { left: -12%; } .dz-dup--b { right: -12%; }
+  .dz--wedding { padding: 0 var(--side) 84px; min-height: 0; } .dz-garland { height: 210px; } .dz--wedding .dz-pic { height: 430px; margin: 132px auto 0; width: 86%; }
+  .dz--wedding .dz-head { padding: 0; } .dz--wedding .dz-ps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .dz--wedding .dz-p:nth-child(n) { grid-row: auto; grid-column: auto; } .dz--wedding .dz-p:nth-child(1) { grid-column: 1 / -1; } .dz--wedding .dz-p:nth-child(1) { --h: 310px; --m: 0px; } .dz--wedding .dz-p:nth-child(2) { --h: 200px; --m: 34px; } .dz--wedding .dz-p:nth-child(3) { --h: 224px; --m: 10px; } .dz--wedding .dz-p__pic::before, .dz--wedding .dz-p__pic::after { height: 44px; } .dz--wedding .dz-p:nth-child(1) .dz-p__pic::before, .dz--wedding .dz-p:nth-child(1) .dz-p__pic::after { display: none; }
+  .dz--haldi .dz-p:not(:first-child) .dz-put .dz-pouch, .dz--wedding .dz-p:not(:first-child) .dz-put .dz-pouch { display: none; } .dz--haldi .dz-p:not(:first-child) .dz-put, .dz--wedding .dz-p:not(:first-child) .dz-put { padding: 0 14px; }
+  .dz--reception { padding: 0 var(--side) 84px; min-height: 0; } .dz--reception .dz-pic { margin: 0 calc(var(--side) * -1); min-height: 0; height: 430px; } .dz--reception .dz-pic__img { border-radius: 0 0 130px 0; object-position: 50% 12%; } .dz--reception .dz-head { padding: 0; }
+  .dz--reception .dz-ps { grid-template-columns: minmax(0, 1fr); margin: 0 calc(var(--side) * -1); } .dz--reception .dz-p { grid-template-columns: 128px minmax(0, 1fr); align-items: center; padding: 26px var(--side) 18px; background: linear-gradient(180deg, #FFFDF8 0 9px, rgb(140 106 53 / .34) 9px 11px, transparent 24px), linear-gradient(100deg, #FBF6EA, #EFE4CD); gap: 16px; }
+  .dz--reception .dz-p:nth-child(2) { margin-left: 14px; } .dz--reception .dz-p:nth-child(3) { margin-left: 28px; grid-template-columns: 112px minmax(0, 1fr); } .dz--reception .dz-p__pic { margin: 0; height: 140px; } .dz--reception .dz-p:nth-child(n) .dz-p__w { padding: 0; background: none; box-shadow: none; min-height: 0; }
+  .dz-tray { left: 0; right: 0; bottom: 0; transform: none; max-width: none; } .dz-tray__in { border-radius: 20px 20px 0 0; height: 74px; padding: 0 12px 0 8px; gap: 6px; justify-content: space-between; } .dz-tray ul { gap: 0; } .dz-tray li a { width: 44px; height: 64px; } .dz-tray li a .dz-pouch { height: 50px; } .dz-tray__sum { font-size: 15.5px; padding: 0; margin: 0; border: 0; } .dz-tray .pyn-btn { flex-direction: column; justify-content: center; gap: 3px; padding: 0 16px; font-size: 15px; line-height: 1.1; min-height: 52px; min-width: 116px; }
+}

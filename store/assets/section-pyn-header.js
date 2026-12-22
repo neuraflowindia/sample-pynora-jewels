@@ -2,7 +2,7 @@
    A disclosure: the button carries aria-expanded; the list is a plain list of links (no menu roles, so screen readers
    and the keyboard treat it as ordinary links).
    - Click, tap, Enter or Space toggles it; the down arrow on the button opens it and moves to the first collection;
-     the up and down arrows move between the three; Home and End jump to the ends.
+     the arrows move between its links; Home and End jump to the ends.
    - With a mouse it also opens on hover (after 80 ms) and closes 240 ms after the pointer leaves both the word and the list.
    - Escape closes it and returns to the button; a click or tap outside, Tab leaving it, choosing a collection, a sheet
      opening or the window becoming a phone layout close it. */
@@ -36,7 +36,7 @@
   drop.addEventListener("keydown", function (e) {
     var i = links.indexOf(document.activeElement);
     if (i < 0) return;
-    var n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: links.length - 1 }[e.key];
+    var n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: links.length - 1 }[e.key];
     if (n === undefined) return;
     e.preventDefault();
     links[(n + links.length) % links.length].focus();

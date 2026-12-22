@@ -1,0 +1,30 @@
+/* High Jewels · three things to check in the hand (chunk 28, A1): three emerald-cut pictures rising like the steps of the
+   cut, their words on one line below, and one ray of light that enters the first stone and runs through all three. */
+.pyn-hjs { --c: 34px; --gap: 11px; background: radial-gradient(60% 70% at 12% 0, #FFF8E8, rgb(255 248 232 / 0)), linear-gradient(115deg, #F3E9D5, var(--champagne) 60%, #E8D8BA); }
+.pyn-hjs__in { --p3: min(700px, calc(100svh - 64px - max(80px, 12svh) - 206px)); }
+.pyn-hjs__head { position: absolute; left: 0; top: 0; width: 34%; margin: 0; z-index: 2; }
+.pyn-hjs__list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(40px, 4vw, 68px); align-items: end; }
+.pyn-hjs__ch { display: grid; grid-template-rows: auto 1fr; }
+.pyn-hjs__pic { position: relative; }
+.pyn-hjs__shape { display: block; clip-path: var(--hj-shape); height: var(--p3); }
+.pyn-hjs__ch:nth-child(1) .pyn-hjs__shape { height: calc(var(--p3) - 196px); } .pyn-hjs__ch:nth-child(2) .pyn-hjs__shape { height: calc(var(--p3) - 98px); }
+.pyn-hjs__img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+.pyn-hjs__words { min-height: 206px; padding: 26px 6px 0; }
+.pyn-hjs__words h3 { font: 400 26px/1.2 var(--f-display); color: var(--ink); }
+.pyn-hjs__words p { margin-top: 6px; font: 500 17.5px/1.5 var(--f-text); color: var(--ink-2); text-wrap: pretty; max-width: 40ch; }
+.pyn-hjs__words .pyn-link { margin-top: 4px; font-size: 16px; }
+.pyn-hjs__ray { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 4; pointer-events: none; }
+.pyn-hjs__ray path { fill: none; stroke-linejoin: round; stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - 100 * var(--ray, 1)); }
+.pyn-hjs__line { stroke: #FFFDF4; stroke-width: 1.75; } .pyn-hjs__glow { stroke: #F3D48F; stroke-width: 9; stroke-opacity: .42; }
+.pyn-hjs__spot { position: absolute; z-index: 5; width: 46px; height: 46px; margin: -23px 0 0 -23px; background: radial-gradient(circle, #FFFFFF 10%, #FFF3CB 60%, #FBDD9A); clip-path: polygon(50% 0, 54% 46%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0 50%, 46% 46%); transition: scale .5s var(--ease-out), rotate .7s var(--ease-out); }
+html.js .pyn-hjs__spot:not(.is-lit) { scale: 0; rotate: -60deg; }
+html.js .pyn-hjs__shape { transition: filter .7s var(--ease); } html.js .pyn-hjs__ch:not(.is-lit) .pyn-hjs__shape { filter: brightness(.9) saturate(.85); }
+@media (min-width: 900px) and (max-width: 1400px) { .pyn-hjs__head .pyn-h2 { font-size: 34px; } .pyn-hjs__words p { font-size: 16.5px; line-height: 1.42; } .pyn-hjs__words { min-height: 172px; padding-top: 22px; } .pyn-hjs__words h3 { font-size: 23px; } }
+@media (max-width: 899px) {
+  .pyn-hjs { --c: 24px; --gap: 8px; }
+  .pyn-hjs__head { position: static; width: auto; margin-bottom: 30px; }
+  .pyn-hjs__list { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .pyn-hjs__ch { width: 86%; } .pyn-hjs__ch:nth-child(2) { justify-self: end; }
+  .pyn-hjs__ch:nth-child(1) .pyn-hjs__shape, .pyn-hjs__ch:nth-child(2) .pyn-hjs__shape, .pyn-hjs__shape { height: 82vw; } .pyn-hjs__ch:nth-child(3) .pyn-hjs__shape { height: 100vw; }
+  .pyn-hjs__words { min-height: 0; padding: 20px 2px 0; } .pyn-hjs__words h3 { font-size: 24px; } .pyn-hjs__words p { font-size: 17px; }
+}

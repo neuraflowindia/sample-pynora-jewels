@@ -11,9 +11,6 @@
 .pyn-sheet .pyn-iconbtn svg { transition: scale .12s var(--ease-out); }
 .pyn-sheet__head .pyn-iconbtn { margin-right: -6px; }
 @media (hover: none) { .pyn-sheet .pyn-iconbtn:hover { background: none; } }
-.pyn-sheet__emptybox { display: grid; justify-items: center; gap: 4px; padding: 56px 0 24px; text-align: center; }
-.pyn-sheet__emptybox .pyn-empty { padding: 0 0 18px; font-size: 17px; }
-.pyn-sheet__emptymark { --motif-size: 30px; opacity: .9; }
 .pyn-sheet.is-moving { will-change: transform; }
 /* focus: a sheet opens on its heading (no ring there); inside, the keyboard ring is the buttons' rounded 2 px ring, 2 px out */
 .pyn-sheet [data-sheet-title]:focus { outline: none; }
@@ -62,28 +59,38 @@
 .pyn-qty button { position: relative; }
 .pyn-qty button::after { content: ""; position: absolute; inset: -2px 0; }
 
-/* ---------- Menu (phone, from the left) ---------- */
+/* ---------- Menu (phone, from the left): the whole shop in about one view, a small picture beside each name.
+   The pictures are asked for only when the menu opens. ---------- */
 .pyn-menu { width: 86vw; }
-.pyn-menu .pyn-sheet__head { border-bottom: 0; padding-left: 24px; }
-.pyn-menu__mark { --motif-size: 22px; display: block; }
-.pyn-menu__body { padding-top: 8px; }
-.pyn-menu__list { margin: 0; padding: 0; list-style: none; display: grid; }
-.pyn-menu__link { display: flex; align-items: center; min-height: 52px; font: 400 26px/1.3 var(--f-display); color: var(--ink); text-decoration: none;
-  border-bottom: 1px solid rgb(176 144 90 / .2); border-radius: 6px 6px 0 0; }
+.pyn-menu .pyn-sheet__head { border-bottom: 0; padding: 6px 18px 2px 14px; justify-content: flex-start; gap: 4px; min-height: 0; }
+.pyn-menu .pyn-sheet__head [data-close-sheet] { margin-left: auto; }
+.pyn-menu:not(.is-open) img { display: none; }
+.pyn-menu__body { padding-block: 0 calc(8px + env(safe-area-inset-bottom)); }
+.pyn-menu__list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.pyn-menu__list > .is-wide { grid-column: 1 / -1; }
+.pyn-menu__link { display: flex; align-items: center; min-height: 44px; font: 400 23px/1.2 var(--f-display); color: var(--ink); text-decoration: none; border-radius: 6px; }
 .pyn-menu__link:active { color: var(--crimson); }
-.pyn-menu__list li:first-child .pyn-menu__link { color: var(--crimson); }
-.pyn-menu__visit { margin-top: 18px; }
-.pyn-menu__visit .pyn-menu__link { border-bottom: 0; border-top: 1px solid rgb(176 144 90 / .45); border-radius: 0 0 6px 6px; }
-/* one hairline above "Visit us": the row before it drops its own */
-.pyn-menu__list li:has(+ .pyn-menu__visit) .pyn-menu__link { border-bottom: 0; }
-.pyn-menu__foot { display: flex; gap: 8px; padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); }
+.pyn-menu__list > li:first-child .pyn-menu__link { color: var(--crimson); }
+.pyn-menu__group { margin-top: 6px; padding-top: 9px; border-top: 1px solid rgb(176 144 90 / .3); }
+.pyn-menu__label { margin: 0 0 1px; font: 600 15px/1.2 var(--f-text); color: var(--gold-text); }
+.pyn-menu__sub { margin: 0; padding: 0; list-style: none; display: grid; }
+.pyn-menu__sub--cats { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.pyn-menu__link--sub { gap: 11px; font-size: 19px; }
+.pyn-menu__cut { flex: none; width: 38px; height: 38px; object-fit: contain; }
+.pyn-menu__sub--colls .pyn-menu__link { min-height: 55px; font-size: 20px; }
+.pyn-menu__round { flex: none; margin-left: 3px; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--pearl), 0 0 0 3px rgb(176 144 90 / .75); }
+.pyn-menu__kind { display: block; font-size: 19px; line-height: 1.05; }
+.pyn-menu__small .pyn-menu__link { white-space: nowrap; font: 500 15.5px/1.25 var(--f-text); }
+.pyn-menu__small.is-first { margin-top: 6px; padding-top: 4px; position: relative; }
+.pyn-menu__small.is-first::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgb(176 144 90 / .3); }
+.pyn-menu__small.is-first + .is-first::before { left: -16px; }
 .pyn-menu__social { color: var(--crimson); }
 .pyn-sheet.is-open .pyn-menu__list li { animation: pyn-menu-in .42s var(--ease) both; animation-delay: calc(60ms + var(--i, 0) * 30ms); }
 @keyframes pyn-menu-in { from { opacity: 0; translate: -10px 0; } }
 
 /* ---------- Search (from the top) ---------- */
 .pyn-search { display: block; }
-.pyn-search__in { width: 100%; max-width: 800px; max-height: 86svh; margin-inline: auto; padding: 20px 24px 24px; overflow: auto; overscroll-behavior: contain; }
+.pyn-search__in { width: 100%; max-width: 880px; max-height: 86svh; margin-inline: auto; padding: 20px 24px 24px; overflow: auto; overscroll-behavior: contain; }
 .pyn-search__bar { display: flex; align-items: center; gap: 12px; }
 .pyn-search__field { flex: 1; position: relative; display: block; }
 .pyn-search__field .pyn-ico { position: absolute; left: 18px; top: 50%; translate: 0 -50%; color: var(--gold-text); pointer-events: none; width: 20px; height: 20px; }
@@ -92,14 +99,49 @@
 .pyn-search__input::placeholder { color: var(--ink-2); opacity: 1; }
 .pyn-search__input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .pyn-search__input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--navy), 0 0 0 4px rgb(30 42 68 / .1); }
-.pyn-search__results { margin-top: 12px; }
+.pyn-search__said { margin: 18px 4px 0; font: 400 19px/1.3 var(--f-display); color: var(--ink); }
+.pyn-search__results { margin-top: 6px; }
 .pyn-search__results:empty { margin-top: 0; }
 .pyn-search__results .pyn-prow { grid-template-columns: 56px 1fr; padding: 8px 4px; border-radius: 12px; border-bottom: 0; text-decoration: none; color: inherit; }
 .pyn-search__results .pyn-thumb { width: 56px; border-radius: 8px; padding: 2px; box-shadow: 0 0 0 1px rgb(176 144 90 / .7); }
 .pyn-search__results .pyn-thumb img { border-radius: 6px; }
 @media (hover: hover) and (pointer: fine) { .pyn-search__results .pyn-prow:hover { background: var(--ivory); } .pyn-search__results .pyn-prow:hover .pyn-prow__name { color: var(--crimson); } }
 .pyn-search__results .pyn-prow:active { background: var(--ivory); }
-.pyn-search__none { padding: 24px 0 8px; }
+.pyn-search__allrow { padding-left: 4px; }
+.pyn-search__page, .pyn-search__allrow, .pyn-search__more { grid-column: 1 / -1; }
+.pyn-search__more { margin: 10px 4px 0; padding-top: 14px; border-top: 1px solid rgb(176 144 90 / .3); font: 400 19px/1.3 var(--f-display); color: var(--ink); }
+.pyn-search__results > :not(.pyn-search__page) + .pyn-search__page, .pyn-search__page + :not(.pyn-search__page) { margin-top: 10px; }
+.pyn-search__none { padding: 14px 0 6px; }
+.pyn-search:not(.is-open) .pyn-search__ways img { display: none; }
+.pyn-search__ways { padding-top: 18px; }
+.pyn-search__none:not([hidden]) + .pyn-search__ways .pyn-asked, .pyn-search__none:not([hidden]) + .pyn-search__ways .pyn-asked__t { display: none; }
+
+/* A page that answers her, as a card: in the sheet and on the search page (pageCard, pyn-header.js) */
+.pyn-read { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--ivory); color: var(--ink); text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgb(176 144 90 / .45); transition: box-shadow .2s var(--ease-out); }
+.pyn-read.is-plain { grid-template-columns: 1fr auto; padding-left: 18px; min-height: 72px; }
+.pyn-read__pic { display: block; border-radius: 11px; overflow: hidden; line-height: 0; }
+.pyn-read__pic img { width: 100%; height: auto; }
+.pyn-read__words { display: grid; gap: 2px; min-width: 0; }
+.pyn-read__name { font: 400 19px/1.25 var(--f-display); text-wrap: balance; transition: color .2s var(--ease-out); }
+.pyn-read__line { font: 400 15px/1.35 var(--f-text); color: var(--ink-2); }
+.pyn-read .pyn-ico { width: 19px; height: 19px; color: var(--crimson); transition: translate .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pyn-read:hover { box-shadow: inset 0 0 0 1.5px var(--gold-text); } .pyn-read:hover .pyn-read__name { color: var(--crimson); } .pyn-read:hover .pyn-ico { translate: 3px 0; } }
+
+/* Before she types (src/search-ways.html): the six kinds, Bridal and New in as small arches, then what is asked for most */
+.pyn-ways-in { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pyn-way { display: grid; gap: 8px; justify-items: center; color: var(--ink); text-decoration: none; border-radius: 12px; }
+.pyn-way__arch { display: grid; place-items: center; width: 100%; aspect-ratio: 5 / 6; padding: 20% 12% 8%; border-radius: 50% 50% 12px 12px / 42% 42% 12px 12px; box-shadow: inset 0 0 0 1px rgb(176 144 90 / .55);
+  background: radial-gradient(circle at 50% 34%, #FFFDF8, rgb(255 253 248 / 0) 62%), var(--champagne); transition: box-shadow .2s var(--ease-out); }
+.pyn-way__arch img { width: 100%; height: 100%; object-fit: contain; min-height: 0; transition: scale .32s var(--ease-out); }
+.pyn-way__name { font: 400 17px/1.2 var(--f-display); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .pyn-way:hover { color: var(--crimson); } .pyn-way:hover .pyn-way__arch { box-shadow: inset 0 0 0 1.5px var(--gold-text); } .pyn-way:hover img { scale: 1.05; } }
+.pyn-asked__t { margin: 22px 0 10px; }
+.pyn-asked { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pyn-asked a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--pearl); color: var(--ink);
+  font: 500 15.5px/1 var(--f-text); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(176 144 90 / .6); transition: box-shadow .2s var(--ease-out), color .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pyn-asked a:hover { color: var(--crimson); box-shadow: inset 0 0 0 1.5px var(--crimson); } }
+@media (max-width: 899px) { .pyn-ways-in { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; } .pyn-way { gap: 6px; } .pyn-way__name { font-size: 16px; } .pyn-way__arch { aspect-ratio: 1; } .pyn-asked__t { margin-top: 18px; } }
 @media (min-width: 900px) { .pyn-search__results { grid-template-columns: 1fr 1fr; column-gap: 16px; } .pyn-search__in { padding: 28px 24px 32px; } }
 
 /* ---------- Saved ---------- */
@@ -110,12 +152,18 @@
 /* ---------- Bag ---------- */
 .pyn-bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 600 16.5px/1.3 var(--f-text); }
 .pyn-bag__sub .pyn-price { font-size: 19px; }
+/* anything made to order: the whole sum steps back, what she pays now leads */
+.pyn-bag__all:has(+ :not([hidden])) { font-weight: 400; } .pyn-bag__all:has(+ :not([hidden])) .pyn-price { font-size: 17.5px; color: var(--ink); }
+.pyn-bag__far { font: 400 15.5px/1.4 var(--f-text); color: var(--ink-2); }
+.pyn-prow__due span, .pyn-prow__nx { white-space: nowrap; } .pyn-prow__due { font-size: 15.5px; }
+[data-checkout].is-wa .pyn-ico { width: 21px; height: 21px; }
 .pyn-sheet__foot { transition: translate .24s var(--ease-out), opacity .2s var(--ease-out); }
 /* phone, while the gift note is being typed (keyboard up): Subtotal and Checkout stay on screen, in one slimmer row */
 @media (max-width: 899px) {
   .pyn-bag.is-typing .pyn-bag__foot { grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); }
   .pyn-bag.is-typing .pyn-bag__sub { justify-content: flex-start; gap: 10px; }
-  .pyn-bag.is-typing .pyn-bag__foot .pyn-btn--wide { width: auto; padding-inline: 28px; }
+  .pyn-bag.is-typing .pyn-bag__foot .pyn-btn--wide { width: auto; padding-inline: 18px; white-space: nowrap; } .pyn-bag.is-typing [data-checkout].is-wa .pyn-ico { display: none; }
+  .pyn-bag.is-typing :is(.pyn-bag__far, .pyn-bag__all:has(+ :not([hidden]))) { display: none; }
 }
 
 /* ---------- The gift note (one row that opens into the envelope; timeline G) ---------- */
@@ -182,8 +230,8 @@
 .pyn-env__card::before { content: ""; position: absolute; inset: 4px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgb(180 142 82 / .28); pointer-events: none; }
 .pyn-gift.is-open .pyn-env__card { transform: translateY(calc(-1 * var(--raise, 124px))); transition: transform .46s var(--ease) .3s; }
 .pyn-env__cardtop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.pyn-env__label { font: 600 13.5px/1.3 var(--f-text); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-text); }
-.pyn-env__count { font: 400 13px/1.3 var(--f-text); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pyn-env__label { font: 600 14px/1.3 var(--f-text); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-text); }
+.pyn-env__count { font: 400 14px/1.3 var(--f-text); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .pyn-env__field { position: relative; width: 100%; height: 100px; resize: none; border: 0; border-radius: 8px; padding: 5px 8px; margin: 0;
   background: rgb(250 246 238 / .9); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .55);
   font: italic 400 16px/1.4 var(--f-text); color: var(--ink); }
@@ -204,7 +252,7 @@
   .pyn-gift { --gift-h: 368px; --row-h: 60px; }
   .pyn-env { --ew: 240px; }
   .pyn-env__card { --raise: 122px; width: 216px; height: 140px; left: calc(50% - 108px); padding: 10px 12px; }
-  .pyn-env__field { height: 98px; }
+  .pyn-env__field { height: 98px; } .pyn-env__label, .pyn-env__count { font-size: 15px; } .pyn-env__label { letter-spacing: .05em; }
 }
 /* without the script: a plain note field */
 html:not(.js) .pyn-gift { height: auto; overflow: visible; }
@@ -212,6 +260,52 @@ html:not(.js) .pyn-gift__row, html:not(.js) .pyn-env > svg, html:not(.js) .pyn-e
 html:not(.js) .pyn-gift__stage { position: static; visibility: visible; padding: 16px; }
 html:not(.js) .pyn-env { aspect-ratio: auto; width: 100%; }
 html:not(.js) .pyn-env__card { position: static; width: auto; height: auto; }
+
+/* ---------- A line's choice, and the way to the full page (chunk 28) ---------- */
+.pyn-prow__choice { font: 400 16px/1.35 var(--f-text); color: var(--ink-2); overflow-wrap: anywhere; }
+button.pyn-prow__choice { appearance: none; position: relative; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; min-height: 32px; justify-self: start; cursor: pointer; font-weight: 600; color: var(--crimson);
+  text-decoration: underline; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 4px; }
+button.pyn-prow__choice::after { content: ""; position: absolute; inset: -6px -12px; } button.pyn-prow__choice .pyn-ico { width: 15px; height: 15px; }
+.pyn-sheet__page { margin-left: auto; font-size: 16px; }
+.pyn-sheet__page.pyn-link, .pyn-size__help .pyn-link { position: relative; min-height: 30px; }
+.pyn-sheet__page.pyn-link::after, .pyn-size__help .pyn-link::after { content: ""; position: absolute; inset: -8px 0; }
+.pyn-sheet__page[aria-current] { display: none; }
+
+/* ---------- The size sheet (chunk 28; pyn-size.js): a small card on a laptop, a bottom sheet on a phone. Each size is a
+   gold ring whose opening is its own inner diameter (--mm) times one scale (--k), so they grow in true proportion ---------- */
+.pyn-size { --k: 1.06px; background: radial-gradient(120% 70% at 50% 100%, rgb(226 199 142 / .22), rgb(226 199 142 / 0) 70%), var(--pearl); }
+.pyn-size .pyn-sheet__head { border-bottom: 0; padding-bottom: 6px; }
+.pyn-size__body { display: grid; gap: 22px; padding: 4px 24px 18px; overflow: auto; }
+.pyn-size__piece { display: flex; align-items: center; gap: 16px; }
+.pyn-size__piece .pyn-thumb { width: 60px; }
+.pyn-size__name { font: 400 19px/1.3 var(--f-display); text-wrap: balance; }
+.pyn-size__list { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 12px 9px; padding: 6px 0; }
+.pyn-size__list[data-kind="ring"] { --k: 3.1px; column-gap: 6px; }
+.pyn-size__o { appearance: none; border: 0; cursor: pointer; position: relative; flex: none; width: calc(var(--mm) * var(--k)); height: calc(var(--mm) * var(--k)); padding: 0; margin: 4px;
+  border-radius: 50%; display: grid; place-items: center; background: var(--pearl); color: var(--ink); font: 600 16.5px/1 var(--f-text); font-variant-numeric: lining-nums;
+  box-shadow: inset 0 2px 5px -1px rgb(var(--oxblood) / .28), 0 0 0 1px var(--gold-lo); transition: background-color .18s var(--ease-out), color .18s var(--ease-out), scale .16s var(--ease-out); }
+.pyn-size__o::before { content: ""; position: absolute; z-index: -1; inset: -5px; border-radius: 50%;
+  background: conic-gradient(from 210deg, #8C6A35, #E2C78E 14%, #FFF4D2 20%, #B48E52 34%, #8C6A35 50%, #E2C78E 66%, #FFF1C9 72%, #B48E52 86%, #8C6A35);
+  box-shadow: 0 1px 1px rgb(var(--oxblood) / .3), 0 7px 10px -5px rgb(var(--oxblood) / .45); }
+.pyn-size__list { isolation: isolate; } .pyn-size .pyn-size__list:not(:has(> :nth-child(5))) { column-gap: 18px; }
+.pyn-size__o:active { scale: .95; }
+.pyn-size__o[aria-pressed="true"] { background: radial-gradient(circle at 35% 25%, #B8294A, var(--crimson) 60%); color: #FFF8EE; }
+.pyn-sheet .pyn-size__o:focus-visible { outline-offset: 7px; }
+@media (hover: hover) and (pointer: fine) { .pyn-size__o:hover { scale: 1.05; } .pyn-size__o:not([aria-pressed="true"]):hover { color: var(--crimson); } }
+.pyn-size__none { text-align: center; margin-top: -8px; color: var(--ink-2); font-size: 16px; }
+.pyn-size__help { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; padding-top: 16px; border-top: 1px solid rgb(176 144 90 / .3); }
+@media (min-width: 900px) {
+  .pyn-size { inset: 0; margin: auto; width: 452px; height: fit-content; max-height: 90svh; border-radius: 22px; opacity: 0; transform: translateY(18px);
+    transition: transform .22s cubic-bezier(.4, 0, 1, 1), opacity .2s var(--ease-out), visibility 0s .22s; }
+  .pyn-size.is-open { opacity: 1; transition: transform .32s var(--ease-out), opacity .2s var(--ease-out), visibility 0s; }
+}
+@media (max-width: 899px) {
+  .pyn-size { --k: .98px; left: 0; right: 0; bottom: 0; max-height: 92svh; border-radius: 22px 22px 0 0; transform: translateY(104%); }
+  .pyn-size__list, .pyn-size__list[data-kind="ring"] { gap: 12px 5px; } .pyn-size__list[data-kind="ring"] { --k: 2.8px; }
+  .pyn-size__o[data-size] { margin: 4px 2.5px; }
+  .pyn-size__body { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 359px) { .pyn-size__list { gap: 14px 8px; } }
 
 /* ---------- Try-on ---------- */
 .pyn-tryon__body { display: grid; align-content: start; gap: 26px; }
@@ -228,7 +322,7 @@ html:not(.js) .pyn-env__card { position: static; width: auto; height: auto; }
 .pyn-tryon__msg:empty { display: none; }
 .pyn-tryon__msg { margin-top: -2px; font-weight: 600; }
 .pyn-tryon .pyn-field__label { font-size: 16px; }
-@media (max-width: 899px) { .pyn-tryon__days { grid-template-columns: repeat(4, 1fr); } .pyn-tryon .pyn-sheet__body { padding-bottom: 8px; } }
+@media (max-width: 899px) { .pyn-tryon__days { grid-template-columns: .92fr 1.18fr .95fr .95fr; } .pyn-tryon .pyn-sheet__body { padding-bottom: 8px; } }
 
 /* ---------- Ask Divi (the one floating button) ----------
    Session 30 (the owner: "not designed very well … make it stand out a little more"): a small crimson jewel set in a

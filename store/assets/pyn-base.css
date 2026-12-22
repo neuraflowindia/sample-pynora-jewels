@@ -24,7 +24,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 /* ---------- Sections and grounds ---------- */
 .pyn-section { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: clamp(40px, 6svh, 128px) var(--side);
-  background: var(--wash), var(--ground, var(--ivory)); overflow: clip; scroll-margin-top: 64px; }
+  background: var(--wash), var(--ground, var(--ivory)); overflow: clip; scroll-margin-top: -8px; }
 @media (min-width: 900px) { .pyn-section { min-height: calc(100svh - 64px); } }
 @media (max-width: 899px) { .pyn-section { padding: 72px var(--side); } }
 .pyn-section[data-ground="ivory"] { --ground: var(--ivory); }
@@ -80,7 +80,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 [data-tone="dark"] .pn-rule::before { background: linear-gradient(90deg, rgb(230 211 166 / 0), rgb(230 211 166 / .85)); }
 [data-tone="dark"] .pn-rule::after { background: linear-gradient(90deg, rgb(230 211 166 / .85), rgb(230 211 166 / 0)); }
 @media (max-width: 899px) {
-  .pyn-eyebrow { font-size: 13.5px; letter-spacing: .15em; margin-bottom: 12px; } .pyn-eyebrow--hi { font-size: 21px; }
+  .pyn-eyebrow { font-size: 15px; letter-spacing: .1em; margin-bottom: 12px; } .pyn-eyebrow--hi { font-size: 21px; letter-spacing: 0; }
   .pyn-line { font-size: 17px; margin-top: 10px; } .pyn-quote, .pyn-dayline { font-size: 16px; } .pyn-giant { font-size: 72px; }
 }
 

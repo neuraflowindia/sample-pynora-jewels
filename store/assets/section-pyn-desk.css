@@ -1,0 +1,105 @@
+/* Section · the help desk's shared parts (chunk 28; tools/pages.d/help.mjs): the opening, the rail of pages, the grounds
+   and headings of each page's own body, the order number form, the foot.
+   Type (1920 / 1210 / 393): H1 50 / 44 / 32; H2 36 / 31 / 27; H3 23 / 21 / 21; summary 19 / 18 / 17.5 at 600; body 18 / 18 / 17. */
+.dk-open { padding-block: 64px 64px; }
+@media (min-width: 900px) { .dk-open { min-height: min(800px, calc(100svh - var(--hdr-h) - 58px)); } .dk-open:has(.dk-head:not(.pyn-head--start)) { padding-top: 100px; } }
+.dk-head { margin-bottom: 0; }
+.dk-head .pyn-h1 { font-size: clamp(42px, 2.6vw, 50px); }
+.dk-head .pyn-eyebrow:not(.pyn-eyebrow--hi) { margin-bottom: 12px; }
+.dk-in { color: var(--crimson); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 3px; }
+.dk-in:hover { text-decoration-color: currentColor; }
+[data-tone="dark"] .dk-in { color: var(--gold-light); text-decoration-color: rgb(230 211 166 / .5); }
+
+/* A photograph that fills the opening; its empty side holds the words */
+.dk-scene { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+.dk-scene__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- The rail: every help page, one tap away ---------- */
+.dk-rail { position: relative; z-index: 1; background: var(--ivory); box-shadow: 0 1px 0 rgb(180 142 82 / .45), 0 -1px 0 rgb(180 142 82 / .25); }
+.dk-rail__l { display: flex; justify-content: center; gap: clamp(2px, .9vw, 18px); padding: 0 var(--side); min-height: 56px; }
+.dk-rail__l li { display: flex; }
+.dk-rail__l a { position: relative; display: flex; align-items: center; padding: 0 10px; font: 500 16.5px/1 var(--f-text); color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color .2s var(--ease-out); }
+.dk-rail__l a:hover { color: var(--crimson); }
+.dk-rail__l a[aria-current] { color: var(--crimson); font-weight: 700; }
+.dk-rail__l a[aria-current]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi) 50%, var(--gold-lo)); }
+
+/* ---------- The body: each page builds its own from these grounds and headings ---------- */
+.dk-sec { position: relative; isolation: isolate; padding: 88px var(--side) 92px; background: var(--ground, var(--ivory)); }
+.dk-sec[data-ground="champagne"] { --ground: linear-gradient(180deg, #F3E9D5, var(--champagne)); }
+.dk-sec[data-ground="sandstone"] { --ground: var(--sandstone); }
+.dk-sec[data-ground="silk"] { --ground: var(--silk); }
+.dk-sec[data-ground="parchment"] { --ground: var(--parchment); }
+.dk-sec[data-ground="band"] { color: #FBF2E6; background: var(--pat-lattice-gold), linear-gradient(180deg, #4C5C45, var(--sage-band)); background-size: var(--pat-size), auto; }
+.dk-h2 { font: 400 clamp(31px, 1.9vw, 36px)/1.2 var(--f-display); text-wrap: balance; }
+.dk-h2.is-mid { text-align: center; margin-bottom: 44px; }
+[data-tone="dark"] .dk-h2 { color: var(--gold-light); }
+.dk-sec h3 { font: 400 23px/1.25 var(--f-display); text-wrap: balance; }
+.dk-sec p, .dk-sec dd { font-size: 18px; line-height: 1.6; }
+.dk-sec .dk-gist { margin-top: 10px; font: 600 19px/1.45 var(--f-text); color: var(--crimson); text-wrap: balance; }
+.dk-steps { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: dk; font-size: 18px; line-height: 1.55; }
+.dk-steps li { position: relative; counter-increment: dk; padding: 4px 0 4px 54px; min-height: 42px; }
+.dk-steps li + li { margin-top: 14px; }
+.dk-steps li::before { content: counter(dk); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 400 19px/1 var(--f-display); font-variant-numeric: lining-nums;
+  color: var(--crimson); background: var(--pearl); box-shadow: inset 0 0 0 1px var(--gold), 0 3px 6px -3px rgb(var(--oxblood) / .3); }
+.dk-steps b { display: block; font: 400 23px/1.25 var(--f-display); margin-bottom: 4px; }
+.dk-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
+/* a table to look something up in */
+.dk-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 18px; line-height: 1.5; background: var(--pearl); border-radius: 20px; overflow: clip; box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 30px 40px -34px rgb(var(--oxblood) / .5); }
+.dk-table :is(th, td) { padding: 18px 26px; text-align: left; vertical-align: top; }
+.dk-table thead th { padding-block: 15px; font: 600 16.5px/1.3 var(--f-text); color: var(--gold-light); background: var(--sage-deep); }
+.dk-table tbody tr + tr > * { box-shadow: inset 0 1px 0 rgb(180 142 82 / .4); }
+.dk-table tbody th { font: 400 21px/1.35 var(--f-display); }
+.dk-table .is-free { font-weight: 600; color: var(--sage-deep); }
+
+/* ---------- The foot: Divi is one tap away ---------- */
+.dk-foot { padding: 60px var(--side) 72px; background: var(--ivory); }
+/* the picture stands up out of its card and needs that room, also after an ivory part */
+.dk-sec[data-ground="ivory"] + .dk-foot { padding-top: 36px; }
+.dk-ask { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 32px; padding: 20px 40px 20px 24px; border-radius: 24px; background: linear-gradient(100deg, var(--champagne), #F6ECD8); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .55), 0 30px 40px -36px rgb(var(--oxblood) / .5); }
+.dk-ask__pic { width: 104px; margin-block: -34px -8px; padding: 4px; border-radius: 999px 999px 12px 12px; background: var(--pearl); box-shadow: 0 0 0 1.5px var(--gold), 0 18px 20px -16px rgb(var(--oxblood) / .6); }
+.dk-ask__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: inherit; }
+.dk-ask__t { font: 400 28px/1.2 var(--f-display); } .dk-ask__t + p { margin-top: 4px; font-size: 18px; color: var(--ink-2); }
+.dk-ask__b { display: flex; flex-wrap: wrap; gap: 12px; } .dk-ask .pyn-btn { min-height: 52px; }
+.dk-date { margin-top: 22px; font-size: 16px; color: var(--ink-2); text-align: center; }
+.pyn-ico--fill { fill: currentColor; stroke: none; }
+
+/* ---------- Her order number, sent in one tap ---------- */
+.dk-order { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; }
+.dk-field { display: grid; gap: 7px; font: 600 16px/1.3 var(--f-text); color: var(--ink); }
+.dk-field .req { color: var(--crimson); }
+.dk-field .pyn-input { min-height: 50px; font-size: 18px; letter-spacing: .02em; }
+.dk-order .pyn-btn { min-height: 50px; padding-inline: 22px; }
+.dk-order__m { grid-column: 1 / -1; min-height: 0; font-size: 16px; color: var(--crimson); }
+.dk-order__m:empty { display: none; }
+
+@media (max-width: 1500px) and (min-width: 900px) {
+  .dk-open { padding-block: 48px 48px; } .dk-open:has(.dk-head:not(.pyn-head--start)) { padding-top: 100px; }
+  .dk-sec { padding-block: 72px 76px; } .dk-h2.is-mid { margin-bottom: 36px; } .dk-sec h3, .dk-steps b { font-size: 21px; } .dk-sec .dk-gist { font-size: 18px; }
+  .dk-table :is(th, td) { padding: 16px 20px; } .dk-table tbody th { font-size: 19px; }
+  .dk-rail__l { gap: 0; } .dk-rail__l a { padding: 0 9px; font-size: 16px; }
+  .dk-ask { gap: 18px 24px; padding-right: 28px; } .dk-ask__t { font-size: 25px; } .dk-ask .pyn-btn { padding-inline: 18px; }
+}
+@media (max-width: 899px) {
+  .dk-open { padding-block: 46px 48px; }
+  .dk-head .pyn-h1 { font-size: 32px; } :is(.dk-open, .dkh, .dkh2, .dkk-comp) .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .11em; }
+  /* the rail fades on the side where more pages wait */
+  .dk-rail { --l: 0px; --r: 36px; --m: linear-gradient(90deg, rgb(0 0 0 / .15), #000 var(--l), #000 calc(100% - var(--r)), rgb(0 0 0 / .15)); -webkit-mask: var(--m); mask: var(--m); }
+  .dk-rail.is-on { --l: 36px; } .dk-rail.is-end { --r: 0px; }
+  .dk-rail__l { justify-content: flex-start; overflow-x: auto; gap: 0; padding: 0 28px 0 10px; min-height: 52px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .dk-rail__l::-webkit-scrollbar { display: none; }
+  .dk-rail__l a { padding: 0 11px; }
+  .dk-sec { padding-block: 56px 60px; }
+  .dk-h2 { font-size: 27px; } .dk-h2.is-mid { margin-bottom: 28px; }
+  .dk-sec h3, .dk-steps b { font-size: 21px; } .dk-sec p, .dk-sec dd, .dk-steps { font-size: 17px; line-height: 1.55; } .dk-sec .dk-gist { font-size: 17.5px; }
+  .dk-steps { margin-top: 20px; } .dk-steps li { padding-left: 52px; }
+  /* a table becomes a stack of small cards, each value under its own name */
+  .dk-table { background: none; box-shadow: none; border-radius: 0; overflow: visible; font-size: 17px; }
+  .dk-table, .dk-table tbody { display: grid; gap: 12px; } .dk-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dk-table tbody tr { display: grid; gap: 8px; padding: 18px 18px 16px; border-radius: 16px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 18px 22px -20px rgb(var(--oxblood) / .5); }
+  .dk-table tbody tr > * { padding: 0; box-shadow: none !important; } .dk-table tbody th { font-size: 20px; }
+  .dk-table td { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; } .dk-table td::before { content: attr(data-l); font: 600 15px/1.65 var(--f-text); color: var(--gold-text); }
+  .dk-foot { padding-block: 44px 52px; } .dk-sec[data-ground="ivory"] + .dk-foot { padding-top: 28px; }
+  .dk-ask { grid-template-columns: 76px minmax(0, 1fr); gap: 16px 18px; padding: 18px; } .dk-ask__pic { width: 76px; margin-block: -30px 0; } .dk-ask__t { font-size: 23px; } .dk-ask__t + p { font-size: 16.5px; line-height: 1.45; }
+  .dk-ask__b { grid-column: 1 / -1; gap: 10px; } .dk-ask .pyn-btn { width: 100%; }
+  .dk-order { grid-template-columns: minmax(0, 1fr); } .dk-order .pyn-btn { width: 100%; }
+}

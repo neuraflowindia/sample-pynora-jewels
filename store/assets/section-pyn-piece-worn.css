@@ -1,0 +1,352 @@
+/* Pynora store · the product page, "On her" (chunk 28, fix round; tools/piece-worn.mjs): the piece worn, large, with its
+   true measure drawn beside it in gold. Eight ways of showing it, one for each place a piece is worn. Settled is the
+   default: without script, and under the device's setting for less movement, everything stands as it ends. */
+.pyn-ppw { --h: max(calc(100svh - 128px), 560px); padding: 0 var(--side); overflow: clip; }
+@media (min-width: 900px) { .pyn-ppw { height: var(--h); min-height: 0; grid-template-rows: 100%; } }
+.pyn-ppw__ground { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pyn-ppw__ground::before { content: ""; position: absolute; inset: 0; background: var(--pat-lattice-crimson) 50% 0 / 76px 76px; opacity: .17; }
+.pyn-ppw__ground::after { content: ""; position: absolute; inset: auto 0 0; height: 240px; background: linear-gradient(0deg, var(--base, #EBD9B0) 8px, transparent); }
+.pyn-ppw__in { position: relative; z-index: 2; }
+.pyn-ppw__words { position: relative; }
+.pyn-ppw__pic { margin: 0; position: relative; }
+
+/* The window and the picture in it. The picture is 2:3 and as wide as the window asks (or as its height asks), times how
+   close (--z); the point --fx, --fy stays in the middle as far as the picture's own edges allow. */
+.pyn-ppw__window { position: absolute; inset: 0; display: block; overflow: hidden; container-type: size; background: #EFE3CC; }
+.pyn-ppw__cam { position: absolute; display: block; --cw: calc(max(100cqw, 66.6667cqh) * var(--z)); width: var(--cw); aspect-ratio: 2 / 3;
+  left: clamp(100cqw - var(--cw), 50cqw - var(--fx) * var(--cw), 0px); top: clamp(100cqh - 1.5 * var(--cw), 50cqh - var(--fy) * 1.5 * var(--cw), 0px); transform-origin: var(--jx) var(--jy); }
+.pyn-ppw__img { display: block; width: 100%; height: 100%; }
+@media (max-width: 899px) { .pyn-ppw__cam { --z: var(--pz) !important; --fx: var(--px) !important; --fy: var(--py) !important; } }
+
+/* the measure: a bright gold line on a soft dark one, so that it reads on silk, skin and hair alike */
+.pyn-ppw__marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.pyn-ppw__marks path { vector-effect: non-scaling-stroke; }
+.pyn-ppw__marks .is-under { stroke: rgb(66 24 10 / .42); stroke-width: 5.5; }
+.pyn-ppw__marks .is-over { stroke: #F2D48D; stroke-width: 2.6; }
+.pyn-ppw__marks .is-under.is-ticks { stroke-width: 4; } .pyn-ppw__marks .is-over.is-ticks { stroke-width: 1.8; }
+.pyn-ppw__tag { position: absolute; translate: -50% -50%; white-space: nowrap; padding: 5px 15px 6px; border-radius: 99px; background: var(--pearl); color: var(--crimson); font: 600 19px/1.25 var(--f-text); font-variant-numeric: lining-nums tabular-nums;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 4px rgb(255 253 248 / .55), 0 10px 18px -8px rgb(40 4 14 / .6); }
+@media (min-width: 1600px) { .pyn-ppw__tag { font-size: 23px; padding: 6px 19px 8px; } }
+.pyn-ppw__glint { position: absolute; width: 34px; height: 34px; translate: -50% -50%; fill: #FFFDF2; opacity: 0; filter: drop-shadow(0 0 5px rgb(255 236 178 / .95)); pointer-events: none; }
+.pyn-ppw.is-living .pyn-ppw__glint { animation: ppw-glint 6.4s ease-in-out calc(1.2s + var(--i) * 1.7s) infinite; }
+@keyframes ppw-glint { 0%, 78%, 100% { opacity: 0; scale: .2; rotate: 0deg; } 86% { opacity: 1; scale: 1; rotate: 45deg; } 93% { opacity: 0; scale: .35; rotate: 80deg; } }
+
+/* the words */
+.pyn-ppw__head { margin-bottom: 0; }
+.pyn-ppw__ways { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.pyn-ppw .pyn-line { max-width: 38ch; }
+
+/* three silks from the Match page's cloth: they hang, and sway a little while she looks */
+.pyn-ppw__silks { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pyn-ppw__silk { display: block; color: var(--ink); text-align: center; text-decoration: none; font: 600 16px/1.2 var(--f-text); }
+.pyn-ppw__cloth { display: block; position: relative; transform-origin: 50% 0; border-radius: 0 0 2px 2px; background: var(--hang);
+  --hang:
+    linear-gradient(180deg, rgb(40 8 12 / .3) 0, rgb(40 8 12 / 0) 26px),
+    linear-gradient(90deg, rgb(40 8 12 / .3), rgb(40 8 12 / 0) 10%, rgb(255 255 255 / .2) 24%, rgb(255 255 255 / 0) 40%, rgb(40 8 12 / .2) 54%, rgb(255 255 255 / .16) 72%, rgb(40 8 12 / .24)),
+    url("pyn-mt-booti-760.webp") calc(var(--i) * 27%) 0 / 520px auto, url("pyn-mt-folds-760.webp") calc(var(--i) * 27%) 0 / 560px 120%, var(--c);
+  background-blend-mode: normal, normal, normal, multiply, normal; filter: drop-shadow(0 10px 8px rgb(var(--oxblood) / .28)); }
+.pyn-ppw__silk[data-tone="light"] .pyn-ppw__cloth { background-blend-mode: normal, normal, normal, color-burn, normal; }
+.pyn-ppw__cloth::before { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 20px; background: var(--hang);
+  --hang: linear-gradient(90deg, rgb(60 30 8 / .4), transparent 14%, rgb(255 250 225 / .5) 26%, transparent 44%, rgb(60 30 8 / .3) 54%, rgb(255 250 225 / .4) 74%, rgb(60 30 8 / .3)),
+    linear-gradient(180deg, #8C6A35 0 1.5px, transparent 1.5px 18px, #8C6A35 18px), repeating-linear-gradient(45deg, rgb(126 94 46 / .55) 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(-45deg, rgb(126 94 46 / .55) 0 1.5px, transparent 1.5px 6px), #DDBD7C; }
+.pyn-ppw__cloth::after { content: ""; position: absolute; left: 1px; right: 1px; bottom: 0; height: 9px; background: repeating-linear-gradient(90deg, #C9A05B 0 2px, transparent 2px 4px); -webkit-mask: linear-gradient(#000 50%, transparent); mask: linear-gradient(#000 50%, transparent); }
+.pyn-ppw__silkn { display: block; margin-top: 10px; text-underline-offset: 4px; }
+.pyn-ppw__silk:hover .pyn-ppw__silkn { text-decoration: underline; text-decoration-thickness: 1px; }
+.pyn-ppw__silk:focus-visible { outline-offset: 4px; border-radius: 8px; }
+.pyn-ppw__cloth { transition: translate .5s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pyn-ppw__silk:hover .pyn-ppw__cloth { translate: 0 8px; } }
+[data-tone="dark"] .pyn-ppw__silk { color: #FBF2E6; }
+.pyn-ppw.is-living .pyn-ppw__cloth { animation: ppw-sway 5.6s ease-in-out calc(var(--i) * -1.9s) infinite alternate; }
+@keyframes ppw-sway { from { transform: skewX(-1.1deg) scaleX(.99); } to { transform: skewX(1.1deg) scaleX(1.01); } }
+
+/* silks for the other sections: folded, one on another, like sarees on a shelf */
+@media (min-width: 900px) {
+  :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__silks { display: grid; gap: 3px; margin-top: 26px; }
+  :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__silk { display: flex; align-items: center; gap: 16px; text-align: start; }
+  :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__silkn { margin: 0; }
+  :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__cloth { width: clamp(190px, 13vw, 250px); height: clamp(32px, 4.2svh, 44px); border-radius: 22px 3px 3px 22px / 50% 3px 3px 50%; animation: none !important; filter: drop-shadow(0 3px 2px rgb(30 4 10 / .4));
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / .34) 0, rgb(255 255 255 / 0) 22%, rgb(40 8 12 / 0) 44%, rgb(40 8 12 / .3) 49%, rgb(255 255 255 / .22) 53%, rgb(255 255 255 / 0) 72%, rgb(40 8 12 / .34)),
+      linear-gradient(90deg, rgb(40 8 12 / .34), rgb(255 255 255 / .2) 7%, rgb(40 8 12 / 0) 18%),
+      url("pyn-mt-booti-760.webp") calc(var(--i) * 27%) 30% / 420px auto, url("pyn-mt-folds-760.webp") calc(var(--i) * 27%) 0 / 560px 400%, var(--c);
+    background-blend-mode: normal, normal, normal, multiply, normal; }
+  :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__silk[data-tone="light"] .pyn-ppw__cloth { background-blend-mode: normal, normal, normal, color-burn, normal; }
+  :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__cloth::before { left: auto; right: 12px; top: 0; bottom: 0; width: 18px; height: auto;
+    background: linear-gradient(180deg, rgb(255 250 225 / .55), transparent 30%, rgb(60 30 8 / .35) 50%, rgb(255 250 225 / .4) 56%, transparent 74%, rgb(60 30 8 / .4)),
+      linear-gradient(90deg, #8C6A35 0 1.5px, transparent 1.5px 16.5px, #8C6A35 16.5px), repeating-linear-gradient(45deg, rgb(126 94 46 / .55) 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(-45deg, rgb(126 94 46 / .55) 0 1.5px, transparent 1.5px 6px), #DDBD7C; }
+  :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__cloth::after { display: none; }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) { :is(.pyn-ppw--throat, .pyn-ppw--open, .pyn-ppw--long, .pyn-ppw--head) .pyn-ppw__silk:hover .pyn-ppw__cloth { translate: 10px 0; } }
+
+/* ==================================================================== ears: blush, her face beyond a curved gilt edge */
+.pyn-ppw--ear { --base: var(--day-sangeet); background: var(--day-sangeet); } .pyn-ppw--ear .pyn-ppw__ground::before { opacity: .3; }
+.pyn-ppw--ear .pyn-ppw__ground { background: radial-gradient(50% 70% at 18% 62%, rgb(255 252 244 / .85), transparent 72%), radial-gradient(40% 60% at 0 0, rgb(226 150 148 / .32), transparent 70%), radial-gradient(60% 40% at 30% 110%, rgb(214 140 136 / .3), transparent 70%); }
+@media (min-width: 900px) {
+  .pyn-ppw--ear .pyn-ppw__pic { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 47.5%; }
+  .pyn-ppw--ear .pyn-ppw__pic, .pyn-ppw--ear .pyn-ppw__window { border-radius: 26% 0 0 26% / 50% 0 0 50%; }
+  .pyn-ppw--ear .pyn-ppw__pic { background: linear-gradient(200deg, #F6E7BF, var(--gold) 40%, #F0DCA8 58%, var(--gold-lo)); box-shadow: 0 0 0 11px var(--day-sangeet), 0 0 0 12.5px var(--gold), -26px 0 60px -10px rgb(var(--oxblood) / .4); }
+  .pyn-ppw--ear .pyn-ppw__window { left: 6px; background: #F9E9E2; }
+  .pyn-ppw--ear .pyn-ppw__in { height: 100%; }
+  .pyn-ppw--ear .pyn-ppw__words { width: min(47%, 560px); height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--h) * .29); }
+  .pyn-ppw--ear .pyn-ppw__silks { position: absolute; top: -4px; left: 0; gap: clamp(14px, 1.2vw, 24px); }
+  .pyn-ppw--ear .pyn-ppw__cloth { width: clamp(84px, 7vw, 128px); height: calc(var(--h) * .23); }
+  .pyn-ppw--ear .pyn-ppw__silks li:nth-child(2) .pyn-ppw__cloth { height: calc(var(--h) * .29); } .pyn-ppw--ear .pyn-ppw__silks li:nth-child(3) .pyn-ppw__cloth { height: calc(var(--h) * .19); }
+}
+@media (max-width: 899px) {
+  .pyn-ppw--ear .pyn-ppw__pic { height: min(124vw, 74svh); }
+  .pyn-ppw--ear .pyn-ppw__window { border-radius: 0 0 50% 50% / 0 0 13% 13%; bottom: 7px; background: #F9E9E2; }
+  .pyn-ppw--ear .pyn-ppw__pic { border-radius: 0 0 50% 50% / 0 0 13% 13%; background: linear-gradient(90deg, var(--gold), #F6E7BF 40%, var(--gold-lo)); }
+}
+
+/* ==================================================================== chokers: crimson, a garland-shaped picture strung with pearls */
+.pyn-ppw--throat, .pyn-ppw--long, .pyn-ppw--wrist, .pyn-ppw--head { --base: var(--crimson); background: var(--crimson); }
+.pyn-ppw--throat .pyn-ppw__ground { background: radial-gradient(44% 70% at 68% 30%, rgb(226 76 92 / .55), transparent 74%), radial-gradient(60% 70% at 0 100%, rgb(70 8 22 / .6), transparent 70%); }
+.pyn-ppw__pearls, .pyn-ppw__swags { position: absolute; overflow: visible; fill: none; stroke-linecap: round; pointer-events: none; }
+:is(.pyn-ppw__pearls, .pyn-ppw__swags) path { vector-effect: non-scaling-stroke; }
+.pyn-ppw .is-string { stroke: rgb(60 6 16 / .5); stroke-width: 3; }
+.pyn-ppw .is-pearl { stroke: #F3E2C6; stroke-width: 11; stroke-dasharray: 0 13; filter: drop-shadow(0 3px 2px rgb(40 4 14 / .6)); }
+.pyn-ppw .is-shine { stroke: #FFFEFA; stroke-width: 5; stroke-dasharray: 0 13; translate: -1.6px -1.8px; }
+.pyn-ppw__pearls { inset: 0; width: 100%; height: 100%; }
+.pyn-ppw__clasp { position: absolute; left: 50%; bottom: -5.6%; translate: -50% 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #FFF1C9, #D9B467 52%, #8C6A35); box-shadow: 0 0 0 2px #F3E2C6, 0 8px 12px -3px rgb(40 4 14 / .7); color: var(--crimson-deep); }
+.pyn-ppw__clasp .pn-motif { --motif-size: 30px; stroke: var(--crimson) !important; }
+@media (min-width: 900px) {
+  .pyn-ppw--throat .pyn-ppw__in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(56px, 7vw, 130px); align-items: center; }
+  .pyn-ppw--throat .pyn-ppw__pic { --ph: calc(var(--h) * .9); height: var(--ph); width: min(calc(var(--ph) * .769), 46vw); align-self: start; margin-right: 34px; }
+}
+.pyn-ppw--throat .pyn-ppw__window { border-radius: 0 0 50% 50% / 0 0 38.5% 38.5%; box-shadow: inset 0 0 0 1px rgb(60 6 16 / .3); }
+.pyn-ppw--throat .pyn-ppw__pic::before { content: ""; position: absolute; inset: 0; border-radius: 0 0 50% 50% / 0 0 38.5% 38.5%; box-shadow: 0 30px 50px -10px rgb(40 4 14 / .7); }
+.pyn-ppw__swags { left: 50%; top: 0; width: 210%; translate: -50% 0; display: none; }
+@media (max-width: 899px) {
+  .pyn-ppw--throat .pyn-ppw__pic { height: 122vw; margin: 0 20px; }
+  .pyn-ppw--throat .pyn-ppw__in { padding-inline: 0; } .pyn-ppw--throat .pyn-ppw__words { padding: 58px 20px 0; }
+  .pyn-ppw .is-pearl { stroke-width: 9; stroke-dasharray: 0 11; } .pyn-ppw .is-shine { stroke-width: 4; stroke-dasharray: 0 11; }
+}
+
+/* ==================================================================== collarbone and chest: gold silk, a carved arch on the left */
+.pyn-ppw--open, .pyn-ppw--finger { background: #EBD9B0; } :is(.pyn-ppw--open, .pyn-ppw--finger) .pyn-ppw__ground::before { background-image: var(--pat-lattice-ivory); opacity: .5; }
+.pyn-ppw--open .pyn-ppw__ground { background: radial-gradient(40% 70% at 76% 46%, rgb(255 251 236 / .9), transparent 74%), linear-gradient(104deg, rgb(176 130 62 / .3), rgb(255 250 232 / .3) 24%, rgb(188 146 78 / .18) 46%, rgb(255 250 232 / .25) 66%, rgb(176 130 62 / .26)); }
+.pyn-ppw__arch, .pyn-ppw__edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; }
+.pyn-ppw__arch path { stroke: var(--gold); stroke-width: 7; vector-effect: non-scaling-stroke; } .pyn-ppw__arch path.is-in { stroke: #F8E9C0; stroke-width: 2; }
+@media (min-width: 900px) {
+  .pyn-ppw--open .pyn-ppw__in { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(56px, 7vw, 130px); align-items: center; }
+  .pyn-ppw--open .pyn-ppw__pic { --ph: calc(var(--h) * .93); height: var(--ph); width: min(calc(var(--ph) * .74), 44vw); align-self: end; filter: drop-shadow(0 0 26px rgb(var(--oxblood) / .32)); }
+}
+.pyn-ppw--open .pyn-ppw__window { border-radius: 0; -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V18C0 11 5 8 14 6.5 26 4.5 42 5 50 0 58 5 74 4.5 86 6.5 95 8 100 11 100 18V150Z'/%3E%3C/svg%3E"); }
+/* on a wide screen the three silks hang from the top on the right, as in the shop */
+@media (min-width: 1840px) {
+  .pyn-ppw--open .pyn-ppw__words { position: static; max-width: 392px; }
+  .pyn-ppw--open .pyn-ppw__silks { position: absolute; top: -4px; right: calc((100% - 100vw) / 2 + 112px); display: flex; align-items: start; gap: 18px; margin: 0; }
+  .pyn-ppw--open .pyn-ppw__silk { display: block; text-align: center; } .pyn-ppw--open .pyn-ppw__silkn { margin-top: 12px; }
+  .pyn-ppw--open .pyn-ppw__cloth { width: 98px; height: calc(var(--h) * .42); border-radius: 0 0 2px 2px; background: var(--hang); filter: drop-shadow(0 10px 8px rgb(var(--oxblood) / .28)); }
+  .pyn-ppw--open .pyn-ppw__silks li:nth-child(2) .pyn-ppw__cloth { height: calc(var(--h) * .56); } .pyn-ppw--open .pyn-ppw__silks li:nth-child(3) .pyn-ppw__cloth { height: calc(var(--h) * .34); }
+  .pyn-ppw--open .pyn-ppw__cloth::before { left: 0; right: 0; top: auto; bottom: 9px; width: auto; height: 20px; background: var(--hang); }
+  .pyn-ppw--open .pyn-ppw__cloth::after { display: block; }
+  .pyn-ppw--open .pyn-ppw__silk:hover .pyn-ppw__cloth { translate: 0 8px; }
+  .pyn-ppw--open.is-living .pyn-ppw__cloth { animation: ppw-sway 5.6s ease-in-out calc(var(--i) * -1.9s) infinite alternate !important; }
+}
+@media (max-width: 899px) { .pyn-ppw--open { padding-top: 48px; } .pyn-ppw--open .pyn-ppw__pic { height: 128vw; margin: 0 20px; } }
+
+/* ==================================================================== long haars: crimson, the whole of her between two zari bands */
+.pyn-ppw--long .pyn-ppw__ground { background: radial-gradient(50% 80% at 72% 50%, rgb(226 76 92 / .5), transparent 74%), linear-gradient(100deg, rgb(70 8 22 / .62), transparent 46%); }
+.pyn-ppw__zari { position: absolute; top: 0; bottom: 0; left: -30px; width: 26px; background:
+    linear-gradient(90deg, rgb(60 30 8 / .4), transparent 22%, rgb(255 250 225 / .5) 50%, transparent 78%, rgb(60 30 8 / .4)), linear-gradient(90deg, #8C6A35 0 1.5px, transparent 1.5px 4px, #8C6A35 4px 5px, transparent 5px 21px, #8C6A35 21px 22px, transparent 22px 24.5px, #8C6A35 24.5px),
+    repeating-linear-gradient(45deg, rgb(126 94 46 / .6) 0 1.5px, transparent 1.5px 8px), repeating-linear-gradient(-45deg, rgb(126 94 46 / .6) 0 1.5px, transparent 1.5px 8px), #DDBD7C; box-shadow: 0 0 22px rgb(40 4 14 / .5); }
+.pyn-ppw__zari.is-r { left: auto; right: -30px; }
+.pyn-ppw__lens { position: absolute; z-index: 3; border-radius: 50%; padding: 6px; background: linear-gradient(145deg, #F6E7BF, var(--gold) 46%, #F0DCA8 60%, var(--gold-lo)); box-shadow: 0 24px 36px -14px rgb(40 4 14 / .8); }
+.pyn-ppw__lens > span { display: block; width: 100%; height: 100%; border-radius: 50%; background-repeat: no-repeat; box-shadow: inset 0 0 0 1.5px var(--gold-lo), inset 0 8px 18px rgb(40 4 14 / .3); }
+@media (min-width: 900px) {
+  .pyn-ppw--long .pyn-ppw__in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(150px, 15vw, 270px); align-items: center; }
+  .pyn-ppw--long .pyn-ppw__pic { height: var(--h); width: calc(var(--h) * .6667); margin-right: 30px; }
+  .pyn-ppw__lens { width: clamp(190px, 15.5vw, 290px); aspect-ratio: 1; right: calc(var(--h) * .6667 - 40px); bottom: 9%; }
+}
+@media (max-width: 899px) { .pyn-ppw--long .pyn-ppw__pic { height: 150vw; } .pyn-ppw--long .pyn-ppw__zari { display: none; } .pyn-ppw__lens { width: 132px; aspect-ratio: 1; right: 20px; top: calc(150vw - 78px); } .pyn-ppw--long .pyn-ppw__head { padding-right: 0; } }
+
+/* ==================================================================== rings: gold silk, the hand in a scooped plaque, the coin beside */
+.pyn-ppw--finger .pyn-ppw__ground { background: radial-gradient(36% 60% at 50% 50%, rgb(255 251 236 / .95), transparent 76%), linear-gradient(104deg, rgb(176 130 62 / .24), rgb(255 250 232 / .35) 24%, rgb(188 146 78 / .18) 46%, rgb(255 250 232 / .25) 66%, rgb(176 130 62 / .24)); }
+.pyn-ppw--finger .pyn-ppw__window { -webkit-mask: var(--plq) 0 0 / 100% 100%; mask: var(--plq) 0 0 / 100% 100%; }
+.pyn-ppw--finger .pyn-ppw__window { --plq: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M9 0H91C91 6 95 10 100 10V110C95 110 91 114 91 120H9C9 114 5 110 0 110V10C5 10 9 6 9 0Z'/%3E%3C/svg%3E"); }
+.pyn-ppw__edge path { stroke: var(--gold); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.pyn-ppw--finger .pyn-ppw__pic { filter: drop-shadow(0 26px 30px rgb(var(--oxblood) / .38)); }
+.pyn-ppw__scale { margin: 0; text-align: center; }
+.pyn-ppw__scale svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 .5px .6px rgb(60 24 10 / .5)) drop-shadow(0 8px 8px rgb(60 24 10 / .28)); }
+.pyn-ppw__scale .is-rule path { stroke: var(--crimson); stroke-width: .4; fill: none; stroke-linecap: round; }
+.pyn-ppw__scale text { font: 600 9.5px/1 var(--f-text); font-variant-numeric: lining-nums; fill: #5B4A32; letter-spacing: -.2px; }
+@media (min-width: 900px) { .pyn-ppw__scale svg.is-wide { display: none; } }
+.pyn-ppw__scale figcaption { margin-top: 10px; font: 500 17px/1.4 var(--f-text); color: var(--ink-2); text-wrap: balance; }
+@media (min-width: 900px) {
+  .pyn-ppw--finger .pyn-ppw__in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto clamp(170px, 14.5vw, 268px); column-gap: clamp(34px, 4vw, 76px); align-items: center; }
+  .pyn-ppw--finger .pyn-ppw__pic { --ph: min(calc(var(--h) * .86), 800px); height: var(--ph); width: min(calc(var(--ph) * .8), 35vw); }
+}
+@media (max-width: 899px) {
+  .pyn-ppw--finger { padding-top: 52px; } .pyn-ppw--finger .pyn-ppw__pic { height: 112vw; margin: 0 20px; }
+  .pyn-ppw--finger .pyn-ppw__in { display: flex; flex-direction: column; }
+  .pyn-ppw--finger .pyn-ppw__pic { order: 1; } .pyn-ppw--finger .pyn-ppw__words { display: contents; } .pyn-ppw--finger .pyn-ppw__head { order: 2; padding: 30px 20px 0; } .pyn-ppw--finger .pyn-ppw__ways { order: 4; padding: 0 20px; }
+  .pyn-ppw__scale { order: 3; padding: 26px 20px 0; } .pyn-ppw__scale svg { width: min(258px, 76vw); margin-inline: auto; } .pyn-ppw__scale svg.is-tall { display: none; }
+}
+
+/* ==================================================================== wrists: crimson, one wide card that opens like a book */
+.pyn-ppw--wrist .pyn-ppw__ground { background: radial-gradient(50% 70% at 50% 50%, rgb(226 76 92 / .5), transparent 76%), linear-gradient(180deg, rgb(70 8 22 / .4), transparent 30% 70%, rgb(70 8 22 / .5)); }
+.pyn-ppw__card { position: relative; background: linear-gradient(120deg, #FFFDF8, #F8EEDC); border-radius: 6px; box-shadow: 0 0 0 1px rgb(226 199 142 / .9), 0 40px 60px -24px rgb(30 2 10 / .85), 0 6px 10px rgb(30 2 10 / .35); }
+.pyn-ppw--wrist .pyn-ppw__words { color: var(--ink); }
+.pyn-ppw--wrist .pyn-ppw__words .pyn-eyebrow { color: var(--gold-text); } .pyn-ppw--wrist .pyn-ppw__words .pyn-eyebrow--hi { color: var(--crimson); } .pyn-ppw--wrist .pyn-ppw__words .pyn-h2 { color: var(--ink); } .pyn-ppw--wrist .pyn-ppw__words .pyn-line { color: var(--ink-2); }
+.pyn-ppw--wrist .pn-rule::before { background: linear-gradient(90deg, rgb(180 142 82 / 0), rgb(180 142 82 / .9)); } .pyn-ppw--wrist .pn-rule::after { background: linear-gradient(90deg, rgb(180 142 82 / .9), rgb(180 142 82 / 0)); }
+@media (min-width: 900px) {
+  .pyn-ppw--wrist .pyn-ppw__in { height: 100%; display: grid; align-items: center; }
+  .pyn-ppw__card { width: min(1300px, 100%); margin-inline: auto; height: min(calc(var(--h) - 96px), 800px); display: grid; grid-template-columns: 54% minmax(0, 1fr); perspective: 2200px; }
+  .pyn-ppw--wrist .pyn-ppw__window { border-radius: 6px 0 0 6px; }
+  .pyn-ppw--wrist .pyn-ppw__words { align-self: center; padding: 0 clamp(36px, 4vw, 76px) 0 clamp(40px, 4.4vw, 84px); }
+  .pyn-ppw__card::after { content: ""; position: absolute; inset: 14px 14px 14px calc(54% + 28px); border: 1px solid rgb(180 142 82 / .6); border-left: 0; pointer-events: none; }
+  .pyn-ppw__gota { position: absolute; top: 0; bottom: 0; right: -1px; width: 15px; background: radial-gradient(circle at 15px 50%, #FCF6EA 0 11px, var(--gold) 11.5px 13px, transparent 13.5px) 0 0 / 15px 25px repeat-y; }
+}
+@media (max-width: 899px) {
+  .pyn-ppw--wrist { padding-top: 52px; } .pyn-ppw--wrist .pyn-ppw__in { padding: 0 14px; } .pyn-ppw--wrist .pyn-ppw__pic { height: 112vw; } .pyn-ppw--wrist .pyn-ppw__window { border-radius: 6px 6px 0 0; }
+  .pyn-ppw--wrist .pyn-ppw__words { padding: 28px 20px 30px; }
+  .pyn-ppw__gota { position: absolute; left: 0; right: 0; bottom: -1px; height: 13px; background: radial-gradient(circle at 50% 13px, #FCF6EA 0 9px, var(--gold) 9.5px 11px, transparent 11.5px) 0 0 / 22px 13px repeat-x; }
+}
+
+/* ==================================================================== bags: sage, held at the waist, and what it holds on a ledge */
+.pyn-ppw--bag { --base: var(--sage-band); background: var(--sage-band); --ph: min(calc(var(--h) * .88), 830px); --pw: min(calc(var(--ph) * .73), 38vw); }
+.pyn-ppw--bag .pyn-ppw__ground { background: radial-gradient(46% 70% at 74% 44%, rgb(140 160 124 / .5), transparent 74%), linear-gradient(110deg, rgb(24 34 20 / .5), transparent 50%); }
+.pyn-ppw--bag :is(.pyn-ppw__window, .pyn-ppw__pic) { border-radius: 42% 0 42% 0 / 31% 0 31% 0; }
+.pyn-ppw--bag .pyn-ppw__pic { box-shadow: 0 0 0 5px var(--sage-band), 0 0 0 7px var(--gold-hi), 0 0 0 13px var(--sage-band), 0 0 0 14px rgb(226 199 142 / .6), 0 40px 60px -14px rgb(8 14 4 / .75); }
+.pyn-ppw__in { --cm: calc(max(var(--pw, 300px), var(--ph, 400px) * .66667) * var(--bz, 1) * var(--f, .02)); }
+.pyn-ppw__holds { position: relative; margin: 30px 0 0; }
+.pyn-ppw__holds svg { display: block; width: min(calc(var(--cm) * (var(--w) + 1.6)), 100%); height: auto; overflow: visible; fill: none; stroke: #F0DBA6; stroke-width: .13; stroke-linejoin: round; stroke-linecap: round; }
+.pyn-ppw__holds .is-body { fill: #39482F; } .pyn-ppw__holds .is-red { fill: #A32038; }
+.pyn-ppw__ledge { display: block; height: 9px; width: min(calc(var(--cm) * (var(--w) + 4)), 100%); margin-left: calc(var(--cm) * -.6); border-radius: 2px; background: linear-gradient(180deg, #FBEBBE, #CDA458 40%, #8C6A35); box-shadow: 0 10px 14px -4px rgb(10 18 6 / .6); }
+.pyn-ppw__holds figcaption { margin-top: 16px; font: 500 17px/1.45 var(--f-text); color: #F6EBDA; max-width: 46ch; text-wrap: balance; }
+@media (min-width: 900px) {
+  .pyn-ppw--bag .pyn-ppw__in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(48px, 6vw, 120px); align-items: center; }
+  .pyn-ppw--bag .pyn-ppw__pic { height: var(--ph); width: var(--pw); }
+  .pyn-ppw--bag .pyn-ppw__ways { margin-top: 26px; }
+}
+@media (max-width: 899px) {
+  .pyn-ppw--bag { --pw: calc(100vw - 40px); --ph: 128vw; padding-top: 52px; } .pyn-ppw--bag .pyn-ppw__pic { height: var(--ph); margin: 0 20px; }
+  .pyn-ppw--bag .pyn-ppw__in { display: flex; flex-direction: column; } .pyn-ppw--bag .pyn-ppw__pic { order: 1; } .pyn-ppw--bag .pyn-ppw__words { order: 2; } .pyn-ppw__holds { order: 2; }
+}
+
+/* ==================================================================== the parting and the side of the head: crimson, an oval and a dupatta that lifts */
+.pyn-ppw--head .pyn-ppw__ground { background: radial-gradient(44% 70% at 70% 46%, rgb(226 76 92 / .55), transparent 74%), radial-gradient(60% 70% at 0 0, rgb(70 8 22 / .5), transparent 70%); }
+.pyn-ppw--head .pyn-ppw__window { border-radius: 50%; }
+.pyn-ppw--head .pyn-ppw__pic { border-radius: 50%; box-shadow: 0 0 0 5px #F3E2B6, 0 0 0 9px var(--gold), 0 0 0 20px var(--crimson-deep), 0 0 0 21.5px var(--gold), 0 40px 60px -10px rgb(30 2 10 / .8); }
+.pyn-ppw__veil { position: absolute; z-index: 3; pointer-events: none; }
+@media (min-width: 900px) {
+  .pyn-ppw--head .pyn-ppw__in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(70px, 8vw, 150px); align-items: center; }
+  .pyn-ppw--head .pyn-ppw__pic { --ph: calc(var(--h) * .88); height: var(--ph); width: min(calc(var(--ph) * .8), 42vw); margin-right: 40px; }
+}
+@media (max-width: 899px) { .pyn-ppw--head { padding-top: 60px; } .pyn-ppw--head .pyn-ppw__pic { height: 112vw; margin: 0 32px; } .pyn-ppw--head .pyn-ppw__words { padding-top: 56px; } }
+
+@media (min-width: 900px) { .pyn-ppw--finger .pyn-ppw__ways { display: grid; grid-template-columns: max-content; gap: 12px; } }
+@media (min-width: 900px) and (max-width: 1499px) { :is(.pyn-ppw--wrist, .pyn-ppw--long) .pyn-ppw__ways { display: grid; grid-template-columns: max-content; gap: 12px; margin-top: 24px; } }
+/* bags on a low screen: the words, the ledge and the ways on need the height that the ornament takes */
+@media (min-width: 900px) and (max-height: 979px) { .pyn-ppw--bag .pn-rule { display: none; } .pyn-ppw--bag .pyn-ppw__holds { margin-top: 24px; } .pyn-ppw--bag .pyn-ppw__ways { margin-top: 22px; } }
+
+/* ==================================================================== the seams (hem() in piece-worn.mjs): no height, over both sections */
+.pyn-ppw-hem { position: relative; z-index: 5; height: 0; pointer-events: none; --e: var(--crimson); }
+.pyn-ppw-hem.is-blush { --e: var(--day-sangeet); } .pyn-ppw-hem.is-gold { --e: #EBD9B0; } .pyn-ppw-hem.is-band { --e: var(--sage-band); }
+.pyn-ppw-hem__edge { position: absolute; left: 0; right: 0; top: -1px; height: 15px; background: radial-gradient(ellipse 12px 13px at 12px 0, var(--e) 86%, var(--gold) 88% 98%, transparent 100%) 50% 0 / 24px 14px repeat-x; filter: drop-shadow(0 4px 3px rgb(var(--oxblood) / .3)); }
+.pyn-ppw-hem.is-lined .pyn-ppw-hem__edge::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: linear-gradient(90deg, var(--gold), #F6E7BF 30%, var(--gold) 55%, #F6E7BF 80%, var(--gold)); }
+.pyn-ppw-hem.is-beads .pyn-ppw-hem__edge { top: -5px; height: 11px; filter: drop-shadow(0 4px 3px rgb(var(--oxblood) / .42)); background:
+    radial-gradient(circle 5px at 8px 5.5px, #FFFEFA 0 24%, #F6E9D2 60%, #C9AE84 96%, transparent 100%) 50% 0 / 24px 11px repeat-x, radial-gradient(circle 3.2px at 20px 5.5px, #F6E2A8 0 30%, #B48E52 90%, transparent 100%) 50% 0 / 24px 11px repeat-x, linear-gradient(var(--gold-lo), var(--gold-lo)) 0 5px / 100% 1px no-repeat; }
+.pyn-ppw-hem__clasp { position: absolute; left: 50%; top: -20px; translate: -50% 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #FFF6DA, #E6CB8B 48%, #A67E3F); box-shadow: 0 0 0 2px #FFFDF6, 0 0 0 3.5px var(--gold), 0 8px 12px -3px rgb(var(--oxblood) / .55); color: var(--crimson); }
+.pyn-ppw-hem__clasp .pn-motif { --motif-size: 26px; width: 26px; height: 26px; stroke: var(--crimson); }
+@media (max-width: 899px) { .pyn-ppw-hem__clasp { width: 36px; height: 36px; top: -17px; } .pyn-ppw-hem__clasp .pn-motif { width: 22px; height: 22px; } }
+
+/* the dupatta over the oval: it lies across her until the section arrives, then lifts back to one side */
+.pyn-ppw__veil { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pyn-ppw__veil path { vector-effect: non-scaling-stroke; }
+.pyn-ppw__veil .is-fold { fill: none; stroke: rgb(255 190 180 / .2); stroke-width: 7; }
+.pyn-ppw__veil .is-gota { fill: none; stroke: #C99F56; stroke-width: 17; filter: drop-shadow(-3px 5px 5px rgb(30 2 10 / .5)); } .pyn-ppw__veil .is-zari { fill: none; stroke: #F4DFA6; stroke-width: 12; } .pyn-ppw__veil .is-dots { fill: none; stroke: #A9772C; stroke-width: 6; stroke-dasharray: 0 10; stroke-linecap: round; }
+
+/* ==================================================================== arrival (once; section-pyn-piece-worn.js)
+   ear: the light opens from the earring out to her face · chokers: the garland is let down, then its pearls and clasp ·
+   arch: the picture rises and the arch draws round it · long haars: the view goes down the haar, then out · rings: the
+   plaque opens from its middle and the coin rolls in · wrists: the card opens like a book · bags: it swings in, and the
+   things are put down one by one · head: the dupatta lifts. Then, in all of them, the gold line and its measure. */
+.pyn-ppw__at { position: absolute; left: 50%; top: 42%; width: 1px; height: 1px; } @media (max-width: 899px) { .pyn-ppw__at { top: 20%; } }
+.pyn-ppw.is-waiting :is(.pyn-ppw__marks, .pyn-ppw__tag, .pyn-ppw__lens, .pyn-ppw__clasp, .pyn-ppw__pearls) { opacity: 0; }
+.pyn-ppw.is-opening { --go: 900ms; }
+.pyn-ppw--ear.is-opening, .pyn-ppw--throat.is-opening { --go: 1250ms; } .pyn-ppw--head.is-opening { --go: 1500ms; } .pyn-ppw--long.is-opening { --go: 500ms; }
+.pyn-ppw.is-opening .pyn-ppw__marks path:not(.is-ticks) { stroke-dasharray: 100 100; animation: ppw-draw 1000ms var(--ease-travel) var(--go) both; }
+.pyn-ppw.is-opening .pyn-ppw__marks .is-ticks { animation: ppw-in 500ms ease-out calc(var(--go) + 500ms) both; }
+.pyn-ppw.is-opening .pyn-ppw__tag { animation: ppw-tag 520ms var(--ease-out) calc(var(--go) + 820ms) both; }
+@keyframes ppw-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes ppw-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ppw-tag { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+
+.pyn-ppw--ear.is-waiting .pyn-ppw__cam { clip-path: circle(8% at var(--jx) var(--jy)); }
+.pyn-ppw--ear.is-opening .pyn-ppw__cam { animation: ppw-open 1500ms cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes ppw-open { 0%, 12% { clip-path: circle(8% at var(--jx) var(--jy)); } 100% { clip-path: circle(140% at var(--jx) var(--jy)); } }
+.pyn-ppw--ear.is-waiting .pyn-ppw__cloth { clip-path: inset(0 0 100% 0); }
+.pyn-ppw--ear.is-opening .pyn-ppw__cloth { animation: ppw-unroll 900ms var(--ease-travel) calc(var(--i) * 130ms) both; }
+@keyframes ppw-unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 -20px -20px -20px); } }
+
+.pyn-ppw--throat.is-waiting :is(.pyn-ppw__window, .pyn-ppw__pic) { clip-path: inset(0 0 100% 0); }
+.pyn-ppw--throat.is-opening .pyn-ppw__pic { animation: ppw-letdown 1250ms cubic-bezier(.5, 0, .15, 1) both; }
+.pyn-ppw--throat.is-opening .pyn-ppw__pearls { animation: ppw-in 200ms both; }
+.pyn-ppw--throat.is-opening .pyn-ppw__clasp { animation: ppw-tag 500ms var(--ease-out) 1050ms both; }
+@keyframes ppw-letdown { from { clip-path: inset(0 -10% 100% -10%); } to { clip-path: inset(0 -10% -12% -10%); } }
+
+.pyn-ppw--open.is-waiting .pyn-ppw__window { clip-path: inset(88% 0 0 0); }
+.pyn-ppw--open.is-opening .pyn-ppw__window { animation: ppw-rise 1300ms cubic-bezier(.5, 0, .15, 1) both; }
+@keyframes ppw-rise { from { clip-path: inset(88% 0 0 0); } to { clip-path: inset(0); } }
+
+.pyn-ppw--long.is-waiting .pyn-ppw__cam { transform: translate(var(--ax), var(--ay)) scale(var(--s)); transform-origin: 0 0; }
+.pyn-ppw--long.is-opening .pyn-ppw__cam { transform-origin: 0 0; animation: ppw-travel 3300ms var(--ease-travel) both; }
+.pyn-ppw--long.is-opening .pyn-ppw__marks path:not(.is-ticks) { animation-duration: 2100ms; } .pyn-ppw--long.is-opening .pyn-ppw__tag { animation-delay: 3000ms; }
+.pyn-ppw--long.is-opening .pyn-ppw__lens { animation: ppw-tag 700ms var(--ease-out) 2900ms both; }
+@keyframes ppw-travel { 0% { transform: translate(var(--ax), var(--ay)) scale(var(--s)); } 48%, 56% { transform: translate(var(--bx), var(--by)) scale(var(--s)); } 100% { transform: none; } }
+
+.pyn-ppw--finger.is-waiting .pyn-ppw__pic { clip-path: inset(0 44% 0 44%); }
+.pyn-ppw--finger.is-opening .pyn-ppw__pic { animation: ppw-part 1050ms cubic-bezier(.5, 0, .15, 1) both; }
+@keyframes ppw-part { from { clip-path: inset(0 44% 0 44%); } to { clip-path: inset(0 -20% -20% -20%); } }
+.pyn-ppw--finger.is-waiting .pyn-ppw__scale :is(.is-coin, .is-face, .is-rule) { opacity: 0; }
+.pyn-ppw--finger .is-coin { transform-box: fill-box; transform-origin: 50% 50%; }
+.pyn-ppw--finger.is-opening .is-face { animation: ppw-face 700ms var(--ease-out) 500ms both; }
+.pyn-ppw--finger.is-opening .is-rule { animation: ppw-in 400ms ease-out 1300ms both; }
+.pyn-ppw--finger.is-opening .is-coin { animation: ppw-roll 1300ms cubic-bezier(.2, .7, .2, 1) 800ms both; }
+@keyframes ppw-face { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes ppw-roll { from { opacity: 0; transform: translateX(26px) rotate(260deg); } 25% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+@media (min-width: 900px) {
+  .pyn-ppw--wrist .pyn-ppw__pic { transform-origin: 100% 50%; }
+  .pyn-ppw--wrist.is-waiting .pyn-ppw__pic { transform: rotateY(82deg); }
+  .pyn-ppw--wrist.is-opening .pyn-ppw__pic { animation: ppw-book 1250ms cubic-bezier(.4, 0, .15, 1) both; }
+}
+@keyframes ppw-book { from { transform: rotateY(82deg); filter: brightness(.6); } to { transform: none; filter: none; } }
+@media (max-width: 899px) { :is(.pyn-ppw--wrist, .pyn-ppw--open).is-waiting .pyn-ppw__window { clip-path: inset(0 0 70% 0); } :is(.pyn-ppw--wrist, .pyn-ppw--open).is-opening .pyn-ppw__window { animation: ppw-fall 1000ms cubic-bezier(.5, 0, .15, 1) both; } }
+@keyframes ppw-fall { from { clip-path: inset(0 0 70% 0); } to { clip-path: inset(0); } }
+
+.pyn-ppw--bag .pyn-ppw__pic { transform-origin: 50% -12%; }
+.pyn-ppw--bag.is-waiting .pyn-ppw__pic { transform: rotate(5deg); }
+.pyn-ppw--bag.is-opening .pyn-ppw__pic { animation: ppw-swing 1900ms ease-in-out both; }
+@keyframes ppw-swing { 0% { transform: rotate(5deg); } 34% { transform: rotate(-2.6deg); } 62% { transform: rotate(1.2deg); } 84% { transform: rotate(-.4deg); } 100% { transform: none; } }
+.pyn-ppw--bag.is-waiting .pyn-ppw__thing { opacity: 0; }
+.pyn-ppw--bag.is-opening .pyn-ppw__thing { animation: ppw-put 560ms cubic-bezier(.3, 0, .2, 1) calc(400ms + var(--i) * 210ms) both; }
+@keyframes ppw-put { from { opacity: 0; transform: translateY(-3px); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+.pyn-ppw--head .pyn-ppw__veil .is-cloth { transform-origin: 100% 0; }
+.pyn-ppw--head.is-waiting .pyn-ppw__veil .is-cloth { transform: translate(-62px, -3px) scale(1.8, 1.05); }
+.pyn-ppw--head.is-opening .pyn-ppw__veil .is-cloth { animation: ppw-lift 1800ms cubic-bezier(.5, 0, .15, 1) 150ms both; }
+@keyframes ppw-lift { from { transform: translate(-62px, -3px) scale(1.8, 1.05); } to { transform: none; } }
+.pyn-ppw--head.is-living:not(.is-opening) .pyn-ppw__veil .is-cloth { animation: ppw-drift 7s ease-in-out infinite alternate; }
+@keyframes ppw-drift { from { transform: none; } to { transform: translate(-1.2px, .6px) scale(1.015, 1); } }
+
+/* while she looks: the picture breathes, the pearls swing a little */
+.pyn-ppw.is-living:not(.is-opening) .pyn-ppw__cam { animation: ppw-breathe 9s ease-in-out infinite alternate; }
+@keyframes ppw-breathe { from { transform: none; } to { transform: scale(1.028); } }
+.pyn-ppw--throat.is-living:not(.is-opening) .pyn-ppw__pearls { transform-origin: 50% -30%; animation: ppw-hang 5s ease-in-out infinite; }
+@keyframes ppw-hang { 0%, 100% { transform: none; } 25% { transform: rotate(.35deg); } 75% { transform: rotate(-.35deg); } }
+
+/* ==================================================================== phones, all */
+@media (max-width: 899px) {
+  .pyn-ppw { padding-inline: 0; padding-bottom: 56px; }
+  .pyn-ppw__words { display: flex; flex-direction: column; padding: 30px 20px 0; }
+  .pyn-ppw__head { order: 1; }
+  .pyn-ppw__silks { order: 2; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .pyn-ppw__cloth { height: 92px; }
+  .pyn-ppw__silkn { font-size: 15.5px; }
+  .pyn-ppw__ways { order: 3; margin-top: 26px; }
+  .pyn-ppw__ways { gap: 10px; } .pyn-ppw__ways .pyn-btn { flex: 1 1 auto; padding-inline: 14px; white-space: nowrap; }
+}
+@media (max-width: 899px) { .pyn-ppw--throat { display: flex; flex-direction: column; } .pyn-ppw--throat .pyn-ppw__in { display: flex; flex-direction: column; } .pyn-ppw--throat .pyn-ppw__pic { order: -1; } .pyn-ppw--long .pyn-ppw__in, .pyn-ppw--head .pyn-ppw__in { display: flex; flex-direction: column; } .pyn-ppw--long .pyn-ppw__pic, .pyn-ppw--head .pyn-ppw__pic { order: -1; } }

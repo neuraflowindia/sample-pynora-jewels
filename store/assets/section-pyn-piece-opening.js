@@ -5,17 +5,19 @@
      120 px band sweeping from the keystone down both sides in 750 ms, one soft flash per side; at rest one tile glints
      every 9 s (I5), only while P1 is on screen and the tab is visible.
    - The gallery: the thumbnails (buttons) and Left / Right on the focused gallery change the picture; on phones the
-     pictures are a swipe strip with dots over the picture's foot. The picture itself is a button on every size: it
-     opens the full-screen viewer (<dialog>): the picture fills the screen; a tap or Enter shows it at full size,
-     panned by scrolling (the page's own pinch is off inside, so ✕ stays put); a swipe, the arrows or Left / Right show
-     the next; ✕, Escape and Back close it and focus returns to the picture.
+     pictures are a swipe strip with dots on the frame's foot. The picture itself is a button on every size: it opens the
+     full-screen viewer (<dialog>): the whole picture, fitted and centred; a click, a tap or Enter brings it closer round
+     that spot, the wheel round the pointer, two fingers round the point between them; a drag moves it (the page's own
+     pinch is off inside, so the cross stays put); a swipe, the arrows or Left / Right show the next; the cross, Escape
+     and Back close it and focus returns to the picture.
    - Zoom A (laptops, a fine pointer): a 150 px loupe follows the pointer, magnifying min(2.4, source width / shown
      width) from each picture's own sharpest copy (data-zoom, data-zw: the main picture's sharpened 2,048 px master).
    - The ground: a pool of light follows the pointer and brightens the lattice's tiles (laptops), never under the buy
      box (its rectangle is cut out of the light's mask); on phones a slow light drifts across every 12 s (CSS) while
      this is the one living ground (PynAmbient). Never under reduced motion.
    - The buy box: Add to bag adds the piece and opens the bag; then every Add to bag reads "In your bag · View bag"
-     (it opens the bag) and "Add a gift note" appears (the bag opens with its envelope open, PynGiftNote.open()).
+     (it opens the bag) and the tile "Add a gift note" takes the video's place (the bag opens with its envelope open,
+     PynGiftNote.open()).
      Ask Divi's WhatsApp message carries the page's full address. The breadcrumb ends at the list: its link follows
      ?from=<list handle>, and when the list's own page saved its full address (filters included, sessionStorage
      "pyn-list", assets/pyn-cards.js) for that same handle, it leads back there.
@@ -263,7 +265,7 @@
   var vItems = viewer ? Array.prototype.slice.call(viewer.querySelectorAll("[data-vi]")) : [];
   var vDots = viewer ? Array.prototype.slice.call(viewer.querySelectorAll("[data-viewer-dots] i")) : [];
   var vGo = viewer ? Array.prototype.slice.call(viewer.querySelectorAll("[data-viewer-go]")) : [];
-  var vPushed = false, vNow = 0, opener = null;
+  var vPushed = false, vNow = 0, vAim = -1, vWait = 0, vRun = 0, opener = null;
   function vIndex() { return Math.round(vStrip.scrollLeft / Math.max(1, vStrip.clientWidth)); }
   function vMark(i) {
     vNow = i;
@@ -274,26 +276,61 @@
       var z = it.querySelector("[data-vzoom]"); if (z) z.tabIndex = k === i ? 0 : -1;
     });
   }
-  function unzoom() {
-    vItems.forEach(function (it) {
-      if (!it.classList.contains("is-full")) return;
-      it.classList.remove("is-full"); it.scrollTop = 0; it.scrollLeft = 0;
-      var z = it.querySelector("[data-vzoom]"); if (z) z.setAttribute("aria-pressed", "false");
-    });
-    if (viewer) viewer.classList.remove("is-full");
+  /* closer: k times the fitted size, moved by x, y (px); the picture never leaves the window it can fill */
+  var Z = { k: 1, x: 0, y: 0 }, NEAR = 1.02;
+  function frame() {
+    var it = vItems[vNow], btn = it && it.querySelector("[data-vzoom]"), img = btn && btn.querySelector("img"); if (!img) return null;
+    var W = it.clientWidth, H = it.clientHeight, h = btn.offsetHeight, nw = img.naturalWidth || +img.getAttribute("width"), nh = img.naturalHeight || +img.getAttribute("height");
+    var fit = Math.min(W / nw, h / nh), dpr = window.devicePixelRatio || 1;
+    // as close as the file's own pixels allow, at least 2 times, at most 4
+    return { it: it, btn: btn, img: img, W: W, H: H, h: h, w: nw * fit, ht: nh * fit, max: Math.min(4, Math.max(2, 1 / fit / Math.min(dpr, 1.5))) };
+  }
+  function vSet(k, x, y, held) {
+    var f = frame(); if (!f) return;
+    k = Math.min(f.max, Math.max(1, k));
+    var near = k > NEAR, mx = Math.max(0, (f.w * k - f.W) / 2), up = f.ht * k > f.H;
+    Z = near ? { k: k, x: clamp(x, -mx, mx), y: up ? clamp(y, f.H - f.h / 2 - f.ht * k / 2, f.ht * k / 2 - f.h / 2) : (f.H - f.h) / 2 * (f.ht * k > f.h ? 1 : 0) } : { k: 1, x: 0, y: 0 };
+    f.it.style.setProperty("--k", Z.k.toFixed(4)); f.it.style.setProperty("--x", Z.x.toFixed(1) + "px"); f.it.style.setProperty("--y", Z.y.toFixed(1) + "px");
+    f.it.classList.toggle("is-full", near); f.it.classList.toggle("is-held", !!held); viewer.classList.toggle("is-full", near);
+    f.btn.setAttribute("aria-pressed", String(near));
+  }
+  // k times the fitted size, with the spot under (cx, cy) staying where it is
+  function vAt(k, cx, cy, held, from) {
+    var f = frame(); if (!f) return;
+    var r = f.it.getBoundingClientRect(), o = from || Z, px_ = cx - r.left - f.W / 2, py_ = cy - r.top - f.h / 2;
+    k = Math.min(f.max, Math.max(1, k));
+    vSet(k, px_ - (px_ - o.x) * k / o.k, py_ - (py_ - o.y) * k / o.k, held);
+  }
+  function unzoom() { if (Z.k > 1) vSet(1, 0, 0); }
+  // a browser can drop a slide when presses come very quickly: if the strip has come to rest short of the picture she asked
+  // for (twice the same place, read when a frame is drawn, so a slide under way on a slow computer is left alone), it goes on
+  function vArrive(was) {
+    clearTimeout(vWait); var run = ++vRun; if (vAim < 0) return;
+    vWait = setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (run !== vRun || vAim < 0 || !viewer.open) return;
+      var x = vStrip.scrollLeft, to = vAim * vStrip.clientWidth;
+      if (Math.abs(x - to) < 2) { vAim = -1; return; }
+      if (x === was) vStrip.scrollTo({ left: to, behavior: "smooth" });
+      vArrive(x);
+    }); }); }, 400);
   }
   function vGoTo(i, smooth) {
     i = clamp(i, 0, vItems.length - 1);
     unzoom();
+    // while the strip slides to this picture it counts as the one she is on, so a second quick press goes one further
+    vAim = smooth && !reduce ? i : -1;
     vStrip.scrollTo({ left: i * vStrip.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" });
     vMark(i);
-    var z = vItems[i].querySelector("[data-vzoom]"); if (z && viewer.contains(doc.activeElement) && doc.activeElement !== z && doc.activeElement.hasAttribute("data-vzoom")) z.focus({ preventScroll: true });
+    vArrive(-1);
+    // the keys stay with the picture: an arrow button that has nowhere further to go is switched off and would lose them
+    var z = vItems[i].querySelector("[data-vzoom]"), a = doc.activeElement; if (z && a !== z && (!viewer.contains(a) || a.disabled || a.hasAttribute("data-vzoom"))) z.focus({ preventScroll: true });
   }
   function openViewer(i, from) {
     if (!viewer || !viewer.showModal || viewer.open) return;
     opener = from || null;
     hideLoupe();
     viewer.showModal();
+    vAim = -1;
     vStrip.scrollLeft = i * vStrip.clientWidth;
     vMark(i);
     var z = vItems[i] && (vItems[i].querySelector("[data-vzoom]") || vItems[i].querySelector("video"));
@@ -314,42 +351,87 @@
     var to = opener && opener.isConnected && !opener.hasAttribute("data-open-viewer") ? opener : back;
     if (to) to.focus({ preventScroll: true });
   }
-  // a tap or Enter: the picture at full size (its own pixels, at least twice the fitted size), the tapped spot kept
-  // under the finger; again: back to fitting the screen
+  // a click, a tap or Enter: closer round that spot (Enter: round the middle); again: back to the whole picture
   function zoomToggle(btn, e) {
-    var it = btn.closest("[data-vi]"), img = btn.querySelector("img");
-    if (!it || !img) return;
-    if (it.classList.contains("is-full")) { unzoom(); return; }
-    var r = it.getBoundingClientRect(), ar = (img.naturalWidth || +img.getAttribute("width")) / (img.naturalHeight || +img.getAttribute("height")) || .8;
-    var fitW = Math.min(r.width, r.height * ar), fitH = fitW / ar, fitL = r.left + (r.width - fitW) / 2, fitT = r.top + (r.height - fitH) / 2;
-    var dpr = window.devicePixelRatio || 1, nat = img.naturalWidth || +img.getAttribute("width") || fitW;
-    var W = Math.round(Math.max(nat / dpr, fitW * 2)), H = Math.round(W / ar);
-    var cx = e && e.clientX ? e.clientX : r.left + r.width / 2, cy = e && e.clientY ? e.clientY : r.top + r.height / 2;
-    var fx = clamp((cx - fitL) / fitW), fy = clamp((cy - fitT) / fitH);
-    it.style.setProperty("--vz-w", W + "px"); it.style.setProperty("--vz-h", H + "px");
-    it.classList.add("is-full"); viewer.classList.add("is-full");
-    btn.setAttribute("aria-pressed", "true");
-    it.scrollLeft = fx * W - (cx - r.left);
-    it.scrollTop = fy * H - (cy - r.top);
+    if (Z.k > 1) { unzoom(); return; }
+    var f = frame(); if (!f) return;
+    var r = f.it.getBoundingClientRect();
+    vAt(Math.min(f.max, Math.max(2, f.max * .8)), e ? e.clientX : r.left + r.width / 2, e ? e.clientY : r.top + f.h / 2);
   }
   if (viewer && vStrip) {
     viewer.querySelector("[data-viewer-close]").addEventListener("click", function () { closeViewer(false); });
     viewer.addEventListener("cancel", function (e) { e.preventDefault(); closeViewer(false); });
     window.addEventListener("popstate", function () { if (viewer.open) closeViewer(true); });
     viewer.addEventListener("click", function (e) {
+      if (dragged) { dragged = false; return; }
       var z = e.target.closest("[data-vzoom]"); if (z) { zoomToggle(z, e.detail ? e : null); return; }
       var g = e.target.closest("[data-viewer-go]"); if (g) vGoTo(vNow + +g.getAttribute("data-viewer-go"), true);
     });
     viewer.addEventListener("keydown", function (e) {
-      if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !viewer.classList.contains("is-full")) {
-        e.preventDefault(); vGoTo(vNow + (e.key === "ArrowRight" ? 1 : -1), true);
-      }
+      var d = { ArrowRight: [-1, 0], ArrowLeft: [1, 0], ArrowDown: [0, -1], ArrowUp: [0, 1] }[e.key]; if (!d) return;
+      if (Z.k > 1) { e.preventDefault(); vSet(Z.k, Z.x + d[0] * 80, Z.y + d[1] * 80); }
+      else if (d[0]) { e.preventDefault(); vGoTo(vNow - d[0], true); }
     });
+    var dragged = false, hold = null;
+    // the mouse: the wheel round the pointer, a drag moves the close picture
+    viewer.addEventListener("wheel", function (e) {
+      if (!e.target.closest("[data-vzoom]") || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault(); vAt(Z.k * Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0022)), e.clientX, e.clientY, true);
+      clearTimeout(hold); hold = setTimeout(function () { var f = frame(); if (f) f.it.classList.remove("is-held"); }, 160);
+    }, { passive: false });
+    viewer.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button || Z.k <= 1 || !e.target.closest("[data-vzoom]")) return;
+      var sx = e.clientX, sy = e.clientY, zx = Z.x, zy = Z.y, moved = false;
+      dragged = false;
+      function move(m) {
+        if (!moved && Math.hypot(m.clientX - sx, m.clientY - sy) < 5) return;
+        moved = true; vSet(Z.k, zx + m.clientX - sx, zy + m.clientY - sy, true);
+      }
+      function up() {
+        doc.removeEventListener("pointermove", move); doc.removeEventListener("pointerup", up); doc.removeEventListener("pointercancel", up);
+        dragged = moved; var f = frame(); if (f) f.it.classList.remove("is-held");
+        setTimeout(function () { dragged = false; }, 60);
+      }
+      doc.addEventListener("pointermove", move); doc.addEventListener("pointerup", up); doc.addEventListener("pointercancel", up);
+    });
+    // fingers: two bring it closer round the point between them, one moves it once it is close
+    var touch = null;
+    function mid(t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 }; }
+    function start(e) {
+      var t = e.touches;
+      if (!t.length || !e.target.closest("[data-vzoom]")) { touch = null; return; }
+      if (t.length >= 2) { var m = mid(t); touch = { two: true, d: m.d, x: m.x, y: m.y, z: { k: Z.k, x: Z.x, y: Z.y } }; e.preventDefault(); }
+      else touch = Z.k > 1 ? { two: false, x: t[0].clientX, y: t[0].clientY, z: { k: Z.k, x: Z.x, y: Z.y } } : null;
+    }
+    viewer.addEventListener("touchstart", start, { passive: false });
+    viewer.addEventListener("touchmove", function (e) {
+      if (!touch) return;
+      var t = e.touches; e.preventDefault();
+      if (touch.two && t.length >= 2) {
+        var m = mid(t), o = touch.z;
+        vAt(o.k * m.d / touch.d, touch.x, touch.y, true, o); vSet(Z.k, Z.x + m.x - touch.x, Z.y + m.y - touch.y, true); dragged = true;
+      } else if (!touch.two && t.length === 1) {
+        var dx = t[0].clientX - touch.x, dy = t[0].clientY - touch.y;
+        if (!dragged && Math.hypot(dx, dy) < 6) return;
+        dragged = true; vSet(Z.k, touch.z.x + dx, touch.z.y + dy, true);
+      }
+    }, { passive: false });
+    function end(e) {
+      var f = frame(); if (f) f.it.classList.remove("is-held");
+      if (e.touches.length) { start(e); return; }
+      touch = null;
+      if (Z.k > 1 && Z.k < 1.12) unzoom();
+      setTimeout(function () { dragged = false; }, 350);
+    }
+    viewer.addEventListener("touchend", end); viewer.addEventListener("touchcancel", end);
+    window.addEventListener("resize", function () { if (viewer.open) { unzoom(); vStrip.scrollLeft = vNow * vStrip.clientWidth; } });
     var vt = false;
     vStrip.addEventListener("scroll", function () {
       if (vt || viewer.classList.contains("is-full")) return; vt = true;
-      requestAnimationFrame(function () { vt = false; var i = vIndex(); if (i !== vNow) vMark(i); });
+      requestAnimationFrame(function () { vt = false; var i = vIndex(); if (vAim >= 0) { if (Math.abs(vStrip.scrollLeft - vAim * vStrip.clientWidth) < 2) vAim = -1; return; } if (i !== vNow) vMark(i); });
     }, { passive: true });
+    // her own finger or wheel takes over from a slide under way
+    ["touchstart", "wheel"].forEach(function (n) { vStrip.addEventListener(n, function () { vAim = -1; }, { passive: true }); });
   }
   $$("[data-open-viewer]").forEach(function (b) {
     b.addEventListener("click", function () { if (t3p > 0 && t3p < 1) return; openViewer(+b.getAttribute("data-open-viewer"), b); });
@@ -389,23 +471,30 @@
 
   /* ---------- The buy box: the bag, the gift note, Ask Divi, the breadcrumb ---------- */
   var IN = "In your bag · View bag";
-  function inBag() { return !!(Store && Store.bag().some(function (l) { return l.id === id; })); }
-  var giftRow = $("[data-pp-giftrow]");
+  // her size, or the gift card's amount and words (section-pyn-piece-part.js): "in your bag" means this very choice
+  function choice() { return window.PynPiece ? window.PynPiece.choice() : {}; }
+  function inBag() {
+    var c = choice();
+    return !!(Store && Store.bag().some(function (l) { return l.id === id && (!c.size || l.size === c.size) && (!c.amount || (l.amount === c.amount && l.note === (c.note || ""))); }));
+  }
+  var giftRow = $("[data-pp-giftrow]"), videoRow = $("[data-pp-videorow]");
   function syncBag() {
-    var on = inBag();
+    var on = inBag(), change = !on && !!(window.PynPiece && window.PynPiece.changes && window.PynPiece.changes()); // her gift card, in other words
     $$("[data-pp-add]", doc).forEach(function (b) {
       b.classList.toggle("is-in", on);
-      var l = b.querySelector("[data-pp-label]"); if (l) l.textContent = on ? IN : "Add to bag";
+      var l = b.querySelector("[data-pp-label]"); if (l) l.textContent = on ? IN : change ? "Save the change" : "Add to bag";
     });
-    if (giftRow) giftRow.hidden = !on;
+    if (giftRow) { giftRow.hidden = !on; if (videoRow) videoRow.hidden = on; }
   }
   doc.addEventListener("click", function (e) {
     var add = e.target.closest && e.target.closest("[data-pp-add]");
     if (add && Store && window.PynSheets) {
       e.preventDefault();
       if (inBag()) { window.PynSheets.open("bag", add); return; }
+      if (window.PynPiece && window.PynPiece.changes && window.PynPiece.changes()) { window.PynPiece.save(); window.PynSheets.open("bag", add); return; }
       if (add._busy) return; add._busy = true;
-      Promise.resolve(Store.add(id)).then(function () { window.PynSheets.open("bag", add); }, function () {}).then(function () { add._busy = false; });
+      var c = choice(); c.opener = add;
+      Promise.resolve(Store.add(id, c)).then(function () { window.PynSheets.open("bag", add); }, function () {}).then(function () { add._busy = false; });
       return;
     }
     var gift = e.target.closest && e.target.closest("[data-pp-gift]");
@@ -416,12 +505,13 @@
     }
   });
   if (Store) Store.on("bag", syncBag);
+  sec.addEventListener("pyn-choice", syncBag);
   syncBag();
 
   // WhatsApp: the message ends with the page's full address (the build wrote the page's file name in its place)
   if (piece) {
     var full = new URL(piece.url, location.href).href.split("#")[0].split("?")[0], file = piece.url.split("?")[0];
-    $$("[data-pp-ask], [data-pp-make]", doc).forEach(function (a) {
+    $$("[data-pp-ask], [data-pp-make], [data-pp-share]", doc).forEach(function (a) {
       try {
         var u = new URL(a.href), t = u.searchParams.get("text");
         if (t && t.indexOf(file) !== -1 && t.indexOf(full) === -1) { u.searchParams.set("text", t.replace(file, full)); a.href = u.toString(); }
@@ -469,7 +559,7 @@
   }
   if ("IntersectionObserver" in window && own) {
     new IntersectionObserver(function (es) {
-      es.forEach(function (e) { ownSeen = e.isIntersecting; ownAbove = e.boundingClientRect.top < 0; });
+      es.forEach(function (e) { ownSeen = e.isIntersecting; ownAbove = e.boundingClientRect.top < window.innerHeight * .3; });
       updateBar();
     }, { threshold: 0, rootMargin: "-70px 0px 0px 0px" }).observe(own);
     // the footer counts once it truly shows (a footer only touching the view's foot does not hide the bar)
@@ -628,9 +718,17 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------- Start ---------- */
-  function relayout() { geo = null; layout(); t3set(); updateBar(); }
+  // a name of two lines on a phone: the picture gives that line back, so the whole name stands above the bottom bar
+  var name = $("#pp-name");
+  function twoLines() {
+    if (laptop.matches || !name) return;
+    var cs = getComputedStyle(name), one = parseFloat(cs.lineHeight) || 34, more = Math.max(0, Math.round(name.offsetHeight / one) - 1) * Math.round(one) + "px";
+    if (sec.style.getPropertyValue("--more") !== more) sec.style.setProperty("--more", more);
+  }
+  function relayout() { twoLines(); geo = null; layout(); t3set(); updateBar(); }
   laptop.addEventListener && laptop.addEventListener("change", function () { show(now, { force: true }); relayout(); });
   t3mq.addEventListener && t3mq.addEventListener("change", relayout);
+  twoLines();
   t3set();
   layout();
   window.addEventListener("resize", relayout, { passive: true });

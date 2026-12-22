@@ -1,0 +1,31 @@
+/* Section · the open box and her note (Gifts, chunk 28 B8), on the deep sage. The card stands between the box and its own
+   front wall, so a kept note slides down inside it. */
+.pyn-section.pyn-giftbox { min-height: 0; padding-block: clamp(64px, 9svh, 108px); }
+.pyn-giftbox::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(48% 70% at 30% 52%, rgb(230 211 166 / .3), rgb(230 211 166 / 0)), var(--pat-lattice-gold); background-size: auto, var(--pat-size); opacity: .42; }
+.pyn-giftbox__in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 110px); align-items: center; }
+.pyn-giftbox__set { position: relative; justify-self: center; width: min(100%, 540px); }
+.pyn-giftbox__box { width: 100%; height: auto; filter: drop-shadow(0 26px 24px rgb(20 26 16 / .5)); }
+.pyn-giftbox__front { position: absolute; inset: 0; width: 100%; height: auto; pointer-events: none; }
+.pyn-giftbox__card { position: absolute; left: 13%; top: 37%; width: 70%; aspect-ratio: 1.72; rotate: -4deg; padding: 5.5% 7% 9%; background: linear-gradient(150deg, #FFFDF6, #F6EBD6); border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(176 144 90 / .75), 0 18px 26px -14px rgb(35 10 14 / .75); transition: translate .9s var(--ease-travel), rotate .9s var(--ease-travel), scale .9s var(--ease-travel); }
+.pyn-giftbox__card::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgb(180 142 82 / .6); border-radius: 4px; pointer-events: none; }
+.pyn-giftbox__field { position: relative; width: 100%; height: 100%; border: 0; background: none; resize: none; outline: none; text-align: center; color: #4A1420; font: italic 400 24px/1.42 var(--f-text); overflow: hidden; }
+.pyn-giftbox__field.is-long { font-size: 19px; }
+/* an empty card: a crimson pencil, "Write to her here" and a waiting cursor */
+.pyn-giftbox__hint { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; gap: 10px; padding-bottom: 4%; pointer-events: none; color: #6E4A44; font: italic 400 24px/1.3 var(--f-text); } .pyn-giftbox__field:placeholder-shown:not(:focus) ~ .pyn-giftbox__hint { display: flex; }
+.pyn-giftbox__hint svg { width: 32px; height: 32px; flex: none; filter: drop-shadow(0 3px 2px rgb(74 20 32 / .3)); } .pyn-giftbox__hint i { width: 2px; height: 1.25em; margin-left: -6px; background: var(--crimson); animation: pyn-giftbox-caret 1.1s steps(1) infinite paused; } .is-living .pyn-giftbox__hint i { animation-play-state: running; } @keyframes pyn-giftbox-caret { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.pyn-giftbox__card.is-written .pyn-giftbox__field { animation: pyn-giftbox-write .7s var(--ease) both; } @keyframes pyn-giftbox-write { from { -webkit-mask-size: 0 100%; mask-size: 0 100%; } to { -webkit-mask-size: 130% 100%; mask-size: 130% 100%; } } .pyn-giftbox__field { -webkit-mask: linear-gradient(90deg, #000 80%, transparent) 0 0 / 130% 100% no-repeat; mask: linear-gradient(90deg, #000 80%, transparent) 0 0 / 130% 100% no-repeat; }
+.pyn-giftbox__card:focus-within { box-shadow: 0 0 0 2px var(--gold-hi), 0 22px 30px -14px rgb(35 10 14 / .8); }
+.pyn-giftbox__count { position: absolute; right: 18px; bottom: 12px; font: 400 15px/1 var(--f-text); color: var(--gold-text); font-variant-numeric: lining-nums; }
+.pyn-giftbox__motif { position: absolute; left: 50%; bottom: 10px; margin-left: -11px; --motif-size: 22px; }
+[data-tone="dark"] .pyn-giftbox__motif { color: var(--gold); }
+.is-kept .pyn-giftbox__card { translate: 1% 26%; rotate: 8deg; scale: .66; }
+.is-kept .pyn-giftbox__count { opacity: 0; }
+.pyn-giftbox__words .pyn-head { margin-bottom: 20px; }
+.pyn-giftbox__ready { margin-bottom: 26px; } .pyn-giftbox__ready[hidden], html:not(.js) .pyn-giftbox__ready { display: none; } .pyn-giftbox__ready p { margin: 0 0 10px; font: 600 16.5px/1.3 var(--f-text); color: #F0E6D2; } .pyn-giftbox__ready ul { display: grid; justify-items: start; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.pyn-giftbox__line { appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 8px 20px; border-radius: 6px; text-align: start; font: italic 400 18px/1.35 var(--f-text); color: #4A1420; background: linear-gradient(150deg, #FFFDF6, #F6EBD6); box-shadow: 0 0 0 1px rgb(176 144 90 / .75), 0 10px 14px -10px rgb(20 26 16 / .8); transition: translate .2s var(--ease-out), box-shadow .2s; } .pyn-giftbox__line[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--gold-hi), 0 10px 14px -10px rgb(20 26 16 / .8); } .pyn-giftbox__line:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .pyn-giftbox__line:hover { translate: 0 -2px; } }
+.pyn-giftbox__things { display: grid; gap: 12px; margin-bottom: 30px; } .pyn-giftbox__things li { display: flex; align-items: center; gap: 14px; font: 500 19px/1.4 var(--f-text); --motif-size: 20px; }
+.pyn-giftbox [data-note-keep][hidden] { display: none; }
+.pyn-giftbox__kept { display: flex; align-items: center; gap: 20px; min-height: 48px; font: 400 22px/1.3 var(--f-display); color: var(--gold-light); } .pyn-giftbox__kept[hidden] { display: none; }
+@media (max-width: 899px) { .pyn-giftbox__in { grid-template-columns: minmax(0, 1fr); gap: 26px; } .pyn-giftbox__words { display: contents; } .pyn-giftbox__words .pyn-head { order: -1; margin-bottom: 0; } .pyn-giftbox__things { order: 5; margin: 0; } .pyn-giftbox__ready { margin: 0; } .pyn-giftbox__line { font-size: 17px; padding-inline: 16px; } .pyn-giftbox__hint { font-size: 21px; } .pyn-giftbox__card { left: 9%; top: 34%; width: 80%; aspect-ratio: 1.6; } .pyn-giftbox__field { font-size: 19px; } .pyn-giftbox__field.is-long { font-size: 16px; line-height: 1.35; } .pyn-giftbox__things li { font-size: 17.5px; } }
+@media (prefers-reduced-motion: reduce) { .pyn-giftbox__hint i, .pyn-giftbox__card.is-written .pyn-giftbox__field { animation: none; } }

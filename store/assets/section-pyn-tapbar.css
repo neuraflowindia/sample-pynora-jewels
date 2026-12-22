@@ -1,0 +1,12 @@
+/* Pynora store · the answer at her thumb (chunk 28, fix round), prefix pyn-tb: on a phone, a solid ivory bar at the foot of
+   the screen while its section is there, with what she tapped, its price, its answer and the button. It is the last child of
+   its section, whose overflow must be visible (sticky). On a laptop the section shows the same words beside the tool. */
+.pyn-tb { display: none; }
+@media (max-width: 899px) {
+  .pyn-tb { position: sticky; bottom: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)) 20px; background: #FFFDF7; color: var(--ink); box-shadow: 0 -1px 0 rgb(176 144 90 / .7), 0 -14px 22px -18px rgb(var(--oxblood) / .5); }
+  .pyn-tb__w { flex: 1 1 auto; min-width: 0; min-height: 44px; display: grid; align-content: center; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .pyn-tb__w b { display: block; font: 400 17px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .pyn-tb__w > span { font: 500 15px/1.3 var(--f-text); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: lining-nums; } .pyn-tb__w > span i { font-style: normal; font-weight: 600; font-size: 16px; color: var(--crimson); margin-right: 5px; }
+  .pyn-tb__w:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 6px; } .pyn-tb__a { color: var(--sage-deep); }
+  .pyn-tb .pyn-btn { flex: none; width: auto; height: auto; min-height: 46px; padding: 0 17px; border-radius: var(--r-btn); white-space: nowrap; } .pyn-tb .pyn-btn:disabled { background: none; box-shadow: inset 0 0 0 1px rgb(176 144 90 / .8); color: var(--ink-2); cursor: default; }
+}

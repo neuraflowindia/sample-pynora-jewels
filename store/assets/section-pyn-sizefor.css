@@ -1,0 +1,8 @@
+/* Pynora store · the size for one piece (chunk 28, fix round), prefix pyn-sf: the piece she came from, named over the size
+   finder, and the crimson button that takes her size back to it (section-pyn-sizefor.js). */
+.pyn-sf { display: inline-flex; align-items: center; gap: 14px; margin: 14px 0 0; font: 400 18px/1.3 var(--f-text); text-align: start; } .pyn-sf[hidden], .pyn-sf__use[hidden] { display: none; }
+.pyn-sf .pyn-thumb { flex: none; width: 52px; height: 60px; border-radius: 26px 26px 8px 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--gold), 0 0 0 4px rgb(255 253 246 / .7), 0 0 0 5px rgb(180 142 82 / .5); } .pyn-sf .pyn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pyn-sf b { display: block; font: 400 21px/1.2 var(--f-display); }
+.pyn-btn.pyn-sf__use { max-width: 100%; height: auto; min-height: 50px; padding-block: 10px; line-height: 1.25; white-space: normal; text-wrap: balance; }
+/* a long name in a button breaks in the middle, not before its last word */
+[data-sf-kind] .pyn-btn { text-wrap: balance; }

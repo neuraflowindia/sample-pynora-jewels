@@ -1,0 +1,85 @@
+/* Pynora store · the product page, the part each kind of piece needs (chunk 28 J; tools/piece-kind.mjs), the arrival
+   form behind one tap on laptops, and the buy box of the pages with one piece (data-one): the price and its tax on one
+   line, what is in the box under it. Drawings are fine gold lines, to scale; the piece itself is drawn in crimson. */
+.pyn-ppf { --draw: 124px; display: grid; grid-template-columns: var(--draw) minmax(0, 1fr); gap: 20px; align-items: center; width: 100%; padding: 14px 0; box-sizing: border-box;
+  border-block: 1px solid rgb(176 144 90 / .42); }
+.pyn-ppf__draw svg { display: block; width: 100%; height: auto; max-height: 128px; fill: none; stroke: var(--gold-lo); stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.pyn-ppf__draw svg * { vector-effect: non-scaling-stroke; }
+.pyn-ppf__draw .is-body { stroke-width: 1.4; }
+.pyn-ppf__draw .is-faint { stroke-width: 1; opacity: .7; }
+.pyn-ppf__draw .is-min { stroke: var(--crimson); stroke-width: 1.2; stroke-dasharray: 2 4; opacity: .8; }
+.pyn-ppf__draw .is-thread { stroke: var(--crimson); stroke-width: 2.2; }
+.pyn-ppf__draw .is-stone { fill: var(--crimson); stroke: var(--gold-hi); stroke-width: 1.2; }
+.pyn-ppf__draw .is-drop { stroke: var(--crimson); stroke-width: 1.8; fill: rgb(158 27 50 / .1); }
+.pyn-ppf__draw .is-rule { stroke: var(--gold-lo); stroke-width: 1.1; }
+.pyn-ppf__draw image { filter: drop-shadow(0 .5px .4px rgb(var(--oxblood) / .4)); }
+.pyn-ppf__facts { display: grid; gap: 3px; min-width: 0; }
+.pyn-ppf__t { margin: 0; font: 400 20px/1.25 var(--f-display); color: var(--ink); padding: 0; text-wrap: balance; }
+.pyn-ppf__l { margin: 0; font: 400 16px/1.45 var(--f-text); color: var(--ink-2); font-variant-numeric: lining-nums; text-wrap: pretty; }
+.pyn-ppf__necks { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 4px 0 0; font: 400 15px/1.4 var(--f-text); color: var(--ink-2); }
+.pyn-ppf__necks svg { width: 32px; height: 32px; fill: none; stroke: var(--gold-lo); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pyn-ppf__necks .is-line { stroke: var(--crimson); stroke-width: 2; }
+.pyn-ppf__necks span { flex: 1 1 100%; text-wrap: balance; }
+
+/* sizes and amounts */
+.pyn-ppf--sizes, .pyn-ppf--card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.pyn-ppf__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pyn-ppf__find { font-size: 15.5px; }
+.pyn-ppf__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pyn-ppf__chip { flex: 1 1 0; min-width: 48px; padding: 0 6px; justify-content: center; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+.pyn-ppf__set { min-width: 0; margin: 0; padding: 0; border: 0; }
+.pyn-ppf__set .pyn-ppf__chips { margin-top: 10px; }
+.pyn-ppf--card .pyn-ppf__chip { min-width: 78px; }
+.pyn-ppf__another { appearance: none; position: relative; justify-self: start; margin-left: 94px; border: 0; background: none; padding: 0; min-height: 30px; cursor: pointer; font: 600 15.5px/1.3 var(--f-text); color: var(--crimson); text-decoration: underline; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 4px; }
+.pyn-ppf__another::after { content: ""; position: absolute; inset: -7px -12px; } .pyn-ppf__another[hidden] { display: none; } .pyn-ppf__another:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 4px; }
+.pyn-ppf__field { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 10px; font: 600 15.5px/1.3 var(--f-text); color: var(--ink); }
+.pyn-ppf__field .pyn-input { width: 100%; min-height: 44px; padding: 9px 14px; font-size: 16px; line-height: 1.4; box-sizing: border-box; border-radius: 12px; resize: none; }
+
+/* the buy box of one piece: price, tax and what is in the box close together, one row of quiet links under the buttons */
+.pyn-pp[data-one] .pyn-pp__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.pyn-pp__inset { margin: 4px 0 0; font: 600 16px/1.4 var(--f-text); color: var(--ink); }
+.pyn-pp[data-one] .pyn-pp__line { margin-top: 8px; }
+.pyn-pp[data-one] .pyn-pp__line { font-size: calc(var(--line) - .5px); line-height: 1.5; }
+.pyn-pp__offer { grid-template-columns: minmax(0, 1fr); }
+.pyn-pp__do { grid-template-columns: minmax(0, 1fr); }
+
+/* the arrival form, one tap away: on laptops it opens above its line, on phones in place, under it */
+html:not(.js) .pyn-pp__arrives { display: none; }
+/* the line she opened it with is its title (it still names the form for a screen reader) */
+.pyn-pp__arrives .pyn-arr__t { display: none; }
+@media (min-width: 900px) {
+  .pyn-pp__gap { min-height: 10px; }
+  .pyn-pp__arrives { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(100% + 8px); visibility: hidden; opacity: 0; translate: 0 8px;
+    transition: opacity .2s var(--ease-out), translate .24s var(--ease-out), visibility 0s .24s; }
+  .pyn-pp__arrives .pyn-arr { box-shadow: 0 0 0 1px rgb(176 144 90 / .6), 0 26px 44px -18px rgb(var(--oxblood) / .5); }
+  .pyn-pp__foot.is-open .pyn-pp__arrives { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
+}
+@media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) { .pyn-pp[data-one] { --h1: 38px; --price: 25px; --line: 17px; }
+  /* a made-to-order or sold-out piece carries its strip as well: the name a size smaller, on one line, and all of it in one view */
+  .pyn-pp:is([data-status="made"], [data-status="sold"]) { --h1: 34px; }
+  [data-status="made"] .pyn-ppf { padding-block: 10px; } }
+@media (min-width: 1600px) {
+  .pyn-ppf { --draw: 156px; gap: 26px; padding: 18px 0; }
+  .pyn-ppf__draw svg { max-height: 158px; }
+  .pyn-ppf__t { font-size: 24px; } .pyn-ppf__l { font-size: 18px; } .pyn-ppf__necks { font-size: 16.5px; } .pyn-pp__inset { font-size: 18px; }
+  .pyn-ppf__field { font-size: 17px; }
+}
+/* a shorter laptop window: the drawing gives way first */
+@media (min-width: 900px) and (max-height: 820px) { .pyn-ppf { --draw: 96px; padding: 10px 0; } .pyn-ppf__draw svg { max-height: 96px; } }
+
+@media (max-width: 899px) {
+  .pyn-ppf { --draw: 118px; gap: 18px; }
+  .pyn-pp[data-one] .pyn-pp__line { font-size: 17px; }
+  .pyn-pp__delivery { font-size: 15.5px; }
+  .pyn-pp__tax { font-size: 15px; }
+  .pyn-crumbs.pyn-pp__crumbs { font-size: 15px; }
+  /* closed, the form takes no room; open, its line is its title, and what the form says is not said again under it */
+  .pyn-pp__arrives { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s var(--ease-out), visibility 0s .3s; }
+  .pyn-pp__arrin { min-height: 0; overflow: hidden; }
+  .pyn-pp__foot.is-open .pyn-pp__arrives { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .pyn-pp__foot.is-open .pyn-pp__arrin { overflow: visible; }
+  .pyn-pp__arrives .pyn-arr { margin: 4px 0 14px; padding-top: 6px; }
+  .pyn-pp__foot.is-open [data-pp-ship] { display: none; }
+}
+@media (max-width: 359px) { .pyn-ppf { --draw: 92px; } }
+@media (prefers-reduced-motion: reduce) { .pyn-pp__arrives { transition: none; } }

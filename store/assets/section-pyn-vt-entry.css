@@ -1,0 +1,102 @@
+/* Vantara · entry (chunk 28, collection-vantara.html): the words stand on a deep sage hedge at the left; its leaves, edged in
+   gold as in the painted garden below, reach over the photograph. Arrival, once a visit (html.vt-play, set before the first
+   paint): a screen of large leaves lies between her and the visitor and parts to both sides (0.2 to 1.7 s), the hedge's own
+   leaves unfold from their feet, the bough swings in at the top right. The words never wait. Living: some leaves sway. */
+.pyn-vte { position: relative; background: var(--sage-band); color: #FBF2E6; overflow: clip; --stage-h: clamp(560px, calc(100svh - var(--hdr-h)), 1180px);
+  --vt-l: max(var(--side), calc((100% - var(--content)) / 2)); }
+.pyn-vte__stage { position: relative; height: var(--stage-h); overflow: hidden; --panel: clamp(480px, 43%, 1000px); }
+.pyn-vte .lf { transform-origin: 0 0; }
+.pyn-vte svg { overflow: visible; max-width: none; }
+
+.pyn-vte__pic { position: absolute; right: 0; top: 0; bottom: 0; left: calc(var(--panel) - 190px); }
+.pyn-vte__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 30%; }
+.pyn-vte__bough { position: absolute; right: 0; top: 0; width: calc(var(--stage-h) * .30); aspect-ratio: 420 / 300; transform-origin: 100% 0; pointer-events: none; }
+
+.pyn-vte__hedge { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--panel) - 96px); background: var(--sage-band); }
+.pyn-vte__pattern { position: absolute; inset: 0; background: var(--pat-lattice-gold) 0 0 / var(--pat-size); opacity: .5;
+  -webkit-mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / .35) 40%, rgb(0 0 0 / .35)); mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / .35) 40%, rgb(0 0 0 / .35)); }
+.pyn-vte__edge { position: absolute; left: calc(100% - 96px); top: 0; height: 100%; aspect-ratio: 420 / 970; pointer-events: none; }
+.pyn-vte__edge-p { display: none; }
+
+.pyn-vte__words { position: absolute; left: var(--vt-l); left: max(var(--side), calc((100vw - var(--content)) / 2)); top: 50%; translate: 0 -50%; width: min(440px, calc(100% - var(--side) - 8px)); z-index: 2; }
+.pyn-vte__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 clamp(20px, 3.4svh, 40px); font: 500 14.5px/1.3 var(--f-text); color: #F6EBDA; }
+.pyn-vte__crumbs a { color: inherit; text-decoration: none; padding: 4px 0; }
+.pyn-vte__crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pyn-vte__crumbs [aria-current] { color: var(--gold-light); font-weight: 600; padding: 4px 0; }
+.pyn-vte .pyn-vte__eb { margin-bottom: 10px; }
+.pyn-vte .pyn-vte__h { font-size: clamp(64px, 5.4vw, 96px); line-height: 1; color: var(--gold-light); }
+.pyn-vte__script { font-size: clamp(34px, 2.4vw, 44px); margin-top: 2px; }
+.pyn-vte .pyn-vte__line { max-width: 23em; margin-top: 18px; text-wrap: balance; }
+.pyn-vte__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.pyn-vte__acts .pyn-btn { padding-inline: 26px; }
+.pyn-vte__facts { margin-top: 26px; font: 600 14.5px/1.5 var(--f-text); letter-spacing: .05em; color: var(--gold-light); font-variant-numeric: lining-nums; }
+
+.pyn-vte__wears { position: absolute; right: max(var(--side), calc((100% - var(--content)) / 2)); bottom: 36px; z-index: 3; display: grid; gap: 1px; padding: 12px 24px 13px; border-radius: 6px 26px 6px 26px;
+  background: rgb(255 253 248 / .95); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(180 142 82 / .75), 0 14px 26px -14px rgb(var(--oxblood) / .6); transition: box-shadow .2s var(--ease-out), translate .2s var(--ease-out); }
+.pyn-vte__wears span { font: 400 19px/1.3 var(--f-display); color: var(--crimson); }
+.pyn-vte__wears small { font: 500 15px/1.35 var(--f-text); color: var(--ink-2); font-variant-numeric: lining-nums; }
+@media (hover: hover) and (pointer: fine) { .pyn-vte__wears:hover { translate: 0 -2px; box-shadow: inset 0 0 0 1.5px var(--gold-text), 0 18px 30px -14px rgb(var(--oxblood) / .65); } }
+
+/* ---------- The leaves part ---------- */
+.pyn-vte__curtain { display: none; position: absolute; inset: 0; pointer-events: none; }
+html.vt-play .pyn-vte__curtain { display: block; }
+.pyn-vte__curtain svg { position: absolute; top: 0; height: 100%; width: auto; aspect-ratio: 700 / 970; }
+.pyn-vte__curtain .is-l { left: calc(var(--panel) - 160px); }
+.pyn-vte__curtain .is-r { right: 0; }
+html.vt-play .pyn-vte__curtain .is-l { animation: vte-part-l 1500ms cubic-bezier(.62, 0, .2, 1) 260ms both; }
+html.vt-play .pyn-vte__curtain .is-r { animation: vte-part-r 1500ms cubic-bezier(.62, 0, .2, 1) 200ms both; }
+html.vt-play .pyn-vte__curtain .is-l .lf { animation: vte-swing-l 1300ms cubic-bezier(.5, 0, .25, 1) calc(160ms + (var(--i) - 7) * (var(--i) - 7) * 5ms) both; }
+html.vt-play .pyn-vte__curtain .is-r .lf { animation: vte-swing-r 1300ms cubic-bezier(.5, 0, .25, 1) calc(120ms + (var(--i) - 7) * (var(--i) - 7) * 5ms) both; }
+html.vt-play .pyn-vte__img { animation: vte-near 2400ms var(--ease) 200ms both; }
+html.vt-play .pyn-vte__edge .lf, html.vt-play .pyn-vte__edge-p .lf { animation: vte-unfold 900ms var(--ease) calc(760ms + var(--i) * 26ms) both; }
+html.vt-play .pyn-vte__bough { animation: vte-bough 1500ms var(--ease) 800ms both; }
+html.vt-play .pyn-vte__wears { animation: pyn-fade 500ms var(--ease) 1700ms both; }
+@keyframes vte-part-l { to { transform: translateX(-112%); } }
+@keyframes vte-part-r { to { transform: translateX(104%); } }
+@keyframes vte-swing-l { to { transform: rotate(-46deg); } }
+@keyframes vte-swing-r { to { transform: rotate(46deg); } }
+@keyframes vte-near { from { transform: scale(1.05); } }
+@keyframes vte-unfold { from { transform: rotate(-26deg) scale(.55); } }
+@keyframes vte-bough { from { transform: translate(18%, -60%) rotate(18deg); } }
+
+/* ---------- Living: some of the leaves breathe ---------- */
+.pyn-vte.is-living .pyn-vte__edge > g:nth-of-type(4n+2) .lf, .pyn-vte.is-living .pyn-vte__edge-p > g:nth-of-type(4n+2) .lf { animation: vte-sway 5.2s ease-in-out calc(var(--i) * -.7s) infinite alternate; }
+.pyn-vte.is-living .pyn-vte__bough { animation: vte-bough-sway 6.4s ease-in-out infinite alternate; }
+html.vt-play .pyn-vte:not(.is-open) .pyn-vte__bough { animation: vte-bough 1500ms var(--ease) 800ms both; }
+@keyframes vte-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(4deg); } }
+@keyframes vte-bough-sway { from { transform: rotate(0); } to { transform: rotate(2.2deg); } }
+
+@media (min-width: 900px) and (max-width: 1360px) {
+  .pyn-vte__words { width: 372px; }
+  .pyn-vte .pyn-vte__line { font-size: 18px; }
+  .pyn-vte__acts .pyn-btn { padding-inline: 22px; }
+}
+
+/* ---------- Phone: the picture, then the hedge with its leaves pointing up ---------- */
+@media (max-width: 899px) {
+  .pyn-vte__stage { height: auto; }
+  .pyn-vte__pic { position: relative; left: auto; right: auto; display: block; height: clamp(268px, 45svh, 420px); }
+  .pyn-vte__img { object-position: 50% 34%; }
+  .pyn-vte__bough { width: 128px; }
+  .pyn-vte__edge { display: none; }
+  .pyn-vte__edge-p { display: block; position: absolute; left: 0; top: calc(clamp(268px, 45svh, 420px) - 84px); width: 100%; height: 88px; pointer-events: none; }
+  .pyn-vte__hedge { position: relative; width: auto; padding: 0 var(--side) 30px; }
+  .pyn-vte__words { position: relative; left: auto; top: auto; translate: none; width: auto; display: grid; }
+  .pyn-vte__crumbs { order: 9; margin: 18px 0 0; font-size: 15px; }
+  .pyn-vte .pyn-eyebrow--hi { margin-bottom: 0; }
+  .pyn-vte .pyn-vte__eb { display: none; }
+  .pyn-vte .pyn-vte__h { font-size: 46px; }
+  .pyn-vte__script { font-size: 29px; position: absolute; right: 0; top: 41px; }
+  .pyn-vte .pyn-vte__line { margin-top: 8px; font-size: 17px; line-height: 1.42; }
+  .pyn-vte__acts { margin-top: 16px; flex-wrap: nowrap; gap: 10px; }
+  .pyn-vte__acts .pyn-btn { flex: 1; padding-inline: 10px; font-size: 16px; }
+  .pyn-vte__facts { margin-top: 16px; font-size: 15px; letter-spacing: .02em; }
+  .pyn-vte__wears { display: none; }
+  .pyn-vte__curtain { bottom: auto; height: clamp(268px, 45svh, 420px); overflow: hidden; }
+  .pyn-vte__curtain .is-l { left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-vte__curtain { display: none !important; } }
+/* at the smaller laptop the facts end before the hedge's gold stem */
+@media (min-width: 900px) and (max-width: 1360px) { .pyn-vte__facts { letter-spacing: 0; font-size: 14px; } }
+/* phones: the small capitals above each heading at 15 px (this page's sections only) */
+@media (max-width: 899px) { [data-section^="pyn-vt"] .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; } }

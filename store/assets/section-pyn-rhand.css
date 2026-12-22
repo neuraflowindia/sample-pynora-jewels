@@ -1,0 +1,20 @@
+/* Pynora store · two hands on a sunlit ledge, and which finger wears which ring (chunk 28, B5), prefix pyn-rh. */
+.pyn-section.pyn-rh { padding: 0; overflow: clip; min-height: min(816px, calc(100svh - 64px)); display: grid; align-items: center; background: linear-gradient(90deg, #DCC29A, #E3CDA9 40%, #E6D3B4); }
+.pyn-rh__pic { position: absolute; right: 0; top: 0; bottom: 0; aspect-ratio: 3 / 2; } .pyn-rh__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pyn-rh__pic picture { position: absolute; inset: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.pyn-rh__tag { position: absolute; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgb(255 253 246 / .95); color: var(--crimson); font: 600 16px/1 var(--f-text); text-decoration: none; white-space: nowrap; box-shadow: 0 0 0 1px rgb(180 142 82 / .8), 0 10px 16px -10px rgb(60 24 6 / .8); translate: 0 -50%; } .pyn-rh__tag i { font-style: normal; font-weight: 400; color: var(--ink-2); } .pyn-rh__tag:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.pyn-rh__tag--1 { left: 76.800%; top: 41%; translate: -50% -50%; } .pyn-rh__tag--2 { left: 75.500%; top: 62%; }
+.pyn-rh__in { position: relative; width: 100%; max-width: none; padding-inline: max(var(--side), calc((100% - var(--content)) / 2)); } .pyn-rh__words { width: min(430px, 40%); padding-block: 60px; } .pyn-rh__words .pyn-eyebrow { margin-bottom: 2px; }
+.pyn-rh__guide { margin: 30px 0 0; padding: 0; list-style: none; display: grid; gap: 26px; } .pyn-rh__li { display: grid; grid-template-columns: 148px 1fr; gap: 22px; align-items: center; }
+.pyn-rh__medal { position: relative; width: 148px; height: 148px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 40% 30%, #FFFDF6, #F1E1C4); box-shadow: 0 0 0 1px rgb(150 108 52 / .8), 0 0 0 6px rgb(255 253 246 / .85), 0 0 0 7px rgb(150 108 52 / .45), 0 18px 22px -12px rgb(80 40 10 / .5); }
+/* the hand picture at --z of its 1024 px, with the finger's ring place in the middle */
+.pyn-rh__zoom { --z: .54; position: absolute; left: 50%; top: 58%; width: 0; height: 0; } .pyn-rh__zoom img { position: absolute; max-width: none; height: auto; } .pyn-rh__zoom > img:first-child { width: calc(1024px * var(--z)); left: calc(var(--x) * -1px * var(--z)); top: calc(var(--y) * -1px * var(--z)); }
+.pyn-rh__f { width: calc(var(--f) * 1px * var(--z)); translate: -50% -50%; filter: drop-shadow(0 3px 2px rgb(48 18 4 / .5)); }
+.pyn-rh__h { margin: 0; font: 400 24px/1.2 var(--f-display); color: var(--crimson-deep); } .pyn-rh__p { margin: 6px 0 0; font: 500 17px/1.45 var(--f-text); color: var(--ink); text-wrap: pretty; }
+.pyn-rh__ghead { padding-top: clamp(56px, 8svh, 96px); }
+@media (min-width: 900px) and (max-width: 1500px) { .pyn-rh__words { width: min(370px, 40%); } .pyn-rh__li { grid-template-columns: 124px 1fr; gap: 18px; } .pyn-rh__medal { width: 124px; height: 124px; } .pyn-rh__zoom { --z: .45; } }
+@media (max-width: 899px) {
+  .pyn-section.pyn-rh { min-height: 0; display: block; background: linear-gradient(180deg, #E9D8BB, #F1E6D2); } .pyn-rh__pic { position: relative; aspect-ratio: 4 / 5; max-height: 74svh; width: 100%; } .pyn-rh__pic picture { -webkit-mask: linear-gradient(180deg, #000 86%, transparent); mask: linear-gradient(180deg, #000 86%, transparent); }
+  .pyn-rh__tag { font-size: 15px; padding: 0 14px; } .pyn-rh__tag i { display: none; } .pyn-rh__tag--1 { left: 67%; top: 26%; translate: 0 -50%; } .pyn-rh__tag--2 { left: 53%; top: 63%; }
+  .pyn-rh__words { width: 100%; padding: 14px 0 44px; } .pyn-rh__li { grid-template-columns: 116px 1fr; gap: 18px; } .pyn-rh__medal { width: 116px; height: 116px; } .pyn-rh__zoom { --z: .42; } .pyn-rh__guide { gap: 22px; margin-top: 20px; } .pyn-rh__h { font-size: 22px; } .pyn-rh__p { font-size: 16px; }
+}

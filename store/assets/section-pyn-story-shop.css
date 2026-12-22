@@ -1,0 +1,28 @@
+/* Pynora store · Our story, the shop (chunk 28 F): a postcard from Kalandri Gate, postmarked with its opening day. */
+.pyn-ss { background: radial-gradient(70% 80% at 22% 40%, #FBF5EA, rgb(251 245 234 / 0) 70%), var(--silk); }
+.pyn-ss__in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 112px); align-items: center; }
+.pyn-ss__card { position: relative; rotate: -2.2deg; }
+.pyn-ss__post { display: block; margin: 0; color: inherit; text-decoration: none; background: #FFFDF8; padding: clamp(10px, 1vw, 18px); padding-bottom: 0; border-radius: 3px; box-shadow: 0 1px 2px rgb(var(--oxblood) / .25), 0 26px 34px -18px rgb(var(--oxblood) / .5), 0 6px 10px -4px rgb(var(--oxblood) / .2); }
+.pyn-ss__post img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.pyn-ss__cap { display: grid; gap: 4px; padding: clamp(12px, 1vw, 18px) 6px clamp(12px, 1.1vw, 20px); }
+.pyn-ss__cap q { quotes: "“" "”"; font: 400 clamp(25px, 1.75vw, 34px)/1.25 var(--f-script); color: var(--gold-text); }
+.pyn-ss__cap b { font: 500 clamp(17px, 1vw, 19px)/1.3 var(--f-text); color: var(--ink-2); display: flex; align-items: center; gap: 8px; } .pyn-ss__cap .pyn-ico { width: 18px; height: 18px; color: var(--crimson); transition: translate .3s var(--ease); } .pyn-ss__post:hover .pyn-ico { translate: 5px 0; }
+.pyn-ss__mark { position: absolute; right: -5%; bottom: 21%; width: clamp(210px, 17vw, 310px); rotate: -7deg; fill: none; stroke: #9E1B32; stroke-width: 1.700; opacity: .86; mix-blend-mode: multiply; }
+.pyn-ss__mark text { fill: #9E1B32; stroke: none; font: 700 10.800px/1 var(--f-text); letter-spacing: .1em; } .pyn-ss__mark .is-day { font-size: 15.500px; letter-spacing: .04em; }
+html.js .pyn-ss__card:not(.is-sent) .pyn-ss__mark { opacity: 0; }
+.pyn-ss__card.is-sending .pyn-ss__mark { animation: ss-stamp 520ms cubic-bezier(.2, .9, .3, 1) 620ms both; } .pyn-ss__card.is-sending { animation: ss-land 900ms var(--ease-out) both; }
+@keyframes ss-stamp { 0% { opacity: 0; scale: 1.7; } 55% { opacity: 1; scale: .96; } 100% { opacity: .86; scale: 1; } }
+@keyframes ss-land { from { translate: -46px 30px; rotate: -7deg; } to { translate: 0 0; rotate: -2.2deg; } }
+.pyn-ss__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.pyn-ss__h { font: 400 clamp(23px, 1.5vw, 28px)/1.2 var(--f-display); color: var(--ink); margin: clamp(26px, 4.6svh, 52px) 0 0; padding-top: clamp(20px, 3.2svh, 36px); border-top: 1px solid rgb(140 106 53 / .4); }
+.pyn-ss__rules { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.pyn-ss__rules a { display: grid; grid-template-columns: 34px 1fr; padding: 8px 0; min-height: 44px; box-sizing: border-box; color: inherit; text-decoration: none; }
+.pyn-ss__rules svg { grid-row: 1 / 3; width: 22px; height: 22px; margin-top: 3px; fill: none; stroke: var(--crimson); stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; }
+.pyn-ss__rules b { font: 600 clamp(18px, 1.06vw, 20px)/1.35 var(--f-text); color: var(--ink); justify-self: start; background: linear-gradient(var(--crimson), var(--crimson)) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease); }
+.pyn-ss__rules a:hover b { background-size: 100% 1px; }
+.pyn-ss__rules span { font: 500 clamp(16.500px, .96vw, 18px)/1.42 var(--f-text); color: var(--ink-2); text-wrap: pretty; }
+@media (min-width: 900px) and (max-width: 1279px) { .pyn-ss__in { grid-template-columns: 1fr 1fr; gap: 56px; } .pyn-ss__head .pyn-h2 { font-size: 37px; } .pyn-ss__acts .pyn-btn { padding-inline: 20px; } .pyn-ss__rules a { padding: 6px 0; } }
+@media (max-width: 899px) { .pyn-ss__in { grid-template-columns: minmax(0, 1fr); gap: 40px; } .pyn-ss__mark { width: 176px; right: -6px; bottom: 122px; } .pyn-ss__cap q { font-size: 24px; line-height: 1.2; text-wrap: balance; } .pyn-ss__cap b { font-size: 16px; min-height: 28px; } .pyn-ss__acts .pyn-btn { flex: 1 1 140px; padding-inline: 12px; white-space: nowrap; } .pyn-ss__rules b { font-size: 18px; } .pyn-ss__rules span { font-size: 16.500px; } }
+@media (prefers-reduced-motion: reduce) { .pyn-ss__card.is-sending, .pyn-ss__card.is-sending .pyn-ss__mark { animation: none; } }
+/* the leaning card keeps the 96 px side at every laptop width */
+@media (min-width: 900px) { .pyn-ss__post { margin-left: 8px; } }

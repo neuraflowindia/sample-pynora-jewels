@@ -1,0 +1,75 @@
+/* Section · "What goes in?" (Bags, chunk 28 B7): her things laid out on silk round one bag, all at one true scale (--cm).
+   Layers, back to front: the bag's floor shadow and silk lining, her things, the bag's own picture with a soft window
+   (--open) through which one sees them. */
+@property --open { syntax: "<number>"; inherits: true; initial-value: 0; }
+.pyn-bagfit { --cm: min(calc((100vw - 2 * var(--side)) / 60), calc((100svh - 376px) / 25), 22.6px); --stage-w: 60; --stage-h: 25.2; --bag-x: 28.8; --bag-y: 24.4;
+  padding-block: 34px 18px; align-content: center; --ground: var(--champagne); background: #EAD6B2; }
+.pyn-bagfit__silk { position: absolute; inset: 0; z-index: -1; background: radial-gradient(52% 58% at 50% 50%, rgb(255 250 238 / .74), rgb(255 250 238 / 0) 74%), url("pyn-champagne-silk-1920.webp") 50% 50% / cover; opacity: .92; }
+.pyn-bagfit__defs { position: absolute; }
+.pyn-bagfit__in { display: grid; justify-items: center; gap: 12px; }
+.pyn-bagfit__head { position: relative; z-index: 7; justify-self: end; text-align: end; margin-bottom: -142px; pointer-events: none; } .pyn-bagfit__head .pyn-eyebrow--hi { margin-bottom: 2px; }
+.pyn-bagfit__table { position: relative; isolation: isolate; width: calc(var(--stage-w) * var(--cm)); height: calc(var(--stage-h) * var(--cm)); order: 2; }
+.pyn-bagfit__hold, .pyn-bagfit__front { position: absolute; left: calc((var(--bag-x) - var(--mid)) * var(--cm)); top: calc((var(--bag-y) - var(--foot)) * var(--cm)); width: calc(var(--iw) * var(--cm)); height: calc(var(--ih) * var(--cm)); }
+.pyn-bagfit__front { z-index: 6; pointer-events: none; transition: --open .8s var(--ease-travel); --open: 1;
+  --win: radial-gradient(calc(var(--bw) * .60 * var(--win-k, 1) * var(--cm) * var(--open)) calc((var(--base) - var(--top)) * .72 * var(--win-k, 1) * var(--cm) * var(--open)) at calc(var(--mid) * var(--cm)) calc((var(--base) * .52 + var(--top) * .48) * var(--cm)), rgb(0 0 0 / .05) 0 62%, rgb(0 0 0 / .55) 82%, #000 100%);
+  -webkit-mask-image: var(--win); mask-image: var(--win); }
+.pyn-bagfit__front.is-shut { --open: .001; }
+.pyn-bagfit__front img { width: 100%; height: 100%; max-width: none; }
+.pyn-bagfit__front.is-new img { animation: bf-bag .55s var(--ease-out) both; }
+@keyframes bf-bag { from { opacity: 0; translate: 0 -18px; } }
+.pyn-bagfit__front.is-nudge img { animation: bf-nudge .3s ease-in-out; }
+@keyframes bf-nudge { 35% { translate: 0 4px; } }
+.pyn-bagfit__lining { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 78%, rgb(120 78 30 / .5), rgb(120 78 30 / 0) 70%), repeating-linear-gradient(97deg, rgb(255 255 255 / .16) 0 9px, rgb(140 100 45 / .10) 15px 24px), linear-gradient(180deg, #B99352, #EBD5A6 60%, #CBA768);
+  -webkit-mask: var(--cut) 0 0 / 100% 100% no-repeat; mask: var(--cut) 0 0 / 100% 100% no-repeat; }
+.pyn-bagfit__floor { position: absolute; left: calc((var(--mid) - var(--bw) * .56) * var(--cm)); width: calc(var(--bw) * 1.12 * var(--cm)); top: calc((var(--foot) - 1.1) * var(--cm)); height: calc(2 * var(--cm)); border-radius: 50%; background: radial-gradient(closest-side, rgb(82 46 12 / .5), rgb(82 46 12 / 0)); }
+
+/* a place on the silk: the button she taps (what she carries), its name, and the thing lying on it */
+.pyn-bagfit__spot, .pyn-bagfit__thing { position: absolute; width: calc(var(--sw) * var(--cm)); height: calc(var(--sh) * var(--cm)); left: calc((var(--ax) - var(--sw) / 2) * var(--cm)); top: calc((var(--ay) - var(--sh) / 2) * var(--cm)); }
+.pyn-bagfit__spot { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink); }
+.pyn-bagfit__spot::before { content: ""; position: absolute; inset: -6px -8px -34px; min-width: 44px; border-radius: 14px; }
+.pyn-bagfit__spot:focus-visible { outline: none; } .pyn-bagfit__spot:focus-visible::before { outline: 2px solid var(--navy); }
+/* what is in the bag has left its place: its shape stitched on the silk in gold thread. What lies on the silk covers it. */
+.pyn-bagfit__mark { position: absolute; inset: 0; rotate: calc(var(--ar) * 1deg); fill: rgb(255 249 234 / .3); stroke: #9C7334; stroke-width: 1.7; stroke-dasharray: 4.4 2.8; stroke-linecap: round; filter: drop-shadow(0 1px 0 rgb(255 252 240 / .95)); } .pyn-bagfit__mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pyn-bagfit__label { position: absolute; z-index: 5; left: 50%; width: max-content; top: calc(100% + 10px); translate: -50% 0; white-space: nowrap; text-align: center; font: 600 15.5px/1.25 var(--f-text); padding: 3px 11px 4px; border-radius: 16px; background: rgb(255 252 244 / .82); transition: background-color .2s, color .2s; }
+.pyn-bagfit__label > .pyn-ico { display: none; width: 15px; height: 15px; margin: -2px 5px 0 -2px; vertical-align: middle; stroke-width: 2.6; } .pyn-bagfit__spot[aria-pressed="true"] .pyn-bagfit__label > .pyn-ico { display: inline-block; }
+.pyn-bagfit__label small { font: italic 400 15px/1.25 var(--f-text); color: var(--crimson); display: block; } .pyn-bagfit__label small[hidden] { display: none; }
+.pyn-bagfit__spot[aria-pressed="true"] .pyn-bagfit__label { background: var(--crimson); color: #FFF8EE; } .pyn-bagfit__spot[aria-pressed="true"] small { color: #FFE9D2; }
+@media (hover: hover) and (pointer: fine) { .pyn-bagfit__spot:hover .pyn-bagfit__label { background: var(--pearl); color: var(--crimson); box-shadow: 0 0 0 1px var(--gold); } .pyn-bagfit__spot[aria-pressed="true"]:hover .pyn-bagfit__label { color: #FFF8EE; background: var(--crimson-deep); } }
+.pyn-bagfit__thing { z-index: 3; pointer-events: none; rotate: calc(var(--ar) * 1deg); filter: drop-shadow(0 1px 1px rgb(82 46 12 / .45)) drop-shadow(3px 6px 6px rgb(82 46 12 / .32)); }
+.pyn-bagfit__thing svg { width: 100%; height: 100%; overflow: visible; }
+.pyn-bagfit__thing.is-in { translate: calc(var(--dx) * var(--cm)) calc(var(--dy) * var(--cm)); rotate: calc(var(--dr) * 1deg); filter: drop-shadow(0 1px 1px rgb(82 46 12 / .5)); }
+
+/* the answer */
+.pyn-bagfit__bar { order: 4; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; min-height: 104px; padding: 12px 18px 12px 30px; border-radius: 22px; background: rgb(255 253 248 / .93); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), var(--sh-card); }
+.pyn-bagfit__say { display: grid; grid-template-columns: auto auto 1fr; column-gap: 26px; align-items: baseline; }
+.pyn-bagfit__name { font: 600 16.5px/1.35 var(--f-text); color: var(--ink-2); } .pyn-bagfit__name a { text-decoration: none; } .pyn-bagfit__name a:hover { color: var(--crimson); }
+.pyn-bagfit__size { font: 500 16px/1.35 var(--f-text); color: var(--ink-2); font-variant-numeric: lining-nums; }
+.pyn-bagfit__mummy { position: relative; display: inline-flex; align-items: center; gap: 7px; font: 600 16px/1.35 var(--f-text); color: var(--crimson); text-decoration: none; } .pyn-bagfit__mummy::after { content: ""; position: absolute; inset: -11px -8px; } .pyn-bagfit__mummy:hover { text-decoration: underline; text-underline-offset: 4px; } .pyn-bagfit__mummy .pyn-ico { width: 17px; height: 17px; }
+.pyn-bagfit__yours { margin-top: 6px; font: 400 18px/1.3 var(--f-text); color: var(--ink); }
+.pyn-bagfit__answer { grid-column: 1 / -1; grid-row: 2; font: 400 25px/1.25 var(--f-display); color: var(--crimson); text-wrap: balance; }
+.pyn-bagfit__buy { display: flex; align-items: center; gap: 20px; flex: none; } .pyn-bagfit__buy .pyn-price { font-size: 22px; }
+.pyn-bagfit__buy .pyn-bagbtn.pyn-btn, .pyn-bagsix .pyn-bagbtn.pyn-btn { display: inline-flex; width: auto; height: auto; border-radius: var(--r-btn); color: #FFF8EE; background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); padding: 0 24px; white-space: nowrap; }
+
+/* the six to choose from */
+.pyn-bagfit__pick { order: 3; display: grid; grid-template-columns: repeat(6, minmax(0, 124px)); gap: 6px; justify-content: center; width: 100%; }
+.pyn-bagfit__bag { appearance: none; border: 0; background: none; cursor: pointer; width: 100%; padding: 6px 4px; border-radius: 16px; display: grid; justify-items: center; align-items: end; grid-template-rows: 62px auto; gap: 4px; color: var(--ink); font: 600 15.5px/1.2 var(--f-text); transition: background-color .22s, opacity .3s, box-shadow .22s; }
+.pyn-bagfit__bag img { height: calc(var(--ph) * 62px); width: auto; transition: translate .25s var(--ease-out); }
+.pyn-bagfit__bag[aria-pressed="true"] { background: rgb(255 253 248 / .94); color: var(--crimson); box-shadow: 0 0 0 1.5px var(--crimson); }
+.pyn-bagfit__bag.is-small { opacity: .62; } .pyn-bagfit__bag.is-small img { opacity: .4; } .pyn-bagfit__bag.is-small span { text-decoration: line-through; text-decoration-color: var(--crimson); }
+@media (hover: hover) and (pointer: fine) { .pyn-bagfit__bag:hover img { translate: 0 -3px; } .pyn-bagfit__bag:hover { background: rgb(255 253 248 / .6); } .pyn-bagfit__bag[aria-pressed="true"]:hover { background: rgb(255 253 248 / .94); } }
+html:not(.js) .pyn-bagfit__pick { display: none; }
+
+@media (max-width: 899px) {
+  .pyn-bagfit { --cm: min(calc((100vw - 32px) / 33.4), 11.6px, max(8.8px, calc((100svh - 247px) / 46.3))); --stage-w: 33; --stage-h: 46.3; --bag-x: 16.5; --bag-y: 24; padding: 36px 16px 0; overflow: visible; } .pyn-bagfit .pyn-tb { margin-inline: -16px; }
+  .pyn-bagfit__silk { background: radial-gradient(90% 40% at 50% 38%, rgb(255 250 238 / .8), rgb(255 250 238 / 0) 78%), url("pyn-champagne-silk-960.webp") 60% 50% / cover; }
+  .pyn-bagfit__head { order: 0; justify-self: center; text-align: center; margin: 0; } .pyn-bagfit__pick { order: 1; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; scroll-margin-top: 70px; }
+  .pyn-bagfit__bag { grid-template-rows: 44px auto; padding: 5px 0 6px; font-size: 15px; letter-spacing: -.02em; border-radius: 12px; } .pyn-bagfit__bag img { height: calc(var(--ph) * 44px); }
+  .pyn-bagfit__spot, .pyn-bagfit__thing { left: calc((var(--tx) - var(--sw) / 2) * var(--cm)); top: calc((var(--ty) - var(--sh) / 2) * var(--cm)); }
+  .pyn-bagfit__mark, .pyn-bagfit__thing { rotate: calc(var(--tr) * 1deg); }
+  .pyn-bagfit__spot::before { inset: -2px -2px -22px; min-width: 44px; left: 50%; right: auto; width: 100%; translate: -50% 0; }
+  .pyn-bagfit__label { font-size: 15px; top: calc(100% + 1px); padding: 0 6px 1px; line-height: 1.2; background: rgb(255 252 244 / .9); }
+  .pyn-bagfit__label small { line-height: 1.1; }
+  /* name, answer, price and button stand in the bar at her thumb; here only its size and Mummy */
+  .pyn-bagfit__bar { min-height: 0; padding: 0; margin: 4px 0 8px; background: none; box-shadow: none; justify-content: center; } .pyn-bagfit__say { display: flex; } .pyn-bagfit__name, .pyn-bagfit__answer, .pyn-bagfit__size, .pyn-bagfit__buy { display: none; } .pyn-bagfit__mummy { min-height: 44px; }
+  .pyn-bagfit__yours { margin-top: 2px; font-size: 17px; }
+}

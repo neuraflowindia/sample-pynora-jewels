@@ -1,0 +1,49 @@
+/* Pynora store · Our story, the opening (chunk 28 F): Divi's workbook lying open on the bench. */
+.pyn-sb { min-height: calc(100svh - var(--hdr-h)); padding-block: clamp(26px, 4.4svh, 52px) clamp(48px, 7svh, 84px); background: linear-gradient(168deg, #F8EFE1, var(--sandstone) 46%, #EBD8BD); }
+.pyn-sb__sun { position: absolute; inset: 0; z-index: -1; background: linear-gradient(116deg, rgb(255 250 238 / 0) 24%, rgb(255 250 238 / .85) 31%, rgb(255 250 238 / .85) 39%, rgb(255 250 238 / 0) 42%, rgb(255 250 238 / 0) 47%, rgb(255 250 238 / .6) 50%, rgb(255 250 238 / .6) 60%, rgb(255 250 238 / 0) 65%); }
+/* the cover: crimson cloth with a fine line of gold round its edge, the pages' edges showing */
+.pyn-sb__book { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: min(calc(100svh - var(--hdr-h) - clamp(26px, 4.4svh, 52px) - clamp(48px, 7svh, 84px)), 860px); padding: 13px 16px 15px; border-radius: 9px 9px 11px 11px; perspective: 2400px;
+  background: linear-gradient(90deg, #7C1426, #A3203A 3%, #9E1B32 47%, #6E1021 50%, #9E1B32 53%, #A3203A 97%, #7C1426);
+  box-shadow: inset 0 0 0 1px #6E1021, inset 0 0 0 4px #A3203A, inset 0 0 0 5px rgb(226 199 142 / .75), 0 2px 2px rgb(var(--oxblood) / .35), 0 22px 30px -14px rgb(var(--oxblood) / .45), 0 60px 70px -40px rgb(var(--oxblood) / .55); }
+.pyn-sb__page { position: relative; background: #FFFBF3; box-sizing: border-box; min-width: 0; }
+.pyn-sb__page.is-words { padding: clamp(28px, 5svh, 62px) clamp(40px, 5vw, 88px) clamp(28px, 5svh, 60px) clamp(36px, 4.4vw, 78px); display: grid; align-content: center; justify-items: start; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, #FFFCF6 70%, #F4E9D7 95%, #E3D1B4);
+  box-shadow: -1px 1px 0 #E9DBC2, -2px 2px 0 #FFF9EE, -3px 3px 0 #E0CDAC, -4px 4px 0 #FFF9EE, -5px 5px 0 #D8C39F; }
+.pyn-sb__page.is-photo { border-radius: 0 3px 3px 0; box-shadow: 1px 1px 0 #E9DBC2, 2px 2px 0 #FFF9EE, 3px 3px 0 #E0CDAC, 4px 4px 0 #FFF9EE, 5px 5px 0 #D8C39F; }
+.pyn-sb__page.is-photo picture { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.pyn-sb__page.is-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 90% 50%; display: block; }
+.pyn-sb__page.is-photo picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(42 12 16 / .55), rgb(42 12 16 / .2) 3%, rgb(42 12 16 / 0) 11%, rgb(255 244 222 / .16) 15%, rgb(255 244 222 / 0) 26%); }
+/* the thread that binds the pages, and the ribbon that keeps the place */
+.pyn-sb__gutter { position: absolute; z-index: 2; left: 50%; top: 13px; bottom: 15px; width: 2px; margin-left: -1px; background: repeating-linear-gradient(180deg, rgb(158 27 50 / 0) 0 34px, #B8354B 34px 60px); }
+.pyn-sb__ribbon { position: absolute; z-index: 3; left: 50%; bottom: -46px; width: 20px; height: 62px; margin-left: 14px; transform-origin: 50% 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%); background: linear-gradient(180deg, #5E0D1C, #A3203A 26%, #8D1730 60%, #B4304A); }
+.pyn-sb.is-living .pyn-sb__ribbon { animation: sb-sway 6.5s ease-in-out infinite; }
+@keyframes sb-sway { 0%, 100% { transform: skewX(-3deg); } 50% { transform: skewX(4deg); } }
+.pyn-sb__lotus { position: absolute; right: 8%; bottom: 4%; width: min(230px, 40%); fill: none; stroke: #C9A15F; stroke-width: .9; opacity: .32; }
+/* her nani's trunk: a print clipped to the head of the page */
+.pyn-sb__print { position: absolute; z-index: 1; margin: 0; top: -14px; right: clamp(34px, 3vw, 58px); width: clamp(166px, 10.2vw, 196px); padding: 8px 8px 10px; background: #FFFDF8; rotate: 3.4deg; transform-origin: 50% 0; box-shadow: 0 1px 2px rgb(var(--oxblood) / .28), 0 18px 22px -12px rgb(var(--oxblood) / .5); }
+.pyn-sb__pimg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.700; object-fit: cover; object-position: 50% 30%; }
+.pyn-sb__print svg { position: absolute; left: 24%; top: -21px; width: 24px; height: 58px; fill: none; stroke: #B48E52; stroke-width: 2.600; stroke-linecap: round; filter: drop-shadow(0 1px 1px rgb(var(--oxblood) / .4)); }
+html.js .pyn-sb__print { animation: sb-clip 900ms var(--ease-out) 300ms both; } @keyframes sb-clip { from { rotate: -5deg; translate: 0 -16px; opacity: 0; } }
+.pyn-sb__head { position: relative; margin: 0; padding-top: clamp(20px, 3svh, 34px); } .pyn-sb__head .pyn-h1 { font-size: clamp(50px, 3.6vw, 68px); line-height: 1.04; }
+.pyn-sb__p { position: relative; font: 500 clamp(18px, 1.12vw, 21.5px)/1.52 var(--f-text); color: #46383a; margin-top: clamp(14px, 2.2svh, 24px); max-width: 25em; text-wrap: pretty; } .pyn-sb__head + .pyn-sb__p { margin-top: clamp(16px, 2.6svh, 28px); }
+.pyn-sb__quote { position: relative; margin: clamp(20px, 3.8svh, 44px) 0 0; } .pyn-sb__quote blockquote { margin: 0; }
+.pyn-sb__quote p { font: 400 clamp(22px, 1.55vw, 29px)/1.32 var(--f-display); color: var(--crimson); max-width: 17em; text-wrap: balance; text-indent: -.42em; }
+.pyn-sb__quote figcaption { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; font: 500 17px/1.3 var(--f-text); color: var(--ink-2); }
+.pyn-sb__sign { font: 400 clamp(38px, 2.7vw, 50px)/1 var(--f-script); color: var(--gold-text); }
+/* the leaf of tissue that guards the photograph: it lifts once, then it is gone */
+.pyn-sb__leaf { position: absolute; z-index: 1; inset: 0; display: none; place-items: center; transform-origin: 0 50%; background: linear-gradient(90deg, rgb(240 226 203 / .9), rgb(255 252 245 / .82) 12%, rgb(255 252 245 / .76)); pointer-events: none; }
+.pyn-sb__leaf svg { width: 62%; fill: none; stroke: #B48E52; stroke-width: 1; }
+html.js .pyn-sb__leaf.is-lifting { display: grid; animation: sb-lift 1700ms cubic-bezier(.5, .05, .3, 1) 260ms both; }
+@keyframes sb-lift { 0% { transform: none; opacity: 1; } 70% { opacity: .9; } 100% { transform: rotateY(-94deg); opacity: 0; } }
+@media (min-width: 900px) and (max-width: 1279px) { .pyn-sb__page.is-words { padding: 24px 40px 18px 38px; } .pyn-sb__p { font-size: 17.5px; line-height: 1.48; }  .pyn-sb__lotus { opacity: .22; } }
+@media (max-width: 899px) {
+  .pyn-sb { min-height: 0; padding: 16px 14px 64px; }
+  .pyn-sb__book { display: flex; flex-direction: column-reverse; height: auto; padding: 8px 9px 10px; }
+  .pyn-sb__page.is-photo { height: min(74vw, 46svh); border-radius: 3px 3px 0 0; } .pyn-sb__page.is-photo img { object-position: 50% 62%; }
+  .pyn-sb__page.is-photo picture::after { background: linear-gradient(0deg, rgb(42 12 16 / .34), rgb(42 12 16 / 0) 9%); }
+  .pyn-sb__page.is-words { padding: 24px 20px 30px; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #EADBC2, #FFFCF6 26px); }
+  .pyn-sb__gutter { display: none; } .pyn-sb__ribbon { left: auto; right: 34px; bottom: -34px; height: 46px; width: 17px; margin: 0; }
+  .pyn-sb__print { width: 122px; top: -30px; right: 16px; padding: 6px 6px 8px; } .pyn-sb__print svg { width: 19px; height: 46px; top: -17px; } .pyn-sb__head { min-height: 128px; padding-top: 0; } .pyn-sb__head .pyn-h1 { font-size: 42px; line-height: 1.06; max-width: 3.5em; } .pyn-sb__p { font-size: 17.5px; line-height: 1.5; } .pyn-sb__quote p { font-size: 25px; text-indent: 0; } .pyn-sb__sign { font-size: 40px; }
+  .pyn-sb__leaf { transform-origin: 50% 0; } .pyn-sb__lotus { width: 170px; right: 4%; bottom: 2%; opacity: .26; }
+  @keyframes sb-lift { 0% { transform: none; opacity: 1; } 70% { opacity: .9; } 100% { transform: rotateX(94deg); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { html.js .pyn-sb__print { animation: none; } html.js .pyn-sb__leaf.is-lifting { display: none; animation: none; } .pyn-sb.is-living .pyn-sb__ribbon { animation: none; } }

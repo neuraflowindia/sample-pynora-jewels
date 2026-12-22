@@ -1,0 +1,27 @@
+/* Pynora store · Made for you, how it goes (chunk 28 E): the four steps written on the empty half of the designer's table. */
+.pyn-mfs { padding: 0; align-content: stretch; background: #E4D3C0; }
+.pyn-mfs__pic { position: absolute; inset: 0; overflow: hidden; }
+.pyn-mfs__pic img { position: absolute; left: 0; top: 0; width: 118%; max-width: none; height: 100%; object-fit: cover; object-position: 0 20%; }
+/* light from the window and, faintly, from the stone she chose */
+.pyn-mfs::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgb(250 243 231 / .82) 8%, rgb(249 241 228 / .62) 32%, rgb(249 241 228 / 0) 52%); }
+.pyn-mfs__cast { position: absolute; z-index: 1; left: 33%; top: 56%; opacity: .5; mix-blend-mode: multiply; pointer-events: none; --mfy-c: var(--mfs-c, #C4203F); --mfy-s: var(--mfs-s, #E9BE74); }
+.pyn-mfs__cast .pyn-mfy__fan { width: 300px; rotate: 74deg; filter: blur(2px); }
+.pyn-mfs__cast .is-stone { fill: var(--mfy-c); } .pyn-mfs__cast .is-drop { fill: var(--mfy-s); }
+.pyn-mfs__in { display: grid; align-content: center; padding: clamp(36px, 6svh, 96px) var(--side); max-width: none; box-sizing: border-box; }
+@media (min-width: 1920px) { .pyn-mfs__in { padding-inline: max(var(--side), calc((100% - var(--content)) / 2)); } }
+.pyn-mfs__head { margin-bottom: clamp(20px, 3.4svh, 40px); } .pyn-mfs__head .pyn-h2 { max-width: 11em; }
+.pyn-mfs__list { width: min(510px, 38vw); display: grid; gap: clamp(14px, 2.4svh, 28px); position: relative; }
+/* the silk cord with a pearl at every step */
+.pyn-mfs__list::before { content: ""; position: absolute; left: 25px; top: 20px; bottom: 34px; width: 2px; background: repeating-linear-gradient(180deg, var(--gold) 0 5px, var(--gold-hi) 5px 9px); }
+.pyn-mfs__list li { position: relative; padding-left: 78px; min-height: 58px; }
+.pyn-mfs__n { position: absolute; left: 0; top: -3px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 400 25px/1 var(--f-display); color: var(--crimson); padding-top: 2px;
+  background: radial-gradient(circle at 34% 28%, #fff 0 12%, #FFFCF4 34%, #F0E2CB 78%, #D9C4A2); box-shadow: 0 0 0 1px rgb(140 106 53 / .35), 0 6px 9px -4px rgb(var(--oxblood) / .5); }
+.pyn-mfs__list h3 { font: 400 23px/1.25 var(--f-display); color: var(--ink); }
+.pyn-mfs__list p { font: 500 17.5px/1.42 var(--f-text); color: #46383a; margin-top: 2px; text-wrap: pretty; }
+@media (min-width: 900px) and (max-width: 1279px) { .pyn-mfs__list { width: 400px; } .pyn-mfs__pic img { width: 124%; object-position: 0 40%; } .pyn-mfs__head .pyn-h2 { font-size: 38px; max-width: 9em; } }
+@media (max-width: 899px) {
+  .pyn-mfs { display: block; padding: 0 0 64px; background: linear-gradient(180deg, #E4D3C0, #F2E7D6 46%); }
+  .pyn-mfs::after { display: none; }
+  .pyn-mfs__pic { position: relative; display: block; height: auto; aspect-ratio: 4 / 4.3; inset: auto; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
+  .pyn-mfs__pic img { width: 100%; } .pyn-mfs__cast { display: none; } .pyn-mfs__in { padding: 0 var(--side); margin-top: -8px; } .pyn-mfs__list { width: auto; gap: 20px; } .pyn-mfs__list li { padding-left: 68px; }
+}

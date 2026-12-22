@@ -83,20 +83,23 @@ html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-rise
 .pyn-cband__hem::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
   background: linear-gradient(90deg, rgb(230 211 166 / 0), rgb(230 211 166 / .8) 20%, rgb(230 211 166 / .8) 80%, rgb(230 211 166 / 0)); }
 
-/* Search: the field is the band */
-.pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: end; min-height: 0; }
-.pyn-sways { display: grid; gap: 14px; align-content: end; padding-bottom: 6px; }
-.pyn-sways__chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.pyn-sways__chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--pearl); color: var(--ink);
-  font: 500 15px/1 var(--f-text); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(176 144 90 / .6); transition: box-shadow .2s var(--ease-out), color .2s var(--ease-out); }
-.pyn-sways__chips a:hover { color: var(--crimson); box-shadow: inset 0 0 0 1.5px var(--crimson); }
-.pyn-cband--search { padding-bottom: 40px; }
-.pyn-sform { display: flex; gap: 12px; margin-top: 18px; width: min(640px, 100%); }
-.pyn-sform__field { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border-radius: 999px; background: var(--pearl);
+/* Search: the title says what was found, the field stands under it, and before she types, the ways in (src/search-ways.html) */
+.pyn-cband--search { padding-bottom: 34px; }
+.pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr); gap: 34px; min-height: 0; }
+.pyn-cband--search .pyn-cband__title { font-size: 40px; text-wrap: balance; max-width: calc(min(50vw - var(--side), var(--content) / 2) - 36px); } /* a long search wraps before the medallion */
+/* the band's shimmer melts into the shelf below */
+.pyn-cband--search .pyn-cband__ground { -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
+html.has-query .pyn-cband__ways { display: none; }
+.pyn-sform { position: relative; margin-top: 18px; width: min(560px, 100%); }
+.pyn-sform__field { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 58px 0 18px; border-radius: 999px; background: var(--pearl);
   box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); color: var(--ink-2); }
 .pyn-sform__field:focus-within { box-shadow: inset 0 0 0 1.5px var(--navy), 0 0 0 4px rgb(30 42 68 / .1); }
-.pyn-sform__input { flex: 1; min-width: 0; border: 0; background: none; font: 400 17px/1.4 var(--f-text); color: var(--ink); outline: none; }
+.pyn-sform__input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; font: 400 17px/1.4 var(--f-text); color: var(--ink); outline: none; }
 .pyn-sform__input::-webkit-search-cancel-button { display: none; }
+.pyn-sform__go { appearance: none; border: 0; cursor: pointer; position: absolute; right: 5px; top: 5px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #FFF8EE;
+  background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); }
+.pyn-sform__go .pyn-ico { width: 20px; height: 20px; }
+.pyn-sform__go:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 @media (max-width: 1199px) and (min-width: 900px) { .pyn-cband { --band-h: 236px; } .pyn-cband__title { font-size: 42px; } }
 @media (max-width: 899px) {
@@ -111,9 +114,8 @@ html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-rise
   .pyn-cband__tilt, .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { position: relative; left: auto; right: auto; bottom: auto; translate: none; width: 104px; margin-top: 26px; }
   html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-tilt; }
   .pyn-cband__glints { display: none; }
-  .pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr); }
-  .pyn-sways { padding-bottom: 0; }
-  .pyn-sform { flex-direction: column; }
-  .pyn-sform .pyn-btn { width: 100%; }
+  .pyn-cband--search { padding-block: 26px 24px; }
+  .pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .pyn-cband--search .pyn-cband__title { font-size: 29px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pyn-cband__light { display: none; } }

@@ -1,0 +1,65 @@
+/* Pynora store · "What jewellery goes with a red lehenga?" (chunk 28 G): one length of zari cloth from side to side, three
+   necklaces lying on it, and three reds to lay under them. A pool of light goes to the necklace she chose. --sx/--sy: its
+   place on the cloth. Prefix pyn-jrl. */
+@property --sx { syntax: "<percentage>"; inherits: true; initial-value: 49%; }
+@property --sy { syntax: "<percentage>"; inherits: true; initial-value: 43%; }
+@property --sr { syntax: "<percentage>"; inherits: true; initial-value: 15%; }
+.pyn-section.pyn-jrl { padding: clamp(24px, 3.4svh, 44px) 0 clamp(48px, 6svh, 72px); align-content: start; }
+.pyn-jrl .pyn-wrap { width: min(var(--content), 100% - 2 * var(--side)); }
+.pyn-jrl .pyn-jrb__q { max-width: none; } .pyn-jrl .pyn-jrb__a { max-width: 40ch; }
+.pyn-jrl > .pyn-jrl__foot { z-index: 6; }
+.pyn-jrl__label { font: 700 15px/1.3 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
+.pyn-jrl__reds { display: flex; gap: 18px; align-items: flex-start; position: relative; }
+.pyn-jrl__red { appearance: none; border: 0; background: none; cursor: pointer; padding: 0; display: grid; justify-items: center; gap: 9px; font: 600 16px/1.2 var(--f-text); color: var(--ink); }
+.pyn-jrl__red i { width: 84px; height: 84px; border-radius: 50%; background-size: 420px auto; background-position: 48% 72%; box-shadow: 0 0 0 3px var(--silk), 0 0 0 4px rgb(176 144 90 / .8), 0 10px 14px -8px rgb(63 10 22 / .5); transition: box-shadow .25s, scale .3s var(--ease-out); }
+.pyn-jrl__red:hover i { scale: 1.05; } .pyn-jrl__red[aria-pressed="true"] { color: var(--crimson); } .pyn-jrl__red[aria-pressed="true"] i { box-shadow: 0 0 0 4px var(--silk), 0 0 0 7px var(--crimson), 0 12px 16px -8px rgb(63 10 22 / .6); }
+.pyn-jrl__band { position: relative; overflow: hidden; background: #6B0C1C; }
+.pyn-jrl__band::before, .pyn-jrl__band::after { content: ""; position: absolute; z-index: 5; left: 0; right: 0; height: 5px; background: linear-gradient(180deg, #8C6A35, #F3DDA6 45%, #B48E52); }
+.pyn-jrl__band::before { top: 0; } .pyn-jrl__band::after { bottom: 0; }
+.pyn-jrl__photo { position: relative; aspect-ratio: 3 / 2; --sx: 49%; --sy: 43%; --sr: 15%; transition: --sx .7s var(--ease-travel), --sy .7s var(--ease-travel), --sr .7s var(--ease-travel), translate .7s var(--ease-travel); }
+.pyn-jrl[data-neck="green"] .pyn-jrl__photo { --sx: 17.7%; --sy: 43.6%; --sr: 15.5%; } .pyn-jrl[data-neck="pink"] .pyn-jrl__photo { --sx: 82.2%; --sy: 46.3%; --sr: 19%; }
+.pyn-jrl__cloth { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease); } .pyn-jrl__cloth.is-on { opacity: 1; }
+.pyn-jrl__spot { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--sx) var(--sy), rgb(255 236 200 / .16), rgb(255 236 200 / 0) var(--sr), rgb(38 4 12 / .36) calc(var(--sr) + 11%)); }
+.pyn-jrl__neck { position: absolute; translate: -50% -50%; appearance: none; border: 0; background: none; cursor: pointer; padding: 0; border-radius: 40px; } .pyn-jrl__neck:focus-visible { outline: 3px solid var(--gold-hi); }
+.pyn-jrl__neck span { position: absolute; left: 50%; translate: -50% -50%; padding: 7px 18px 8px; border-radius: 999px; background: rgb(255 253 248 / .93); font: 600 16.5px/1 var(--f-text); color: var(--ink); box-shadow: 0 0 0 1px rgb(176 144 90 / .8), 0 8px 14px -8px rgb(0 0 0 / .6); transition: background-color .2s, color .2s; }
+.pyn-jrl__neck[aria-pressed="true"] span { background: var(--crimson); color: #FFF8EE; box-shadow: 0 0 0 1.5px var(--gold-hi), 0 8px 14px -8px rgb(0 0 0 / .6); }
+.js .pyn-jrl__say:not(.is-on), .js .pyn-jrl__piece:not(.is-on) { display: none; }
+.pyn-jrl__card { position: relative; z-index: 6; background: var(--pearl); border-radius: 20px; box-shadow: 0 0 0 1px rgb(176 144 90 / .6), 0 24px 34px -20px rgb(63 10 22 / .5); }
+.pyn-jrl__mark { display: inline-flex; align-items: center; font: 700 15px/1 var(--f-text); letter-spacing: .06em; padding: 8px 14px 9px; border-radius: 999px; color: var(--ink-2); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .8); white-space: nowrap; }
+.pyn-jrl__say[data-n="3"] .pyn-jrl__mark { background: var(--crimson); color: #FFF8EE; box-shadow: none; } .pyn-jrl__say[data-n="2"] .pyn-jrl__mark { background: var(--sage-deep); color: #FFF8EE; box-shadow: none; }
+.pyn-jrl__line { font: 400 22px/1.35 var(--f-display); text-wrap: balance; } .pyn-jrl__say.is-on { animation: pyn-jrl-in .45s var(--ease) both; } @keyframes pyn-jrl-in { from { opacity: 0; translate: 0 8px; } }
+@media (min-width: 900px) {
+  .pyn-jrl__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: clamp(24px, 3.4svh, 36px) !important; } .pyn-jrl__label { display: none; } .pyn-jrl__reds { gap: 26px; }
+  .pyn-jrl__band { height: clamp(380px, 45.5svh, 760px); } .pyn-jrl__photo { position: absolute; left: 0; width: 100%; top: 50%; translate: 0 -44%; }
+  .pyn-jrl > .pyn-jrl__foot { margin-top: -40px; } .pyn-jrl__picks { display: none; }
+  .pyn-jrl__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); align-items: center; gap: 36px; padding: 20px 28px; min-height: 118px; } .pyn-jrl__say { display: flex; align-items: center; gap: 22px; } .pyn-jrl__pieces { border-left: 1px solid rgb(176 144 90 / .4); padding-left: 28px; }
+}
+@media (min-width: 900px) and (max-width: 1399px) { .pyn-jrl__red i { width: 68px; height: 68px; } .pyn-jrl__top { gap: 24px; } .pyn-jrl .pyn-jrb__q { font-size: 40px; } .pyn-jrl__line { font-size: 20px; } }
+@media (min-width: 1400px) { .pyn-section.pyn-jrl { padding-top: 20px; } .pyn-jrl__top { margin-bottom: 26px !important; } .pyn-jrl__band { height: clamp(480px, 53svh, 760px); } .pyn-jrl__photo { translate: 0 -43.4%; } .pyn-jrl > .pyn-jrl__foot { margin-top: -30px; } }
+@media (max-width: 899px) {
+  .pyn-jrl__reds { flex-wrap: wrap; justify-content: space-between; gap: 10px 0; margin: 20px 0 18px; } .pyn-jrl__label { width: 100%; } .pyn-jrl__red { width: 32%; } .pyn-jrl__red i { width: 66px; height: 66px; background-size: 320px auto; }
+  .pyn-jrl__band { height: 290px; } .pyn-jrl__photo { position: absolute; top: 50%; width: 900px; left: 50%; --end: calc(450px - 50vw); }
+  /* only the band of cloth the screen shows is sent (rows 19 to 75%); the slide stops at the picture's own edge */
+  .pyn-jrl__cloth { inset: auto; left: 0; top: 19%; height: 56%; }
+  .pyn-jrl[data-neck="green"] .pyn-jrl__photo { translate: calc(-450px + min(291px, var(--end))) -46%; } .pyn-jrl[data-neck="pearl"] .pyn-jrl__photo { translate: calc(-450px + 9px) -46%; } .pyn-jrl[data-neck="pink"] .pyn-jrl__photo { translate: calc(-450px - min(290px, var(--end))) -47%; }
+  .pyn-jrl__neck span { display: none; } .pyn-jrl > .pyn-jrl__foot { margin-top: -22px; } .pyn-jrl__picks { position: relative; z-index: 7; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; } .pyn-jrl__picks .pyn-chip { font-size: 17px; }
+  .pyn-jrl__picks .pyn-chip[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; }
+  .pyn-jrl__card { padding: 18px 16px 14px; display: grid; gap: 16px; } .pyn-jrl__says { min-height: 122px; } .pyn-jrl__line { margin-top: 12px; font-size: 20px; } .pyn-jrl__pieces { border-top: 1px solid rgb(176 144 90 / .4); padding-top: 14px; }
+}
+
+/* ---------- The four rules of the red, each with the picture that proves it (prefix pyn-jrp) ---------- */
+.pyn-section.pyn-jrp { min-height: 0; padding-block: clamp(56px, 8svh, 100px) clamp(64px, 9svh, 116px); }
+.pyn-jrp__list { list-style: none; margin-block: 0; padding: 0; display: grid; gap: clamp(44px, 6.4svh, 76px) clamp(44px, 5vw, 96px); }
+.pyn-jrp__fig { position: relative; height: var(--ph); margin-bottom: 24px; } .pyn-jrp { --ph: clamp(236px, 21vw, 360px); }
+.pyn-jrp__pic, .pyn-jrp__zari { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px rgb(176 144 90 / .8), 0 0 0 7px var(--pearl), 0 0 0 8px rgb(176 144 90 / .55), 0 26px 30px -18px rgb(63 10 22 / .5); }
+.pyn-jrp__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; } .is-chooda .pyn-jrp__img { object-position: 78% 50%; }
+.pyn-jrp__zari { display: grid; grid-template-columns: 1fr 1fr; background: #7A0D20 url(pyn-jr-zari-1536.webp) 46% 50% / auto 118%; }
+.pyn-jrp__zari i { position: relative; display: grid; place-items: center; font-style: normal; } .pyn-jrp__zari i + i { box-shadow: inset 1.5px 0 0 var(--gold-hi); }
+.pyn-jrp__zari img { max-width: none; height: calc(var(--ph) * .92); width: auto; translate: 0 -5%; filter: drop-shadow(0 7px 6px rgb(30 4 9 / .55)); } .pyn-jrp__zari .is-green img { height: calc(var(--ph) * .70); }
+.pyn-jrp__fig b { font: 600 16.5px/1 var(--f-text); color: var(--ink); white-space: nowrap; } .pyn-jrp__zari b { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; padding: 8px 16px 9px; border-radius: 999px; background: rgb(255 253 248 / .95); box-shadow: 0 0 0 1px rgb(176 144 90 / .8); }
+.pyn-jrp__reds { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 1.9vw, 34px); } .pyn-jrp__reds i { display: grid; grid-template-rows: 1fr auto; gap: 14px; justify-items: center; font-style: normal; min-width: 0; }
+.pyn-jrp__arch { position: relative; width: 100%; overflow: hidden; border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px; box-shadow: 0 0 0 1px rgb(176 144 90 / .8), 0 0 0 6px var(--pearl), 0 0 0 7px rgb(176 144 90 / .55), 0 22px 24px -16px rgb(63 10 22 / .5); }
+/* each arch looks straight at one necklace: the cloth is laid so that its centre (--cx, --cy, in % of the photograph) is the arch's */
+.pyn-jrp__arch img { --zw: 325%; position: absolute; width: var(--zw); max-width: none; height: auto; left: 50%; top: 52%; translate: calc(var(--cx) * -1%) calc(var(--cy) * -1%); }
+@media (min-width: 900px) { .pyn-jrp__list { grid-template-columns: 1fr 1fr; } .pyn-jrp__i:nth-child(even) { margin-top: clamp(40px, 6svh, 72px); margin-bottom: calc(clamp(40px, 6svh, 72px) * -1); } .pyn-section.pyn-jrp { padding-bottom: clamp(104px, 15svh, 188px); } }
+@media (max-width: 899px) { .pyn-jrp { --ph: 236px; } .pyn-section.pyn-jrp { padding-block: 44px 64px; } .pyn-jrp__list { gap: 48px; } .pyn-jrp__fig { margin-bottom: 22px; } .pyn-jrp__pic, .pyn-jrp__zari { inset: 0 7px; } .pyn-jrp__reds { inset: 0 6px; gap: 16px; } .pyn-jrp__fig b { font-size: 15.5px; } .pyn-jrp__zari b { padding-inline: 13px; } }

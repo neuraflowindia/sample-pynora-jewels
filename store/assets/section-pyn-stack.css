@@ -1,0 +1,95 @@
+/* Pynora store · Build your stack (chunk 28, B5). Prefix pyn-bs. An arm stands in a gold-edged niche in the middle; the
+   questions and the totals on its left, the pieces on its right (on a phone: above and below it). Everything on the arm
+   is placed in the arm picture's own pixels by section-pyn-stack.js; .pyn-bs__cam scales them. */
+.pyn-section.pyn-bs { overflow: clip; min-height: 0; padding-block: 0; background: linear-gradient(180deg, #F6EBD6, #EFDFC2 58%, #E8D3AE); }
+.pyn-bs__ground { position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 62% at 50% 52%, rgb(255 251 238 / .95), rgb(255 248 230 / 0) 72%), radial-gradient(60% 50% at 6% 0%, rgb(255 253 246 / .85), rgb(255 253 246 / 0) 70%), var(--pat-lattice-ivory); background-size: auto, auto, var(--pat-size); }
+.pyn-bs__in { position: relative; display: grid; grid-template-columns: minmax(270px, 1fr) minmax(360px, 1.36fr) minmax(296px, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(28px, 3.6vw, 76px);
+  grid-template-areas: "words stage tray" "qs stage tray" "sum stage tray"; min-height: max(640px, calc(100svh - var(--hdr-h))); }
+.pyn-bs__words { grid-area: words; padding-top: clamp(34px, 8svh, 96px); } .pyn-bs__words .pyn-eyebrow { margin-bottom: 8px; } .pyn-bs__words .pyn-eyebrow--hi { margin-bottom: 2px; }
+.pyn-bs__words .pyn-line { margin-top: 8px; }
+.pyn-bs__ql { margin: 0 0 8px; font: 600 16.5px/1.3 var(--f-text); color: var(--ink); } .pyn-bs__short, .pyn-bs__name { display: none; } .pyn-bs__opt i { font-style: normal; }
+
+/* the two questions */
+.pyn-bs__qs { grid-area: qs; display: grid; gap: clamp(12px, 2svh, 22px); margin-top: clamp(16px, 3.2svh, 36px); justify-items: start; }
+.pyn-bs__seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 999px; background: rgb(255 253 248 / .8); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .65); }
+.pyn-bs__opt { position: relative; cursor: pointer; } .pyn-bs__opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pyn-bs__opt span { display: flex; align-items: center; justify-content: center; min-width: 84px; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 500 16.5px/1 var(--f-text); color: var(--ink); white-space: nowrap; transition: background-color .22s var(--ease-out), color .22s; }
+.pyn-bs__opt input:checked + span { background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); color: #FFF8EE; font-weight: 600; box-shadow: 0 6px 12px -8px rgb(158 27 50 / .9); }
+.pyn-bs__opt input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+/* the niche and the arm */
+.pyn-bs__stage { grid-area: stage; position: relative; margin-top: clamp(18px, 3.4svh, 44px); min-width: 0; }
+.pyn-bs__niche, .pyn-bs__view { position: absolute; inset: 0; border-radius: 999px 999px 0 0; }
+.pyn-bs__niche { background: radial-gradient(70% 46% at 50% 30%, #FFFEFA, rgb(255 254 250 / 0) 100%), linear-gradient(180deg, #FFFDF7, #F8EDD9 62%, #EEDCBC); box-shadow: 0 0 0 1px rgb(180 142 82 / .75), 0 0 0 7px rgb(255 253 246 / .7), 0 0 0 8px rgb(180 142 82 / .5), inset 0 22px 60px -20px rgb(140 106 53 / .28), 0 40px 60px -40px rgb(var(--oxblood) / .4); }
+.pyn-bs__niche::after { content: ""; position: absolute; inset: 14px 14px 0; border-radius: inherit; border: 1px dashed rgb(180 142 82 / .42); border-bottom: 0; }
+.pyn-bs__view { overflow: hidden; }
+.pyn-bs__cam { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.is-on .pyn-bs__cam, .is-on .pyn-bs__arm { transition: transform .8s var(--ease-travel); }
+.pyn-bs__arm { position: absolute; left: 0; top: 0; width: 1024px; height: 1536px; transform: translateX(-512px); } .pyn-bs__arm--b { transform: translateX(424px) scaleX(-1); }
+html:not(.js) .pyn-bs__cam { transform: scale(.6); left: 50%; } html:not(.js) .pyn-bs__arm--b { display: none; }
+.pyn-bs__skin { position: absolute; inset: 0; width: 1024px; max-width: none; height: 1536px; filter: drop-shadow(0 6px 26px rgb(120 78 34 / .24)); pointer-events: none; }
+.pyn-bs__backs, .pyn-bs__fronts { position: absolute; inset: 0; pointer-events: none; }
+.pyn-bs__band { appearance: none; border: 0; padding: 0; margin: 0; background: none; position: absolute; left: 0; top: 0; display: block; width: 254px; transform-origin: 50% 0; pointer-events: auto; cursor: pointer; transition: transform .55s var(--ease-travel); -webkit-tap-highlight-color: transparent; }
+.pyn-bs__band.is-chooda { width: 288px; pointer-events: none; }
+.pyn-bs__band.is-flower { width: 380px; pointer-events: none; } .pyn-bs__band.is-flower img { pointer-events: auto; }
+.pyn-bs__band.is-kalira { width: 112px; } .pyn-bs__band.is-kalira::after { content: ""; position: absolute; inset: 0 -20px; } .pyn-bs__band.is-r { width: 124px; }
+.pyn-bs__move { position: relative; display: block; } .pyn-bs__move img, .pyn-bs__back img { display: block; width: 100%; max-width: none; height: auto; user-select: none; }
+.pyn-bs__back { position: absolute; left: 0; top: 0; width: 254px; transform-origin: 50% 0; transition: transform .55s var(--ease-travel); }
+.is-kalira .pyn-bs__move { transform-origin: 50% 0; } .is-kalira img { transform-origin: 50% 0; filter: drop-shadow(-5px 9px 7px rgb(74 34 14 / .34)); animation: pyn-bs-sway 4.6s ease-in-out infinite alternate paused; } .is-r img { animation-duration: 5.4s; animation-delay: -2s; }
+.is-live .is-kalira img { animation-play-state: running; }
+@keyframes pyn-bs-sway { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+@media (hover: hover) and (pointer: fine) { .pyn-bs__band:hover img { filter: brightness(1.07) saturate(1.04); } }
+.pyn-bs__band:focus-visible { outline: 5px solid var(--navy); outline-offset: 4px; border-radius: 12px; }
+/* the chime of light: a glint runs along the gold as the piece settles */
+.pyn-bs__sheen { position: absolute; inset: 0; opacity: 0; pointer-events: none; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; background: linear-gradient(105deg, rgb(255 250 226 / 0) 38%, rgb(255 252 236 / .95) 50%, rgb(255 250 226 / 0) 62%) no-repeat 0 0 / 260% 100%; }
+.is-chime .pyn-bs__sheen { animation: pyn-bs-chime .95s var(--ease) both; }
+@keyframes pyn-bs-chime { 0% { opacity: 0; background-position: 100% 0; } 18% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; background-position: 0 0; } }
+.pyn-bs__say:not(.pyn-vh) { position: absolute; left: 50%; bottom: 84px; translate: -50% 0; margin: 0; padding: 12px 22px; width: max-content; max-width: 90%; border-radius: 999px; background: rgb(255 253 248 / .95); box-shadow: 0 0 0 1px rgb(176 144 90 / .5), 0 14px 24px -14px rgb(var(--oxblood) / .5); font: 500 16.5px/1.35 var(--f-text); text-align: center; z-index: 3; }
+.pyn-bs__both { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; z-index: 3; white-space: nowrap; box-shadow: 0 0 0 1px rgb(176 144 90 / .6), 0 14px 24px -14px rgb(var(--oxblood) / .5); }
+.pyn-bs__both[hidden] { display: none; }
+
+/* the pieces */
+.pyn-bs__tray { grid-area: tray; align-self: center; padding-block: 20px; min-width: 0; }
+.pyn-bs__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.5svh, 18px) 16px; margin: 0; padding: 0; list-style: none; }
+.pyn-bs__tile { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; display: grid; width: 100%; text-align: start; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.pyn-bs__tp { position: relative; display: block; height: clamp(84px, 12.4svh, 138px); border-radius: 14px; overflow: hidden; background: #F3E7D3; box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 10px 16px -12px rgb(var(--oxblood) / .45); transition: box-shadow .25s var(--ease-out), translate .25s var(--ease-out); }
+.pyn-bs__ti { width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease); }
+[data-bs-tile="mini-kaliras"] .pyn-bs__ti { object-position: 50% 42%; } [data-bs-tile="kundan-kadas"] .pyn-bs__ti { object-position: 50% 40%; } [data-bs-tile="vantara-elephant-kada"] .pyn-bs__ti { object-position: 50% 34%; }
+.pyn-bs__tick { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--crimson); color: #FFF8EE; scale: 0; transition: scale .3s var(--ease-out); } .pyn-bs__tick svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.pyn-bs__tn { margin-top: 7px; font: 400 16.5px/1.22 var(--f-display); } .pyn-bs__tf { display: flex; justify-content: space-between; gap: 8px; margin-top: 3px; font: 400 15px/1.3 var(--f-text); color: var(--ink-2); font-variant-numeric: lining-nums; } .pyn-bs__tf b { font-weight: 600; color: var(--gold-text); } .pyn-bs__tf i { font-style: normal; white-space: nowrap; }
+.pyn-bs__tile[aria-pressed="true"] .pyn-bs__tp { box-shadow: 0 0 0 2px var(--crimson), 0 0 0 5px rgb(255 253 248 / .95), 0 0 0 6px rgb(180 142 82 / .6); } .pyn-bs__tile[aria-pressed="true"] .pyn-bs__tick { scale: 1; }
+.pyn-bs__tile:active .pyn-bs__tp { scale: .97; } .pyn-bs__tile:focus-visible { outline: none; } .pyn-bs__tile:focus-visible .pyn-bs__tp { outline: 2px solid var(--navy); outline-offset: 7px; }
+@media (hover: hover) and (pointer: fine) { .pyn-bs__tile:hover .pyn-bs__tp { translate: 0 -2px; } .pyn-bs__tile:hover .pyn-bs__ti { scale: 1.05; } }
+
+/* the totals */
+.pyn-bs__sum { grid-area: sum; align-self: end; padding-block: 22px clamp(28px, 6svh, 72px); }
+.pyn-bs__fig { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 2px 18px; margin: 0 0 18px; padding-top: 16px; border-top: 1px solid rgb(176 144 90 / .6); font-variant-numeric: lining-nums; }
+.pyn-bs__fig dt { font: 500 16px/1.3 var(--f-text); color: var(--ink-2); } .pyn-bs__fig dd { margin: 0; font: 600 18px/1.3 var(--f-text); color: var(--ink); white-space: nowrap; }
+.pyn-bs__tot { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; } .pyn-bs__tot dd { font: 400 36px/1.1 var(--f-display); color: var(--crimson); }
+.pyn-bs__acts { display: grid; gap: 10px; } .pyn-bs__acts .pyn-btn { width: 100%; }
+.pyn-bs__add:disabled, .pyn-bs__send[aria-disabled="true"] { opacity: .5; cursor: default; }
+.pyn-bs__send .pyn-ico { color: var(--sage-deep); } .pyn-bs__bag { margin-top: 8px; } .pyn-bs__bag[hidden] { display: none; }
+
+@media (min-width: 900px) and (max-width: 1500px) { .pyn-bs__tp { height: clamp(72px, 10svh, 112px); } .pyn-bs__tn { font-size: 15.5px; } .pyn-bs__tiles { row-gap: 11px; } .pyn-bs__tray { padding-block: 34px 14px; } }
+/* the phone: the arm lies across the screen, the pieces under it, and what she built stands in a solid bar at her thumb */
+@media (max-width: 899px) {
+  .pyn-section.pyn-bs { overflow: visible; padding-inline: 0; }
+  .pyn-bs__in { width: 100%; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "words" "qs" "stage" "tray" "sum"; }
+  .pyn-bs__words { padding: 36px 20px 0; text-align: center; } .pyn-bs__words .pyn-eyebrow:not(.pyn-eyebrow--hi), .pyn-bs__words .pyn-line { display: none; } .pyn-bs__words .pyn-eyebrow--hi { font-size: 18px; line-height: 1.4; margin: 0; }
+  .pyn-bs__words .pyn-h1 { font-size: 31px; line-height: 1.12; }
+  .pyn-bs__qs { display: flex; justify-content: center; gap: 18px; margin-top: 8px; padding-inline: 16px; } .pyn-bs__q { display: flex; align-items: center; gap: 7px; } .pyn-bs__ql { margin: 0; font-size: 15px; } .pyn-bs__long { display: none; } .pyn-bs__short { display: inline; }
+  .pyn-bs__seg { padding: 0; } .pyn-bs__opt span { min-width: 46px; padding: 0 9px; font-size: 15px; } .pyn-bs__opt i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pyn-bs__stage { height: clamp(168px, 47vw, 380px); margin-top: 10px; } .pyn-bs__niche { border-radius: 0; box-shadow: inset 0 1px 0 rgb(180 142 82 / .6), inset 0 -1px 0 rgb(180 142 82 / .6), inset 0 20px 30px -24px rgb(120 78 34 / .5); background: radial-gradient(70% 90% at 50% 40%, rgb(255 255 250 / .7), rgb(255 254 250 / 0)), url("pyn-champagne-silk-960.webp") 50% 50% / cover; } .pyn-bs__niche::after { display: none; }
+  .pyn-bs__view { border-radius: 0; } .pyn-bs__arm { transform-origin: 0 0; } .pyn-bs__arm:not(.pyn-bs__arm--b) { z-index: 1; } .pyn-bs__arm:has(.is-kalira):not(.pyn-bs__arm--b) { z-index: 3; } .pyn-bs__arm--b { z-index: 2; }
+  .pyn-bs__say:not(.pyn-vh) { bottom: 62px; padding: 9px 18px; font-size: 16px; } .pyn-bs.is-none .pyn-bs__say:not(.pyn-vh) { bottom: 10px; } .pyn-bs__both { bottom: 10px; }
+  .pyn-bs__tray { padding: 4px 0 14px; } .pyn-bs__tray > .pyn-bs__ql { display: none; }
+  .pyn-bs .pyn-bs__tiles { display: flex; gap: 12px; overflow-x: auto; padding: 8px 20px 10px; scroll-snap-type: x proximity; scroll-padding-left: 20px; scrollbar-width: none; } .pyn-bs__tiles::-webkit-scrollbar { display: none; } .pyn-bs__tiles li { flex: 0 0 116px; scroll-snap-align: start; }
+  .pyn-bs__tp { height: 80px; } .pyn-bs__tn { font-size: 15.5px; line-height: 1.18; min-height: 2.36em; } .pyn-bs__tf { margin-top: 1px; }
+  .pyn-bs__sum { position: sticky; bottom: 0; z-index: 8; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)) 20px; background: #FFFDF7; box-shadow: 0 -1px 0 rgb(176 144 90 / .7), 0 -14px 22px -18px rgb(var(--oxblood) / .5); }
+  .pyn-bs__sum.is-none { display: none; }
+  .pyn-bs__name { display: block; grid-column: 1; grid-row: 1; align-self: end; margin: 0; font: 400 17px/1.2 var(--f-display); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pyn-bs__fig { grid-column: 1; grid-row: 2; align-self: start; display: flex; flex-wrap: wrap; justify-content: start; gap: 4px 8px; height: 21px; overflow: hidden; margin: 0; padding: 0; border: 0; white-space: nowrap; } .pyn-bs__fig dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pyn-bs__fig dd { font: 500 15px/1.35 var(--f-text); color: var(--ink-2); } .pyn-bs__tot { order: -1; margin: 0; } .pyn-bs__tot dd { font: 600 16.5px/1.25 var(--f-text); color: var(--crimson); }
+  .pyn-bs__acts { grid-column: 2; grid-row: 1 / 3; grid-template-columns: auto 48px; gap: 8px; } .pyn-bs__acts .pyn-btn { width: auto; padding: 0 15px; } .pyn-bs__add .pyn-ico { display: none; } .pyn-bs__acts .pyn-bs__send { padding: 0; width: 48px; } .pyn-bs__send span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pyn-bs__send .pyn-ico { width: 24px; height: 24px; }
+  .pyn-bs__bag { grid-column: 1 / -1; justify-self: end; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .is-kalira img { animation: none !important; } .is-on .pyn-bs__cam, .is-on .pyn-bs__arm, .pyn-bs__band, .pyn-bs__back { transition: none; } }

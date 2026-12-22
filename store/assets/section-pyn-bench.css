@@ -1,0 +1,153 @@
+/* Section · New in's bench (chunk 28, B2; mended after review A). First view: her bench by the window (picture k-new) with the
+   newest piece on it and the words lying on its bare wood. Below it the page stays on the bench: ivory polishing cloth, bare
+   wood in the window's light with loose stones, a crimson velvet cloth with a pair of jhumkas hanging from the wire (Divi's
+   word), cloth, wood; every cloth has a pinked edge. The gold wire from the bench's coil runs through all of it, over the
+   grounds and behind the pieces. Prefix pyn-bn. */
+.pyn-bn { --bn-wood: #E3C29F; --bn-cloth: #FBF7EF; padding-block: 0; min-height: clamp(600px, calc(100svh - var(--hdr-h)), 1000px); align-content: end;
+  background: linear-gradient(180deg, #F3E6CF 0, #EBD3B4 38%, var(--bn-wood) 60%, #D9B38C); }
+:is(.pyn-bn, .pyn-bn-cloth) .pyn-wrap { max-width: 1560px; }
+.pyn-bn__scene { position: absolute; right: 0; top: 0; bottom: 0; aspect-ratio: 3 / 2; max-width: none; z-index: 0; }
+.pyn-bn__photo { width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, transparent 0, #000 34%); }
+.pyn-bn__glints { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* the leaves outside the window move their light over the wood */
+.pyn-bn__leaves { position: absolute; inset: 18% 26% 0 -4%; pointer-events: none; mix-blend-mode: soft-light; opacity: .62; animation: bn-leaves 17s ease-in-out infinite alternate paused;
+  background: radial-gradient(9% 5% at 24% 30%, #FFF6DC, transparent), radial-gradient(11% 7% at 40% 38%, #FFF6DC, transparent), radial-gradient(19% 8% at 58% 22%, #FFF6DC, transparent), radial-gradient(13% 8% at 70% 48%, #FFF6DC, transparent), radial-gradient(17% 7% at 33% 60%, #FFF6DC, transparent), radial-gradient(12% 6% at 55% 72%, #FFF6DC, transparent); }
+.pyn-bn.is-living .pyn-bn__leaves { animation-play-state: running; }
+@keyframes bn-leaves { from { transform: translate3d(-3%, -2%, 0) skewX(-10deg); } to { transform: translate3d(6%, 3%, 0) skewX(-3deg); } }
+
+.pyn-bn .pyn-bn__top { padding-bottom: clamp(56px, 8svh, 96px); pointer-events: none; }
+.pyn-bn__top > * { max-width: min(430px, 29vw); pointer-events: auto; }
+.pyn-bn__top .pyn-eyebrow { margin-bottom: 8px; color: #5A3A14; } .pyn-bn__top .pyn-eyebrow--hi { margin-bottom: 4px; color: var(--crimson-deep); }
+.pyn-bn__title .pyn-h1 { font-size: clamp(64px, 5.4vw, 98px); line-height: .98; }
+.pyn-bn__lead { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgb(112 79 37 / .45); }
+.pyn-bn__name { font: 400 27px/1.2 var(--f-display); text-wrap: balance; }
+.pyn-bn__name a { text-decoration: none; background: linear-gradient(var(--gold-lo), var(--gold-lo)) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease-out); }
+.pyn-bn__name a:hover { background-size: 100% 1px; }
+.pyn-bn .pyn-line { color: #3B2A24; margin-top: 8px; }
+.pyn-bn__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font: 500 16.5px/1.3 var(--f-text); }
+.pyn-bn__price .pyn-price { font-size: 22px; } .pyn-bn .pyn-bn__price .pyn-price { color: var(--crimson-deep); }
+.pyn-bn__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 18px; }
+.pyn-bagbtn.pyn-bn__add { width: auto; height: auto; min-height: var(--btn-h); padding: 0 26px; border-radius: var(--r-btn); display: inline-flex; color: #FFF8EE; background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); }
+.pyn-bagbtn.pyn-bn__add::after { display: none; }
+.pyn-bn__acts .pyn-link { color: var(--crimson-deep); font-weight: 600; }
+.pyn-bn__sold { font: 600 16.5px/1.3 var(--f-text); color: var(--ink-2); }
+
+/* a small brass pin beside the studs; its label stands open on laptops and opens on a tap on phones */
+.pyn-bn__pin { position: absolute; left: var(--x); top: var(--y); z-index: 2; }
+.pyn-bn__pin button { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; position: absolute; left: 0; top: 0; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; }
+.pyn-bn__pin i { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6DC, var(--gold-hi) 45%, var(--gold-lo)); box-shadow: 0 0 0 4px rgb(255 250 238 / .55), 0 2px 5px rgb(60 30 10 / .5); transition: scale .25s var(--ease-out); }
+.pyn-bn__pin button:hover i { scale: 1.2; }
+.pyn-bn__pin a { position: absolute; right: 26px; top: 22px; width: max-content; display: grid; gap: 2px; padding: 10px 16px 11px; border-radius: 12px; font: 600 16px/1.3 var(--f-text); color: var(--crimson); text-decoration: none; background: rgb(255 253 248 / .95); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 12px 20px -10px rgb(60 30 10 / .55); transition: translate .3s var(--ease-out), opacity .2s var(--ease-out), visibility .2s; }
+.pyn-bn__pin b { font: 400 18px/1.2 var(--f-display); color: var(--ink); }
+.pyn-bn__pin a:hover { translate: -3px -2px; }
+
+/* the pinked edge of a cloth: the first cloth over the bench's foot, then every cloth over what lies under it */
+.pyn-bn::after, .pyn-bn__band.is-cloth::after, .pyn-bn__band.is-crimson::before, .pyn-bn__band.is-crimson::after { content: ""; position: absolute; left: 0; right: 0; height: 15px; }
+.pyn-bn::after { bottom: -1px; z-index: 3; background: conic-gradient(from 135deg at top, var(--bn-cloth) 90deg, transparent 0) 50% 0 / 28px 14px repeat-x; filter: drop-shadow(0 -2px 2px rgb(90 50 20 / .3)); }
+.pyn-bn__band.is-cloth::after { top: calc(100% - 1px); z-index: 1; background: conic-gradient(from -45deg at bottom, var(--bn-cloth) 90deg, transparent 0) 50% 100% / 28px 14px repeat-x; filter: drop-shadow(0 3px 2.5px rgb(90 50 20 / .4)); }
+.pyn-bn__band.is-crimson::before { bottom: calc(100% - 1px); z-index: 1; background: conic-gradient(from 135deg at top, #8E162D 90deg, transparent 0) 50% 0 / 28px 14px repeat-x; filter: drop-shadow(0 -2px 2.5px rgb(74 30 14 / .4)); }
+.pyn-bn__band.is-crimson::after { top: calc(100% - 1px); z-index: 1; background: conic-gradient(from -45deg at bottom, #8E162D 90deg, transparent 0) 50% 100% / 28px 14px repeat-x; filter: drop-shadow(0 3px 3px rgb(74 30 14 / .45)); }
+
+/* the grounds */
+.pyn-bn-cloth { --bn-cloth: #FBF7EF; --big: min(620px, calc((100svh - 260px) * .8)); --w: 236px; --gap: 26px; --small: 446px; display: block; padding: 0; min-height: 0; }
+.pyn-bn__band { position: relative; padding: clamp(74px, 9.4svh, 108px) var(--side); }
+.pyn-bn__band.is-cloth { background: repeating-linear-gradient(0deg, rgb(140 100 50 / .045) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(140 100 50 / .035) 0 1px, transparent 1px 4px), radial-gradient(60% 60% at 86% 20%, rgb(214 188 146 / .3), transparent), radial-gradient(60% 60% at 8% 84%, rgb(214 188 146 / .3), transparent), var(--bn-cloth); }
+.pyn-bn__band.is-wood { background: #EAD2B2 url("pyn-bn-wood-1920.webp") 50% 0 / cover; }
+.pyn-bn__band.is-4 { background-image: linear-gradient(rgb(255 246 228 / .3), rgb(255 246 228 / .3)), url("pyn-bn-wood-1920.webp"); background-position: 0 0, 50% 100%; background-size: auto, cover; }
+.pyn-bn__band.is-crimson { color: #FBF2E6; background: radial-gradient(56% 74% at 73% 30%, rgb(255 190 170 / .2), transparent), linear-gradient(90deg, rgb(96 12 30 / .34), rgb(96 12 30 / 0) 60%), linear-gradient(rgb(142 22 45 / .5), rgb(142 22 45 / .5)), url("pyn-tray-velvet-900.webp") 0 0 / 900px, #8E162D; }
+/* the leaves outside the window move their light over the wood */
+.pyn-bn__sun { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; animation: bn-leaves 19s ease-in-out infinite alternate paused;
+  background: radial-gradient(7% 6% at 12% 16%, #FFF9E4, transparent), radial-gradient(9% 7% at 24% 24%, #FFF9E4, transparent), radial-gradient(12% 7% at 8% 34%, #FFF9E4, transparent), radial-gradient(13% 8% at 40% 12%, #FFF9E4, transparent), radial-gradient(16% 9% at 45% 62%, #FFF9E4, transparent), radial-gradient(10% 7% at 34% 82%, #FFF9E4, transparent); }
+.is-living > .pyn-bn__sun { animation-play-state: running; }
+.pyn-bn__stone { position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * .82); height: auto; rotate: var(--r); translate: -50% -50%; filter: drop-shadow(5px 8px 5px rgb(74 40 14 / .5)); }
+
+/* the wire: over the grounds, behind the pieces */
+.pyn-bn__wire { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
+.pyn-bn__wire path { fill: none; stroke-linecap: round; stroke-dasharray: var(--len, 1) var(--len, 1); stroke-dashoffset: calc(var(--len, 0) - var(--at, 0)); }
+.pyn-bn__wire .is-shade { stroke: rgb(74 34 12 / .26); stroke-width: 5; transform: translate(4px, 7px); }
+.pyn-bn__wire .is-gold { stroke: #B58A45; stroke-width: 4.4; } .pyn-bn__wire .is-light { stroke: #F9E9BE; stroke-width: 1.5; transform: translate(-.8px, -.8px); }
+
+/* the pieces: four spreads, each laid its own way */
+.pyn-bn-cloth .pyn-bn__page, .pyn-bn-cloth .pyn-bn__note { position: relative; z-index: 2; }
+.pyn-bn__pair { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
+.pyn-bn__it { min-width: 0; grid-row: 1; } .pyn-bn__it:last-child { grid-column: 3; }
+.pyn-bn__it.is-big .pyn-bn__pic { width: var(--big); }
+.pyn-bn__it.is-beside { display: grid; grid-template-columns: var(--big) var(--w); column-gap: var(--gap); align-items: end; align-self: start; }
+.pyn-bn__it.is-before { display: grid; grid-template-columns: var(--w) var(--big); column-gap: var(--gap); align-items: end; align-self: start; } .is-before .pyn-bn__words { grid-area: 1 / 1; }
+.pyn-bn__it.is-low { width: var(--small); margin-top: 74px; } .pyn-bn__it.is-small { width: calc(var(--small) * .88); align-self: end; }
+.pyn-bn__band.is-3 .pyn-bn__pair { grid-template-columns: auto auto; justify-content: center; column-gap: clamp(110px, 12vw, 230px); } .pyn-bn__band.is-3 .pyn-bn__it:last-child { grid-column: 2; }
+.pyn-bn__it:is(.is-up, .is-down) { width: min(540px, calc((100svh - 446px) * .8)); display: flex; flex-direction: column; justify-content: space-between; } .pyn-bn__it.is-down { flex-direction: column-reverse; } .pyn-bn__it.is-down .pyn-bn__words { padding: 0 6px 24px; }
+.pyn-bn__band.is-4 .pyn-bn__page { display: grid; grid-template-columns: auto minmax(0, 370px); justify-content: space-between; } .pyn-bn__band.is-4 .pyn-bn__pair { grid-template-columns: auto auto; column-gap: clamp(36px, 4.4vw, 84px); } .pyn-bn__band.is-4 .pyn-bn__it:last-child { grid-column: 2; }
+.pyn-bn__it.is-tall { width: min(490px, calc((100svh - 390px) * .8)); } .pyn-bn__it.is-drop { width: calc(var(--small) * .82); margin-top: 104px; }
+.pyn-bn__pic { position: relative; }
+.pyn-bn__pic .pn-pic { overflow: hidden; color: inherit; } .is-wood .pyn-bn__pic .pn-pic { box-shadow: 0 1px 1px rgb(74 40 14 / .3), 0 18px 26px -12px rgb(74 40 14 / .55); }
+.pyn-bn__pic .pn-heart { position: absolute; top: 16px; right: 16px; z-index: 4; width: 44px; height: 44px; }
+@media (hover: hover) and (pointer: fine) { .pyn-bn__pic:hover .pn-img2 { opacity: 1; } }
+/* she rubs each piece once with the cloth: a soft shine passes over the picture */
+.pyn-bn__rub { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(112deg, rgb(255 250 232 / 0) 38%, rgb(255 250 232 / .62) 49%, rgb(255 250 232 / 0) 60%); translate: -100% 0; }
+.pyn-bn__it.is-rubbed .pyn-bn__rub { animation: bn-rub 1.15s var(--ease-travel) .75s both; }
+@keyframes bn-rub { 0% { opacity: 1; translate: -90% 0; } 55% { opacity: 1; translate: 60% 0; } 100% { opacity: 0; translate: 100% 0; } }
+.pyn-bn__words { padding: 20px 6px 0; display: grid; justify-items: start; } :is(.is-beside, .is-before) .pyn-bn__words { padding: 0 0 8px; }
+.pyn-bn__words .pyn-line { margin-top: 6px; max-width: 34ch; color: var(--ink-2); } .is-wood .pyn-bn__words .pyn-line { color: #3B2A24; } .is-wood .pyn-price { color: var(--crimson-deep); }
+.pyn-bn__words .pyn-bn__add { margin-top: 14px; }
+.pyn-bn__it.is-big .pyn-bn__name { font-size: 32px; }
+
+/* the last place on the bench: the wire curls up over it, where the next piece will lie */
+.pyn-bn__next { align-self: center; justify-self: end; display: grid; justify-items: start; margin-top: 120px; }
+.pyn-bn__next .pyn-line { color: #3B2A24; margin-top: 8px; } .pyn-bn__next .pyn-btn { margin-top: 20px; }
+
+/* Divi's word: the pair hangs from the wire over a crimson cloth */
+.pyn-bn__note { display: grid; grid-template-columns: minmax(0, 580px) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 110px); }
+.pyn-bn__say { align-self: end; margin: 0; } .pyn-bn__buy { grid-row: 2; align-self: start; margin-top: 30px; padding-top: 26px; border-top: 1px solid rgb(230 211 166 / .45); }
+.pyn-bn__say .pyn-eyebrow { color: var(--gold-light); margin-bottom: 8px; } .pyn-bn__say .pyn-eyebrow--hi { margin-bottom: 4px; }
+.pyn-bn__say blockquote { margin: 14px 0 0; } .pyn-bn__say .pyn-h2 { color: #FFF3DC; font-size: clamp(34px, 2.7vw, 50px); line-height: 1.2; margin-left: -.42em; padding-left: .42em; text-indent: -.42em; }
+@media (min-width: 900px) and (max-width: 1400px) { .pyn-bn__say .pyn-h2 { margin-left: 0; } } /* here the opening mark stands on the page's own edge */
+.pyn-bn__by { margin-top: 14px; font: 400 38px/1.1 var(--f-script); color: var(--gold-light); }
+.pyn-bn__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; } .pyn-bn__buy .pyn-bn__name { color: var(--gold-light); text-decoration: none; } .pyn-bn__buy .pyn-bn__name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } .pyn-bn__buy .pyn-price { color: #FFF8EE; font-size: 22px; }
+.pyn-bn__buy .pyn-line { color: #FBEFE2; margin-top: 8px; } .pyn-bagbtn.pyn-bn__add.pyn-btn--ivory { background: var(--pearl); color: var(--crimson); }
+.pyn-bn__buy .pyn-bn__acts { margin-top: 20px; } .pyn-bn__buy .pyn-bn__acts .pyn-link { color: #FBF2E6; }
+.pyn-bn__hung { --jh: min(660px, calc(100svh - 316px)); position: relative; grid-area: 1 / 2 / 3 / 3; display: flex; justify-content: center; gap: clamp(48px, 5vw, 96px); padding: 10px 0 14px; }
+.pyn-bn__hung canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.pyn-bn__jh { height: var(--jh); width: auto; max-width: none; transform-origin: 50% 2.5%; filter: drop-shadow(16px 26px 16px rgb(40 4 12 / .55)); } .pyn-bn__jh.is-2 { margin-top: 52px; }
+.pyn-bn__hung.is-waiting .pyn-bn__jh { opacity: 0; }
+/* they drop on to the wire and swing until they hang still; then a breath of air now and then */
+.pyn-bn__hung.is-in .pyn-bn__jh { animation: bn-hang .5s var(--ease-out) both, bn-swing 3.2s .1s ease-in-out both; } .pyn-bn__hung.is-in .pyn-bn__jh.is-2 { animation-delay: .22s, .32s; }
+@keyframes bn-hang { from { opacity: 0; translate: 0 -34px; } }
+@keyframes bn-swing { 0% { transform: rotate(8deg); } 18% { transform: rotate(-5.6deg); } 36% { transform: rotate(3.8deg); } 54% { transform: rotate(-2.3deg); } 72% { transform: rotate(1.2deg); } 88% { transform: rotate(-.5deg); } 100% { transform: rotate(0); } }
+.is-living .pyn-bn__hung.is-still .pyn-bn__jh { animation: bn-air 6.4s ease-in-out infinite; } .is-living .pyn-bn__hung.is-still .pyn-bn__jh.is-2 { animation-delay: .45s; animation-duration: 6.8s; }
+@keyframes bn-air { 0%, 100% { transform: rotate(0); } 12% { transform: rotate(1.7deg); } 28% { transform: rotate(-1.3deg); } 44% { transform: rotate(.8deg); } 60% { transform: rotate(-.35deg); } 74% { transform: rotate(0); } }
+
+@media (min-width: 900px) and (max-width: 1360px) {
+  .pyn-bn-cloth { --big: min(400px, calc((100svh - 260px) * .8)); --w: 184px; --gap: 20px; --small: 312px; }
+  .pyn-bn__it.is-big .pyn-bn__name { font-size: 27px; } .pyn-bn__name { font-size: 24px; } .pyn-bn__lead { margin-top: 18px; padding-top: 16px; }
+  .pyn-bn__words .pyn-line { font-size: 17px; line-height: 1.45; } .pyn-bagbtn.pyn-bn__add { padding: 0 20px; } .pyn-bn__it.is-low { margin-top: 58px; } .pyn-bn__stone { left: var(--mx); top: var(--my); width: calc(var(--w) * .66); }
+  .pyn-bn__it.is-tall { width: 318px; } .pyn-bn__it.is-drop { width: 262px; margin-top: 78px; } .pyn-bn__band.is-4 .pyn-bn__page { grid-template-columns: auto minmax(0, 290px); } .pyn-bn__next .pyn-h2 { font-size: 33px; }
+  .pyn-bn__note { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); column-gap: 30px; } .pyn-bn__hung { gap: 40px; --jh: min(560px, calc(100svh - 312px)); } .pyn-bn__buy .pyn-bn__acts { gap: 8px 22px; }
+  .pyn-bn__photo { mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+}
+@media (max-width: 899px) {
+  .pyn-bn { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 26px 0 0; }
+  .pyn-bn .pyn-bn__top { display: contents; }
+  .pyn-bn__top > * { max-width: none; padding-inline: var(--side); }
+  .pyn-bn__title { order: 1; position: relative; z-index: 2; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 16px; margin-bottom: -38px; }
+  .pyn-bn__title .pyn-eyebrow:not(.pyn-eyebrow--hi) { display: none; } .pyn-bn__title .pyn-h1 { font-size: 56px; } .pyn-bn__title .pyn-eyebrow--hi { grid-row: 1; grid-column: 2; margin: 0; font-size: 18px; white-space: nowrap; }
+  .pyn-bn__scene { order: 2; position: relative; right: auto; width: 100%; aspect-ratio: 393 / 388; }
+  .pyn-bn__photo { mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent); object-position: 50% 44%; }
+  .pyn-bn__pin { left: var(--px); top: var(--py); } .pyn-bn__pin a { right: auto; left: -12px; top: 24px; } .pyn-bn__pin b { font-size: 17px; }
+  html.js .pyn-bn__pin:not(.is-open) a { opacity: 0; visibility: hidden; translate: 0 -6px; }
+  .pyn-bn .pyn-bn__lead { order: 3; margin: -8px var(--side) 46px; padding: 0; border: 0; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 14px; }
+  .pyn-bn__lead .pyn-line { grid-area: 2 / 1 / 3 / 3; } .pyn-bn__lead .pyn-bn__price { display: contents; } .pyn-bn__lead .pyn-bn__price .pyn-price { grid-area: 1 / 2; } .pyn-bn__lead .pyn-bn__price span:not(.pyn-price) { grid-area: 3 / 1 / 4 / 3; margin-top: 8px; font: 500 16px/1.4 var(--f-text); } .pyn-bn__lead .pyn-bn__acts { grid-area: 4 / 1 / 5 / 3; }
+  .pyn-bn__name, .pyn-bn__it.is-big .pyn-bn__name { font-size: 25px; }
+  .pyn-bn__band { padding: 62px var(--side) 70px; } .pyn-bn__band.is-wood { background-image: url("pyn-bn-wood-tall-900.webp"); background-size: cover; background-position: 50% 0; }
+  .pyn-bn__stone { left: var(--px); top: var(--py); width: calc(var(--w) * .56); filter: drop-shadow(3px 5px 3px rgb(74 40 14 / .5)); }
+  .pyn-bn__band.pyn-bn__band :is(.pyn-bn__pair, .pyn-bn__page) { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 62px; justify-content: stretch; }
+  .pyn-bn__band .pyn-bn__pair .pyn-bn__it.pyn-bn__it { grid-area: auto; margin: 0; width: 82%; display: block; } .pyn-bn__band .pyn-bn__pair .pyn-bn__it.pyn-bn__it:last-child { justify-self: end; grid-column: auto; } .pyn-bn__band .pyn-bn__pair .pyn-bn__it.pyn-bn__it:is(.is-small, .is-drop) { width: 72%; } .pyn-bn__it.is-big .pyn-bn__pic { width: auto; }
+  .pyn-bn__it.pyn-bn__it.is-small { justify-self: start; } .pyn-bn__it .pyn-bn__words.pyn-bn__words { padding: 14px 2px 0; } .pyn-bn__words .pyn-line { font-size: 17px; }
+  .pyn-bn__wire .is-gold { stroke-width: 3.2; } .pyn-bn__wire .is-shade { stroke-width: 3.5; } .pyn-bn__wire .is-light { stroke-width: 1.1; }
+  .pyn-bn__next { margin-top: 84px; justify-self: stretch; justify-items: center; text-align: center; }
+  .pyn-bn__band.is-crimson { padding-top: 30px; background-size: auto, auto, auto, 600px, auto; } .pyn-bn__note { display: block; }
+  .pyn-bn__hung { --jh: 292px; gap: 46px; padding: 34px 0 40px; } .pyn-bn__jh.is-2 { margin-top: 30px; } .pyn-bn__jh { filter: drop-shadow(9px 15px 9px rgb(40 4 12 / .55)); }
+  .pyn-bn__note { display: flex; flex-direction: column; } .pyn-bn__hung { order: -1; } .pyn-bn__say .pyn-h2 { font-size: 29px; } .pyn-bn__by { font-size: 33px; margin-top: 10px; } .pyn-bn__buy { margin-top: 22px; padding-top: 20px; }
+  .pyn-bn__buy .pyn-bn__acts .pyn-bn__add { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-bn__leaves, .pyn-bn__sun { animation: none; } .pyn-bn__rub { display: none; } }

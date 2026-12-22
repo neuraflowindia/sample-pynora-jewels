@@ -1,0 +1,41 @@
+/* Section · help-track.html (chunk 28): parcels waiting at the shop door; on the empty wall her order number goes to Divi
+   in one tap. Then her own dates on one string of pearls (the day she ordered, her PIN), and what she can do now, as a
+   short talk with Divi. */
+.dkt-side { width: min(100%, 600px); }
+.dkt .dk-order { margin-top: 30px; } .dkt .dk-field .pyn-input { background: #FFFDF8; }
+.dkt-find { margin-top: 14px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+@media (min-width: 900px) { .dkt .dk-scene__img { object-position: 60% 62%; } .dkt .dk-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(250 240 224 / .66), rgb(250 240 224 / 0) 52%); } }
+
+/* ---------- Her dates ---------- */
+.dkd-kinds { display: flex; width: max-content; max-width: 100%; padding: 4px; border-radius: 999px; background: rgb(255 253 248 / .75); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .6); }
+.dkd-kinds button { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 22px; border-radius: 999px; font: 600 16.5px/1 var(--f-text); color: var(--ink-2); transition: background-color .2s, color .2s; }
+.dkd-kinds button[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; }
+.dkt-set { display: flex; justify-content: center; align-items: end; gap: 16px 24px; flex-wrap: wrap; }
+.dkt-f { display: grid; gap: 7px; font: 600 16px/1.3 var(--f-text); } .dkt-f .pyn-input { width: 208px; min-height: 52px; font-size: 18px; font-variant-numeric: lining-nums; } .dkt-f.is-pin .pyn-input { width: 168px; } .dkt-f[hidden] { display: none; }
+.dkt-thread { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 58px 0 0; padding: 0; list-style: none; text-align: center; }
+html.js .dkt-thread[data-off] { display: none; }
+.dkt-thread li { position: relative; padding: 58px 12px 0; }
+/* the string between two steps: small pearls, close together */
+.dkt-thread li:not(:last-child)::before { content: ""; position: absolute; left: calc(50% + 26px); right: calc(-50% + 26px); top: 12px; height: 16px; background: radial-gradient(circle at 42% 34%, #FFF 0 1.4px, #F6EAD2 3px, #D9C394 6px, #A88950 7px, transparent 7.6px) 0 50% / 17px 16px round; filter: drop-shadow(0 3px 2px rgb(var(--oxblood) / .22)); }
+.dkt-thread i { position: absolute; left: 50%; top: 0; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: radial-gradient(circle at 34% 27%, #FFF 0 13%, #FBF3E4 38%, #E4D2B0 74%, #BFA67A); box-shadow: 0 0 0 2px var(--gold), 0 0 0 6px var(--ivory), 0 0 0 7px rgb(180 142 82 / .6), 0 12px 12px -5px rgb(var(--oxblood) / .4); }
+.dkt-thread li:last-child i { background: radial-gradient(circle at 34% 27%, #F0A9B4 0 12%, var(--crimson) 50%, var(--crimson-deep)); }
+.dkt-s { display: block; font: 400 23px/1.25 var(--f-display); text-wrap: balance; } .dkt-w { display: block; margin: 5px auto 0; max-width: 24ch; min-height: 2.9em; font-size: 17.5px; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
+.dkt-w.is-date { font: 600 20px/1.35 var(--f-text); color: var(--crimson); font-variant-numeric: lining-nums; }
+
+/* ---------- What she can do now: her words, Divi's answer ---------- */
+.dkt-chat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px clamp(40px, 5vw, 96px); margin: 0; padding: 0; list-style: none; }
+.dkt-chat li { display: grid; gap: 12px; align-content: start; }
+.dk-sec .dkt-her { position: relative; justify-self: end; max-width: 88%; padding: 14px 24px 16px; border-radius: 22px 22px 6px 22px; color: #FFF4E6; font-size: 22px; background: linear-gradient(180deg, #A8233A, var(--crimson) 60%); box-shadow: 0 16px 20px -16px rgb(var(--oxblood) / .7); }
+.dkt-divi { position: relative; justify-self: start; max-width: 90%; margin-left: 68px; padding: 16px 26px 18px; border-radius: 6px 22px 22px 22px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .5), 0 18px 22px -20px rgb(var(--oxblood) / .5); }
+.dkt-divi::before { content: "D"; position: absolute; left: -68px; top: 0; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font: 400 26px/1 var(--f-display); color: var(--gold-light); background: radial-gradient(circle at 35% 25%, #64745A, var(--sage-deep)); box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 5px var(--pearl), 0 0 0 6px rgb(180 142 82 / .6); }
+
+@media (min-width: 900px) and (max-width: 1500px) { .dkt-side { width: min(100%, 476px); } .dkt .dk-order .pyn-btn { padding-inline: 18px; } .dkt-thread { margin-top: 48px; } .dkt-s { font-size: 20px; } .dkt-w { font-size: 16.5px; } .dkt-w.is-date { font-size: 18px; } .dk-sec .dkt-her { font-size: 20px; } .dkt-chat { gap: 28px 40px; } .dkt-divi { font-size: 17px !important; } }
+@media (max-width: 899px) {
+  .dk-open.dkt { padding-top: 0; } .dkt .dk-scene { position: relative; inset: auto; height: 224px; margin: 0 calc(-1 * var(--side)) 14px; -webkit-mask: linear-gradient(#000 76%, transparent); mask: linear-gradient(#000 76%, transparent); } .dkt .dk-scene__img { width: 124%; max-width: none; margin-left: -24%; object-position: 50% 50%; }
+  .dkt .dk-order { margin-top: 18px; }
+  .dkt-set { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 12px; } .dkd-kinds { grid-column: 1 / -1; width: 100%; } .dkd-kinds button { flex: 1; padding: 0 8px; } .dkt-f .pyn-input, .dkt-f.is-pin .pyn-input { width: 100%; font-size: 17px; }
+  .dkt-thread { grid-template-columns: minmax(0, 1fr); margin: 34px 0 0; text-align: left; } .dkt-thread li { padding: 0 0 30px 62px; min-height: 74px; } .dkt-thread li:last-child { padding-bottom: 0; min-height: 0; }
+  .dkt-thread i { left: 6px; margin: 0; width: 32px; height: 32px; } .dkt-thread li:not(:last-child)::before { left: 15px; right: auto; top: 42px; bottom: 6px; width: 14px; height: auto; background-size: 14px 15px; background-position: 50% 0; }
+  .dkt-s { font-size: 21px; } .dkt-w { margin: 2px 0 0; max-width: none; min-height: 0; font-size: 17px; } .dkt-w.is-date { font-size: 18.5px; }
+  .dkt-chat { grid-template-columns: minmax(0, 1fr); gap: 30px; } .dk-sec .dkt-her { font-size: 20px; padding: 12px 18px 13px; } .dkt-divi { margin-left: 52px; max-width: none; padding: 13px 18px 15px; } .dkt-divi::before { left: -52px; width: 40px; height: 40px; font-size: 21px; }
+}

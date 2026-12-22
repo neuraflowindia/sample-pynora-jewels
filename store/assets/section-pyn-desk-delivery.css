@@ -1,0 +1,65 @@
+/* Section · help-delivery.html (chunk 28): her own dates on the left; on the right the days of the whole country as five
+   strings of pearls in a velvet tray, one pearl for a day, her string lit as soon as she has said where she lives. Then the
+   three things that happen on the way, on one dori, and the bill with nothing to add. */
+@media (min-width: 900px) { .dkd__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 690px); gap: 0 clamp(44px, 5vw, 96px); align-items: center; } }
+.dkd-ask { margin-top: 28px; }
+.dkd-kinds { display: flex; width: max-content; max-width: 100%; margin-bottom: 14px; padding: 4px; border-radius: 999px; background: rgb(255 253 248 / .75); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .6); }
+.dkd-kinds button { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 22px; border-radius: 999px; font: 600 16.5px/1 var(--f-text); color: var(--ink-2); transition: background-color .2s, color .2s; }
+.dkd-kinds button[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; }
+/* the tray: a gold rim, crimson velvet, the pearls lying in it */
+.dkd-tray { padding: 12px; border-radius: 30px; background: linear-gradient(150deg, #F4E2B6, var(--gold-hi) 18%, var(--gold) 46%, #E9D2A0 62%, var(--gold-lo)); box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 44px 50px -40px rgb(var(--oxblood) / .75), 0 8px 14px -8px rgb(var(--oxblood) / .4); }
+.dkd-velvet { padding: 30px 30px 22px; border-radius: 20px; color: #FFF4E4; background: radial-gradient(90% 70% at 30% 0%, rgb(255 205 190 / .16), transparent 70%), linear-gradient(rgb(92 12 30 / .3), rgb(70 8 22 / .5)), url("pyn-tray-velvet-900.webp") center / cover; box-shadow: inset 0 10px 22px rgb(30 4 10 / .6), inset 0 -2px 6px rgb(255 214 170 / .18), inset 0 0 0 1px rgb(90 10 28 / .8); }
+.dkd-tray__t { font: 400 25px/1.25 var(--f-display); color: var(--gold-light); }
+.dkd-velvet ol { margin: 14px -14px 0; padding: 0; list-style: none; }
+.dkd-velvet li { position: relative; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 0 20px; align-items: center; min-height: 82px; padding: 10px 14px; border-radius: 14px; box-shadow: inset 0 1px 0 rgb(230 211 166 / .22); transition: background-color .3s, box-shadow .3s; }
+.dkd-velvet li:first-child { box-shadow: none; }
+.dkd-velvet li b { display: block; font: 400 21px/1.2 var(--f-display); } .dkd-velvet li p span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.35; color: #F3DFCB; text-wrap: balance; }
+.dkd-pearls { position: relative; display: flex; gap: 5px; justify-self: start; }
+.dkd-pearls::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 1.5px; background: var(--gold-hi); opacity: .8; }
+.dkd-pearls i, .dkd-key i { position: relative; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 27%, #FFF 0 13%, #FBF3E4 38%, #E4D2B0 74%, #BFA67A); box-shadow: 0 3px 5px rgb(30 4 10 / .55); }
+/* a day it may take as well: the pearl's empty gold setting */
+.dkd-pearls i.is-may { background: rgb(80 10 26 / .94); box-shadow: inset 0 0 0 2px var(--gold-hi), 0 2px 4px rgb(30 4 10 / .4); }
+html.js .dkd-tray[data-arrive]:not(.is-in):not(.is-done) .dkd-pearls i { opacity: 0; }
+.dkd-tray.is-in .dkd-pearls i { animation: dkd-pearl .42s var(--ease) both; animation-delay: calc(var(--i) * 70ms + var(--k, 0) * 34ms); }
+@keyframes dkd-pearl { from { opacity: 0; translate: 22px 0; } }
+.dkd-velvet li.is-yours { background: rgb(255 236 205 / .14); box-shadow: inset 0 0 0 1.5px var(--gold-hi); } .dkd-velvet li.is-yours + li { box-shadow: none; }
+.dkd-yours { position: absolute; right: 16px; top: -10px; padding: 3px 13px 4px; border-radius: 999px; font: 700 15px/1.3 var(--f-text); color: var(--crimson-deep); background: var(--gold-light); box-shadow: 0 2px 5px rgb(30 4 10 / .5); }
+.dkd-key { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 16px; color: #F3DFCB; } .dkd-key i { width: 16px; height: 16px; }
+
+/* ---------- On the way: three arches on one dori ---------- */
+.dkd-road { overflow: clip; }
+.dkd-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(36px, 5vw, 88px); margin: 0; padding: 0; list-style: none; text-align: center; }
+.dkd-steps::before { content: ""; position: absolute; left: -50vw; right: -50vw; top: clamp(150px, 11.5vw, 218px); height: 7px; border-radius: 7px; background: repeating-linear-gradient(115deg, var(--crimson) 0 8px, #B5304A 8px 10px, var(--crimson-deep) 10px 14px); box-shadow: 0 3px 5px -2px rgb(var(--oxblood) / .5); }
+.dkd-arch { position: relative; display: block; width: min(100%, 320px); margin-inline: auto; padding: 6px; border-radius: 999px 999px 22px 22px; background: var(--pearl); box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 9px var(--ivory), 0 0 0 10.5px rgb(180 142 82 / .7), 0 34px 36px -30px rgb(var(--oxblood) / .65); }
+.dkd-arch__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: inherit; }
+.dk-sec .dkd-steps h3 { margin-top: 36px; font-size: 26px; } .dkd-steps p { margin: 8px auto 0; max-width: 30ch; text-wrap: balance; }
+
+/* ---------- The bill, and what else she may want to know ---------- */
+@media (min-width: 900px) { .dkd-pay .pyn-wrap { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 0 clamp(48px, 6vw, 112px); align-items: center; } }
+.dkd-bill { position: relative; isolation: isolate; padding: 42px 40px 50px; rotate: -1.2deg; filter: drop-shadow(0 26px 22px rgb(var(--oxblood) / .24)) drop-shadow(0 1px 1px rgb(var(--oxblood) / .25)); }
+.dkd-bill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #FFFDF7, #FBF4E6); --m: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 50% 0, #000 0 8px, transparent 8.5px) 0 100% / 18px 11px repeat-x; -webkit-mask: var(--m); mask: var(--m); }
+.dkd-bill__h { font: 400 30px/1.2 var(--f-display); text-align: center; padding-bottom: 20px; }
+.dkd-bill dl { margin: 0; } .dkd-bill dl div { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-top: 1px dashed rgb(140 106 53 / .55); }
+.dkd-bill dt, .dkd-bill dd { margin: 0; font-size: 18px; line-height: 1.4; } .dkd-bill dd { text-align: right; font-variant-numeric: lining-nums; color: var(--ink-2); max-width: 15ch; }
+.dkd-bill .is-total { border-top: 3px double var(--gold); padding-top: 16px; align-items: baseline; } .dkd-bill .is-total dt { font: 400 22px/1.3 var(--f-display); } .dkd-bill .is-total dd { font: 400 34px/1 var(--f-display); color: var(--crimson); }
+.dkd-bill p { margin-top: 12px; text-align: center; text-wrap: balance; }
+.dkd-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px clamp(32px, 3.4vw, 60px); }
+.dkd-note { padding-top: 16px; background: linear-gradient(90deg, var(--gold), rgb(180 142 82 / 0)) 0 0 / 100% 1.5px no-repeat; } .dkd-note p { margin-top: 6px; }
+.dkd-note:nth-child(5) { grid-column: 1 / -1; }
+
+@media (min-width: 900px) and (max-width: 1500px) {
+  .dkd__in { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 0 44px; } .dkd-ask { margin-top: 20px; }
+  .dkd-tray { margin-top: 20px; } .dkd-velvet { padding: 20px 24px 14px; } .dkd-velvet li { grid-template-columns: 222px minmax(0, 1fr); gap: 0 12px; min-height: 68px; padding-block: 8px; } .dkd-pearls { gap: 3px; } .dkd-pearls i { width: 15px; height: 15px; } .dkd-tray__t { font-size: 22px; } .dkd-velvet li b { font-size: 19px; } .dkd-velvet li p span { font-size: 15px; }
+  .dkd-arch { width: min(100%, 264px); } .dkd-steps::before { top: 152px; }
+  .dkd-pay .pyn-wrap { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 0 52px; } .dkd-bill { padding: 32px 28px 42px; } .dkd-notes { gap: 24px 30px; } .dkd-note p { font-size: 17px; }
+}
+@media (max-width: 899px) {
+  .dkd-ask { margin-top: 22px; } .dkd-kinds { width: 100%; } .dkd-kinds button { flex: 1; padding: 0 10px; }
+  .dkd-tray { margin: 30px -6px 0; padding: 8px; border-radius: 24px; } .dkd-velvet { padding: 22px 18px 16px; border-radius: 17px; } .dkd-velvet ol { margin-inline: -10px; }
+  .dkd-velvet li { grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 14px 10px; } .dkd-tray__t { font-size: 22px; } .dkd-pearls { gap: 4px; } .dkd-pearls i { width: 17px; height: 17px; }
+  .dkd-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; text-align: left; } .dkd-steps::before { left: 72px; right: auto; top: 40px; bottom: 60px; width: 6px; height: auto; background: repeating-linear-gradient(25deg, var(--crimson) 0 7px, #B5304A 7px 9px, var(--crimson-deep) 9px 12px); }
+  .dkd-steps li { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 22px; align-items: center; } .dkd-arch { width: 134px; margin-left: 8px; padding: 4px; box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 6px var(--ivory), 0 0 0 7px rgb(180 142 82 / .7), 0 20px 22px -18px rgb(var(--oxblood) / .6); }
+  .dk-sec .dkd-steps h3 { margin: 0; font-size: 22px; } .dkd-steps p { margin: 5px 0 0; font-size: 16.5px; text-wrap: pretty; }
+  .dkd-bill { padding: 30px 22px 40px; margin-inline: 2px; } .dkd-bill__h { font-size: 26px; } .dkd-bill dt, .dkd-bill dd { font-size: 17px; } .dkd-bill .is-total dt { font-size: 20px; }
+  .dkd-notes { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 40px; }
+}

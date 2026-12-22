@@ -1,0 +1,44 @@
+/* Vantara · the story (chunk 28): three pictures along one drawn stem, from the sketchbook to an ordinary day. The pictures
+   rise and fall along the stem (words under, over, under). The stem draws itself with the scroll and each leaf opens as the
+   line passes it. Phone: the three stand one under the other beside the stem, which runs down the left. */
+.pyn-vts__head { margin-bottom: clamp(10px, 1.6svh, 22px) !important; }
+.pyn-vts__row { position: relative; }
+.pyn-vts__leaf { position: absolute; width: 0; height: 0; } .pyn-vts__leaf svg { overflow: visible; max-width: none; }
+.pyn-vts__stem, .pyn-vts__leaves { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pyn-vts__stem path { fill: none; stroke: #7C6A3C; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--draw, 100)); }
+.pyn-vts__leaves .lf { transform-origin: 0 0; transform: scale(1); transition: transform .7s var(--ease-out); }
+.pyn-vts__leaves .lf.is-shut { transform: rotate(-30deg) scale(0); }
+.pyn-vts__list { position: relative; margin: 0; display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.1fr) minmax(0, .92fr); gap: 0 clamp(36px, 5vw, 92px); align-items: start; }
+.pyn-vts__ch { display: grid; gap: 20px; }
+.pyn-vts__pic { display: block; position: relative; background: var(--pearl); padding: 7px; box-shadow: 0 0 0 1px rgb(180 142 82 / .8), var(--sh-pic); --hh: clamp(320px, 45svh, 520px); }
+.pyn-vts__img { width: 100%; height: var(--hh); object-fit: cover; }
+.pyn-vts__w { max-width: 24em; }
+.pyn-vts__t { font: 400 26px/1.2 var(--f-display); color: var(--crimson); margin-bottom: 6px; }
+.pyn-vts__w p { font: 400 18px/1.5 var(--f-text); color: var(--ink-2); text-wrap: pretty; }
+.pyn-vts__w .pyn-link { margin-top: 4px; }
+/* 1: a page of the sketchbook, a little askew, pinned by a leaf */
+.pyn-vts__ch[data-n="1"] .pyn-vts__pic { rotate: -1.6deg; border-radius: 3px; }
+/* 2: the bench, wide and low, its words above */
+.pyn-vts__ch[data-n="2"] { margin-top: clamp(4px, 1svh, 14px); grid-template-rows: auto auto; }
+.pyn-vts__ch[data-n="2"] .pyn-vts__w { order: -1; justify-self: end; }
+.pyn-vts__ch[data-n="2"] .pyn-vts__pic { border-radius: 14px 90px 14px 90px; --hh: clamp(330px, 46svh, 540px); } .pyn-vts__ch[data-n="2"] .pyn-vts__img { border-radius: 8px 84px 8px 84px; }
+/* 3: the terrace window */
+.pyn-vts__ch[data-n="3"] { margin-top: clamp(-70px, -5svh, -30px); }
+.pyn-vts__ch[data-n="3"] .pyn-vts__pic { border-radius: 999px 999px 16px 16px; --hh: clamp(340px, 49svh, 560px); } .pyn-vts__ch[data-n="3"] .pyn-vts__img { border-radius: 999px 999px 10px 10px; }
+/* waiting: only unseen, never clipped away: a browser does not fetch a lazy picture of which nothing can show */
+html.js [data-arrive="rise"]:not(.is-in):not(.is-done) { opacity: 0; }
+[data-arrive="rise"].is-in { animation: vts-rise 1000ms var(--ease) var(--d, 0ms) both; }
+@keyframes vts-rise { from { opacity: 0; clip-path: inset(100% 0 0 0); translate: 0 30px; } 25% { opacity: 1; } to { opacity: 1; clip-path: inset(-10% -10% -10% -10%); translate: 0 0; } }
+@media (min-width: 900px) and (max-width: 1360px) { .pyn-vts__list .pyn-vts__pic { --hh: 40svh !important; } .pyn-vts__ch { gap: 14px; } .pyn-vts__ch[data-n="3"] .pyn-vts__pic { --hh: 42svh !important; } .pyn-vts__w p { font-size: 17px; } }
+@media (max-width: 899px) {
+  .pyn-vts__stem, .pyn-vts__leaves { display: none; }
+  .pyn-section .pyn-vts__list { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-left: 28px; }
+  .pyn-vts__head { margin-bottom: 26px !important; }
+  .pyn-vts__list::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 40px; width: 2px; background: linear-gradient(180deg, rgb(124 106 60 / 0), #7C6A3C 8% 88%, rgb(124 106 60 / 0)); border-radius: 2px; }
+  .pyn-vts__ch { position: relative; margin-top: 0 !important; gap: 14px; }
+  .pyn-vts__ch::before { content: ""; position: absolute; left: -31px; top: 8px; width: 20px; height: 20px; border-radius: 0 100% 0 100%; background: var(--sage-deep); box-shadow: inset 0 0 0 1px var(--gold-hi); rotate: 8deg; }
+  .pyn-vts__ch .pyn-vts__w { order: -1; justify-self: start !important; }
+  .pyn-vts__t { font-size: 23px; } .pyn-vts__w p { font-size: 17px; }
+  .pyn-vts__ch .pyn-vts__pic { --hh: 340px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-vts__leaves .lf { transition: none; } }

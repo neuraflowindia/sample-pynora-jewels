@@ -1,0 +1,14 @@
+/* Pynora store · Our story, the three collections as the workbook's dividers (chunk 28 F). */
+.pyn-sw { background: linear-gradient(180deg, #F6ECDA, var(--champagne)); }
+.pyn-sw__list { list-style: none; margin: clamp(20px, 3.4svh, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 44px); }
+.pyn-sw__item { --c: #9E1B32; --c2: #7C1426; } .pyn-sw__item.is-high-jewels { --c: #2A3860; --c2: #1E2A44; } .pyn-sw__item.is-vantara { --c: #53654C; --c2: #45553F; }
+.pyn-sw__item a { display: block; position: relative; text-decoration: none; color: #FBF2E6; padding-top: 44px; transition: translate .45s var(--ease); }
+.pyn-sw__tab { position: absolute; top: 0; left: calc(18px + var(--i) * 24%); height: 60px; padding: 11px 22px 0; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, var(--c), var(--c) 40px, var(--c2)); font: 600 17px/1.3 var(--f-text); white-space: nowrap; box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); }
+.pyn-sw__pic, .pyn-sw__name { position: relative; z-index: 1; display: block; background: var(--c); }
+.pyn-sw__pic { padding: clamp(8px, .8vw, 14px); padding-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16); }
+.pyn-sw__img { display: block; width: 100%; height: min(46svh, 520px); object-fit: cover; object-position: 50% 24%; border-radius: 4px; } .is-high-jewels .pyn-sw__img { object-position: 50% 20%; } .is-vantara .pyn-sw__img { object-position: 50% 40%; }
+.pyn-sw__name { display: flex; justify-content: space-between; align-items: center; padding: clamp(12px, 1.8svh, 20px) clamp(16px, 1.4vw, 26px) clamp(14px, 2svh, 22px); border-radius: 0 0 10px 10px; background: linear-gradient(180deg, var(--c), var(--c2)); font: 400 clamp(26px, 2vw, 36px)/1.2 var(--f-display); color: #F0DDB2; }
+.pyn-sw__item a::after { content: ""; position: absolute; z-index: 0; inset: 60px 0 0; border-radius: 10px; box-shadow: 0 2px 3px rgb(var(--oxblood) / .25), 0 26px 32px -20px rgb(var(--oxblood) / .6); }
+.pyn-sw__name .pyn-ico { width: 24px; height: 24px; transition: translate .4s var(--ease); }
+@media (hover: hover) { .pyn-sw__item a:hover { translate: 0 -8px; } .pyn-sw__item a:hover .pyn-ico { translate: 6px 0; } }
+@media (max-width: 899px) { .pyn-sw__list { grid-template-columns: minmax(0, 1fr); gap: 24px; } .pyn-sw__img { height: 62vw; } .pyn-sw__tab { font-size: 16.500px; left: calc(14px + var(--i) * 27%); } .pyn-sw__item a { padding-top: 40px; } }

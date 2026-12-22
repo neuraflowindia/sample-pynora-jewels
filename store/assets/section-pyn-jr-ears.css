@@ -1,0 +1,41 @@
+/* Pynora store · "How do I wear heavy earrings all day?" (chunk 28 G). The opening: the chain being clipped, on the deep
+   sage. Then every pair hangs from one dori, lower the more it weighs (--w: its share of the heaviest). Then four tricks
+   in line. Prefixes pyn-jrh, pyn-jrw, pyn-jrt. */
+.pyn-section.pyn-jrh { min-height: 0; padding-block: 0; background: radial-gradient(60% 80% at 10% 10%, rgb(240 216 160 / .16), rgb(240 216 160 / 0) 70%), var(--pat-lattice-sagedeep), var(--sage-band); background-size: auto, var(--pat-size), auto; }
+.pyn-jrh__img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .pyn-section.pyn-jrh { height: clamp(560px, calc(100svh - 110px), 900px); align-content: center; }
+  .pyn-jrh__pic { position: absolute; right: 0; top: 0; bottom: 0; width: 72%; -webkit-mask: linear-gradient(90deg, transparent 8%, rgb(0 0 0 / .5) 17%, #000 29%); mask: linear-gradient(90deg, transparent 8%, rgb(0 0 0 / .5) 17%, #000 29%); } .pyn-jrh__img { object-position: 44% 50%; }
+  .pyn-jrh__words { width: min(480px, 44%); } .pyn-jrh .pyn-jrb__q { max-width: 12ch; }
+}
+@media (max-width: 899px) { .pyn-jrh__pic { order: 2; margin: 24px calc(-1 * var(--side)) 0; height: 330px; } .pyn-jrh__img { object-position: 42% 50%; } .pyn-jrh__in { padding-top: 26px; } }
+
+.pyn-section.pyn-jrw { min-height: 0; padding-block: clamp(56px, 8svh, 96px); }
+.pyn-jrw__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; } .pyn-jrw__unit { font: 500 19px/1.4 var(--f-text); color: var(--ink-2); }
+.pyn-jrw__hang { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 30px; }
+/* the dori they hang from */
+.pyn-jrw__hang::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 3px; background: repeating-linear-gradient(100deg, #8C6A35 0 4px, #F3DDA6 4px 9px, #C79F5C 9px 13px); box-shadow: 0 4px 5px -2px rgb(63 10 22 / .3); } 
+.pyn-jrw__ear button { appearance: none; border: 0; background: none; cursor: pointer; padding: 0; width: 100%; display: grid; justify-items: center; color: var(--ink); transform-origin: 50% 0; border-radius: 20px; }
+.pyn-jrw__cord { display: block; width: 1.5px; height: calc(18px + var(--w) * 190px); background: linear-gradient(180deg, #8C6A35, #C79F5C); } .pyn-jrw__ear[data-zone="2"] .pyn-jrw__cord { width: 2.5px; }
+.pyn-jrw__disc { width: min(86%, 124px); aspect-ratio: 4 / 5; border-radius: 999px; padding: 4px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .75), 0 14px 18px -12px rgb(63 10 22 / .45); overflow: hidden; transition: box-shadow .25s; } .pyn-jrw__img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px; transition: scale .5s var(--ease); }
+.pyn-jrw__ear button:hover .pyn-jrw__img { scale: 1.07; } .pyn-jrw__ear button[aria-pressed="true"] .pyn-jrw__disc { box-shadow: 0 0 0 3px var(--crimson), 0 0 0 5px var(--gold-hi), 0 16px 20px -12px rgb(63 10 22 / .55); }
+.pyn-jrw__g { margin-top: 9px; font: 400 27px/1 var(--f-display); font-variant-numeric: lining-nums; } .pyn-jrw__g small { font: 600 16px/1 var(--f-text); margin-left: 3px; } .pyn-jrw__ear button[aria-pressed="true"] .pyn-jrw__g { color: var(--crimson); }
+.js .pyn-jrw__hang.is-wait .pyn-jrw__cord { height: 8px; } .js .pyn-jrw__hang .pyn-jrw__cord { transition: height 1s cubic-bezier(.3, 1.3, .5, 1) calc(var(--i) * 70ms); }
+.pyn-jrw__hang.is-swaying .pyn-jrw__ear button { animation: pyn-jrw-sway calc(3.4s + var(--w) * 2.2s) ease-in-out calc(var(--i) * -.55s) infinite; } @keyframes pyn-jrw-sway { 0%, 100% { rotate: -1.1deg; } 50% { rotate: 1.1deg; } }
+.js .pyn-jrw__say:not(.is-on) { display: none; } .pyn-jrw__say { display: grid; align-items: center; animation: pyn-jrw-in .4s var(--ease) both; } @keyframes pyn-jrw-in { from { opacity: 0; translate: 0 6px; } }
+.pyn-jrw__card { margin-top: 26px; padding: 20px 28px; border-radius: 20px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .6), var(--sh-card); } .pyn-jrw__zone { font: 400 26px/1.2 var(--f-display); color: var(--crimson); } .pyn-jrw__line { font: 400 18.5px/1.5 var(--f-text); text-wrap: pretty; }
+@media (min-width: 900px) { .pyn-jrw__say { grid-template-columns: minmax(200px, .8fr) minmax(0, 1.3fr) minmax(290px, 1fr); gap: 32px; } }
+@media (max-width: 899px) { .pyn-section.pyn-jrw { padding-block: 54px; } .pyn-jrw__run { overflow-x: auto; margin-inline: calc(-1 * var(--side)); padding: 0 var(--side) 10px; scrollbar-width: none; } .pyn-jrw__run::-webkit-scrollbar { display: none; } .pyn-jrw__hang { grid-template-columns: repeat(8, 106px); width: max-content; margin-top: 22px; } .pyn-jrw__cord { height: calc(14px + var(--w) * 130px); } .pyn-jrw__disc { width: 88px; } .pyn-jrw__card { margin-top: 18px; padding: 18px 16px; } .pyn-jrw__say { gap: 10px; min-height: 204px; align-content: start; } .pyn-jrw__unit { font-size: 17px; } }
+
+.pyn-section.pyn-jrt { min-height: 0; padding-block: clamp(56px, 8svh, 100px); } .pyn-jrt__h { font-size: 36px; margin-bottom: 30px; }
+.pyn-jrt__list { display: grid; gap: 28px; }
+/* four silk trays: the photograph looked at closely, or the pieces themselves lying on it */
+.pyn-jrt__tray { position: relative; display: block; aspect-ratio: 1 / .92; border-radius: 24px; overflow: hidden; background: radial-gradient(70% 60% at 30% 16%, #FFFDF6, rgb(255 253 246 / 0) 72%), linear-gradient(160deg, var(--champagne), var(--sandstone)); box-shadow: 0 0 0 1px rgb(176 144 90 / .65), var(--sh-pic); } .pyn-jrt__tray::after { content: ""; position: absolute; inset: 8px; border-radius: 17px; border: 1px solid rgb(240 221 170 / .8); pointer-events: none; }
+.pyn-jrt__img { width: 100%; height: 100%; object-fit: cover; } .pyn-jrt__img.is-chain { object-position: 43% 0; scale: 2.3; transform-origin: 33% 0; } .pyn-jrt__img.is-last { object-position: 40% 24%; scale: 1.5; transform-origin: 26% 40%; }
+.pyn-jrt__one { position: absolute; left: 50%; top: 9%; height: 82%; aspect-ratio: .42; overflow: clip; translate: -50% 0; } .pyn-jrt__cut { position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; } .pyn-jrt__one { filter: drop-shadow(0 9px 6px rgb(63 10 22 / .3)); }
+.pyn-jrt__disc { position: absolute; left: 50%; top: 3%; width: 46%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .95), rgb(255 255 255 / .28) 34%, rgb(255 255 255 / .1) 60%, rgb(255 255 255 / .5) 88%, rgb(255 255 255 / .9) 97%); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .9), 0 0 0 2.5px rgb(140 106 53 / .4), 0 12px 14px -6px rgb(63 10 22 / .3), inset 0 -10px 18px rgb(140 106 53 / .16); }
+.pyn-jrt__one.is-bali { height: 78%; top: 11%; aspect-ratio: .575; } .pyn-jrt__one.is-away { left: 25%; height: 74%; top: 8%; } .pyn-jrt__studs { position: absolute; right: 7%; bottom: 13%; width: 47%; height: auto; filter: drop-shadow(0 9px 6px rgb(63 10 22 / .32)); }
+.pyn-jrt__i h3 { font: 400 23px/1.22 var(--f-display); margin: 18px 0 6px; } .pyn-jrt__i p { font: 400 18px/1.5 var(--f-text); color: #43363A; text-wrap: pretty; }
+.pyn-jrt__read { margin-top: clamp(48px, 7svh, 76px); padding-top: clamp(40px, 5svh, 56px); border-top: 1px solid rgb(176 144 90 / .4); }
+@media (min-width: 900px) { .pyn-jrt__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 56px); } }
+@media (max-width: 899px) { .pyn-jrt__h { font-size: 29px; margin-bottom: 20px; } .pyn-jrt__i { display: grid; grid-template-columns: 136px 1fr; gap: 18px; align-items: center; } .pyn-jrt__tray { border-radius: 20px; } .pyn-jrt__tray::after { inset: 6px; border-radius: 15px; } .pyn-jrt__i h3 { margin-top: 0; } }

@@ -1,0 +1,26 @@
+/* Section · help-privacy.html (chunk 28): what this phone is keeping for her, right now, each with its own "Forget". */
+@media (min-width: 900px) { .dk-open.dkp { min-height: min(620px, calc(100svh - var(--hdr-h) - 58px)); } .dkp__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 0 clamp(44px, 6vw, 120px); align-items: start; } .dkp-side { padding-top: 92px; }
+  /* the card keeps its place while she forgets things; the potli has its own room above it */
+  .dkp-box { margin-top: 100px; } }
+.dkp-box [hidden] { display: none !important; }
+.dkp-box { padding: 30px 34px 28px; border-radius: 22px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .5), 0 34px 44px -36px rgb(var(--oxblood) / .55); }
+.dkp-t { font: 400 28px/1.2 var(--f-display); } .dkp-p { margin-top: 6px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.dkp-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.dkp-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 60px; padding: 8px 0; box-shadow: inset 0 1px 0 rgb(180 142 82 / .4); }
+.dkp-list b { display: block; font: 600 18px/1.35 var(--f-text); } .dkp-list span { display: block; font-size: 16.5px; line-height: 1.4; color: var(--ink-2); font-variant-numeric: lining-nums; }
+.dkp-list button, .dkp-gone button { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; font: 600 17px/1 var(--f-text); color: var(--crimson); text-decoration: underline; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 4px; }
+.dkp-list button:hover, .dkp-gone button:hover { text-decoration-color: currentColor; background: rgb(158 27 50 / .06); }
+.dkp-none, .dkp-p { text-wrap: balance; }
+.dkp-none { margin-top: 18px; padding: 22px 0 10px; font: 400 21px/1.4 var(--f-display); box-shadow: inset 0 1px 0 rgb(180 142 82 / .4); }
+.dkp-box { position: relative; }
+/* her own small potli, drawn shut, stands on the box */
+.dkp-potli { position: absolute; right: 34px; bottom: calc(100% - 9px); width: 118px; pointer-events: none; } .dkp-potli__img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 9px rgb(var(--oxblood) / .35)); }
+.dkp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 52px; margin-top: 16px; } .dkp-gone { font-size: 17px; }
+
+.dkp-box:has(.dkp-none:not([hidden])):has(.dkp-gone:empty) .dkp-foot { min-height: 0; margin: 0; }
+/* ---------- What we keep: one table; then the rest, two short columns ---------- */
+.dkp-table { margin-top: 34px; } .dkp-table :is(th, td):nth-child(1) { width: 26%; } .dkp-table :is(th, td):nth-child(2) { width: 27%; } .dkp-table :is(th, td):nth-child(3) { width: 22%; } .dkp-table tbody th { color: var(--crimson); }
+.dkp-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px clamp(48px, 6vw, 112px); margin-top: 68px; padding-bottom: 20px; }
+.dkp-parts h2 { font: 400 25px/1.25 var(--f-display); padding-top: 18px; background: linear-gradient(90deg, var(--gold), rgb(180 142 82 / 0)) 0 0 / 100% 1.5px no-repeat; } .dkp-parts p { margin-top: 8px; max-width: 62ch; text-wrap: pretty; } .dkp-parts .dkp-wa { margin-top: 18px; }
+@media (min-width: 900px) and (max-width: 1500px) { .dk-open.dkp { padding-block: 56px 44px; } .dkp__in { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); } .dkp-parts h2 { font-size: 23px; } .dkp-parts { gap: 36px 52px; margin-top: 52px; } .dkp-table { font-size: 17px; } }
+@media (max-width: 899px) { .dkp-box { margin-top: 34px; padding: 22px 18px 20px; } .dkp-potli { width: 76px; right: 16px; bottom: calc(100% - 6px); } .dkp .dk-head .pyn-line { max-width: calc(100% - 104px); } .dkp-t { font-size: 24px; } .dkp-foot .pyn-btn { width: 100%; } .dkp-none { font-size: 19px; } .dkp-table { margin-top: 22px; } .dkp-table :is(th, td) { width: auto !important; } .dkp-parts { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 44px; } .dkp-parts h2 { font-size: 23px; } .dkp-wa .pyn-btn { width: 100%; white-space: normal; min-height: 52px; } }

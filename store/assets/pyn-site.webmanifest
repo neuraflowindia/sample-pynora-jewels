@@ -1,0 +1,39 @@
+{
+  "id": "pynora",
+  "name": "Pynora Jewels & Decor",
+  "short_name": "Pynora",
+  "description": "Imitation jewellery, bags and gifts, made by hand in Karnal.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "minimal-ui",
+  "theme_color": "#FAF6EE",
+  "background_color": "#FAF6EE",
+  "categories": [
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "pyn-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "pyn-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "pyn-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "pyn-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

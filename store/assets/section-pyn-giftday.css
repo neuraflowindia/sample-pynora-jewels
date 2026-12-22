@@ -1,0 +1,29 @@
+/* Section · her day (Gifts, chunk 28, second fix run), prefix pyn-gd: a gift tag, the same shape as the six above, hangs on a
+   crimson cord on the wall by the front door, where the box is being opened. It carries the form of pyn-arrives.js. The tag
+   swings once as she arrives; then only the light through the leaves moves. */
+.pyn-section.pyn-gd { padding: 0 var(--side); min-height: clamp(600px, calc(94svh - 64px), 860px); overflow: clip; align-content: start; background: #CDB59B; }
+.pyn-gd__pic, .pyn-gd__pic picture { position: absolute; inset: 0; } .pyn-gd__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 42%; display: block; }
+.pyn-gd__pic::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(180deg, rgb(96 60 30 / .22), rgb(96 60 30 / 0)); }
+/* a narrower laptop: the whole picture steps aside for the tag and the wall runs on behind it */
+@media (min-width: 900px) and (max-width: 1500px) { .pyn-gd__pic picture { left: 8%; -webkit-mask: linear-gradient(90deg, transparent, #000 16%); mask: linear-gradient(90deg, transparent, #000 16%); } .pyn-gd .pyn-gd__hang { width: 440px; } .pyn-gd .pyn-gd__tag { padding-inline: 26px; } }
+.pyn-gd__leaves { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: soft-light; -webkit-mask: linear-gradient(90deg, #000 30%, transparent 62%); mask: linear-gradient(90deg, #000 30%, transparent 62%); }
+.pyn-gd__leaves::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(60px 26px at 22% 30%, rgb(255 246 216 / .9), transparent 72%), radial-gradient(90px 34px at 64% 22%, rgb(255 246 216 / .8), transparent 72%), radial-gradient(70px 30px at 44% 58%, rgb(255 246 216 / .9), transparent 72%), radial-gradient(54px 24px at 82% 70%, rgb(255 246 216 / .8), transparent 72%), radial-gradient(80px 30px at 12% 82%, rgb(255 246 216 / .8), transparent 72%); background-size: 380px 300px; rotate: -24deg; animation: pyn-gd-light 13s ease-in-out infinite alternate paused; } .is-living .pyn-gd__leaves::before { animation-play-state: running; }
+@keyframes pyn-gd-light { from { translate: -14px 6px; } 40% { translate: 10px -8px; } to { translate: 26px 10px; } }
+.pyn-gd__in { position: relative; }
+.pyn-gd__hang { position: relative; width: 468px; padding-top: clamp(40px, 7svh, 84px); padding-bottom: 48px; transform-origin: 50% 0; filter: drop-shadow(0 2px 1px rgb(74 34 14 / .3)) drop-shadow(-14px 22px 18px rgb(74 34 14 / .3)); }
+.pyn-gd__cord { position: absolute; left: 50%; top: 0; width: 5px; height: calc(clamp(40px, 7svh, 84px) + 30px); translate: -50% 0; border-radius: 3px; background: repeating-linear-gradient(160deg, #C2354D 0 4px, #8A162B 5px 8px); }
+.pyn-gd__tag { position: relative; padding: 66px 34px 30px; background: linear-gradient(170deg, #FFFEFA, #FBF4E6 70%, #F5EAD4); clip-path: polygon(22% 0, 78% 0, 100% 66px, 100% 100%, 0 100%, 0 66px); }
+.pyn-gd__tag::before { content: ""; position: absolute; inset: 9px; background: linear-gradient(180deg, #C9A265, #B48E52); clip-path: polygon(evenodd, 21.500% 0, 78.500% 0, 100% 61px, 100% 100%, 0 100%, 0 61px, 21.500% 0, calc(21.500% + .4px) 1px, 1px calc(61px + .4px), 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) calc(61px + .4px), calc(78.500% - .4px) 1px, calc(21.500% + .4px) 1px); opacity: .75; pointer-events: none; }
+.pyn-gd__eye { position: absolute; left: 50%; top: 20px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: radial-gradient(circle, #8A162B 0 3px, #3C2A18 3.500px 6px, transparent 6.500px), conic-gradient(from 210deg, #8C6A35, #F6E0B4 14%, #C9A265 26%, #FFF3D6 38%, #B48E52 52%, #7A5A2A 66%, #E2C78E 82%, #8C6A35); box-shadow: 0 1px 2px rgb(74 34 14 / .5); }
+.pyn-gd .pyn-eyebrow { text-align: center; margin: 0 0 4px; } .pyn-gd .pyn-h2 { text-align: center; } .pyn-gd .pyn-line { margin: 8px auto 0; text-align: center; max-width: 34ch; text-wrap: balance; }
+/* the form lies straight on the tag: the tag's own heading asks the question */
+.pyn-gd .pyn-arr { margin-top: 18px; padding: 0; background: none; box-shadow: none; } .pyn-gd .pyn-arr__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pyn-gd .pyn-arr__f { margin-top: 0; }
+.pyn-gd__acts { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 14px; } .pyn-gd__acts .pyn-btn { flex: 1 1 150px; padding-inline: 14px; white-space: nowrap; }
+.pyn-gd.is-swing .pyn-gd__hang { animation: pyn-gd-swing 3s cubic-bezier(.36,.02,.4,1) both; } @keyframes pyn-gd-swing { 0% { rotate: 0deg; } 14% { rotate: 3.4deg; } 32% { rotate: -2.4deg; } 50% { rotate: 1.5deg; } 67% { rotate: -.8deg; } 83% { rotate: .3deg; } 100% { rotate: 0deg; } }
+html:not(.js) .pyn-gd [data-arrives] { display: none; }
+@media (max-width: 899px) {
+  .pyn-section.pyn-gd { display: flex; flex-direction: column; min-height: 0; padding: 0; background: linear-gradient(180deg, #EEE2CF, #E5D5BD); }
+  .pyn-gd__pic { order: 2; position: relative; inset: auto; width: 100%; aspect-ratio: 1; margin-top: -96px; } .pyn-gd__pic picture { -webkit-mask: linear-gradient(180deg, transparent, #000 40%); mask: linear-gradient(180deg, transparent, #000 40%); } .pyn-gd__pic img { object-position: 50% 100%; } .pyn-gd__pic::after { display: none; } .pyn-gd__leaves { display: none; }
+  .pyn-gd__in { z-index: 1; padding-inline: var(--side); } .pyn-gd .pyn-gd__hang { width: auto; margin-inline: -4px; padding-top: 34px; padding-bottom: 0; } .pyn-gd__cord { height: 62px; } .pyn-gd__tag { padding: 58px 22px 24px; } .pyn-gd .pyn-line { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .pyn-gd__leaves::before, .pyn-gd.is-swing .pyn-gd__hang { animation: none; } }

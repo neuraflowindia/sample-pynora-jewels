@@ -216,9 +216,9 @@
     if (!b || !window.PynStore) return;
     e.preventDefault();
     var S = window.PynStore, inBag = (S.bag() || []).map(function (l) { return l.id; });
-    var jobs = b.getAttribute("data-add-set").split(",").filter(function (id) { return inBag.indexOf(id) === -1; })
-      .map(function (id) { return S.add(id); });
-    Promise.all(jobs).then(function () { if (window.PynSheets) window.PynSheets.open("bag", b); });
+    var ids = b.getAttribute("data-add-set").split(",").filter(function (id) { return inBag.indexOf(id) === -1; });
+    /* a piece that comes in sizes asks once, then the whole set goes in (nothing when she closes the sheet) */
+    S.addAll(ids, b).then(function () { if (window.PynSheets) window.PynSheets.open("bag", b); }, function () {});
   });
 
   /* ---------- Ask Divi: on phones kept away while the entry is on screen (its words and "What she wears" sit low on

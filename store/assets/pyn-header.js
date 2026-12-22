@@ -1,5 +1,5 @@
 /* Pynora store · the header, the sheets, the Ask Divi button and the footer's email field (chunk 23 §8, §10 Sheets).
-   window.PynSheets: open(name, opener) / close() / current(); names "menu", "search", "saved", "bag", "tryon".
+   window.PynSheets: open(name, opener) / close() / current(); names "menu", "search", "saved", "bag", "tryon", "size".
    - Any element with data-open-sheet="name" opens that sheet; [data-close-sheet], the veil, Escape and Back close it.
    - While a sheet is open: html.is-locked (the page does not scroll), the page around it is inert, keyboard focus stays
      inside it and starts on its heading ([data-sheet-title], tabindex -1, no ring), for mouse, touch and keyboard alike
@@ -33,7 +33,12 @@
     return '<span class="pyn-thumb"><img src="assets/pyn-' + esc(p.img) + '-120.webp" width="' + size + '" height="' + Math.round(size * 1.25) +
       '" alt="" loading="lazy" decoding="async"></span>';
   }
-  window.PynUtil = { esc: esc, waUrl: waUrl, pieceLink: pieceLink, thumb: thumb };
+  /* a bag line's choice in words (chunk 28): "Size 2.6", "₹5,000", the first words of its note */
+  function choice(l) {
+    var note = (l.note || "").replace(/\s+/g, " ").trim(), cut = note.length > 34 ? note.slice(0, 34).replace(/\s+\S*$/, "") + "…" : note;
+    return [l.size ? "Size " + l.size : "", l.amount ? Store.price(l.amount) : "", note ? "“" + cut + "”" : ""].filter(Boolean).join(" · ");
+  }
+  window.PynUtil = { esc: esc, waUrl: waUrl, pieceLink: pieceLink, thumb: thumb, choice: choice };
 
   /* ---------- Header: scrolled look, the first screen's height for the morning light ---------- */
   var hdr = $(".pyn-hdr"), ticking = false;
@@ -171,26 +176,78 @@
     if (current && !sheets[current].contains(e.target)) focusFirst(sheets[current]);
   });
 
-  /* ---------- Search: live results from the pieces ---------- */
-  var sInput = $("[data-search-input]"), sList = $("[data-search-results]"), sNone = $("[data-search-none]");
-  function norm(s) { return String(s || "").toLowerCase().replace(/&/g, " and ").normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  /* ---------- Search: what she means, from the pieces (PynCards.search) and the pages below ---------- */
+  var sInput = $("[data-search-input]"), sList = $("[data-search-results]"), sSaid = $("[data-search-said]"), sNone = $("[data-search-none]"), sWays = $("[data-search-ways]"), Cards = window.PynCards;
+  /* Pages that a search can lead to as well as pieces: address, name, what it answers, its picture (tools/make-menu-images.py),
+     and the words people type for it, in English, Hinglish and Hindi */
+  var PAGES = [
+    ["bridal.html", "Five wedding days", "What to wear, from haldi to reception", "bride", "bridal bride brides wedding haldi mehndi mehendi sangeet reception shaadi shadi dulhan functions set दुल्हन शादी"],
+    ["match.html", "Match my outfit", "Pick your lehenga’s colour, see what suits it", "red", "match matching outfit lehenga lehnga saree sari dupatta blouse suit gown colour color neckline wear लहंगा साड़ी"],
+    ["made-for-you.html", "Choose your stones", "Your colour, set by hand in 3 to 4 weeks", "mend", "custom customise customize customised customized made for you own colour color stones design order bespoke change"],
+    ["help-size-guide.html", "Size guide", "Ring and bangle sizes, measured at home", "size", "size sizes sizing ring rings bangle bangles kada kangan chudi measure measurement fit chart chooda length naap साइज साइज़ नाप"],
+    ["help-delivery.html", "Delivery", "When it reaches you, in India and abroad", "delivery", "delivery deliver shipping ship ships shipped courier post parcel time days arrive international abroad charges charge usa canada uk dubai australia डिलीवरी"],
+    ["help-returns.html", "Returns and exchange", "What can come back, and how", "returns", "return returns exchange refund cancel cancellation damaged wrong वापसी रिटर्न"],
+    ["help-care.html", "Jewellery care", "Keep it bright for years", "storing", "care clean cleaning polish black tarnish store storing perfume water"],
+    ["help-repairs.html", "Repairs", "A loose stone, a clasp, a tired dori", "mend", "repair repairs fix fixing stone fell loose broke broken clasp hook dori toot tut"],
+    ["help-track.html", "Where is my order?", "Follow it with your order number", "delivery", "track tracking order orders where status parcel mera ऑर्डर"],
+    ["help-questions.html#guarantee", "Is there a guarantee?", "What Divi puts right, and how", "mend", "guarantee guaranty garantee gaurantee warranty waranty lifetime गारंटी वारंटी"],
+    ["help-questions.html", "Questions", "Is it real gold? Can I pay in cash?", "counter", "questions question faq gold real imitation artificial hallmark 22k 24k 18k 925 carat original nickel allergy skin cod cash payment pay upi emi bill gst"],
+    ["help-contact.html", "Contact", "Call or WhatsApp Divi", "counter", "contact phone number call email whatsapp message complaint grievance divi"],
+    ["visit.html", "Visit us", "Kalandri Gate, Karnal, every day", "shop", "visit shop store address location karnal kalandri gate map directions hours timing timings open near try on appointment dukan दुकान पता"],
+    ["our-story.html", "Our story", "Divi, her counter, and how a ring is made", "notebook", "story about divi founder owner brand who pynora handmade how made making"],
+    ["journal.html", "Journal", "Short reads on wearing and keeping jewellery", "notebook", "journal blog read articles tips guide"],
+    ["journal-kundan-polki-jadau.html", "Kundan, polki, jadau: what is the difference?", "Told with two rings on Divi’s counter", "kundan", "kundan polki jadau difference meaning farak"],
+    ["journal-red-lehenga.html", "What jewellery goes with a red lehenga?", "Three reds, three answers", "red", "red lal laal lehenga lehnga maroon rani goes"],
+    ["journal-necklines.html", "Which necklace suits my blouse?", "Five necklines, and what sits in each", "necklines", "neckline necklines blouse necklace choker long haar suits"],
+    ["journal-heavy-earrings.html", "How do I wear heavy earrings all day?", "Small tricks that take the weight", "ears", "heavy earrings earring jhumka jhumki jhumke pain ear support chain sahara bhari"],
+    ["journal-storing.html", "How do I keep artificial jewellery from turning black?", "Two minutes, the night you wear it", "storing", "black tarnish storing keep artificial imitation kala"],
+    ["collection-gifts.html#gift-card", "Gift card", "She picks, you pay", "gift", "gift gifts card voucher present shagun gifting"],
+    ["help-privacy.html", "Privacy", "What we keep, and why", "", "privacy data cookies policy"],
+    ["help-terms.html", "Terms", "The rules of the shop", "", "terms conditions policy legal"]
+  ];
+  /* The telling words of the search (PynCards.terms), each beginning a word of the page's name or list. narrow: pieces
+     were found too, so a page must hold every word; otherwise the pages holding the most of them */
+  function findPages(q, narrow) {
+    if (!Cards) return [];
+    var ws = Cards.terms(q).filter(function (w) { return w.length > 1; }).map(Cards.fold);
+    if (!ws.length || ws.join("").length < 3) return [];
+    var hits = PAGES.map(function (p, i) {
+      var hay = Cards.flat(p[1] + " " + p[4]).split(/[^a-z0-9\u0900-\u097f]+/).map(Cards.fold), n = 0;
+      ws.forEach(function (w) { if (hay.some(function (h) { return h === w || (w.length > 2 && h.indexOf(w) === 0); })) n++; });
+      return { n: n, i: i, p: p };
+    }).filter(function (h) { return narrow ? h.n === ws.length : h.n * 2 >= ws.length && h.n > 0; });
+    var most = Math.max.apply(null, [0].concat(hits.map(function (h) { return h.n; })));
+    return hits.filter(function (h) { return h.n === most; }).map(function (h) { return { href: h.p[0], name: h.p[1], line: h.p[2], img: h.p[3] }; });
+  }
+  function pageCard(p) {
+    return '<li><a class="pyn-read' + (p.img ? "" : " is-plain") + '" href="' + p.href + '">' + (p.img ? '<span class="pyn-read__pic"><img src="assets/pyn-mn-' + p.img + '-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async"></span>' : "") +
+      '<span class="pyn-read__words"><span class="pyn-read__name">' + esc(p.name) + '</span><span class="pyn-read__line">' + esc(p.line) + '</span></span><svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>';
+  }
+  window.PynPages = { find: findPages, card: pageCard };
   function searchHref(q) { return "search.html?q=" + encodeURIComponent(String(q).trim()); }
   function search() {
-    if (!Store || !sInput) return;
-    var q = norm(sInput.value).trim(), words = q ? q.split(/\s+/) : [];
-    if (!words.length) { sList.innerHTML = ""; sNone.hidden = true; return; }
-    var hits = Store.pieces.filter(function (p) {
-      var hay = norm([p.name, p.kind, (p.collections || []).join(" ").replace(/-/g, " "), (p.stones || []).join(" "), (p.functions || []).join(" "),
-        p.madeToOrder ? "made to order" : "", p.gift ? "gift" : ""].join(" "));
-      return words.every(function (w) { return hay.indexOf(w) !== -1; });
-    });
-    /* chunk 24: four pieces here, then a row that opens the search page with every result */
-    sList.innerHTML = hits.slice(0, 4).map(function (p) {
+    if (!Store || !sInput || !Cards) return;
+    var q = sInput.value.trim(), said = q.length > 1;
+    sWays.hidden = said; sSaid.hidden = !said; sNone.hidden = true;
+    if (!said) { sList.innerHTML = ""; sSaid.textContent = ""; return; }
+    var r = Cards.search(q, Store.pieces), hits = r.pieces, pages = findPages(q, hits.length > 0).slice(0, 3), lead = r.info || !hits.length;
+    sSaid.textContent = Cards.heading(r, pages.length);
+    /* four pieces here, then a row that opens the search page with every result; the page she asked for comes first; where one
+       to three fit, or the page only answers, two more of the kind she named follow under its name */
+    var row = function (p) {
       return '<li><a class="pyn-prow" href="' + esc(p.url) + '">' + thumb(p, 56) +
         '<span class="pyn-prow__info"><span class="pyn-prow__name">' + esc(p.name) + '</span><span class="pyn-price">' + Store.price(p.price) + "</span></span></a></li>";
-    }).join("") + (hits.length > 4 ? '<li><a class="pyn-link pyn-prow__all" href="' + searchHref(sInput.value) + '">See all ' + hits.length +
-      ' results<svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>' : "");
-    sNone.hidden = hits.length > 0;
+    }, more = r.more || (hits.length ? null : r.about);
+    var also = more ? '<li class="pyn-search__more">' + esc(more.label) + "</li>" + more.pieces.slice(0, 2).map(row).join("") : "";
+    var rows = hits.slice(0, 4).map(row).join("") + (hits.length > 4 ? '<li class="pyn-search__allrow"><a class="pyn-link pyn-prow__all" href="' + searchHref(q) + '">See all ' + hits.length +
+      ' pieces<svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>' : "");
+    var reads = pages.map(function (p) { return pageCard(p).replace("<li>", '<li class="pyn-search__page">'); }).join("");
+    sList.innerHTML = lead ? reads + rows + also : rows + also + reads;
+    if (!hits.length && !pages.length) {
+      sNone.hidden = false;
+      $("[data-search-wa]", sNone).href = waUrl("Hi Divi, I'm looking for \u201c" + q + "\u201d.");
+      sWays.hidden = false;
+    }
   }
   if (sInput) {
     sInput.addEventListener("input", search);
@@ -209,8 +266,9 @@
     if (!Store || !savedList) return;
     var pieces = Store.saved().map(Store.get).filter(Boolean);
     savedList.innerHTML = pieces.map(function (p) {
+      var her = p.sizes && Store.size(p.sizeOf), size = p.soldOut ? '<span class="pyn-prow__choice">Sold out</span>' : p.madeToOrder ? '<span class="pyn-prow__choice">Made to order</span>' : her && p.sizes.indexOf(her) !== -1 ? '<span class="pyn-prow__choice">Size ' + esc(her) + "</span>" : "";
       return '<li class="pyn-prow" data-id="' + esc(p.id) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64) + '</a>' +
-        '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + '</a><span class="pyn-price">' + Store.price(p.price) + "</span></span>" +
+        '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" + size + '<span class="pyn-price">' + Store.price(p.price) + "</span></span>" +
         '<button class="pyn-iconbtn" type="button" data-unsave="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
     }).join("");
     savedEmpty.hidden = pieces.length > 0;
@@ -248,38 +306,59 @@
   });
 
   /* ---------- Bag ---------- */
-  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), gift = $("[data-giftnote]");
+  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), bagNow = $("[data-bag-now]"), bagFar = $("[data-bag-far]"), gift = $("[data-giftnote]");
   var ICON_MINUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-minus"/></svg>', ICON_PLUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-plus"/></svg>';
   function bagRow(l) {
-    var p = Store.get(l.id);
-    return '<li class="pyn-prow" data-id="' + esc(p.id) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64) + '</a>' +
-      '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + '</a><span class="pyn-price" data-line-price></span>' +
-      '<span class="pyn-qty"><button type="button" data-qty="-1" aria-label="One less ' + esc(p.name) + '">' + ICON_MINUS + '</button><output data-qty-n aria-live="polite"></output>' +
-      '<button type="button" data-qty="1" aria-label="One more ' + esc(p.name) + '">' + ICON_PLUS + "</button></span></span>" +
-      '<button class="pyn-iconbtn" type="button" data-bag-remove="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
+    /* the price stands under the name, so a gift card's amount is not said twice */
+    var p = Store.get(l.id), words = choice({ note: l.note }), name = esc(p.name + (l.size ? ", size " + l.size : ""));
+    return '<li class="pyn-prow" data-id="' + esc(p.id) + '" data-key="' + esc(l.key) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64) + '</a>' +
+      '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" +
+      (p.sizes ? '<button class="pyn-prow__choice" type="button" data-pick-size aria-label="' + (l.size ? "Size " + esc(l.size) + ", change it" : "Pick your size") + '">' + (l.size ? "Size " + esc(l.size) + '<svg class="pyn-ico" aria-hidden="true"><use href="#i-down"/></svg>' : "Pick your size") + "</button>" : words ? '<span class="pyn-prow__choice">' + esc(words) + "</span>" : "") +
+      (p.madeToOrder ? '<span class="pyn-prow__choice">Made for you in 3 to 4 weeks. <span class="pyn-prow__nx">No exchange.</span></span>' : "") +
+      '<span class="pyn-price" data-line-price></span>' + (p.madeToOrder ? '<span class="pyn-prow__choice pyn-prow__due" data-line-due></span>' : "") +
+      '<span class="pyn-qty"><button type="button" data-qty="-1" aria-label="One less ' + name + '">' + ICON_MINUS + '</button><output data-qty-n aria-live="polite"></output>' +
+      '<button type="button" data-qty="1" aria-label="One more ' + name + '">' + ICON_PLUS + "</button></span></span>" +
+      '<button class="pyn-iconbtn" type="button" data-bag-remove="' + esc(l.key) + '" aria-label="Remove ' + name + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
   }
   function renderBag() {
     if (!Store || !bagList) return;
-    var lines = Store.bag(), ids = lines.map(function (l) { return l.id; }).join("|");
+    var lines = Store.bag(), ids = lines.map(function (l) { return l.key; }).join(" ");
     if (bagList.getAttribute("data-ids") !== ids) { bagList.innerHTML = lines.map(bagRow).join(""); bagList.setAttribute("data-ids", ids); }
     lines.forEach(function (l) {
-      var row = bagList.querySelector('[data-id="' + l.id + '"]'), p = Store.get(l.id); if (!row) return;
-      row.querySelector("[data-line-price]").textContent = Store.price(p.price * l.qty);
+      var row = bagList.querySelector('[data-key="' + l.key + '"]'); if (!row) return;
+      row.querySelector("[data-line-price]").textContent = Store.price(l.price * l.qty);
+      var due = row.querySelector("[data-line-due]"), half = Store.due(l);
+      if (due) due.innerHTML = "<span>" + Store.price(half.now) + " now,</span> <span>" + Store.price(half.later) + " before it leaves</span>";
       row.querySelector("[data-qty-n]").textContent = l.qty;
       var minus = row.querySelector('[data-qty="-1"]'), plus = row.querySelector('[data-qty="1"]');
       minus.setAttribute("aria-disabled", l.qty <= 1 ? "true" : "false");
       plus.setAttribute("aria-disabled", l.qty >= 9 ? "true" : "false");
     });
     var empty = lines.length === 0;
-    bagEmpty.hidden = !empty; bagFoot.hidden = empty; if (gift) gift.hidden = empty;
-    if (bagSub) bagSub.textContent = Store.price(Store.subtotal());
+    bagEmpty.hidden = !empty; bagFoot.hidden = empty; if (gift) gift.hidden = empty || (Store.cards() && !Store.note()); /* a gift card carries its own words */
+    var d = Store.due(), at = window.PynArrives ? window.PynArrives.place() : {};
+    if (bagSub) bagSub.textContent = Store.price(d.total);
+    if (bagNow) { bagNow.hidden = !d.later; $("[data-now]", bagNow).textContent = Store.price(d.now); }
+    if (bagFar) bagFar.hidden = !at.abroad || Store.cards();
   }
+  function rowsAt(row) { return Array.prototype.indexOf.call(bagList.children, row); }
+  doc.addEventListener("pyn:arrives", renderBag);
   if (bagList) bagList.addEventListener("click", function (e) {
     var q = e.target.closest("[data-qty]");
     if (q) {
       if (q.getAttribute("aria-disabled") === "true") return;
-      var id = q.closest("[data-id]").getAttribute("data-id"), line = Store.bag().filter(function (l) { return l.id === id; })[0];
-      if (line) Store.setQty(id, line.qty + Number(q.getAttribute("data-qty")));
+      var key = q.closest("[data-key]").getAttribute("data-key"), line = Store.bag().filter(function (l) { return l.key === key; })[0];
+      if (line) Store.setQty(key, line.qty + Number(q.getAttribute("data-qty")));
+      return;
+    }
+    var s = e.target.closest("[data-pick-size]");
+    if (s && window.PynSize) {
+      var row = s.closest("[data-key]"), was = row.getAttribute("data-key"), at = rowsAt(row);
+      /* the row is drawn again with its new size: the keyboard stays on it */
+      window.PynSize.ask(row.getAttribute("data-id"), s, was.split("|")[1]).then(function (size) {
+        if (!size || !Store.change(was, { size: size })) return;
+        var b = $$("[data-bag-list] > li")[at]; b = b && $("[data-pick-size]", b); if (b) b.focus({ preventScroll: true });
+      });
       return;
     }
     var r = e.target.closest("[data-bag-remove]");
@@ -358,22 +437,26 @@
     var valid = function () { return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(input.value.trim()); };
     var touched = false;
     form.setAttribute("novalidate", "");
+    var word = $("[data-join-say]", form);
+    var say = function (text) { if (word.textContent !== text) word.textContent = text; };
+    var wrong = function () { input.setAttribute("aria-invalid", "true"); say("Check the email address"); };
     var check = function () {
       var ok = valid();
       form.classList.toggle("is-valid", ok);
       btn.setAttribute("aria-disabled", ok ? "false" : "true");
-      if (ok || !input.value.trim()) input.removeAttribute("aria-invalid");
-      else if (touched) input.setAttribute("aria-invalid", "true");
+      if (ok || !input.value.trim()) { input.removeAttribute("aria-invalid"); say(""); }
+      else if (touched) wrong();
     };
     input.addEventListener("input", check);
     input.addEventListener("blur", function () { if (input.value.trim()) { touched = true; check(); } });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (form.classList.contains("is-done")) return;
-      if (!valid()) { touched = true; input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+      if (!valid()) { touched = true; wrong(); input.focus(); return; }
       form.classList.add("is-done");
       input.setAttribute("readonly", "");
       btn.setAttribute("aria-disabled", "true");
+      say("You\u2019re on the list");
       label.innerHTML = '<span class="pyn-vh">Join</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-check"/></svg>';
     });
     check();
@@ -383,6 +466,7 @@
   if (Store) {
     Store.on("saved", function () { refreshCounts(); renderSaved(); });
     Store.on("bag", function () { refreshCounts(); renderBag(); });
+    Store.on("size", renderSaved);
     refreshCounts(); renderSaved(); renderBag();
   }
   doc.addEventListener("pyn:sheet", function (e) {

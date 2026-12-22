@@ -1,0 +1,35 @@
+/* Vantara · how to wear it (chunk 28): the sage band; the picture at the left in a gold line with a sprig over its corner,
+   three ordinary days at the right, each with its own small drawing. The picture drifts slowly inside its frame as the page
+   moves; the drawings draw themselves. The band's top edge is scalloped leaves. */
+.pyn-section.pyn-vtl[data-ground="band"] { padding-block: clamp(76px, 9svh, 110px) clamp(48px, 6svh, 84px); overflow: visible; z-index: 1; }
+.pyn-vtl__pattern { position: absolute; inset: 0; z-index: -1; background: var(--pat-lattice-gold) 50% 0 / var(--pat-size); opacity: .5; }
+.pyn-vtl__hem { position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; margin-bottom: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='26' viewBox='0 0 60 26'%3E%3Cpath d='M0 26C2 14 14 4 30 2C46 4 58 14 60 26Z' fill='%2345553F' stroke='%23E2C78E' stroke-width='1.2'/%3E%3Cpath d='M30 4V26M30 13L18 10M30 13L42 10M30 20L12 17M30 20L48 17' fill='none' stroke='%23E2C78E' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M0 26H60' stroke='%2345553F' stroke-width='2'/%3E%3C/svg%3E") 50% 0 / 60px 26px repeat-x; }
+.pyn-vtl__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(56px, 8vw, 140px); align-items: center; }
+.pyn-vtl__fig { position: relative; }
+.pyn-vtl__frame { position: relative; overflow: hidden; height: min(calc(100svh - 64px - 170px), 800px); aspect-ratio: 5 / 7; border-radius: 6px 120px 6px 120px; box-shadow: 0 0 0 7px var(--sage-band), 0 0 0 8.5px var(--gold-hi), 0 34px 50px -26px rgb(20 28 16 / .8); }
+.pyn-vtl__shift { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2 / 3; transform: translateY(var(--py, -3%)); }
+.pyn-vtl__img { width: 100%; height: 100%; object-fit: cover; }
+.pyn-vtl__spot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; text-decoration: none; color: var(--ink); }
+.pyn-vtl__spot i { width: 14px; height: 14px; border-radius: 50%; background: var(--pearl); box-shadow: 0 0 0 2px var(--crimson), 0 0 0 5px rgb(255 253 248 / .75), 0 4px 10px rgb(20 28 16 / .5); }
+.pyn-vtl__spot span { position: absolute; top: 50%; translate: 0 -50%; white-space: nowrap; padding: 7px 14px 8px; border-radius: 4px 16px 4px 16px; background: rgb(255 253 248 / .95); font: 600 15px/1.2 var(--f-text); box-shadow: 0 0 0 1px var(--gold); }
+.pyn-vtl__spot[data-side="l"] span { right: 38px; } .pyn-vtl__spot[data-side="b"] span { top: 58px; left: 50%; translate: -58% -50%; }
+.pyn-vtl__spot:hover span { color: var(--crimson); }
+.pyn-vtl__sprig { position: absolute; left: -70px; bottom: -44px; width: 200px; overflow: visible; pointer-events: none; filter: drop-shadow(0 12px 12px rgb(20 28 16 / .45)); }
+.pyn-vtl .pyn-head { margin-bottom: clamp(18px, 3svh, 36px); }
+.pyn-vtl__days { margin: 0; display: grid; }
+.pyn-vtl__day { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 26px; padding: clamp(16px, 2.4svh, 26px) 0; border-top: 1px solid rgb(226 199 142 / .38); }
+.pyn-vtl__art { width: 72px; height: 72px; color: var(--gold-light); }
+.pyn-vtl__dt { font: 400 25px/1.2 var(--f-display); color: var(--gold-light); margin-bottom: 4px; }
+/* one piece: its link stands on the title's line, at the right; two: under the words, with Add both */
+.pyn-vtl__dw:not(.is-two) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 20px; } .pyn-vtl__dw:not(.is-two) p { grid-column: 1 / -1; grid-row: 2; } .pyn-vtl__dw:not(.is-two) .pyn-vtl__dp { grid-column: 2; grid-row: 1; margin: -10px 0 0; }
+.pyn-vtl__dw p { font: 400 18px/1.5 var(--f-text); color: #F6EBDA; max-width: 31em; text-wrap: pretty; }
+.pyn-vtl__dp { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 26px; margin-top: 4px; font-variant-numeric: lining-nums; }
+.pyn-vtl__dp .pyn-link--on-dark { box-shadow: inset 0 -1px 0 rgb(230 211 166 / .4); }
+.pyn-vtl__both { margin-top: 4px; min-height: 44px; padding: 0 22px; }
+@media (min-width: 900px) and (max-width: 1360px) { .pyn-section.pyn-vtl[data-ground="band"] { padding-block: 58px 36px; } .pyn-vtl__in { gap: 72px; } .pyn-vtl__day { grid-template-columns: 56px minmax(0, 1fr); gap: 20px; } .pyn-vtl__art { width: 56px; height: 56px; } .pyn-vtl .pyn-h2 { font-size: 36px; } .pyn-vtl__dw p { font-size: 17px; } .pyn-vtl__frame { height: min(calc(100svh - 64px - 200px), 620px); } .pyn-vtl__sprig { width: 160px; left: -52px; } }
+@media (max-width: 899px) {
+  .pyn-section.pyn-vtl[data-ground="band"] { padding-block: 64px 60px; }
+  .pyn-vtl__in { grid-template-columns: minmax(0, 1fr); gap: 52px; } .pyn-vtl__fig { order: 2; } .pyn-vtl__side { order: 1; display: contents; } .pyn-vtl .pyn-head { order: 0; margin: 0 0 -20px; } .pyn-vtl__fig { order: 1; } .pyn-vtl__days { order: 2; }
+  .pyn-vtl__frame { height: auto; width: calc(100% - 16px); margin: 0 auto; border-radius: 6px 76px 6px 76px; } .pyn-vtl__sprig { width: 130px; left: -22px; bottom: -34px; }
+  .pyn-vtl__day { grid-template-columns: 50px minmax(0, 1fr); gap: 16px; padding: 20px 0; } .pyn-vtl__dw:not(.is-two) { display: block; } .pyn-vtl__dw:not(.is-two) .pyn-vtl__dp { margin-top: 4px; } .pyn-vtl__art { width: 50px; height: 50px; } .pyn-vtl__dt { font-size: 22px; } .pyn-vtl__dw p { font-size: 17px; }
+}

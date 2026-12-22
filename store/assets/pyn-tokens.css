@@ -21,7 +21,9 @@
   --ease: cubic-bezier(.22, .61, .36, 1); --ease-travel: cubic-bezier(.65, 0, .35, 1); --ease-out: cubic-bezier(.23, 1, .32, 1);
   --pat-size: 76px 76px;
 
-  --hdr-h: 110px; --side: clamp(20px, 8vw, 240px); --content: 1360px; --air-edge: 96px;
+  /* --hdr-clear: how far from the page's top the medallion and ruby under the logo reach, with air: a centred opening
+     starts below it (its words' own Hindi strokes included) */
+  --hdr-clear: 210px; --hdr-h: 110px; --side: clamp(20px, 8vw, 240px); --content: 1360px; --air-edge: 96px;
   /* Chunk 23c §4.1: the side margin grows with the window (1470: 118 px; 1920: 280 px with the 1360 ceiling), so nothing
      sits near the screen's edge on smaller laptops; only grounds, the New in runner and moving rows reach the edge. */
 
@@ -32,7 +34,7 @@
   --day-haldi: #F6E3B4; --day-mehndi: #E1E5C8; --day-sangeet: #F3D9D4; --day-wedding: #9E1B32; --day-reception: #EFE3CC;
   --pat-lattice-gold: var(--pat-lattice-crimson);            /* Pattern A in gold-light (on the deep sage and the crimson) */
 }
-@media (max-width: 899px) { :root { --hdr-h: 84px; --side: 20px; } }
+@media (max-width: 899px) { :root { --hdr-clear: 128px; --hdr-h: 84px; --side: 20px; } }
 /* session 29: on short laptop windows (720 px high or less) the header's ribbon stays away, so the first screen still fits */
 @media (min-width: 900px) and (max-height: 720px) { :root { --hdr-h: 80px; } }
 

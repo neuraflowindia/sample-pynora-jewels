@@ -1,0 +1,17 @@
+/* Pynora store · "In your bag · See your bag" (pyn-added.js): a small pearl card under the header, below the bag; on a
+   phone from side to side, at the top, so it never lies over a page's own bar at the foot. */
+.pyn-added { position: fixed; z-index: 49; right: max(24px, calc((100vw - var(--content)) / 2 - 24px)); display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 404px; padding: 11px 12px 11px 13px;
+  border-radius: 18px; background: linear-gradient(180deg, #FFFEFA, var(--pearl)); color: var(--ink); box-shadow: 0 0 0 1px var(--gold), 0 2px 3px rgb(var(--oxblood) / .14), 0 20px 32px -16px rgb(var(--oxblood) / .5);
+  visibility: hidden; opacity: 0; translate: 0 -18px; transition: opacity .2s var(--ease-out), translate .26s var(--ease-out), visibility 0s .26s; }
+.pyn-added.is-on { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .22s var(--ease-out), translate .42s var(--ease-out), visibility 0s; }
+.pyn-added .pyn-thumb { display: block; width: 48px; border-radius: 9px; }
+.pyn-added__t { min-width: 0; font: 400 16px/1.3 var(--f-text); }
+.pyn-added__t b { display: block; font: 400 19px/1.25 var(--f-display); }
+.pyn-added__wa { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sage-deep); color: #FFF8EE; } .pyn-added__wa svg { width: 26px; height: 26px; } .pyn-added__t.is-wide { grid-column: span 2; padding-block: 4px; }
+.pyn-added__n { display: block; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pyn-added__go { appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 17px; border-radius: 999px; background: var(--crimson); color: #FFF8EE; font: 600 16px/1 var(--f-text); white-space: nowrap; transition: background-color .18s var(--ease-out), scale .12s var(--ease-out); }
+.pyn-added__go:active { scale: .97; }
+.pyn-added__go:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .pyn-added__go:hover { background: var(--crimson-deep); } }
+@media (max-width: 899px) { .pyn-added { left: 12px; right: 12px; width: auto; gap: 12px; padding: 9px 10px; } }
+@media (prefers-reduced-motion: reduce) { .pyn-added, .pyn-added.is-on { translate: none; transition: none; } }

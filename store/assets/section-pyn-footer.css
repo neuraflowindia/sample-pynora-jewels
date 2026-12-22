@@ -78,6 +78,7 @@ html:not(.js) .pyn-footer__lampwrap { display: none; }
   animation: pyn-ft-band var(--sheen) linear infinite paused; }
 @keyframes pyn-ft-band { 0% { translate: -150% 0; } 37%, 100% { translate: 250% 0; } }
 .pyn-footer.is-living :is(.pyn-footer__sheen, .pyn-footer__band) { animation-play-state: running; }
+@keyframes pyn-ft-band-s { 0% { translate: -100% 0; } 37%, 100% { translate: 100% 0; } }
 /* the gold-foil sweep (build review D): every 7 s, half a cycle after the sheen, a bright narrow band crosses the top
    row of gold flowers in 1.2 s, like light catching metal (a brighter, glowing copy of the row, seen through the band) */
 .pyn-footer__foil { inset: 0; pointer-events: none;
@@ -124,7 +125,9 @@ html:not(.js) .pyn-footer__stars { display: none; }
 }
 .pyn-footer :focus-visible { outline-color: var(--gold-light); }
 
-.pyn-footer__form { display: flex; gap: 10px; align-items: center; }
+.pyn-footer__form { position: relative; display: flex; gap: 10px; align-items: center; }
+/* what became of the address, in a few words (pyn-header.js) */
+.pyn-footer__say { position: absolute; left: 20px; top: calc(100% + 7px); margin: 0; font: 500 15.5px/1.3 var(--f-text); color: #FBF2E6; }
 .pyn-footer__field { position: relative; flex: 1; min-width: 0; }
 .pyn-footer__input { width: 100%; min-height: 48px; padding: 12px 44px 12px 20px; border: 0; border-radius: 999px; font: 400 16px/1.4 var(--f-text);
   background: rgb(58 6 20 / .32); color: #FFF8EE; box-shadow: inset 0 0 0 1px rgb(230 211 166 / .6); -webkit-appearance: none; appearance: none;
@@ -165,17 +168,22 @@ html:not(.js) .pyn-footer__stars { display: none; }
   .pyn-footer__pat { opacity: .92; }
   .pyn-footer__join { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 40px; margin-bottom: 40px; text-align: center; }
   .pyn-footer__title { font-size: 25px; }
-  /* Shop (six) on the left; Collections and Help stacked on the right; then Visit, then the logo */
-  .pyn-footer__cols { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  /* two even columns: Shop then Help on the left, Collections then Visit on the right (the rows overlap, so no gap opens
+     under the shorter list); then the logo */
+  .pyn-footer__cols { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); gap: 0 20px; }
+  .pyn-footer__col { padding-bottom: 28px; }
   .pyn-footer__col[aria-labelledby="ft-shop"] { grid-column: 1; grid-row: 1 / span 2; }
   .pyn-footer__colls { grid-column: 2; grid-row: 1; }
-  .pyn-footer__col[aria-labelledby="ft-help"] { grid-column: 2; grid-row: 2; }
-  .pyn-footer__visit { grid-column: 1 / -1; grid-row: 3; }
+  .pyn-footer__col[aria-labelledby="ft-help"] { grid-column: 1; grid-row: 3; }
+  .pyn-footer__visit { grid-column: 2; grid-row: 2 / span 2; }
+  /* the travelling warmth stands upright here: slanted in so narrow a band, its edge showed as a line */
+  .pyn-footer__band { width: 100%; translate: -100% 0; background: linear-gradient(90deg, rgb(255 214 150 / 0), rgb(255 214 150 / .045) 28%, rgb(255 226 172 / .08) 50%, rgb(255 214 150 / .045) 72%, rgb(255 214 150 / 0)); animation-name: pyn-ft-band-s; }
   .pyn-footer__brand { grid-column: 1 / -1; grid-row: 4; display: grid; justify-items: center; }
   .pyn-footer__logo img { width: 176px; }
   .pyn-footer__h { font-size: 20px; margin-bottom: 4px; }
   .pyn-footer__social { justify-content: center; margin: 12px 0 0; }
   .pyn-footer__base { margin-top: 40px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .pyn-footer__base, .pyn-footer__base a { font-size: 15px; }
   /* the copyright takes its own line; the dot that would hang at its end goes (Privacy · Terms keep theirs) */
   .pyn-footer__copy { flex-basis: 100%; text-align: center; }
   .pyn-footer__dot--lead { display: none; }

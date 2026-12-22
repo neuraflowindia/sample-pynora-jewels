@@ -1,0 +1,54 @@
+/* Section · links.html (chunk 28): the page behind the Instagram bio link. The bridal set hangs on Pynora's own crimson,
+   the five choices are pearl plaques edged in gold, wide enough for a thumb. Phones first; on a laptop the set hangs large
+   on the left and the choices stand beside it, the pieces under both, in one view.
+   Type (1920 / 1210 / 393): choice 25 / 22 / 20; its line 17 / 16 / 15.5; line 21 / 19 / 17. */
+body[data-page="links"] :is(.pyn-hdr, .pyn-footer, .pyn-skip) { display: none !important; }
+.lk { min-height: 100svh !important; padding: 22px 18px 26px !important; background: var(--pat-lattice-gold), radial-gradient(90% 60% at 50% 12%, #B02B44, rgb(158 27 50 / 0) 75%), linear-gradient(180deg, var(--crimson), var(--crimson-deep)) !important; background-size: var(--pat-size), auto, auto !important; }
+.lk-top { position: relative; display: grid; justify-items: center; text-align: center; }
+.lk-logo a { display: block; } .lk-logo img { display: block; width: 190px; height: auto; }
+.lk-line { margin-top: 6px; font-size: 17px; line-height: 1.4; color: #FBF2E6; text-wrap: balance; }
+.lk-set { position: relative; width: 214px; margin: 8px 0 0; transform-origin: 50% -30%; }
+.lk-set__img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 10px rgb(40 4 14 / .5)); }
+.lk.is-living .lk-set { animation: lk-hang 7s var(--ease-travel) infinite alternate; }
+@keyframes lk-hang { from { rotate: -.7deg; } to { rotate: .7deg; } }
+/* a glint that wanders over the stones */
+.lk-set i { position: absolute; left: 50%; top: 14%; width: 30px; height: 30px; translate: -50% -50%; opacity: 0; background: radial-gradient(circle, #FFF 0 7%, rgb(255 255 255 / 0) 22%), linear-gradient(90deg, transparent 6%, #FFF 50%, transparent 94%) 50% 50% / 100% 2px no-repeat, linear-gradient(180deg, transparent 6%, #FFF 50%, transparent 94%) 50% 50% / 2px 100% no-repeat; }
+.lk.is-living .lk-set i { animation: lk-glint 9s 1s infinite; }
+@keyframes lk-glint { 0% { opacity: 0; left: 50%; top: 14%; scale: .3; } 5% { opacity: 1; scale: 1.200; } 11% { opacity: 0; scale: .4; left: 50%; top: 14%; } 36% { opacity: 0; left: 51%; top: 53%; scale: .3; } 41% { opacity: 1; scale: 1; } 47% { opacity: 0; left: 51%; top: 53%; } 68% { opacity: 0; left: 88%; top: 58%; scale: .3; } 73% { opacity: 1; scale: .9; } 79%, 100% { opacity: 0; left: 88%; top: 58%; } }
+.lk-nav ul { display: grid; gap: 9px; margin: 10px auto 0; padding: 0; list-style: none; max-width: 520px; }
+.lk-go { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 14px; align-items: center; min-height: 68px; padding: 6px 18px 6px 6px; border-radius: 999px; text-decoration: none; color: var(--ink); background: linear-gradient(180deg, var(--pearl), #F8EEDC); box-shadow: 0 0 0 1.500px var(--gold-hi), 0 14px 16px -12px rgb(40 4 14 / .75); transition: translate .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.lk-pic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; overflow: clip; box-shadow: inset 0 0 0 1.500px var(--gold), 0 0 0 1.500px var(--gold); background: var(--champagne); }
+.lk-img { width: 100%; height: 100%; object-fit: cover; }
+.lk-pic--ico { color: #FFF8EE; background: radial-gradient(circle at 35% 25%, #B5304A, var(--crimson) 60%, var(--crimson-deep)); } .lk-pic--ico .pyn-ico { width: 27px; height: 27px; }
+.pyn-ico--fill { fill: currentColor; stroke: none; }
+.lk-t b { display: block; font: 400 20px/1.15 var(--f-display); } .lk-t span { display: block; margin-top: 2px; font-size: 15.500px; line-height: 1.3; color: var(--ink-2); font-variant-numeric: lining-nums; }
+.lk-arrow { width: 22px; height: 22px; color: var(--crimson); transition: translate .25s var(--ease-out); }
+.lk-go:active { translate: 0 2px; }
+@media (hover: hover) and (pointer: fine) { .lk-go:hover { translate: 0 -3px; box-shadow: 0 0 0 2px var(--gold-light), 0 22px 22px -14px rgb(40 4 14 / .8); } .lk-go:hover .lk-arrow { translate: 5px 0; } }
+.lk a:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+.lk-shop { margin-top: 30px; }
+.lk-h2 { font: 400 23px/1.2 var(--f-display); color: var(--gold-light); text-align: center; }
+.lk-strip { display: flex; gap: 12px; margin: 14px -18px 0; padding: 4px 18px 14px !important; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 18px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.lk-strip::-webkit-scrollbar { display: none; }
+.lk-strip li { flex: 0 0 calc((100vw - 48px) / 2); scroll-snap-align: start; }
+.lk-piece { display: grid; gap: 3px; text-decoration: none; color: #FBF2E6; text-align: center; font-size: 16px; }
+.lk-piece__pic { display: block; aspect-ratio: 4 / 5; border-radius: 80px 80px 12px 12px; overflow: clip; box-shadow: 0 0 0 1.5px var(--gold-hi), 0 14px 16px -12px rgb(40 4 14 / .75); background: var(--pearl); }
+.lk-piece__img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease-out); }
+.lk-piece b { margin-top: 9px; font: 400 17px/1.25 var(--f-display); text-wrap: balance; } .lk-piece .pyn-price { color: var(--gold-light); font-size: 16px; }
+.lk-foot { display: flex; justify-content: center; gap: 6px; margin-top: 14px; } .lk-foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 16px; color: var(--gold-light); text-decoration: underline; text-decoration-color: rgb(230 211 166 / .5); text-underline-offset: 4px; }
+/* on a phone the pieces pass by themselves (section-pyn-links.js); at rest, two whole pieces stand side by side */
+.lk-strip.is-drifting { scroll-snap-type: none; }
+@media (min-width: 900px) {
+  .lk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); grid-template-rows: auto auto auto; gap: 0 clamp(48px, 6vw, 120px); align-content: center; justify-content: center; padding: 34px max(var(--side), calc(50vw - 660px)) 20px !important; }
+  .lk-top { grid-template-columns: minmax(0, 1fr); align-content: center; } .lk-logo img { width: 250px; } .lk-line { font-size: 21px; margin-top: 12px; }
+  .lk-set { width: min(400px, 36svh); margin-top: 18px; }
+  .lk-nav { align-self: center; } .lk-nav ul { gap: 14px; margin: 0; max-width: none; }
+  .lk-go { grid-template-columns: 76px minmax(0, 1fr) 28px; gap: 20px; min-height: 92px; padding: 8px 30px 8px 8px; } .lk-pic { width: 76px; height: 76px; } .lk-pic--ico .pyn-ico { width: 34px; height: 34px; }
+  .lk-t b { font-size: 25px; } .lk-t span { font-size: 17px; }
+  .lk-shop { grid-column: 1 / -1; margin-top: 30px; } .lk-h2 { display: none; }
+  .lk-strip li[aria-hidden] { display: none; }
+  .lk-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 4px 0 0 !important; overflow: visible; } .lk-strip li { flex: none; }
+  .lk-piece b { font-size: 16.500px; } .lk-piece:hover .lk-piece__img { scale: 1.060; }
+  .lk-foot { grid-column: 1 / -1; margin-top: 8px; }
+}
+@media (min-width: 900px) and (max-width: 1500px) { .lk { padding-top: 24px !important; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); } .lk-logo img { width: 210px; } .lk-line { font-size: 19px; } .lk-set { width: min(300px, 34svh); margin-top: 10px; } .lk-nav ul { gap: 11px; } .lk-go { min-height: 80px; grid-template-columns: 66px minmax(0, 1fr) 24px; } .lk-pic { width: 66px; height: 66px; } .lk-t b { font-size: 22px; } .lk-t span { font-size: 16px; } .lk-strip { gap: 14px; } .lk-shop { margin-top: 22px; } }

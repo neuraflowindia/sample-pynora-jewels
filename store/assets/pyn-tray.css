@@ -1,0 +1,29 @@
+/* Pynora store · what is not there yet (chunk 28, fix round): the shapes of a choker, a pair of jhumkas, a bangle and a ring
+   pressed into the crimson velvet (the bag page's empty and free wells, the empty small bag), and the empty ribbon with its
+   three blank cards (the empty saved sheet). The outlines are the pieces' own cut-outs, used as masks. */
+.pyn-hollows { display: grid; grid-template-columns: 1.42fr 1fr 1fr; align-items: center; gap: clamp(10px, 1.6vw, 28px); }
+.pyn-hole { --cut: url("pyn-cotton-candy-choker-cut-600.webp"); position: relative; display: block; aspect-ratio: 4 / 3; }
+.pyn-hole--ears { --cut: url("pyn-jadau-jhumkas-cut-600.webp"); aspect-ratio: 1; }
+.pyn-hole--wrist { --cut: radial-gradient(closest-side, transparent 69%, #000 70% 97%, transparent 98%); aspect-ratio: 1; } .pyn-hollows .pyn-hole--wrist { width: 84%; }
+.pyn-hole--finger { --cut: url("pyn-panna-cushion-ring-cut-300.webp"); aspect-ratio: 1; }
+/* three layers of one outline: the lit lower lip, the dark of the hollow, its floor a little lower */
+.pyn-hole::before, .pyn-hole i, .pyn-hole i::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--cut) center / contain no-repeat; mask: var(--cut) center / contain no-repeat; }
+.pyn-hole::before { background: rgb(255 190 172 / .42); translate: 0 1.5px; }
+.pyn-hole i { background: #35040F; } .pyn-hole i::after { background: linear-gradient(180deg, #560C1D, #741529); translate: 0 5px; }
+@media (max-width: 899px) {
+  .pyn-hole--neck { --cut: url("pyn-cotton-candy-choker-cut-300.webp"); } .pyn-hole--ears { --cut: url("pyn-jadau-jhumkas-cut-300.webp"); }
+  .pyn-hole i::after { translate: 0 3px; } .pyn-hole::before { translate: 0 1px; }
+}
+
+/* the empty small bag and the empty saved sheet: one framed scene each, then the way to the shop */
+.pyn-sheet .pyn-void { display: grid; justify-items: center; gap: 0; padding: 4px 0 24px; text-align: center; }
+.pyn-void__scene { width: 100%; box-sizing: border-box; margin-bottom: 24px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--gold-lo), 0 0 0 4px #E2C78E, 0 0 0 5px var(--gold-lo), 0 22px 28px -20px rgb(var(--oxblood) / .6); }
+.pyn-void__scene--velvet { padding: 26px 22px; background: radial-gradient(120% 90% at 50% 110%, rgb(190 48 74 / .55), rgb(190 48 74 / 0) 65%), #731427; }
+.pyn-void__scene--velvet .pyn-hollows { gap: 14px; }
+.pyn-void__scene--sage { background: radial-gradient(70% 80% at 80% 0%, rgb(240 216 160 / .22), rgb(240 216 160 / 0) 70%), var(--pat-lattice-sagedeep), linear-gradient(180deg, #4C5D45, var(--sage-band) 70%); background-size: auto, var(--pat-size), auto; }
+.pyn-void__scene--sage svg { display: block; width: 100%; height: auto; }
+.pyn-void__scene--sage .is-card { fill: var(--pearl); filter: drop-shadow(0 8px 8px rgb(20 28 16 / .5)); }
+.pyn-void__scene--sage .is-pic { fill: #F1E7D4; } .pyn-void__scene--sage .is-heart { fill: none; stroke: var(--crimson); stroke-width: 1.6; stroke-linejoin: round; }
+.pyn-void__t { font: 400 24px/1.25 var(--f-display); color: var(--ink); }
+.pyn-void__l { margin-top: 4px; font: 400 16.5px/1.45 var(--f-text); color: var(--ink-2); }
+.pyn-void .pyn-btn { margin-top: 18px; }

@@ -1,0 +1,16 @@
+/* Section · "Hands free?" (Bags, chunk 28 B7): which hang from the wrist and which she holds, on crimson. */
+.pyn-section.pyn-baghand { min-height: 0; padding-block: clamp(64px, 10svh, 112px); }
+.pyn-baghand__in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 96px); align-items: center; }
+.pyn-baghand .pyn-head { margin-bottom: 26px; }
+.pyn-baghand__groups { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+.pyn-baghand__group { background: #FBF3E4; color: var(--ink); border-radius: 20px; padding: 16px 14px 14px; box-shadow: 0 0 0 1px var(--gold-hi), 0 18px 30px -20px rgb(0 0 0 / .6); }
+.pyn-baghand__group h3 { font: 400 20px/1.3 var(--f-display); color: var(--crimson); padding: 0 6px 8px; }
+.pyn-baghand__group ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .pyn-baghand__group:last-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pyn-baghand__bag { display: grid; grid-template-rows: clamp(84px, 8.6vw, 140px) auto; justify-items: center; align-items: end; gap: 10px; text-align: center; text-decoration: none; border-radius: 12px; padding: 4px 2px 6px; font: 600 15.5px/1.25 var(--f-text); align-content: start; }
+.pyn-baghand__bag span { align-self: start; }
+.pyn-baghand__bag img { max-height: 100%; width: auto; max-width: 92%; object-fit: contain; transition: translate .3s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pyn-baghand__bag:hover img { translate: 0 -5px; } .pyn-baghand__bag:hover { color: var(--crimson); } }
+.pyn-baghand__pic { justify-self: end; width: 100%; max-width: 460px; }
+/* a narrower laptop: the words get the room, so no name touches its card's edge */
+@media (min-width: 900px) and (max-width: 1400px) { .pyn-baghand__in { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 36px; } .pyn-baghand__groups { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 14px; } .pyn-baghand__group { padding-inline: 10px; } .pyn-baghand__group ul { gap: 4px; } .pyn-baghand__bag { padding-inline: 0; } }
+@media (max-width: 899px) { .pyn-baghand__in, .pyn-baghand__groups { grid-template-columns: minmax(0, 1fr); } .pyn-baghand__group ul, .pyn-baghand__group:last-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; } .pyn-baghand__bag { grid-template-rows: 104px auto; } .pyn-baghand__pic { order: -1; justify-self: center; } }

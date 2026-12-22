@@ -1,0 +1,35 @@
+/* Section · help-care.html (chunk 28): hands laying a choker in soft cotton, and beside them the five habits, tied on one
+   crimson dori that ends in the bow the fifth one asks for. Then one real set with its parts numbered, and three moments
+   round the wedding. */
+@media (min-width: 900px) { .dkc__in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 clamp(64px, 7vw, 128px); align-items: center; } }
+.dkc-pic { position: relative; margin: 0; }
+.dkc-img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 11; object-fit: cover; object-position: 62% 50%; border-radius: 999px 999px 20px 20px; box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 9px var(--pearl), 0 0 0 10.5px var(--gold), 0 40px 46px -36px rgb(var(--oxblood) / .65); }
+.dkc-five { position: relative; margin: 30px 0 0; padding: 0; list-style: none; --x: 13px; }
+/* the dori: a twisted silk cord from the first bead into the bow */
+.dkc-five::before { content: ""; position: absolute; left: calc(var(--x) - 3.5px); top: 14px; bottom: 80px; width: 7px; border-radius: 7px; background: repeating-linear-gradient(25deg, var(--crimson) 0 7px, #C4425B 7px 9px, var(--crimson-deep) 9px 13px); box-shadow: 2px 3px 5px -1px rgb(var(--oxblood) / .4); }
+.dkc-five li { position: relative; padding: 0 0 22px 54px; }
+.dkc-five li > i { position: absolute; left: calc(var(--x) - 12px); top: 3px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #FFF7E0 0 12%, var(--gold-hi) 42%, var(--gold) 78%, var(--gold-lo)); box-shadow: 0 0 0 2px var(--pearl), 0 0 0 3px var(--gold-lo), 0 5px 7px -2px rgb(var(--oxblood) / .45); }
+.dkc-t { font: 400 25px/1.25 var(--f-display); } .dkc-five p { margin-top: 2px; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+.dkc-five .dkc-bow { padding: 0; height: 80px; } .dkc-bow svg { position: absolute; left: calc(var(--x) - 60px); top: 0; width: 120px; height: 84px; overflow: visible; filter: drop-shadow(1px 4px 3px rgb(var(--oxblood) / .35)); }
+.dkc-bow .is-cord { stroke: var(--crimson); stroke-width: 7; } .dkc-bow .is-twist { stroke: #D0566D; stroke-width: 5; stroke-dasharray: 1.6 7; stroke-linecap: butt; opacity: .85; }
+.dkc-bow .is-bead { fill: var(--gold); stroke: var(--gold-lo); stroke-width: 1; } .dkc-bow .is-tassel { fill: var(--crimson); } .dkc-bow .is-gold { fill: var(--gold); }
+
+/* ---------- What it is made of ---------- */
+@media (min-width: 900px) { .dkc-made .pyn-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 0 clamp(56px, 7vw, 128px); align-items: center; } }
+.dkc-piece { position: relative; margin: 0; }
+.dkc-no, .dkc-dot { display: grid; place-items: center; border-radius: 50%; font: 400 19px/1 var(--f-display); font-variant-numeric: lining-nums; color: var(--gold-light); background: radial-gradient(circle at 35% 25%, #C03A54, var(--crimson) 55%, var(--crimson-deep)); box-shadow: 0 0 0 1.5px var(--gold-hi), 0 0 0 5px rgb(255 253 248 / .9), 0 0 0 6px rgb(180 142 82 / .7), 0 8px 10px -4px rgb(var(--oxblood) / .6); }
+.dkc-dot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 1; }
+.dkc-lines { position: absolute; inset: 0; width: 100%; height: 100%; } .dkc-lines line { stroke: var(--crimson); stroke-width: 2; vector-effect: non-scaling-stroke; } .dkc-lines line.is-under { stroke: #FFFDF8; stroke-width: 5; }
+.dkc-end { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--pearl); box-shadow: 0 0 0 2.5px var(--crimson), 0 0 0 4px rgb(255 253 248 / .9); }
+.dkc-what ol { margin: 30px 0 26px; padding: 0; list-style: none; } .dkc-what li { position: relative; padding: 0 0 22px 60px; } .dkc-no { position: absolute; left: 3px; top: 0; width: 34px; height: 34px; } .dkc-what li p { margin-top: 2px; }
+
+/* ---------- Round the wedding ---------- */
+.dkc-days { overflow: clip; }
+.dkc-when dl { margin: 26px 0 0; } .dkc-when dl div { padding: 18px 0; } .dkc-when dl div + div { background: linear-gradient(90deg, var(--gold), rgb(180 142 82 / 0)) 0 0 / 100% 1.5px no-repeat; } .dkc-when dt { font: 400 23px/1.3 var(--f-display); color: var(--crimson); } .dkc-when dd { margin: 4px 0 0; }
+@media (min-width: 900px) { .dk-sec.dkc-days { padding-block: 96px; } .dkc-photo { position: absolute; inset: 0 48% 0 0; } .dkc-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 88% 30%; } .dkc-photo::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 34%; background: linear-gradient(90deg, rgb(244 234 219 / 0), var(--sandstone)); } .dkc-when { margin-left: 56%; } }
+@media (min-width: 900px) and (max-width: 1500px) { .dkc-five { margin-top: 22px; } .dkc-five li { padding-bottom: 15px; } .dkc-t { font-size: 22px; } .dkc-five p { font-size: 17px; } .dkc-made .pyn-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); } .dkc-when { margin-left: 54%; } }
+@media (max-width: 899px) {
+  .dkc__in { display: flex; flex-direction: column; } .dkc-pic { order: 2; width: 82%; margin: 34px auto 6px; } .dkc-five { margin-top: 24px; --x: 17px; } .dkc-five li.dkc-bow { height: 50px; } .dkc-five::before { bottom: 48px; } .dkc-bow svg { width: 70px; height: 49px; left: calc(var(--x) - 35px); } .dkc-t { font-size: 22px; } .dkc-five p { font-size: 17px; } .dkc-five li { padding: 0 0 18px 50px; }
+  .dkc-what ol { margin: 22px 0 18px; } .dkc-what li { padding: 0 0 18px 54px; } .dkc-piece { margin-top: 30px; } .dkc-dot { width: 30px; height: 30px; margin: -15px 0 0 -15px; font-size: 17px; }
+  .dk-sec.dkc-days { padding-top: 0; } .dkc-photo { margin: 0 calc(-1 * var(--side)) 34px; } .dkc-photo__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; } .dkc-when dt { font-size: 21px; } .dkc-when dl { margin-top: 14px; }
+}

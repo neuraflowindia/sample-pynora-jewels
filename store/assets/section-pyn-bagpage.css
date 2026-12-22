@@ -1,0 +1,154 @@
+/* Pynora store · the bag page (chunk 28): Divi's crimson velvet tray on champagne silk, each piece in its own well, and the
+   slip beside it (when it reaches her, the gift note, the money, Checkout), level with the heading so its button is on the
+   first screen. Prefix pyn-bp. The state is on [data-bp-in][data-state]: "empty" or "full"; [data-empty] and [data-full]
+   show with it. On a phone what she pays now and the button stay at the foot of the screen until their own place comes. */
+.pyn-bp { --bp-velvet: #86172B; align-content: start; padding-top: clamp(36px, 5svh, 64px); color: var(--ink); }
+.pyn-bp__silk { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(250 246 238 / .82), rgb(250 246 238 / .28) 46%, rgb(243 236 223 / .6)), url("pyn-champagne-silk-1920.webp") 50% 40% / cover; }
+.pyn-bp [data-state="empty"] [data-full], .pyn-bp [data-state="full"] [data-empty], .pyn-bp [hidden], .pyn-bp[data-sent] [data-unsent], .pyn-bp:not([data-sent]) [data-sent] { display: none !important; }
+.pyn-bp__in { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 0 clamp(28px, 3vw, 56px); align-items: start; }
+.pyn-bp__in[data-state="empty"] { grid-template-columns: minmax(0, 1fr); }
+.pyn-bp__in[data-state="full"] { grid-template-rows: auto 1fr; }
+.pyn-bp__head { grid-column: 1; margin-bottom: 26px; }
+.pyn-bp__head .pyn-eyebrow { margin-bottom: 8px; } .pyn-bp__head .pyn-eyebrow--hi { margin-bottom: 2px; letter-spacing: 0; }
+.pyn-bp__head .pyn-line { margin-top: 6px; max-width: none; color: var(--ink); }
+.pyn-bp__main { grid-column: 1; min-width: 0; }
+
+/* the tray: a gold-tone rim, a velvet wall, the wells sunk into it */
+.pyn-bp__tray { position: relative; border-radius: 26px; padding: 5px; isolation: isolate;
+  background: linear-gradient(150deg, #FFF1C9, #D9B777 12%, #8C6A35 34%, #E2C78E 52%, #A47C40 74%, #F3DDA6 92%);
+  box-shadow: 0 2px 2px rgb(var(--oxblood) / .25), 0 22px 34px -18px rgb(var(--oxblood) / .6), 0 60px 70px -50px rgb(var(--oxblood) / .55); }
+.pyn-bp__velvet { position: relative; overflow: hidden; border-radius: 21px; padding: 14px; display: grid; gap: 12px;
+  background: radial-gradient(90% 70% at 20% 0%, rgb(255 190 180 / .2), rgb(255 190 180 / 0) 60%), var(--pat-lattice-crimson), linear-gradient(170deg, #A9203A, var(--crimson-deep));
+  background-size: auto, var(--pat-size), auto; box-shadow: inset 0 0 0 1px rgb(63 10 22 / .55), inset 0 6px 14px -4px rgb(40 6 14 / .55); container-type: inline-size; }
+/* a slow light over the velvet, only while the tray is on screen */
+.pyn-bp__velvet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(104deg, transparent 38%, rgb(255 226 190 / .13) 50%, transparent 62%); translate: -110% 0;
+  animation: pyn-bp-light 11s linear infinite paused; }
+.pyn-bp.is-live .pyn-bp__velvet::after { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .pyn-bp .pyn-bp__velvet::after, .js .pyn-bp .pyn-bp__pic.pyn-bp__pic, .pyn-bp .pyn-bp__gone { animation: none !important; } }
+@keyframes pyn-bp-light { 0%, 55% { translate: -110% 0; } 100% { translate: 110% 0; } }
+.pyn-bp__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; }
+.pyn-bp__list:empty { display: none; }
+.pyn-bp__well { position: relative; display: grid; grid-template-columns: clamp(132px, 38%, 176px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px 16px 14px 14px; border-radius: 14px; color: #FBF2E6;
+  background: radial-gradient(120% 90% at 50% 110%, rgb(190 48 74 / .55), rgb(190 48 74 / 0) 65%), #74122A;
+  background-color: #731427; box-shadow: inset 0 3px 10px rgb(40 6 14 / .7), inset 0 -1px 0 rgb(255 214 190 / .16), 0 1px 0 rgb(255 214 190 / .2); }
+.pyn-bp__pic { display: block; padding: 4px; border-radius: 12px; background: var(--pearl); box-shadow: 0 0 0 1px var(--gold), 0 2px 3px rgb(30 4 10 / .45), 0 16px 18px -10px rgb(30 4 10 / .7); }
+.pyn-bp__img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9px; }
+.pyn-bp__info { display: grid; justify-items: start; gap: 7px; min-width: 0; }
+.pyn-bp__name { font: 400 21px/1.25 var(--f-display); color: #FFF6E6; text-decoration: none; text-wrap: balance; padding-right: 34px; }
+.pyn-bp__well .pyn-price { color: var(--gold-light); }
+.pyn-bp__each { font: 400 15.5px/1.3 var(--f-text); color: #F6EBDA; margin-left: 8px; letter-spacing: 0; }
+.pyn-bp__sub { font: 400 16px/1.35 var(--f-text); color: #F6EBDA; overflow-wrap: anywhere; }
+.pyn-bp__nx { white-space: nowrap; } .pyn-bp__due { font-size: 15.5px; margin-top: -3px; } .pyn-bp__due span { white-space: nowrap; }
+.pyn-bp__off { position: absolute; top: 6px; right: 6px; color: #FBE7D8; }
+.pyn-bp__off:hover { background: rgb(255 255 255 / .12); }
+.pyn-bp__off svg { width: 20px; height: 20px; }
+.pyn-bp__tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; }
+.pyn-bp .pyn-bp__tools .pyn-qty { margin: 0; background: var(--pearl); color: var(--ink); height: 42px; }
+.pyn-bp__tools .pyn-qty button { width: 42px; }
+.pyn-bp__size { position: relative; display: inline-flex; align-items: center; height: 42px; border-radius: 999px; background: var(--pearl); color: var(--ink); }
+.pyn-bp__size select { appearance: none; -webkit-appearance: none; border: 0; background: none; height: 44px; padding: 0 36px 0 16px; font: 600 16px/1 var(--f-text); color: inherit; cursor: pointer; border-radius: 999px; }
+.pyn-bp__size svg { position: absolute; right: 12px; width: 16px; height: 16px; pointer-events: none; }
+.pyn-bp__size.is-missing { box-shadow: 0 0 0 2px var(--gold-hi); }
+.pyn-bp :is(.pyn-bp__velvet a, .pyn-bp__velvet button, .pyn-bp__velvet select):focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.js .pyn-bp__well.is-new .pyn-bp__pic { animation: pyn-bp-set .62s var(--ease) calc(var(--i, 0) * 90ms) both; }
+@keyframes pyn-bp-set { from { opacity: 0; translate: 0 -26px; scale: 1.07; rotate: -1.5deg; } 55% { opacity: 1; } }
+.pyn-bp__gone { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 18px; padding: 4px 18px; min-height: 52px; border-radius: 14px; color: #FBF2E6;
+  background: rgb(60 8 20 / .5); box-shadow: inset 0 2px 6px rgb(40 6 14 / .6); animation: pyn-arr-in .3s var(--ease) both; }
+.pyn-bp__gone button { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 4px; font: 600 16.5px/1 var(--f-text); color: var(--gold-light); text-decoration: underline; text-underline-offset: 5px; }
+/* a gift card's words, changed in place */
+.pyn-bp__edit { appearance: none; position: relative; border: 0; background: none; cursor: pointer; min-height: 34px; padding: 0; font: 600 16px/1.2 var(--f-text); color: var(--gold-light); text-decoration: underline; text-decoration-color: rgb(226 199 142 / .55); text-underline-offset: 5px; }
+.pyn-bp__edit::after { content: ""; position: absolute; inset: -5px -10px; }
+.pyn-bp__write { display: block; width: 100%; margin-top: 2px; } .pyn-bp__write .pyn-input { display: block; width: 100%; min-height: 0; padding: 9px 12px; border-radius: 12px; font-size: 16px; line-height: 1.4; resize: none; box-sizing: border-box; }
+/* the free well: the shape of what is not there yet, pressed into the velvet, and the way to it */
+.pyn-bp__more { display: flex; align-items: center; justify-content: center; gap: 22px; height: 100%; min-height: 92px; padding: 10px 18px; border-radius: 14px; color: var(--gold-light); text-decoration: none; box-sizing: border-box;
+  background: radial-gradient(120% 90% at 50% 110%, rgb(190 48 74 / .4), rgb(190 48 74 / 0) 65%), #6B1226; box-shadow: inset 0 3px 10px rgb(40 6 14 / .7), inset 0 -1px 0 rgb(255 214 190 / .16), 0 1px 0 rgb(255 214 190 / .2); }
+.pyn-bp__moret { display: inline-flex; align-items: center; gap: 10px; font: 400 19px/1.25 var(--f-display); } .pyn-bp__moret svg { width: 18px; height: 18px; flex: none; transition: rotate .4s var(--ease); }
+.pyn-bp__more .pyn-hole { flex: none; width: 88px; } .pyn-bp__more .pyn-hole--neck { width: 104px; } .pyn-bp__more :is(.pyn-hole--wrist, .pyn-hole--finger) { width: 72px; } .pyn-bp__more .pyn-hole--any { display: none; }
+.pyn-bp__more .pyn-hole i::after { translate: 0 3px; } .pyn-bp__room[data-free="any"] .pyn-bp__more { min-height: 62px; }
+@media (hover: hover) and (pointer: fine) { .pyn-bp__more:hover .pyn-bp__moret { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; } .pyn-bp__more:hover svg { rotate: 90deg; } }
+/* two pieces to a row where the tray is wide; the free well then takes the empty place beside the last one */
+@container (min-width: 756px) {
+  .pyn-bp__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pyn-bp__list[data-odd="false"] .pyn-bp__room { grid-column: 1 / -1; }
+  .pyn-bp__list[data-odd="true"] .pyn-bp__more { flex-direction: column; gap: 12px; }
+  .pyn-bp__list[data-odd="true"] .pyn-bp__more .pyn-hole { width: 132px; }
+  .pyn-bp__list[data-odd="true"] .pyn-bp__more .pyn-hole--neck { width: 184px; }
+}
+
+/* the empty tray: velvet with the shapes of what is missing pressed into it, the way to the shop beside them */
+.pyn-bp__none { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px clamp(24px, 4vw, 72px); padding: clamp(22px, 2.4vw, 38px) clamp(22px, 3.4vw, 60px); }
+.pyn-bp__start { display: grid; justify-items: start; gap: 6px; }
+.pyn-bp__nonet { font: 400 clamp(24px, 1.9vw, 32px)/1.25 var(--f-display); color: #FFF6E6; margin-bottom: 12px; text-wrap: balance; }
+@media (min-width: 1500px) and (min-height: 960px) { .pyn-bp__none { padding-block: 62px; } }
+.pyn-bp__nonet:focus { outline: none; } .pyn-bp__nonet small { display: block; margin-top: 4px; font: 400 17px/1.4 var(--f-text); color: #F6EBDA; }
+.pyn-bp__bride { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font: 600 16.5px/1.35 var(--f-text); color: var(--gold-light); text-decoration: underline; text-decoration-color: rgb(226 199 142 / .5); text-underline-offset: 5px; }
+.pyn-bp__bride svg { width: 18px; height: 18px; flex: none; }
+/* three to begin with, on the silk beside the tray */
+.pyn-bp__first { margin-top: 30px; }
+.pyn-bp__firsth { font: 400 24px/1.3 var(--f-display); color: var(--ink); }
+.pyn-bp__ones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 26px); margin: 14px 0 0; padding: 0; list-style: none; }
+.pyn-bp__one { display: grid; grid-template-columns: clamp(104px, 38%, 150px) minmax(0, 1fr); gap: clamp(14px, 1.3vw, 22px); align-items: center; padding: 10px; border-radius: var(--r-card); background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .45), var(--sh-card); }
+.pyn-bp__onepic { display: block; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px rgb(176 144 90 / .55); }
+.pyn-bp__oneinfo { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.pyn-bp__onename { font: 400 19.5px/1.28 var(--f-display); color: var(--ink); text-decoration: none; text-wrap: balance; }
+@media (hover: hover) and (pointer: fine) { .pyn-bp__onename:hover { color: var(--crimson); } }
+.pyn-bp .pyn-bp__add { width: auto; height: auto; min-height: 44px; padding: 0 16px; border-radius: var(--r-btn); display: inline-flex; gap: 8px; font-size: 16px; margin-top: 6px; color: var(--crimson); white-space: nowrap; box-shadow: inset 0 0 0 1px rgb(158 27 50 / .4); }
+.pyn-bp .pyn-bp__add::after { display: none; }
+
+/* what it comes home in */
+.pyn-bp__home { display: grid; grid-template-columns: 118px 1fr 1fr; gap: 26px; align-items: center; margin-top: 22px; }
+.pyn-bp__box { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 3px var(--pearl), 0 0 0 4px var(--gold), var(--sh-pic); }
+.pyn-bp__boximg { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+.pyn-bp__fact { font: 400 16.5px/1.45 var(--f-text); color: var(--ink); }
+.pyn-bp__fact b { display: block; font: 400 19px/1.3 var(--f-display); }
+
+.pyn-bp__ask { white-space: nowrap; color: var(--crimson); font-weight: 600; text-underline-offset: 3px; padding-block: 8px; }
+
+/* the gift card's picture stands upright; the slip says the abroad words itself, as rows */
+.pyn-bp__box[data-if="cards"] .pyn-bp__boximg { aspect-ratio: 4 / 5; }
+.pyn-bp .pyn-arr__far { display: none; }
+
+/* the slip */
+.pyn-bp__side { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 88px; border-radius: 20px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .5), 0 1px 1px rgb(var(--oxblood) / .14), 0 24px 34px -24px rgb(var(--oxblood) / .55); padding: 6px 22px 20px; }
+.pyn-bp__side::before { content: ""; position: absolute; left: 50%; top: -11px; width: 86px; height: 20px; translate: -50% 0; border-radius: 6px; background: linear-gradient(180deg, #F3DDA6, #B48E52 55%, #8C6A35); box-shadow: 0 2px 4px rgb(var(--oxblood) / .35), inset 0 1px 0 rgb(255 255 255 / .55); }
+.pyn-bp__side .pyn-arr { padding: 20px 0 12px; background: none; box-shadow: none; border-radius: 0; }
+.pyn-bp__gift .pyn-gift { margin-top: 4px; }
+.pyn-bp__money { margin-top: 12px; }
+.pyn-bp__row { display: grid; grid-template-columns: auto 1fr; gap: 16px; font: 400 16px/1.4 var(--f-text); padding: 3px 0; }
+.pyn-bp__row > :not(:first-child) { text-align: right; text-wrap: balance; } .pyn-bp__row > :first-child { color: var(--ink-2); }
+.pyn-bp__sum { font-weight: 600; font-variant-numeric: lining-nums; }
+.pyn-bp__after { margin-top: 6px; font: 400 15.5px/1.4 var(--f-text); color: var(--ink-2); }
+.pyn-bp__bar { margin-top: 10px; padding-top: 11px; border-top: 1px solid rgb(176 144 90 / .5); }
+.pyn-bp__total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; font: 600 18px/1.3 var(--f-text); }
+.pyn-bp__total .pyn-price { font-size: 26px; }
+.pyn-bp__total small { grid-column: 1 / -1; font: 400 15px/1.4 var(--f-text); color: var(--ink-2); }
+.pyn-bp__go { width: 100%; margin-top: 12px; min-height: 52px; font-size: 17.5px; }
+@media (min-width: 900px) { .pyn-bp__total small[data-if="made"] { display: none; } } /* the line above says it here */
+
+@media (min-width: 900px) and (max-width: 1360px) { .pyn-bp__in { grid-template-columns: minmax(0, 1fr) 344px; } .pyn-bp__side { padding-inline: 18px; } .pyn-bp__home { grid-template-columns: 100px 1fr 1fr; gap: 20px; } }
+@media (max-width: 899px) {
+  .pyn-bp { padding: 44px var(--side) 0; }
+  .pyn-bp__in { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .pyn-bp__in[data-state="empty"] { padding-bottom: 56px; }
+  .pyn-bp__head { margin-bottom: 18px; } .pyn-bp__head .pyn-eyebrow:not(.pyn-eyebrow--hi) { margin-bottom: 4px; }
+  .pyn-bp__tray { margin-inline: -8px; border-radius: 22px; } .pyn-bp__velvet { padding: 9px; border-radius: 17px; gap: 9px; } .pyn-bp__list { gap: 9px; }
+  .pyn-bp__well { grid-template-columns: 116px minmax(0, 1fr); gap: 14px; padding: 11px 10px 11px 11px; align-items: start; }
+  .pyn-bp__name { font-size: 19px; } .pyn-bp__info { gap: 5px; padding-top: 2px; }
+  .pyn-bp__none { grid-template-columns: 1fr; gap: 14px; padding: 18px 16px 16px; }
+  .pyn-bp__start { justify-items: center; text-align: center; } .pyn-bp__nonet { margin-bottom: 8px; }
+  .pyn-bp__bride { margin-top: 0; font-size: 16px; }
+  .pyn-bp__first { margin-top: 26px; } .pyn-bp__firsth { font-size: 22px; } .pyn-bp__ones { grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+  .pyn-bp__one { grid-template-columns: 104px minmax(0, 1fr); }
+  .pyn-bp__home { grid-template-columns: 96px 1fr; gap: 14px 16px; margin-top: 26px; } .pyn-bp__box { grid-row: span 2; align-self: center; }
+  .pyn-bp__side, .pyn-bp__main { display: contents; } .pyn-bp__side::before { display: none; }
+  .pyn-bp__arr { order: 2; margin-top: 24px; } .pyn-bp__gift { order: 3; } .pyn-bp__side .pyn-arr { padding: 16px 18px 14px; background: linear-gradient(180deg, var(--pearl), #FBF5E9); border-radius: var(--r-card); box-shadow: 0 0 0 1px rgb(176 144 90 / .45); }
+  .pyn-bp__gift .pyn-gift { margin: 14px 0 0; background-color: var(--pearl); }
+  .pyn-bp__money { order: 4; margin-top: 14px; padding: 13px 18px; border-radius: var(--r-card); background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .45); }
+  .pyn-bp__home { order: 5; }
+  .pyn-bp__bar { order: 6; position: sticky; bottom: 0; z-index: 5; margin: 24px calc(-1 * var(--side)) 0; padding: 11px var(--side) calc(11px + env(safe-area-inset-bottom)); border: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center;
+    background: var(--pearl); box-shadow: 0 -1px 0 rgb(176 144 90 / .5), 0 -14px 24px -18px rgb(var(--oxblood) / .5); }
+  .pyn-bp__total { grid-template-columns: auto 1fr; gap: 0 7px; font-size: 15px; } .pyn-bp__total .pyn-price { font-size: 20px; } .pyn-bp__total small { white-space: nowrap; }
+  .pyn-bp__go { margin: 0; padding-inline: 10px; gap: 7px; font-size: 16px; white-space: nowrap; }
+}
+@media (max-width: 387px) { .pyn-bp__go .pyn-ico { display: none; } }
+@media (max-width: 349px) { .pyn-bp__bar { grid-template-columns: 1fr; gap: 8px; } }

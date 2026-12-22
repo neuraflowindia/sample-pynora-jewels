@@ -1,0 +1,54 @@
+/* Section · Necklaces, "Two lengths, a hand apart" (chunk 28, after review A). She wears a choker and a long haar; the words
+   stand on crimson silk beside her. A gold thread runs from each price across the wall to its necklace, and the hand of cloth
+   between the two is measured on her blouse. The photograph is 1536 × 1024; on laptops it is as tall as the section (--H) and
+   keeps to the right edge, so every place on her is a share of --H. Prefix pyn-nl. */
+.pyn-nl.pyn-section { padding: 0; background: linear-gradient(170deg, rgb(255 214 200 / .13), rgb(255 214 200 / 0) 45%, rgb(63 10 22 / .2)), linear-gradient(rgb(158 27 50 / .62), rgb(158 27 50 / .62)), var(--pat-lattice-crimson), var(--crimson); background-size: auto, auto, var(--pat-size), auto; } .pyn-nl__light { z-index: 1; pointer-events: none; }
+.pyn-nl__one { margin: 0; } .pyn-nl__one .pyn-name { text-decoration: none; } .pyn-nl__one .pyn-name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pyn-nl__cm { font: 500 16.5px/1.3 var(--f-text); color: #F6E2D2; font-variant-numeric: lining-nums; } .pyn-nl .pyn-price { color: #FFF8EE; }
+.pyn-nl .pyn-eyebrow--hi { color: var(--gold-light); } .pyn-nl .pyn-line { color: #FBEFE2; }
+.pyn-nl__links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; } .pyn-nl__links .pyn-link { min-height: 44px; align-items: center; background-position: 0 calc(100% - 8px); box-shadow: none; }
+/* the hand of cloth: a gold thread with a knot at each end, its words in the middle */
+.pyn-nl__hand { position: absolute; z-index: 2; left: 69%; top: 61.2%; height: 19.4%; margin: 0; width: 0; display: grid; place-items: center; }
+.pyn-nl__hand::before, .pyn-nl__hand::after { content: ""; position: absolute; left: -1px; width: 2px; height: calc(50% - 21px); background: radial-gradient(circle at 1px 1px, var(--gold-light) 1.1px, transparent 1.4px) 0 0 / 2px 7px; }
+.pyn-nl__hand::before { top: 0; } .pyn-nl__hand::after { bottom: 0; }
+.pyn-nl__hand span { font: 400 27px/1 var(--f-script); color: #F7E7BF; white-space: nowrap; margin-inline: -120px; text-shadow: 0 1px 3px rgb(6 30 18 / .8); }
+.pyn-nl__hand span::before, .pyn-nl__hand span::after { content: ""; position: absolute; left: -8px; width: 16px; height: 1.5px; background: var(--gold-light); } .pyn-nl__hand span::before { top: 0; } .pyn-nl__hand span::after { bottom: 0; }
+
+@media (min-width: 900px) {
+  .pyn-nl { --H: clamp(620px, calc(100svh - 64px), 980px); --panel: clamp(420px, 38vw, 760px); height: var(--H); min-height: 0; }
+  .pyn-nl__scene { position: absolute; inset: 0 0 0 var(--panel); overflow: clip; background: #E5D5C6; }
+  .pyn-nl__scene picture { display: contents; } .pyn-nl__photo { position: absolute; right: 0; top: 0; height: var(--H); width: calc(var(--H) * 1.5); max-width: none; } .pyn-nl__light { position: absolute; right: 0; top: 0; height: var(--H); width: calc(var(--H) * 1.5); }
+  .pyn-nl__hand { left: auto; right: calc(var(--H) * .465); top: calc(var(--H) * .612); height: calc(var(--H) * .194); }
+  .pyn-nl__scene::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 60px; background: linear-gradient(90deg, rgb(74 14 26 / .38), rgb(74 14 26 / .1) 40%, rgb(74 14 26 / 0)); }
+  /* a gold-thread hem where the silk ends */
+  .pyn-nl__in::after { content: ""; position: absolute; z-index: 2; left: calc(var(--panel) - 11px); top: 0; bottom: 0; width: 11px; background: radial-gradient(circle at 3px 7px, var(--gold-light) 2.1px, transparent 2.6px) 0 0 / 11px 14px, linear-gradient(90deg, transparent 8px, var(--gold-hi) 8px, var(--gold-lo) 10.5px, transparent 10.5px); }
+  .pyn-nl__in { position: static; }
+  .pyn-nl__words { position: absolute; left: var(--side); top: calc(var(--H) * .39); translate: 0 -100%; width: calc(var(--panel) - var(--side) - 40px); margin: 0; padding-bottom: calc(var(--H) * .065); }
+  .pyn-nl__words .pyn-h2 { font-size: clamp(33px, 2.6vw, 48px); } .pyn-nl__words .pyn-line { margin-top: 12px; }
+  .pyn-nl__one { position: absolute; z-index: 3; left: var(--side); right: var(--to); translate: 0 -100%; display: grid; grid-template-columns: max-content max-content 1fr; align-items: baseline; gap: 3px 14px; padding-bottom: 12px; pointer-events: none; }
+  .pyn-nl__one > * { pointer-events: auto; } .pyn-nl__one .pyn-name { grid-column: 1 / -1; width: max-content; max-width: calc(var(--panel) - var(--side) - 30px); font-size: 24px; }
+  .pyn-nl__one.is-1 { top: calc(var(--H) * .452); --to: calc(var(--H) * .553); } .pyn-nl__one.is-2 { top: calc(var(--H) * .64); --to: calc(var(--H) * .598); }
+  .pyn-nl__one::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: linear-gradient(90deg, var(--gold-light) 0 calc(var(--panel) - var(--side)), #A87B34 calc(var(--panel) - var(--side) + 1px)); filter: drop-shadow(0 1px .5px rgb(60 30 10 / .35)); }
+  .pyn-nl__one::after { content: ""; position: absolute; right: -5px; bottom: -4.5px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6DC, #E1BD74 55%, #9A6F30); box-shadow: 0 0 0 2px rgb(255 250 238 / .8), 0 2px 4px rgb(40 20 8 / .5); }
+  .pyn-nl__acts { position: absolute; left: var(--side); top: calc(var(--H) * .715); width: calc(var(--panel) - var(--side) - 30px); display: grid; justify-items: start; gap: 14px; }
+}
+@media (min-width: 900px) and (max-width: 1360px) {
+  .pyn-nl { --panel: clamp(400px, 34.8vw, 470px); }
+  .pyn-nl__scene :is(.pyn-nl__photo, .pyn-nl__light) { right: calc(var(--H) * -.03); } .pyn-nl__hand { right: calc(var(--H) * .435); }
+  .pyn-nl__words .pyn-line { font-size: 17px; line-height: 1.45; } .pyn-nl__one .pyn-name { font-size: 21px; } .pyn-nl__one.is-1 { --to: calc(var(--H) * .523); } .pyn-nl__one.is-2 { --to: calc(var(--H) * .568); }
+  .pyn-nl__hand span { font-size: 23px; }
+}
+@media (max-width: 899px) {
+  .pyn-nl.pyn-section { padding: 0 0 44px; }
+  .pyn-nl__in { display: contents; }
+  .pyn-nl__words { order: 0; padding: 44px var(--side) 0; margin: 0 0 24px; }
+  .pyn-nl__scene { order: 1; position: relative; } .pyn-nl__photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; } .pyn-nl__light { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pyn-nl__hand { left: 44.6%; } .pyn-nl__hand span { font-size: 20px; } .pyn-nl__hand::before, .pyn-nl__hand::after { height: calc(50% - 15px); }
+  .pyn-nl__one { order: 2; position: relative; margin: 0 var(--side); padding: 15px 0 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; border-bottom: 1px solid rgb(230 211 166 / .45); } .pyn-nl__one .pyn-name { font-size: 20px; } .pyn-nl__one .pyn-price { grid-area: 1 / 2 / 3 / 3; align-self: center; font-size: 19px; }
+  .pyn-nl__acts { order: 3; padding: 22px var(--side) 0; display: grid; gap: 10px; } .pyn-nl__acts .pyn-btn { width: 100%; justify-content: center; } .pyn-nl__links { justify-content: center; }
+}
+/* arriving: the choker's thread, then the haar's, then the hand between them */
+.pyn-nl.is-in .pyn-nl__one::before { animation: nl-run 1s var(--nd, .35s) var(--ease) both; transform-origin: 0 50%; } .pyn-nl.is-in .pyn-nl__one::after { animation: nl-dot .4s calc(var(--nd, .35s) + .85s) var(--ease-out) both; }
+.pyn-nl__one.is-2 { --nd: .75s; }
+.pyn-nl.is-in .pyn-nl__hand { animation: nl-hand 1.1s 1.7s var(--ease) both; }
+@keyframes nl-run { from { scale: 0 1; } } @keyframes nl-dot { from { scale: 0; opacity: 0; } } @keyframes nl-hand { from { clip-path: inset(50% -140px); opacity: 0; } to { clip-path: inset(-20px -140px); opacity: 1; } }

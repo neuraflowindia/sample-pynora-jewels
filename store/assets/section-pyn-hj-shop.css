@@ -1,0 +1,47 @@
+/* High Jewels · the shop's head and its two moments (chunk 28, A1). The head: her words on the left, the six cuts in a
+   row on the right, turning one after another. The grid: four across, the look over two by two (15 pieces + look + note
+   fill five full rows), three across on narrow laptops, two on phones. */
+.pyn-cgrid[data-list="high-jewels"] { background: linear-gradient(180deg, var(--pearl), var(--ivory) 460px); padding-top: clamp(64px, 9svh, 104px); }
+.pyn-hjg__top { max-width: var(--content); margin: 0 auto clamp(26px, 3.6svh, 40px); display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+.pyn-hjg__head { margin: 0; }
+.pyn-hjg__cuts { display: flex; gap: clamp(14px, 1.6vw, 28px); perspective: 600px; }
+.pyn-hjg__cuts span { display: block; } .pyn-hjg__cut { width: clamp(56px, 5.4vw, 92px); height: clamp(56px, 5.4vw, 92px); display: block; stroke-width: 1; }
+.is-emerald { color: #1F6B45; } .is-amethyst { color: #6B3F90; } .is-aqua { color: #3D8090; } .is-sapphire { color: #2B4A8A; } .is-pink { color: #B65F72; } .is-crystal { color: #7C7466; }
+.pyn-hjg__cuts.is-live span { animation: hjg-turn 7.2s ease-in-out calc(var(--i) * 420ms) infinite; }
+@keyframes hjg-turn { 0%, 46%, 100% { transform: rotateY(0); } 23% { transform: rotateY(180deg); } }
+
+@media (min-width: 900px) {
+  .pyn-cgrid[data-list="high-jewels"] .pyn-cgrid__list:has(> [data-hjm]) { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-flow: dense; gap: 40px var(--gx); }
+  .pyn-hjm--look { grid-column: span 2; grid-row: span 2; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .pyn-hjm--note { grid-column: span 2; } }
+.pyn-cgrid[data-list="high-jewels"] .pyn-ccard.is-rich .pyn-card__name { font-size: 19px; }
+.pyn-hjm--look { position: relative; display: flex; flex-direction: column; }
+.pyn-hjm__pic { position: relative; flex: 1; min-height: 0; --c: 40px; --gap: 10px; margin: 10px; }
+.pyn-hjm__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; clip-path: var(--hj-shape); }
+.pyn-hjm__words { padding: 28px 10px 4px; display: grid; justify-items: start; }
+.pyn-hjm__words .pyn-eyebrow { margin-bottom: 8px; }
+.pyn-hjm h3 { font: 400 30px/1.18 var(--f-display); color: var(--ink); text-wrap: balance; }
+.pyn-hjm__words ul { width: 100%; margin: 12px 0 18px; border-top: 1px solid rgb(180 142 82 / .45); }
+.pyn-hjm__words li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid rgb(180 142 82 / .3); font: 500 17px/1.4 var(--f-text); font-variant-numeric: lining-nums; }
+.pyn-hjm__words li a { padding: 9px 0; color: var(--ink); text-decoration: none; } .pyn-hjm__words li a:hover { color: var(--crimson); } .pyn-hjm__words li span { padding: 9px 0; color: var(--crimson); font-weight: 600; }
+.pyn-hjm--note { --c: 30px; display: grid; filter: drop-shadow(0 14px 18px rgb(var(--oxblood) / .16)); }
+.pyn-hjm__in { clip-path: var(--hj-shape); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 34px 20px 26px;
+  background: linear-gradient(135deg, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 34%), linear-gradient(225deg, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 30%), linear-gradient(0deg, rgb(180 142 82 / .16), rgb(180 142 82 / 0) 45%), #F1E3C6; }
+.pyn-hjm__star { width: 72px; height: 72px; color: var(--gold-lo); margin-bottom: 12px; }
+.pyn-hjm--note.is-live .pyn-hjm__star { animation: hjg-spin 26s linear infinite; } @keyframes hjg-spin { to { rotate: 360deg; } }
+.pyn-hjm--note .pyn-eyebrow { margin-bottom: 8px; } .pyn-hjm--note h3 { font-size: 27px; }
+.pyn-hjm dl { width: 100%; margin: 16px 0 10px; }
+.pyn-hjm dl div { padding: 8px 0; border-top: 1px solid rgb(140 106 53 / .35); }
+.pyn-hjm dt { font: 600 16px/1.3 var(--f-text); color: var(--ink); } .pyn-hjm dd { margin: 0; font: italic 400 17px/1.3 var(--f-text); color: var(--ink-2); }
+@media (min-width: 900px) and (max-width: 1400px) { .pyn-hjm--note h3 { font-size: 23px; } .pyn-hjm__in { padding: 24px 14px 18px; } .pyn-hjm__star { width: 54px; height: 54px; margin-bottom: 6px; } .pyn-hjm dl { margin: 10px 0 4px; } .pyn-hjm dl div { padding: 6px 0; } .pyn-hjm h3 { font-size: 26px; } }
+@media (max-width: 899px) {
+  .pyn-cgrid[data-list="high-jewels"] { padding-top: 64px; }
+  .pyn-hjg__top { display: grid; gap: 18px; justify-content: stretch; } .pyn-hjg__cuts { justify-content: space-between; gap: 0; } .pyn-hjg__cut { width: 48px; height: 48px; }
+  .pyn-cgrid[data-list="high-jewels"] .pyn-cgrid__list > .pyn-hjm { flex: 0 0 100%; margin: 10px 0; }
+  .pyn-hjm__pic { flex: none; height: 108vw; --c: 26px; } .pyn-hjm__words { padding-top: 22px; } .pyn-hjm h3 { font-size: 26px; }
+  .pyn-hjm dl div { display: flex; justify-content: space-between; } .pyn-hjm dl { padding: 0 14px; } .pyn-hjm__in { padding: 30px 14px 20px; }
+  .pyn-cgrid[data-list="high-jewels"] .pyn-ccard.is-rich .pyn-card__name { font-size: 17px; }
+  .pyn-cgrid[data-list="high-jewels"] .pyn-ccard__desc { font-size: 15px; }
+}
+@media (max-width: 899px) { .pyn-cgrid[data-list="high-jewels"] [data-count] { font-size: 15px; } }

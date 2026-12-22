@@ -11,8 +11,11 @@
      place. Under the device's reduced-motion setting everything changes at once.
    - The interlude stays after the eighth card (or after the last when a page has fewer than 12), and steps aside while
      any filter is on.
-   - Search (search.html?q=): the same grid for the pieces matching every word; filters only above 12 results; none:
-     "No pieces found. Try another word." and three loved pieces.
+   - Search (search.html?q=): the same grid for what PynCards.search finds, the most fitting first; the title says what was
+     found; filters only above 12 results. Under four pieces, the rest of their kind stands beside them (below on phones, where an odd last card lies on its side). A page that answers her
+     question stands under the pieces, or above them when it is what she asked for ("ring size"). Nothing at all: "Ask Divi
+     on WhatsApp" with her words typed. That page, a page that only answers, and the page before she types end with four pieces
+     to start with (of the kind she named, where she named one); an answer also carries "Ask Divi" with her question typed.
    - The category template (data-template, chunk 24b S3): the rich card; the six place tiles above the bar open the
      grid at that place (and close it again); the bar holds the place chips (laptops from 1440 px; below that a "Worn
      on" chip), Stone, Function (only values with three or more pieces) and Price; the three moments (the look, Divi's
@@ -47,11 +50,10 @@
   function cols() { return parseInt(getComputedStyle(grid).getPropertyValue("--cols"), 10) || 4; }
 
   var state = C.read(window.location.search);
-  var base;
+  var base, found = null;
   if (isSearch) {
-    var qInput = document.querySelector("[data-q]"), ws = C.words(state.q);
-    if (qInput) qInput.value = state.q;
-    base = ws.length ? Store.pieces.filter(function (p) { return C.match(p, ws); }) : [];
+    found = C.search(state.q, Store.pieces);
+    base = C.lead(found.pieces, found.pieces.map(function (p) { return p.id; }));   /* the most fitting first */
   } else {
     base = C.lead(C.inList({ type: type, handle: handle }, Store.pieces), (sec.getAttribute("data-lead") || "").split(",").filter(Boolean));
   }
@@ -61,9 +63,10 @@
     if (tpl && g === "fn") o = o.filter(function (x) { return base.filter(function (p) { return C.valuesOf(p, "fn").indexOf(x.v) !== -1; }).length >= 3; });
     return o;
   }
-  var groups = C.groups(isSearch ? null : { type: type }).filter(function (g) { return opts(g).length > 1; });
+  var few = !tpl && !isSearch && base.length <= 12;   /* a short shelf is read at a glance: only Price and Stone (and what the address asks for) */
+  var groups = C.groups(isSearch ? null : { type: type }).filter(function (g) { return opts(g).length > 1 && (!(few || isSearch) || g === "price" || g === "stone" || (isSearch && (g === "kind" || g === "fn")) || state[g].length > 0); });
   if (tpl) groups.sort(function (a, b) { var o = ["place", "stone", "fn", "price"]; return (o.indexOf(a) + 1 || 9) - (o.indexOf(b) + 1 || 9); });
-  var mtoOn = base.some(function (p) { return p.madeToOrder; }) && !base.every(function (p) { return p.madeToOrder; });
+  var mtoOn = (!(few || isSearch) || state.mto) && base.some(function (p) { return p.madeToOrder; }) && !base.every(function (p) { return p.madeToOrder; });
   var canFilter = (!isSearch || base.length > 12) && (groups.length > 0 || mtoOn);
   /* Values in the address that this page cannot show are dropped */
   C.KEYS.forEach(function (g) {
@@ -73,6 +76,7 @@
   });
   if (!mtoOn) state.mto = false;
   if (!canFilter) sec.classList.add("is-quiet");
+  if (isSearch && !canFilter && base.length < 4) sec.classList.add("is-bare");
 
   /* ---------- Cards: the build's own, then made here as needed ---------- */
   var els = {};
@@ -80,7 +84,7 @@
   function el(p) {
     if (!els[p.id]) {
       var t = document.createElement("template");
-      t.innerHTML = C.card(p, tpl ? { rich: true, wa: WA, from: handle } : { hideNew: type === "new", from: isSearch ? "" : handle });
+      t.innerHTML = C.card(p, { wa: WA, hideNew: type === "new", from: isSearch ? "" : handle });
       els[p.id] = t.content.firstElementChild;
     }
     return els[p.id];
@@ -117,7 +121,7 @@
     }).join("") + (mtoOn ? '<div class="pyn-fsheet__group"><div class="pyn-chips">' + mtoButton("") + "</div></div>" : "");
   }
   if (sortSel) sortSel.value = state.sort;
-  if (isSearch && base.length < 2 && sortSel) sortSel.closest(".pyn-sort").hidden = true;
+  if (base.length < 4 && sortSel) sortSel.closest(".pyn-sort").hidden = true;   /* three pieces need no sorting */
 
   function countFor(g, v) {
     var n = 0;
@@ -136,10 +140,11 @@
     $$("[data-mto]", sec).concat(sheet ? $$("[data-mto]", sheet) : []).forEach(function (b) { b.setAttribute("aria-pressed", state.mto ? "true" : "false"); });
     groups.forEach(function (g) {
       var span = $('[data-n="' + g + '"]'), k = state[g].length;
-      if (span) { span.textContent = k ? " · " + k : ""; span.parentNode.classList.toggle("is-on", k > 0); }
+      if (span) { span.textContent = k || ""; span.parentNode.classList.toggle("is-on", k > 0); }
     });
     placeTiles.forEach(function (b) { b.setAttribute("aria-pressed", state.place.length === 1 && state.place[0] === b.getAttribute("data-place") ? "true" : "false"); });
     var all = C.active(state);
+    sec.classList.toggle("is-filtered", all > 0);
     if (filterN) filterN.textContent = all ? String(all) : "";
     if (showBtn) showBtn.textContent = n ? "Show " + words(n) : "No pieces match";
     /* the chosen values, removable */
@@ -190,8 +195,8 @@
         /* a shared, filtered link: deal its cards in like the build's own */
         shown.forEach(function (c, i) {
           if (c.hasAttribute("data-arrive") || c === interEl || c.hasAttribute("data-moment")) return;
-          c.setAttribute("data-arrive", tpl ? "reveal" : "deal");
-          c.style.setProperty("--d", (tpl ? (i % 5) * 40 : (i % 4) * 60 + (i < 8 ? Math.floor(i / 4) * 240 : 0)) + "ms");
+          c.setAttribute("data-arrive", "reveal");
+          c.style.setProperty("--d", (i % cols()) * 40 + "ms");
         });
         M.arrivals(grid);
       }
@@ -226,11 +231,39 @@
     moreWrap.hidden = left <= 0;
     if (left > 0) moreBtn.textContent = "Show " + Math.min(C.PAGE, left) + " more";
     refreshControls(n);
-    if (how !== "first" && how !== "cols") {
-      var q = C.write(state);
-      try { history.replaceState(history.state, "", window.location.pathname + (q ? "?" + q : "") + window.location.hash); } catch (e) {}
-    }
+    if (how !== "first" && how !== "cols" && how !== "back") record();
   }
+  /* The address follows the filters, the sort and Show more in place. A place tile or a page's own tool (the tray on Shop
+     all, the weights on Earrings: they press the filters for her) is a step instead: the first one that narrows the shelf
+     adds an entry, so Back returns to the opening shelf, where she was, before it leaves the page. */
+  var tool = false, stepped = false, sheetOpen = false;
+  function address() { var q = C.write(state); return window.location.pathname + (q ? "?" + q : "") + window.location.hash; }
+  function record() {
+    if (sheetOpen) return;                                   /* the sheet's own entry goes when it closes; see popstate */
+    try {
+      if (tool && !stepped && C.active(state)) {
+        history.replaceState(Object.assign({}, history.state, { pynY: window.scrollY }), "");
+        history.pushState({ pynTool: true }, "", address()); stepped = true;
+      } else history.replaceState(history.state, "", address());
+    } catch (e) {}
+  }
+  document.addEventListener("pyn:sheet", function (e) { if (e.detail.open) sheetOpen = true; });
+  window.addEventListener("popstate", function (e) {
+    if (sheetOpen) {                                          /* a sheet closed: the shelf stays as she left it, and the address says so */
+      sheetOpen = false;
+      try { history.replaceState(history.state, "", address()); } catch (x) {}
+      return;
+    }
+    var was = C.read(window.location.search), q = C.write(was);
+    if (q === C.write(state)) return;                         /* a step to a part of the page */
+    C.KEYS.forEach(function (g) { state[g] = was[g].filter(function () { return groups.indexOf(g) !== -1; }); });
+    state.mto = mtoOn && was.mto; state.sort = was.sort; state.n = was.n;
+    if (sortSel) sortSel.value = state.sort;
+    stepped = !!(e.state && e.state.pynTool);
+    update("back");
+    document.dispatchEvent(new CustomEvent("pyn:shelf", { detail: { state: state } }));
+    if (e.state && e.state.pynY != null) window.scrollTo(0, e.state.pynY);
+  });
   /* A card made here plays no arrival of its own */
   function finished(c) { if (c.hasAttribute("data-arrive")) { c.classList.remove("is-in"); c.classList.add("is-done"); } }
 
@@ -290,6 +323,7 @@
   /* ---------- Every control, by delegation (the toolbar, the pills, the sheet) ---------- */
   function onClick(e) {
     var t = e.target;
+    tool = !e.isTrusted || !!t.closest("[data-place]");
     var tile = t.closest("[data-place]");
     if (tile) {
       var pv = tile.getAttribute("data-place");
@@ -346,20 +380,42 @@
   /* Hearts on cards made here follow the saved list */
   Store.on("saved", function () { Object.keys(els).forEach(function (id) { if (!els[id].isConnected) sync(els[id]); }); });
 
-  /* ---------- Search: the loved pieces when nothing matches ---------- */
+  /* ---------- Search: the title says what was found; the pieces, then the rest of their kind, then what answers it in words ---------- */
   if (isSearch) {
-    var nohit = $("[data-nohit]"), loved = $("[data-loved]");
-    if (!base.length && nohit) {
+    var pagesFound = window.PynPages && state.q ? window.PynPages.find(state.q, base.length > 0).slice(0, 4) : [];
+    var title = document.querySelector("[data-found]"), qInput = document.querySelector("[data-q]"), ways = document.querySelector("[data-ways]");
+    var readEl = $("[data-read]"), restEl = $("[data-rest]"), nohit = $("[data-nohit]");
+    if (qInput) qInput.value = state.q;
+    if (state.q) {
+      title.textContent = C.heading(found, pagesFound.length);
+      document.title = title.textContent + " \u00b7 Pynora Jewels & Decor";
+      if (ways) ways.hidden = true;
+    }
+    if (pagesFound.length) {
+      readEl.hidden = false;
+      $("[data-read-list]").innerHTML = pagesFound.map(window.PynPages.card).join("") + (base.length ? "" :
+        '<li><a class="pyn-read pyn-read--ask" href="' + C.esc(WA("Hi Divi, a question about \u201c" + state.q + "\u201d: ")) + '" target="_blank" rel="noopener"><span class="pyn-read__seal" aria-hidden="true"><svg class="pyn-ico pyn-ico--fill"><use href="#i-wa"/></svg></span>' +
+        '<span class="pyn-read__words"><span class="pyn-read__name">Ask Divi</span><span class="pyn-read__line">On WhatsApp</span></span><svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>');
+      if (found.info || !base.length) { readEl.classList.add("is-first"); sec.insertBefore(readEl, $(".pyn-tools")); }
+    }
+    if (found.more) {
+      restEl.hidden = false; sec.classList.add("has-rest"); sec.style.setProperty("--n", base.length); sec.setAttribute("data-n", base.length);
+      $("[data-rest-t]").textContent = found.more.label;
+      $("[data-rest-list]").innerHTML = found.more.pieces.map(function (p) { return C.card(p, { wa: WA }); }).join("");
+      $$(".pyn-card", restEl).forEach(sync);
+      if (F) F.watch(restEl);
+    }
+    if (!base.length) {
       sec.classList.add("is-nohit");
+      var askBtn = $("[data-nohit-wa]");
+      askBtn.hidden = !state.q || pagesFound.length > 0;
+      if (!askBtn.hidden) askBtn.href = WA("Hi Divi, I'm looking for \u201c" + state.q + "\u201d.");
+      if (found.about) $("[data-start-t]").textContent = found.about.label;
       nohit.hidden = false;
-      var title = $(".pyn-cgrid__nohit-t", nohit);
-      if (title && !state.q) title.hidden = true;
-      loved.innerHTML = Store.pieces.filter(function (p) { return !p.soldOut; }).sort(function (a, b) { return a.rank - b.rank; }).slice(0, 3)
-        .map(function (p) { return C.card(p, {}); }).join("");
-      if (F) F.watch(loved);
-      $$(".pyn-card", loved).forEach(sync);
+      $("[data-loved]").innerHTML = (found.about ? found.about.pieces : C.starters(Store.pieces)).map(function (p) { return C.card(p, { wa: WA }); }).join("");
+      if (F) F.watch(nohit);
+      $$(".pyn-card", nohit).forEach(sync);
       moreWrap.hidden = true;
-      countEl.textContent = words(0);
       return;
     }
   }
@@ -374,8 +430,32 @@
     new IntersectionObserver(function (es) {
       var e = es[es.length - 1];
       document.documentElement.classList.toggle("is-tools-stuck", !e.isIntersecting && e.boundingClientRect.top < tt + 40);
-    }, { rootMargin: "-" + (tt + 36) + "px 0px 0px 0px" }).observe(mark);
+    }, { rootMargin: "-" + (tt + 36) + "px 0px 99999px 0px" }).observe(mark);   /* everything below the line counts as "not yet", so a jump past the bar is noticed too */
   }
+
+  /* ---------- Phones: the swipe on a card ---------- */
+  /* phones: a sideways swipe on a card's picture moves between the piece and the worn picture */
+  var sx = 0, sy = 0, sCard = null;
+  sec.addEventListener("touchstart", function (e) {
+    var pic = e.target.closest(".pyn-ccard[data-second] .pn-pic");
+    sCard = pic ? pic.closest(".pyn-ccard") : null;
+    if (sCard) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+  }, { passive: true });
+  sec.addEventListener("touchend", function (e) {
+    if (!sCard) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      sCard.classList.toggle("is-second", dx < 0);
+      var c = sCard; c.setAttribute("data-swiped", "");
+      setTimeout(function () { c.removeAttribute("data-swiped"); }, 400);
+    }
+    sCard = null;
+  }, { passive: true });
+  /* a swipe is not a tap: the link does not open */
+  sec.addEventListener("click", function (e) {
+    var c = e.target.closest(".pyn-ccard[data-swiped]");
+    if (c && e.target.closest(".pyn-card__link")) { e.preventDefault(); c.removeAttribute("data-swiped"); }
+  }, true);
 
   /* ---------- The template's living parts ---------- */
   if (tpl) {
@@ -413,28 +493,6 @@
         if (document.hidden) Object.keys(moments).forEach(function (k) { moments[k].classList.remove("is-live"); });
       });
     }
-    /* phones: a sideways swipe on a card's picture moves between the piece and the worn picture */
-    var sx = 0, sy = 0, sCard = null;
-    grid.addEventListener("touchstart", function (e) {
-      var pic = e.target.closest(".pyn-ccard[data-second] .pn-pic");
-      sCard = pic ? pic.closest(".pyn-ccard") : null;
-      if (sCard) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
-    }, { passive: true });
-    grid.addEventListener("touchend", function (e) {
-      if (!sCard) return;
-      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        sCard.classList.toggle("is-second", dx < 0);
-        var c = sCard; c.setAttribute("data-swiped", "");
-        setTimeout(function () { c.removeAttribute("data-swiped"); }, 400);
-      }
-      sCard = null;
-    }, { passive: true });
-    /* a swipe is not a tap: the link does not open */
-    grid.addEventListener("click", function (e) {
-      var c = e.target.closest(".pyn-ccard[data-swiped]");
-      if (c && e.target.closest(".pyn-card__link")) { e.preventDefault(); c.removeAttribute("data-swiped"); }
-    }, true);
     /* the moments move when the number of columns changes */
     var lastCols = cols(), rt = 0;
     window.addEventListener("resize", function () {

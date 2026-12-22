@@ -24,7 +24,10 @@ html:not(.js) :is(.pyn-tools__filters, .pyn-tools__open, .pyn-sort) { display: n
 .pyn-fchip[aria-expanded="true"] { background: var(--ivory); box-shadow: inset 0 0 0 1.5px var(--gold-text); }
 .pyn-fchip[aria-expanded="true"] .pyn-ico { rotate: 180deg; }
 .pyn-fchip.is-on { color: var(--crimson); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--crimson); background: var(--ivory); }
-.pyn-fchip__n { font-variant-numeric: lining-nums; }
+/* how many of a group are chosen: a small round in the arrow's own place, so the bar never grows */
+.pyn-fchip { flex: none; white-space: nowrap; }
+.pyn-fchip__n:not(:empty) { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: -2px; border-radius: 999px; background: var(--crimson); color: #FFF8EE; font: 600 13.5px/1 var(--f-text); font-variant-numeric: lining-nums; }
+.pyn-fchip.is-on .pyn-ico { display: none; }
 
 /* A group's choices, under its chip (laptops) */
 .pyn-pop { position: absolute; top: calc(100% + 10px); left: 0; z-index: 2; width: max-content; min-width: 240px; max-width: min(440px, 80vw); padding: 16px;
@@ -55,7 +58,7 @@ html:not(.js) :is(.pyn-tools__filters, .pyn-tools__open, .pyn-sort) { display: n
 .pyn-cgrid__in { padding-top: 28px; }
 .pyn-picked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 24px; }
 .pyn-picked[hidden] { display: none; }
-.pyn-pick { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px; border-radius: 999px;
+.pyn-pick { position: relative; appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px; border-radius: 999px;
   background: var(--ivory); color: var(--crimson); font: 600 14.5px/1 var(--f-text); box-shadow: inset 0 0 0 1px rgb(158 27 50 / .55); }
 .pyn-pick svg { width: 16px; height: 16px; }
 .pyn-pick:hover { background: #F7EEE6; }
@@ -73,21 +76,10 @@ html.is-tools-stuck .pyn-hdr__trim { opacity: 0; }
 .pyn-ccard .pyn-card__line { margin-top: auto; padding-top: 4px; }
 .pyn-ccard .pyn-card__name { min-height: 0; margin-bottom: 6px; }
 .pyn-ccard__tags { position: absolute; top: 26px; left: 26px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
-.pyn-ccard__new, .pyn-ccard__mto { padding: 5px 11px 4px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .6); }
-.pyn-ccard__new { color: var(--crimson); font: 700 12.5px/1 var(--f-text); letter-spacing: .1em; text-transform: uppercase; }
-.pyn-ccard__mto { color: var(--navy); font: 600 13px/1 var(--f-text); letter-spacing: .01em; }
-.pyn-ccard__sold { font: 600 14.5px/1 var(--f-text); color: var(--ink-2); letter-spacing: .02em; }
+.pyn-ccard__new, .pyn-ccard__pick, .pyn-ccard__mto { padding: 6px 11px 5px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .6); font: 600 14px/1 var(--f-text); }
+.pyn-ccard__new { color: var(--crimson); } .pyn-ccard__pick { color: var(--gold-text); } .pyn-ccard__mto { color: var(--navy); }
+.pyn-ccard__sold { white-space: nowrap; font: 600 14.5px/1 var(--f-text); color: var(--ink-2); letter-spacing: .02em; }
 .pyn-ccard.is-sold .pn-img { opacity: .82; }
-
-/* Cards are dealt onto the tray: from a loose stack above, a small turn settling flat, the frame tracing as they land */
-html.js .pyn-ccard[data-arrive="deal"]:not(.is-in):not(.is-done) { opacity: 0; translate: 0 -90px; rotate: 3deg; }
-html.js .pyn-ccard[data-arrive="deal"]:not(.is-in):not(.is-done) .pn-fsvg .fo { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
-.pyn-ccard[data-arrive="deal"].is-in { animation: cg-deal 600ms var(--ease) var(--d, 0ms) both; }
-.pyn-ccard[data-arrive="deal"].is-in .pn-fsvg .fo { animation: a1-trace 700ms var(--ease-travel) calc(var(--d, 0ms) + 260ms) both; }
-@keyframes cg-deal {
-  from { opacity: 0; translate: 0 -90px; rotate: 3deg; box-shadow: 0 0 0 1px rgb(176 144 90 / 0), 0 34px 48px -14px rgb(var(--oxblood) / .26); }
-  30% { opacity: 1; }
-  to { opacity: 1; translate: 0 0; rotate: 0deg; box-shadow: 0 0 0 1px var(--card-edge), var(--sh-card); } }
 
 /* ---------- The interlude: one piece, worn, across the grid ---------- */
 .pyn-cgrid__list > .pyn-inter { flex-basis: 100%; margin: 12px 0; }
@@ -117,12 +109,46 @@ html.js .pyn-inter__words[data-arrive="fade"]:not(.is-in):not(.is-done) .pyn-int
 /* ---------- Show more and the empty states ---------- */
 .pyn-cgrid__more { display: flex; justify-content: center; margin-top: 56px; }
 .pyn-cgrid__more[hidden] { display: none; }
-.pyn-cgrid__none, .pyn-cgrid__nohit { display: grid; justify-items: center; gap: 18px; padding: 48px 0 24px; text-align: center; }
-.pyn-cgrid__none[hidden], .pyn-cgrid__nohit[hidden] { display: none; }
-.pyn-cgrid__none p, .pyn-cgrid__nohit-t { font: 400 28px/1.25 var(--f-display); color: var(--ink); }
-.pyn-cgrid__nohit .pyn-eyebrow { margin: 28px 0 4px; }
-.pyn-cgrid__list--three { --cols: 3; width: min(100%, 964px); text-align: start; }
-.pyn-cgrid.is-nohit .pyn-tools { display: none; }
+.pyn-cgrid__none { display: grid; justify-items: center; gap: 18px; padding: 48px 0 24px; text-align: center; }
+.pyn-cgrid__none[hidden] { display: none; }
+.pyn-cgrid__none p { font: 400 28px/1.25 var(--f-display); color: var(--ink); }
+
+/* ---------- Search: what stands around the results ---------- */
+.pyn-cgrid.is-nohit .pyn-tools, .pyn-cgrid.is-bare .pyn-tools { display: none; }
+.pyn-cgrid[data-type="search"] { padding-bottom: clamp(56px, 7svh, 88px); }
+.pyn-cgrid[data-type="search"] .pyn-cgrid__list { justify-content: flex-start; }
+/* the title already counts them; the bar says it once a filter is on */
+.pyn-cgrid[data-type="search"]:not(.is-filtered) .pyn-tools__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pyn-cgrid[data-type="search"]:not(.is-filtered) .pyn-sort { margin-left: auto; }
+.pyn-found { margin-top: 56px; }
+.pyn-found[hidden] { display: none; }
+.pyn-found__t { margin: 0 0 22px; font: 400 26px/1.25 var(--f-display); color: var(--ink); }
+.pyn-found__pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin: 0; padding: 0; list-style: none; }
+.pyn-found__pages .pyn-read { grid-template-columns: 104px 1fr auto; gap: 20px; padding: 10px 22px 10px 10px; background: var(--pearl); height: 100%; }
+.pyn-found__pages .pyn-read.is-plain { grid-template-columns: 1fr auto; padding-left: 24px; }
+.pyn-found__pages .pyn-read__name { font-size: 21px; }
+.pyn-found__pages .pyn-read__line { font-size: 16px; }
+.pyn-read__seal { display: grid; place-items: center; width: 64px; height: 64px; margin-inline: auto; border-radius: 50%; background: linear-gradient(180deg, #A8233A, var(--crimson) 55%);
+  box-shadow: 0 0 0 3px var(--pearl), 0 0 0 4px rgb(176 144 90 / .8), 0 8px 14px -8px rgb(var(--oxblood) / .5); }
+.pyn-read .pyn-read__seal .pyn-ico { width: 28px; height: 28px; color: #FFF8EE; }
+/* one to three pieces on a laptop: the rest of their kind fills the same row, past a fine gold line */
+@media (min-width: 1200px) {
+  .pyn-cgrid.has-rest .pyn-cgrid__in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; padding-top: 8px; }
+  .has-rest .pyn-cgrid__in > * { grid-column: 1 / -1; }
+  .has-rest .pyn-cgrid__in > [data-grid] { grid-column: 1 / span var(--n); grid-row: 2; --cols: var(--n); }
+  .has-rest [data-rest]:not([hidden]) { display: contents; }
+  .has-rest [data-rest] .pyn-found__t { grid-column: calc(var(--n) + 1) / -1; grid-row: 1; margin-bottom: 18px; }
+  .has-rest [data-rest-list] { position: relative; grid-column: calc(var(--n) + 1) / -1; grid-row: 2; --cols: calc(4 - var(--n)); }
+  .has-rest [data-rest-list]::before { content: ""; position: absolute; left: -16.5px; top: 6%; bottom: 6%; width: 1px; background: linear-gradient(180deg, rgb(180 142 82 / 0), var(--gold) 20%, var(--gold) 80%, rgb(180 142 82 / 0)); }
+  .has-rest[data-n="1"] [data-rest-list] > :nth-child(n + 4), .has-rest[data-n="2"] [data-rest-list] > :nth-child(n + 3), .has-rest[data-n="3"] [data-rest-list] > :nth-child(n + 2) { display: none; }
+}
+/* when the page is what she asked for, it leads, and needs no heading */
+.pyn-found.is-first { max-width: var(--content); margin: 0 auto; padding: 4px 0 36px; }
+.pyn-found.is-first .pyn-found__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pyn-cgrid.is-nohit .pyn-found { margin-top: 0; }
+.pyn-found--none [data-nohit-wa][hidden] { display: none; }
+.pyn-found--none [data-nohit-wa]:not([hidden]) + .pyn-found__t { margin-top: 52px; }
+.pyn-cgrid.is-nohit .pyn-cgrid__in { padding-top: 0; }
 
 /* ---------- The phone's filter sheet ---------- */
 .pyn-fsheet__group { padding: 18px 0 20px; border-bottom: 1px solid rgb(176 144 90 / .3); }
@@ -136,7 +162,7 @@ html.js .pyn-inter__words[data-arrive="fade"]:not(.is-in):not(.is-done) .pyn-int
   .pyn-tools__in { height: 56px; gap: 8px; }
   .pyn-tools__filters { display: none; }
   .pyn-tools__open { display: inline-flex; }
-  .pyn-tools__count { order: 3; font-size: 14px; }
+  .pyn-tools__count { order: 3; font-size: 15px; }
   .pyn-sort { order: 2; }
   .pyn-sort__label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 38px 0 16px; border-radius: 999px; background: var(--pearl);
     box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); color: var(--ink); font-size: 15.5px; }
@@ -144,10 +170,9 @@ html.js .pyn-inter__words[data-arrive="fade"]:not(.is-in):not(.is-done) .pyn-int
   .pyn-sort:focus-within .pyn-sort__label { outline: 2px solid var(--navy); outline-offset: 2px; }
   .pyn-cgrid__in { padding-top: 20px; }
   .pyn-cgrid__list { --cols: 2; --gx: 12px; row-gap: 22px; }
-  .pyn-ccard__tags { top: 14px; left: 14px; gap: 4px; }
-  .pyn-ccard__new { font-size: 11.5px; padding: 4px 9px 3px; }
-  .pyn-ccard__mto { font-size: 11.5px; padding: 4px 9px 3px; }
-  .pyn-ccard__sold { font-size: 13.5px; }
+  .pyn-ccard__tags { top: 14px; left: 13px; gap: 4px; }
+  .pyn-ccard__new, .pyn-ccard__pick, .pyn-ccard__mto { font-size: 15px; padding: 5px 7px 4px; letter-spacing: -.01em; }
+  .pyn-ccard__sold { font-size: 15px; }
   .pyn-cgrid__list > .pyn-inter { margin: 6px 0; }
   .pyn-inter__panel, .pyn-inter.is-tall .pyn-inter__panel { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; border-radius: 20px; }
   .pyn-inter.is-tall .pyn-inter__pic { width: min(240px, 70%); justify-self: center; }
@@ -156,8 +181,32 @@ html.js .pyn-inter__words[data-arrive="fade"]:not(.is-in):not(.is-done) .pyn-int
   .pyn-inter__line { font-size: 16px; }
   .pyn-inter__acts { gap: 12px 20px; }
   .pyn-cgrid__more { margin-top: 40px; }
-  .pyn-cgrid__none p, .pyn-cgrid__nohit-t { font-size: 23px; }
-  .pyn-cgrid__list--three { --cols: 2; }
+  .pyn-cgrid__none p { font-size: 23px; }
+  .pyn-found { margin-top: 40px; }
+  .pyn-found__t { font-size: 23px; margin-bottom: 16px; }
+  .pyn-found__pages { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pyn-found__pages .pyn-read { grid-template-columns: 84px 1fr auto; gap: 14px; padding-right: 14px; }
+  .pyn-found__pages .pyn-read__name { font-size: 19px; }
+  .pyn-found--none [data-nohit-wa]:not([hidden]) + .pyn-found__t { margin-top: 40px; }
+  .pyn-read__seal { width: 56px; height: 56px; }
+  /* the chosen filters keep one line: it slides sideways, "Clear all" stays at its end */
+  .pyn-picked { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--side) * -1) 20px; padding-left: var(--side); }
+  .pyn-picked::-webkit-scrollbar { display: none; }
+  .pyn-pick { flex: none; font-size: 15px; }
+  .pyn-picked .pyn-link { flex: none; position: sticky; right: 0; z-index: 1; margin: 0; padding: 0 var(--side) 0 14px; background: linear-gradient(90deg, rgb(250 245 238 / 0), var(--ground) 14px); }
+  .pyn-opt__n { font-size: 15px; }
+  .pyn-tools__n:not(:empty) { font-size: 15px; }
+  .pyn-fsheet__group:first-child { padding-top: 4px; }
+  /* an odd last card among one to three lies on its side, so no half row stands empty */
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) { flex-basis: 100%; }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) .pyn-card__link { display: grid; grid-template: auto auto 1fr / 46% minmax(0, 1fr); column-gap: 16px; }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) .pn-pic { grid-row: 1 / span 3; }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) :is(.pyn-card__name, .pyn-ccard__desc) { grid-column: 2; }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) .pyn-card__name { margin-top: 14px; font-size: 20px; }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) .pn-heart { right: calc(14px + (100% - 16px) * .54); }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) .pyn-ccard__dots { right: calc(8px + (100% - 16px) * .54); left: 8px; top: auto; bottom: 26px; }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) .pyn-card__line { position: absolute; left: calc(8px + (100% - 16px) * .46 + 16px); right: 12px; bottom: 12px; flex-wrap: wrap; justify-content: space-between; }
+  .is-bare [data-grid] > .pyn-ccard:last-child:nth-child(odd) .pyn-price { flex-basis: 100%; font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .pyn-pop.is-opening { animation: none; } }
 
@@ -218,35 +267,33 @@ html.is-tools-stuck .pyn-tools__dori { scale: 1 1; }
 .pyn-cgrid--tpl .pyn-cgrid__list.is-plain { display: flex; flex-wrap: wrap; justify-content: center; --gx: 24px; column-gap: var(--gx); }
 .pyn-cgrid--tpl .pyn-cgrid__list.is-plain > li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); }
 
-/* ---------- The rich card ---------- */
+/* ---------- The card: one on every page (PynCards.card). The bag button keeps one place, the end of the price line ---------- */
 .pyn-ccard.is-rich { container-type: inline-size; }
-.pyn-ccard.is-rich .pyn-card__name { margin-top: 12px; margin-bottom: 0; font-size: 17px; }
-.pyn-ccard__desc { display: block; margin-top: 3px; font: 400 14.5px/1.35 var(--f-text); color: var(--ink-2); }
-.pyn-ccard.is-rich .pyn-card__line { margin-top: auto; padding-top: 8px; min-height: 36px; }
-.pyn-ccard__pick { padding: 5px 11px 4px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .6);
-  color: var(--gold-text); font: 700 12.5px/1 var(--f-text); letter-spacing: .1em; text-transform: uppercase; }
-.pyn-ccard__ask { position: relative; z-index: 4; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 2px;
-  font: 600 14px/1 var(--f-text); color: var(--crimson); text-decoration: none; }
-.pyn-ccard__ask .pyn-ico { width: 16px; height: 16px; }
-.pyn-ccard__ask:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pyn-ccard.is-rich .pyn-card__name { margin-top: 12px; margin-bottom: 0; font-size: 18px; }
+.pyn-ccard__desc { display: block; margin-top: 3px; font: 400 15px/1.35 var(--f-text); color: var(--ink-2); }
+.pyn-ccard__desc span { white-space: nowrap; }
+.pyn-ccard.is-rich .pyn-card__line { margin-top: auto; padding-top: 8px; gap: 10px; }
+.pyn-ccard.is-rich .pyn-price { margin-right: auto; }
+.pyn-ccard__ask { position: relative; z-index: 4; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 2px; white-space: nowrap;
+  font: 600 14.5px/1 var(--f-text); color: var(--ink-2); text-decoration: none; transition: color .2s var(--ease-out); }
+.pyn-ccard__ask .pyn-ico { width: 19px; height: 19px; flex: none; }
+.pyn-ccard__ask:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
 .pyn-ccard__ask:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 6px; }
-/* Add to bag, on the picture's lower edge (the picture's height from the card's own width) */
-.pyn-ccard__add { position: absolute; left: 50%; translate: -50% 0; top: calc(14px + (100cqw - 2 * var(--fm-mount)) * 1.25 + 2 * var(--fm-mount) - 56px);
-  width: auto; height: 40px; padding: 0 16px 0 13px; gap: 8px; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap;
-  font: 600 14.5px/1 var(--f-text); }
-.pyn-ccard__addt { display: inline; }
+/* a narrow card (two across on a phone, five on a wide laptop): the WhatsApp mark alone, as wide as a fingertip */
+@container (max-width: 219px) {
+  .pyn-ccard__ask { width: 36px; justify-content: center; padding: 0; }
+  .pyn-ccard__ask::after { content: ""; position: absolute; inset: -4px; }
+  .pyn-ccard__askt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 .pyn-ccard__dots { display: none; }
 .pyn-ccard.is-second .pn-img2 { opacity: 1; }
-@media (hover: hover) and (pointer: fine) {
-  .pyn-ccard__add { opacity: 0; translate: -50% 8px; }
-  .pyn-ccard.is-rich:hover .pyn-ccard__add, .pyn-ccard.is-rich:focus-within .pyn-ccard__add { opacity: 1; translate: -50% 0; }
-  .pyn-ccard__ask { opacity: 0; transition: opacity .22s var(--ease-out); }
-  .pyn-ccard.is-rich:hover .pyn-ccard__ask, .pyn-ccard.is-rich:focus-within .pyn-ccard__ask { opacity: 1; }
+@media (max-width: 899px) {
+  .pyn-ccard.is-rich .pyn-card__name { margin-top: 9px; font-size: 16.5px; }
+  .pyn-ccard.is-rich .pyn-card__line { padding-top: 4px; gap: 8px; }
+  .pyn-ccard__ask { min-height: 44px; font-size: 15px; }
 }
 @media (hover: none), (pointer: coarse) {
-  /* touch: the round bag button always shows; the two dots say a sideways swipe shows her wearing it */
-  .pyn-ccard__add { left: auto; right: 14px; translate: none; width: 38px; height: 38px; padding: 0; justify-content: center; top: calc(8px + (100cqw - 2 * var(--fm-mount)) * 1.25 + 2 * var(--fm-mount) - 46px); }
-  .pyn-ccard__addt { display: none; }
+  /* touch: two dots say a sideways swipe shows her wearing it */
   .pyn-ccard__dots { position: absolute; z-index: 3; left: 0; right: 0; top: calc(8px + (100cqw - 2 * var(--fm-mount)) * 1.25 + 2 * var(--fm-mount) - 20px);
     display: flex; justify-content: center; gap: 6px; pointer-events: none; }
   .pyn-ccard__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 253 248 / .6); box-shadow: 0 0 0 1px rgb(63 10 22 / .25); }
@@ -367,14 +414,10 @@ html.js .pyn-cmoment--tryon:not(.is-in):not(.is-done) .pyn-ctry__art path { stro
   .pyn-cplace__cord { display: none; }
   .pyn-cplace__tile { gap: 8px; transform-origin: 50% 0; }
   .pyn-cplace__name { font-size: 16.5px; }
-  .pyn-cplace__n { margin-top: -6px; font-size: 13px; }
+  .pyn-cplace__n { margin-top: -6px; font-size: 15px; }
+  .pyn-cnote__by { font-size: 15px; }
   .pyn-cgrid--tpl .pyn-cgrid__list { gap: 22px 12px; }
   .pyn-cgrid--tpl .pyn-cgrid__list.is-plain { --gx: 12px; }
-  .pyn-ccard.is-rich .pyn-card__name { font-size: 15.5px; margin-top: 8px; }
-  .pyn-ccard__desc { font-size: 13.5px; }
-  .pyn-ccard__ask { font-size: 0; gap: 0; width: 36px; justify-content: center; }
-  .pyn-ccard__ask .pyn-ico { width: 18px; height: 18px; }
-  .pyn-ccard__pick { font-size: 11px; padding: 4px 9px 3px; }
   .pyn-cmoment--look, .pyn-cmoment--note, .pyn-cmoment--tryon { grid-column: 1 / -1; grid-row: auto; }
   .pyn-cmoment__in { padding: 10px 10px 22px; }
   .pyn-clook__words { padding: 20px 8px 0; }

@@ -1,0 +1,36 @@
+/* Section · help-repairs.html (chunk 28): Divi's mending tray. Four close photographs lie in a gold tray, each with what
+   can break; the one she taps is ringed in crimson and its answer stands beside it (on a phone it opens right under the
+   piece she tapped). Then how it is sent, and who pays. */
+@media (min-width: 900px) { .dk-open.dkm { padding-top: 84px; } .dkm__in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(44px, 5vw, 96px); align-items: center; } }
+.dkm.dk-open { background: var(--pat-lattice-gold), radial-gradient(70% 80% at 30% 40%, #4F5F48, rgb(79 95 72 / 0) 75%), var(--sage-band); background-size: var(--pat-size), auto, auto; }
+.dkm-tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; border-radius: 28px; background: linear-gradient(150deg, #F4E2B6, var(--gold-hi) 18%, var(--gold) 46%, #E9D2A0 62%, var(--gold-lo)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 34px 44px -30px rgb(0 0 0 / .7); }
+.dkm-item { appearance: none; border: 0; cursor: pointer; display: grid; padding: 0; border-radius: 16px; color: var(--ink); font: 400 21px/1.2 var(--f-display); text-align: center; background: linear-gradient(180deg, #FFFDF8, #F6ECDA); box-shadow: 0 0 0 1px rgb(140 106 53 / .55), 0 3px 7px rgb(63 10 22 / .35); overflow: clip; }
+.dkm-lens { position: relative; display: block; overflow: clip; aspect-ratio: 10 / 8; }
+.dkm-img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.02; transition: scale .7s var(--ease-out); }
+.dkm-lens::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 8px 16px rgb(42 28 31 / .3); transition: box-shadow .25s; }
+.dkm-name { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 8px 10px; }
+.dkm-name::before { content: ""; width: 13px; height: 13px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--gold); transition: background-color .2s, box-shadow .2s; }
+.dkm-item:hover .dkm-img { scale: 1.07; }
+.dkm-item[aria-pressed="true"] { color: var(--crimson); box-shadow: 0 0 0 3.5px var(--crimson), 0 6px 14px rgb(63 10 22 / .5); }
+.dkm-item[aria-pressed="true"] .dkm-img { scale: 1.1; } .dkm-item[aria-pressed="true"] .dkm-name::before { background: var(--crimson); box-shadow: inset 0 0 0 1.5px var(--crimson), 0 0 0 3px var(--pearl), 0 0 0 4px var(--crimson); }
+.dkm-item:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 5px; }
+.dkm-says { margin-top: 30px; padding-top: 24px; background: linear-gradient(90deg, rgb(230 211 166 / .7), rgb(230 211 166 / 0)) 0 0 / 100% 1.5px no-repeat; }
+.dkm-say__t { font: 400 26px/1.25 var(--f-display); color: var(--gold-light); }
+.dkm-say__f { margin-top: 10px; display: inline-block; padding: 4px 14px 5px; border-radius: 999px; font: 600 17px/1.35 var(--f-text); color: var(--crimson-deep); background: var(--gold-light); }
+.dkm-say p:not([class]) { margin-top: 12px; font-size: 18.5px; line-height: 1.55; } .dkm-say .pyn-btn { margin-top: 20px; }
+.dkm-say + .dkm-say { margin-top: 24px; }
+html.js .dkm-says { min-height: 286px; } html.js .dkm-say { display: none; margin-top: 0; } html.js .dkm-say.is-on { display: block; animation: dkm-in .36s var(--ease) both; }
+@keyframes dkm-in { from { opacity: 0; translate: 0 8px; } }
+
+@media (min-width: 900px) { .dkm-send .pyn-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 clamp(52px, 6vw, 112px); align-items: center; } }
+.dkm-photo { margin: 0; }
+.dkm-cost .dk-table { max-width: 1160px; margin-inline: auto; } .dkm-cost .dk-table :is(th, td):nth-child(3) { width: 24%; } .dkm-cost .dk-table :is(th, td):nth-child(2) { width: 34%; }
+@media (min-width: 900px) and (max-width: 1500px) { .dkm-item { font-size: 18.5px; } .dkm-name { min-height: 46px; } .dkm-say__t { font-size: 23px; } .dkm-says { margin-top: 20px; padding-top: 18px; } .dkm-say p:not([class]) { font-size: 17.5px; } }
+@media (max-width: 899px) {
+  .dkm__in { display: flex; flex-direction: column; } .dkm-side { display: contents; } .dkm-side .dk-head { order: -1; margin-bottom: 24px; }
+  .dkm-tray { gap: 9px; padding: 10px; margin-inline: -6px; border-radius: 22px; } .dkm-item { font-size: 17.5px; border-radius: 13px; } .dkm-name { min-height: 48px; padding: 6px 6px; gap: 7px; } .dkm-name::before { width: 11px; height: 11px; }
+  html.js .dkm-says { min-height: 0; }
+  .dkm-tray > .dkm-says { grid-column: 1 / -1; margin: 1px 0 3px; padding: 18px 18px 20px; border-radius: 13px; background: var(--sage-deep); box-shadow: 0 0 0 1px rgb(63 10 22 / .4), inset 0 3px 8px rgb(20 26 16 / .5); } .dkm-says > .dkm-say .dkm-say__t { display: none; } .dkm-tray > .dkm-says .dkm-say__f { margin-top: 0; }
+  .dkm-say p:not([class]) { font-size: 17px; margin-top: 10px; } .dkm-say .pyn-btn { width: 100%; min-height: 52px; margin-top: 16px; }
+  .dkm-photo { margin-bottom: 32px; } .dkm-cost .dk-table :is(th, td):nth-child(n) { width: auto; }
+}

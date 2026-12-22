@@ -1,0 +1,39 @@
+/* Pynora store · what happens next, after "Order on WhatsApp" (pyn-order.js): the order as a letter on the bag's crimson
+   velvet, its seal pressed once as the sheet opens, and three steps on a gold thread. A card on a laptop, a bottom sheet on a
+   phone; it fits one screen on both. */
+.pyn-order { overflow: hidden; }
+.pyn-order__x { position: absolute; z-index: 2; top: 10px; right: 12px; color: #FBE7D8; }
+.pyn-order .pyn-order__x:hover { background: rgb(255 255 255 / .12); }
+.pyn-order .pyn-order__x:focus-visible { outline-color: var(--gold-hi); }
+.pyn-order__top { flex: none; display: grid; place-items: center; height: 148px; overflow: hidden; border-bottom: 3px solid var(--gold); box-shadow: 0 1px 0 #F3DDA6;
+  background: radial-gradient(70% 90% at 50% 0%, rgb(255 190 180 / .22), rgb(255 190 180 / 0) 65%), var(--pat-lattice-crimson), linear-gradient(170deg, #A9203A, var(--crimson-deep)); background-size: auto, var(--pat-size), auto; }
+.pyn-order__env { width: 176px; height: auto; overflow: visible; filter: drop-shadow(0 2px 2px rgb(30 4 10 / .4)) drop-shadow(0 14px 14px rgb(30 4 10 / .5)); }
+.pyn-order__seal { transform-box: fill-box; transform-origin: 50% 50%; }
+.pyn-order__body { padding: 20px 30px 20px; overflow: auto; overscroll-behavior: contain; }
+.pyn-order__hi { font: 400 19px/1.3 var(--f-display); color: var(--crimson); }
+.pyn-order__steps { position: relative; display: grid; gap: 13px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: st; }
+.pyn-order__steps li { counter-increment: st; position: relative; padding-left: 46px; font: 400 16px/1.42 var(--f-text); color: var(--ink-2); }
+.pyn-order__steps li::before { content: counter(st); position: absolute; z-index: 1; left: 0; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 400 17px/1 var(--f-display); color: var(--gold-text); background: var(--pearl); box-shadow: inset 0 0 0 1px var(--gold), 0 0 0 3px var(--pearl); font-variant-numeric: lining-nums; }
+.pyn-order__steps li:first-child::before { background: var(--crimson); color: #FFF8EE; box-shadow: inset 0 0 0 1px var(--crimson), 0 0 0 3px var(--pearl); }
+.pyn-order__steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: -13px; width: 2px; background: radial-gradient(circle, var(--gold) 1px, transparent 1.3px) 0 0 / 2px 8px repeat-y; opacity: .8; }
+.pyn-order__steps b { display: block; font: 400 18.5px/1.32 var(--f-display); color: var(--ink); }
+.pyn-order__late { margin-top: 13px; padding: 9px 14px; border-radius: 12px; font: 400 15.5px/1.4 var(--f-text); color: var(--ink); background: var(--sandstone); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .4); }
+.pyn-order .pyn-btn--wide { margin-top: 18px; min-height: 50px; }
+.pyn-order__more { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 30px; margin-top: 10px; }
+.pyn-order__more .pyn-link { position: relative; min-height: 36px; font-size: 16px; } .pyn-order__more .pyn-link::after { content: ""; position: absolute; inset: -4px 0; }
+.pyn-order.is-open .pyn-order__env { animation: pyn-order-in .6s var(--ease) .1s both; }
+.pyn-order.is-open .pyn-order__seal { animation: pyn-order-seal .42s var(--ease) .62s both; }
+@keyframes pyn-order-in { from { opacity: 0; translate: 0 34px; rotate: -5deg; } }
+@keyframes pyn-order-seal { from { opacity: 0; scale: 1.5; } }
+@media (prefers-reduced-motion: reduce) { .pyn-order.is-open :is(.pyn-order__env, .pyn-order__seal) { animation: none; } }
+@media (min-width: 900px) {
+  .pyn-order { inset: 0; margin: auto; width: 468px; height: fit-content; max-height: 92svh; border-radius: 22px; opacity: 0; transform: translateY(18px);
+    transition: transform .22s cubic-bezier(.4, 0, 1, 1), opacity .2s var(--ease-out), visibility 0s .22s; }
+  .pyn-order.is-open { opacity: 1; transition: transform .32s var(--ease-out), opacity .2s var(--ease-out), visibility 0s; }
+}
+@media (max-width: 899px) {
+  .pyn-order { left: 0; right: 0; bottom: 0; max-height: 96svh; border-radius: 22px 22px 0 0; transform: translateY(104%); }
+  .pyn-order__top { height: 118px; } .pyn-order__env { width: 138px; }
+  .pyn-order__body { padding: 16px 20px calc(12px + env(safe-area-inset-bottom)); }
+  .pyn-order .pyn-order__steps b { font-size: 18px; }
+}

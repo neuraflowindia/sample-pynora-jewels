@@ -7,7 +7,8 @@
    frame fits the stage. Thumbs 12 px apart and 12 px from the frame. The gallery and the buy box are one group, centred
    with equal side space; the buy box is a column the frame's height, its delivery line on the frame's bottom line, the
    gaps between its groups growing from 16 to 40 px. Phone: a swipe strip, the framed picture's height
-   clamp(300px, 100svh − 84px − 64px − 120px, 441px), its dots over the picture's lower edge.
+   clamp(300px, 100svh − 84px − 64px − 120px, 441px) (less one line where the name takes two, --more), its dots set into the
+   frame's lower edge, off the picture.
    Arrival (html.pp-play, set before the first paint once per visit): the frame's gold line traces from the keystone,
    the tiles light as a band (canvas, section-pyn-piece-opening.js), the picture settles, the words rise, the thumbnails
    land. Settled is the default (without script, on the second visit, under reduced motion).
@@ -39,7 +40,7 @@ body[data-no-askdivi] .pyn-askdivi { display: none !important; }
 /* windows 1600 px and wider: the buy box's price, line, buttons and links grow about 15 % so the box holds its own
    beside the picture */
 @media (min-width: 1600px) {
-  .pyn-pp { --price: 32px; --line: 21.5px; --btn-fs: 17px; --btn-h: 60px; --link-fs: 17.5px; --small: 15px; }
+  .pyn-pp { --price: 32px; --line: 21.5px; --btn-fs: 17px; --btn-h: 60px; --link-fs: 17.5px; --small: 15px; --tile-fs: 16.5px; --st-fs: 17.5px; --st-t: 23px; }
 }
 
 /* ---------- The stage and its ground: a sheesh lattice, lit where the pointer moves ---------- */
@@ -158,12 +159,46 @@ body[data-no-askdivi] .pyn-askdivi { display: none !important; }
 .pyn-pp__ask svg { color: #1F7A4D; }
 .pyn-pp__add.is-in { background: var(--pearl); color: var(--crimson); box-shadow: inset 0 0 0 1.5px var(--crimson); }
 .pyn-pp__add.is-in:hover { background: #FBF1EA; }
-.pyn-pp__made { margin-top: 10px; font: 500 15px/1.4 var(--f-text); color: var(--navy); }
-.pyn-pp__links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 10px 0 0; padding: 0; list-style: none; }
-.pyn-pp__links .pyn-link { font-size: var(--link-fs, 15.5px); }
-.pyn-pp__delivery { display: flex; align-items: flex-start; gap: 10px; margin: 0;
-  font: 400 15px/1.5 var(--f-text); color: var(--ink-2); max-width: 32em; }
-.pyn-pp__delivery .pyn-pp__art { margin-top: -1px; }
+/* a sold-out piece: the way to one of her own first, then the way to what is there now */
+.pyn-pp__acts.is-sold { grid-template-columns: auto auto; }
+.pyn-pp__stock { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: rgb(255 253 248 / .9); }
+.pyn-pp__stock:hover { background: #FBF4EA; color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson); }
+/* what she must know before any button, right under the price: a pale gold strip with a small drawing */
+.pyn-pp__status { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 11px 16px 12px 14px; border-radius: 12px;
+  background: linear-gradient(100deg, #F6E8C6, #FBF3DF 70%, #F7EBCF); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .6), inset 0 1px 0 1px rgb(255 252 240 / .9); }
+.pyn-pp__status .pyn-pp__art { width: 24px; height: 24px; margin-top: 1px; }
+.pyn-pp__status p { margin: 0; font: 400 var(--st-fs, 16px)/1.45 var(--f-text); color: var(--ink); font-variant-numeric: lining-nums; }
+.pyn-pp__status b { display: block; font: 400 var(--st-t, 20px)/1.25 var(--f-display); color: var(--ink); }
+.pyn-pp__status.is-sold b { color: var(--crimson); }
+/* a promise that is a link moves to a line of its own whole, never broken after its first word */
+:is(.pyn-pp__status, .pyn-pp__delivery) .pyn-pp__dlink { display: inline-block; }
+/* the three tiles: one calm strip, its cells parted by fine gold lines */
+.pyn-pp__tiles3 { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; margin: 12px 0 0; padding: 0; list-style: none; border-radius: 14px; background: linear-gradient(180deg, var(--pearl), #FBF5E9);
+  box-shadow: inset 0 0 0 1px rgb(176 144 90 / .5); }
+.pyn-pp__tiles3 li + li:not([hidden]) { border-left: 1px solid rgb(176 144 90 / .38); }
+.pyn-pp__tiles3 li:only-child { justify-self: start; }
+.pyn-pp__tiles3:has(li:only-child) { width: fit-content; }
+.pyn-pp__tiles3 li:only-child br { display: none; }
+.pyn-pp__tile { appearance: none; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 7px 8px; border: 0; border-radius: 14px; background: none; cursor: pointer;
+  font: 600 var(--tile-fs, 15px)/1.25 var(--f-text); color: var(--ink); text-align: start; text-decoration: none; transition: color .2s, background-color .2s, scale .12s var(--ease-out); }
+.pyn-pp__tiles3 li:only-child .pyn-pp__tile { padding-inline: 18px; min-height: 46px; }
+.pyn-pp__tile .pyn-pp__art { width: 24px; height: 24px; transition: translate .3s var(--ease-out), rotate .3s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pyn-pp__tile:hover { color: var(--crimson); background: rgb(246 232 198 / .55); } .pyn-pp__tile:hover .pyn-pp__art { translate: 0 -2px; rotate: -5deg; } }
+.pyn-pp__tile:active { scale: .97; }
+.pyn-pp__tile:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+/* the foot: "Will it reach me in time?" with the parcel, one line that opens, and the shop's two promises under it */
+.pyn-pp__foot { position: relative; }
+.pyn-pp__when { appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; text-align: start; font: 600 var(--link-fs, 16px)/1.35 var(--f-text); color: var(--crimson); }
+.pyn-pp__when[hidden] { display: none; }
+.pyn-pp__when > span { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .pyn-pp__when:hover > span { text-decoration-color: currentColor; } }
+.pyn-pp__when:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 6px; }
+.pyn-pp__chev { width: 17px; height: 17px; transition: rotate .28s var(--ease-out); }
+.pyn-pp__foot.is-open .pyn-pp__chev { rotate: 180deg; }
+.pyn-pp__delivery { display: flex; align-items: flex-start; gap: 10px; margin: 0; font: 400 15px/1.5 var(--f-text); color: var(--ink-2); }
+.pyn-pp__plain { display: contents; }
+.pyn-pp__foot.has-form .pyn-pp__plain { display: none; }
+.pyn-pp__foot.has-form .pyn-pp__delivery { padding-left: 32px; }
 .pyn-pp__dlink { color: inherit; text-decoration: underline; text-decoration-color: rgb(176 144 90 / .7); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .pyn-pp__dlink:hover { color: var(--crimson); text-decoration-color: currentColor; } }
 
@@ -176,8 +211,9 @@ html.pp-play .pyn-pp__crumbs, html.pp-play .pyn-pp__eyebrow { animation: pp-rise
 html.pp-play .pyn-pp__name { animation: pp-rise 400ms var(--ease) 150ms both; }
 html.pp-play .pyn-pp__rating, html.pp-play .pyn-pp__price { animation: pp-rise 400ms var(--ease) 250ms both; }
 html.pp-play .pyn-pp__line { animation: pp-rise 400ms var(--ease) 300ms both; }
-html.pp-play .pyn-pp__acts, html.pp-play .pyn-pp__made { animation: pp-rise 400ms var(--ease) 350ms both; }
-html.pp-play .pyn-pp__links, html.pp-play .pyn-pp__delivery { animation: pp-rise 400ms var(--ease) 400ms both; }
+html.pp-play .pyn-pp__status { animation: pp-rise 400ms var(--ease) 300ms both; }
+html.pp-play .pyn-pp__acts { animation: pp-rise 400ms var(--ease) 350ms both; }
+html.pp-play .pyn-pp__tiles3, html.pp-play .pyn-pp__when, html.pp-play .pyn-pp__delivery { animation: pp-rise 400ms var(--ease) 400ms both; }
 html.pp-play .pyn-pp__thumbs li { animation: pp-land 500ms var(--ease) calc(600ms + var(--i, 0) * 60ms) both; }
 html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(--ease) calc(600ms + var(--i, 0) * 60ms) both; }
 @keyframes pp-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
@@ -233,19 +269,25 @@ html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 16px; }
 .pyn-pp-bar__pic { width: 40px; height: 50px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgb(176 144 90 / .6); }
 .pyn-pp-bar__name { font: 400 20px/1.2 var(--f-display); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
-.pyn-pp-bar__price .pyn-price { font-size: 19px; }
+.pyn-pp-bar__price { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 9px; margin: 0; white-space: nowrap; }
+.pyn-pp-bar__price .pyn-price { font-size: 19px; line-height: 1.2; }
+/* made to order: what she pays now, and why; sold out: said plainly */
+.pyn-pp-bar__now { font: 600 15px/1.2 var(--f-text); color: var(--gold-text); font-variant-numeric: lining-nums; }
+.pyn-pp-bar__is { grid-column: 1 / -1; font: 400 15px/1.3 var(--f-text); color: var(--ink-2); }
 .pyn-pp-bar__acts { display: flex; gap: 10px; }
 .pyn-pp-bar__acts .pyn-btn { min-height: 44px; padding-inline: 20px; font-size: 15px; white-space: nowrap; }
 .pyn-pp-bar__ask { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .pyn-pp-bar__ask svg { color: #1F7A4D; }
 /* the name stays clear of the header's medallion, which hangs over the bar's middle */
 @media (min-width: 900px) { .pyn-pp-bar__in { column-gap: 16px; } .pyn-pp-bar__name { max-width: min(360px, calc(50vw - var(--side) - 260px)); } }
+/* on a narrower laptop the header's garland hangs over the price's left end: the first half stays in the buy box */
+@media (min-width: 900px) and (max-width: 1499px) { .pyn-pp-bar__now { display: none; } }
 
 /* ---------- Phone ---------- */
 @media (max-width: 899px) {
   /* the framed picture's height: clamp(300px, 100svh − 84px (header) − 64px (bottom bar) − 120px (the words down to
      the name), 441px), the tile border inside it, so the name sits in the first view above the bar */
-  .pyn-pp { --pw: min(353px, calc(100vw - 40px)); --ph: calc(clamp(300px, calc(100svh - 84px - 64px - 120px), 441px) - 2 * var(--bw)); --bw: 12px;
+  .pyn-pp { --pw: min(353px, calc(100vw - 40px)); --ph: calc(clamp(300px, calc(100svh - 84px - 64px - 120px - var(--more, 0px)), 441px) - 2 * var(--bw)); --bw: 12px;
     --h1: 30px; --price: 24px; --line: 16.5px; --eyebrow: 13px; --small: 13px; }
   .pyn-pp__stage { min-height: 0; padding: 8px 0 40px; display: block; overflow: visible; }
   .pyn-pp__in { display: block; }
@@ -258,9 +300,9 @@ html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(
   .pyn-pp__slides::-webkit-scrollbar { display: none; }
   .pyn-pp__slide { position: relative; inset: auto; flex: 0 0 100%; height: 100%; opacity: 1; scroll-snap-align: center; transition: none; }
   .pyn-pp__loupe { display: none; }
-  /* the dots sit over the picture's lower edge, on a small pearl pill so they read on any picture */
-  .pyn-pp__dots { position: absolute; z-index: 4; left: 50%; bottom: calc(var(--bw) + 10px); translate: -50% 0; display: flex; justify-content: center; gap: 8px;
-    margin: 0; padding: 6px 10px; border-radius: 999px; background: rgb(255 253 248 / .82); box-shadow: 0 0 0 1px rgb(176 144 90 / .35); pointer-events: none; }
+  /* the dots sit on the frame's lower edge, set into it like its tiles, never on the picture */
+  .pyn-pp__dots { position: absolute; z-index: 4; left: 50%; bottom: -1px; height: 13px; box-sizing: border-box; translate: -50% 0; display: flex; justify-content: center; align-items: center; gap: 8px;
+    margin: 0; padding: 0 12px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1px var(--gold-lo); pointer-events: none; }
   .pyn-pp__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(112 79 37 / .35); transition: background-color .2s, scale .2s; }
   .pyn-pp__dots i.is-on { background: var(--gold-text); scale: 1.3; }
   .pyn-pp__buy { width: auto; height: auto; margin: 14px 0 0; padding: 0 var(--side); justify-content: start; }
@@ -269,15 +311,15 @@ html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(
   .pyn-pp__eyebrow { margin-bottom: 6px; }
   .pyn-pp__acts { grid-template-columns: 3fr 2fr; gap: 10px; }
   .pyn-pp__acts .pyn-btn { padding-inline: 12px; }
-  .pyn-pp__links { gap: 0 22px; }
-  .pyn-pp__delivery { font-size: 14px; }
+  .pyn-pp__acts.is-sold { grid-template-columns: minmax(0, 1fr); }
+  .pyn-pp__when { min-height: 44px; font-size: 16.5px; }
+  .pyn-pp__when .pyn-pp__chev { margin-left: auto; }
   /* the bottom bar: the price, Add to bag and a round WhatsApp button, whenever the page's own buttons are off screen;
      it pads for the phone's own home bar (safe area) and hides while the crimson footer is in view */
   .pyn-pp-bar { top: auto; bottom: 0; height: auto; translate: 0 110%; padding-bottom: env(safe-area-inset-bottom);
     box-shadow: 0 -1px 0 rgb(176 144 90 / .45), 0 -10px 24px -16px rgb(var(--oxblood) / .45); }
   .pyn-pp-bar__in { grid-template-columns: auto minmax(0, 1fr); padding: 10px 16px; gap: 12px; }
   .pyn-pp-bar__pic, .pyn-pp-bar__name { display: none; }
-  .pyn-pp-bar__price .pyn-price { font-size: 19px; }
   .pyn-pp-bar__acts { justify-content: flex-end; gap: 8px; }
   .pyn-pp-bar__acts .pyn-btn { min-height: 46px; padding-inline: 16px; }
   .pyn-pp-bar__ask { width: 46px; min-width: 46px; padding: 0 !important; border-radius: 50%; }
@@ -285,11 +327,13 @@ html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(
   /* room for the bottom bar at the page's foot */
   body[data-page="piece"] .pyn-footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
+@media (max-width: 379px) { .pyn-pp__tile { flex-direction: column; gap: 4px; padding: 9px 4px; text-align: center; } .pyn-pp-bar__in { padding-inline: 12px; gap: 8px; } .pyn-pp-bar__acts .pyn-btn { padding-inline: 12px; } }
 
-/* ---------- The full-screen viewer (every size): each picture fills the screen; a tap or Enter shows it at full
-   size, panned by scrolling; the page's pinch is off inside, so ✕ stays put ---------- */
+/* ---------- The full-screen viewer (every size): each picture opens whole, fitted to the window and centred on ivory; a
+   click, a tap, the wheel or two fingers bring it closer round that spot (the script sets --k, --x, --y); the page's own
+   pinch is off inside, so the cross stays put ---------- */
 .pyn-pp-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
-  background: var(--pearl); color: var(--ink); overflow: hidden; touch-action: pan-x pan-y; }
+  background: radial-gradient(70% 70% at 50% 45%, var(--pearl), var(--ivory) 75%); color: var(--ink); overflow: hidden; touch-action: pan-x; }
 .pyn-pp-viewer::backdrop { background: rgb(42 28 31 / .4); }
 .pyn-pp-viewer[open] { display: block; animation: pp-view .24s var(--ease-out) both; }
 @keyframes pp-view { from { opacity: 0; } }
@@ -302,21 +346,21 @@ html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(
 .pyn-pp-viewer.is-full .pyn-pp-viewer__go { display: none; }
 @media (hover: none), (pointer: coarse) { .pyn-pp-viewer__go { display: none; } }
 .pyn-pp-viewer__strip { position: absolute; inset: 0; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-x; }
 .pyn-pp-viewer__strip::-webkit-scrollbar { display: none; }
-.pyn-pp-viewer.is-full .pyn-pp-viewer__strip { overflow-x: hidden; scroll-snap-type: none; }
-.pyn-pp-viewer__item { position: relative; flex: 0 0 100%; height: 100%; display: grid; place-items: center; scroll-snap-align: center; overflow: hidden; }
-.pyn-pp-viewer__item > video { width: 100%; height: 100%; object-fit: contain; }
-.pyn-pp-viewer__zoom { appearance: none; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pyn-pp-viewer.is-full :is(.pyn-pp-viewer__strip, .pyn-pp-viewer__item, .pyn-pp-viewer__zoom) { touch-action: none; }
+.pyn-pp-viewer.is-full .pyn-pp-viewer__strip { overflow-x: hidden; }
+.pyn-pp-viewer__item { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; overflow: hidden; }
+.pyn-pp-viewer__item > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* fitted, the picture leaves the dots their own line at the foot of the window */
+.pyn-pp-viewer__zoom { appearance: none; position: absolute; inset: 0; display: block; width: 100%; height: calc(100% - 44px - env(safe-area-inset-bottom)); margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; -webkit-user-select: none; user-select: none; }
 .pyn-pp-viewer__zoom:focus-visible { outline: 2px solid var(--navy); outline-offset: -4px; }
-.pyn-pp-viewer__zoom img { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* full size: the picture at its own size inside its slide, which scrolls both ways to pan */
-.pyn-pp-viewer__item.is-full { display: block; place-items: start; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
-.pyn-pp-viewer__item.is-full::-webkit-scrollbar { display: none; }
-.pyn-pp-viewer__item.is-full .pyn-pp-viewer__zoom { width: var(--vz-w); height: var(--vz-h); cursor: zoom-out; }
-.pyn-pp-viewer__item.is-full .pyn-pp-viewer__zoom img { object-fit: fill; }
-.pyn-pp-viewer__dots { position: absolute; z-index: 3; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; gap: 8px; margin: 0;
-  padding: 7px 12px; border-radius: 999px; background: rgb(255 253 248 / .88); box-shadow: 0 0 0 1px rgb(176 144 90 / .35); }
+.pyn-pp-viewer__zoom img { display: block; width: 100%; height: 100%; object-fit: contain; transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--k, 1)); transition: transform .32s var(--ease-out); -webkit-user-drag: none; }
+.pyn-pp-viewer__item.is-full .pyn-pp-viewer__zoom { cursor: grab; }
+.pyn-pp-viewer__item.is-held .pyn-pp-viewer__zoom { cursor: grabbing; }
+.pyn-pp-viewer__item.is-held img { transition: none; }
+.pyn-pp-viewer__dots { position: absolute; z-index: 3; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; gap: 8px; margin: 0;
+  padding: 7px 12px; height: auto; border-radius: 999px; background: rgb(255 253 248 / .92); box-shadow: 0 0 0 1px rgb(176 144 90 / .45); }
 .pyn-pp-viewer__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(112 79 37 / .35); }
 .pyn-pp-viewer__dots i.is-on { background: var(--gold-text); scale: 1.3; }
 .pyn-pp-viewer.is-full .pyn-pp-viewer__dots { opacity: 0; }
@@ -325,4 +369,5 @@ html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(
   .pyn-pp__light { display: none; }
   .pyn-pp__slide { transition: none; }
   .pyn-pp-viewer[open] { animation: none; }
+  .pyn-pp-viewer__zoom img, .pyn-pp__tile .pyn-pp__art, .pyn-pp__chev { transition: none; }
 }

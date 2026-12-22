@@ -70,7 +70,7 @@
 .pyn-ppd__col--l .pyn-ppd__s { padding-left: 0; }
 .pyn-ppd__col--r .pyn-ppd__s { padding-right: 0; }
 /* every note keeps its room (laptops), so no line moves as the points change; the notes not chosen rest dim */
-html.js .pyn-ppd__pt:not(.is-on) .pyn-ppd__s { opacity: .4; }
+html.js .pyn-ppd__pt:not(.is-on) .pyn-ppd__s { opacity: .82; }
 html.js .pyn-ppd__pt.is-on .pyn-ppd__s { transition: opacity .4s var(--ease-out) .08s; }
 
 /* the leader: a thin gold line from the chosen line's number to its pin (laptops) */
@@ -195,12 +195,13 @@ html.js .pyn-ppd:not(.is-arriving):not(.is-arrived) .pyn-ppd__pic .pn-fsvg :is(.
   .pyn-ppd__n { width: 44px; height: 44px; font-size: 16px; }
   .pyn-ppd__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pyn-ppd__note { order: 3; flex: 0 0 100%; display: block; text-align: center; }
-  .pyn-ppd__nt { display: block; margin: 0 0 6px; font: 400 16px/1.3 var(--f-display); color: var(--gold-light); }
-  .pyn-ppd__nt span { margin-right: 8px; font: 600 14px/1 var(--f-text); color: var(--gold-hi); }
-  .pyn-ppd__s { padding: 0; font-size: 15px; max-width: 36ch; margin-inline: auto; }
+  .pyn-ppd__nt { display: block; margin: 0 0 6px; font: 400 18px/1.3 var(--f-display); color: var(--gold-light); }
+  .pyn-ppd__nt span { margin-right: 8px; font: 600 16px/1 var(--f-text); color: var(--gold-hi); }
+  .pyn-ppd__s { padding: 0; font-size: 16.5px; max-width: 34ch; margin-inline: auto; }
   html.js .pyn-ppd__pt:not(.is-on) .pyn-ppd__note { display: none; }
   html.js .pyn-ppd__pt .pyn-ppd__s { opacity: 1; }
   .pyn-ppd__leader { display: none; }
+  .pyn-ppd__pin { font-size: 15px; }
   .pyn-ppd__turn { bottom: calc(var(--fm-mount) + 10px); }
 }
 /* laptops between 900 and 1099 px: the mount and its columns a little tighter */

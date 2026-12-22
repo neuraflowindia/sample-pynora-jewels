@@ -1,0 +1,95 @@
+/* High Jewels · the entry (chunk 28, A1), and the parts the whole page shares: the emerald-cut frame (.pyn-hj-edge) and
+   its shape (--hj-shape, chamfer --c). The picture is seen through a cut stone (canvas) that turns to face her: the
+   facets slide home in 1.5 s; they part again, into light, as the entry leaves. The words never wait for it. */
+/* set on every element, so each works its corners out from its own --c */
+:is([data-hjc], [data-hjs], [data-hjm]), :is([data-hjc], [data-hjs], [data-hjm]) * {
+  --hj-shape: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.pyn-hj-edge { position: absolute; inset: calc(var(--gap, 11px) * -1); pointer-events: none; z-index: 3; }
+.pyn-hj-edge::before, .pyn-hj-edge::after { content: ""; position: absolute; inset: 0; --k: calc(var(--c, 34px) + var(--gap, 11px) * .586); --t: 1.5px;
+  background: linear-gradient(135deg, #FFF6DC, #E2C78E 14%, #B48E52 42%, #8C6A35 60%, #E2C78E 84%, #FFF3D0);
+  clip-path: polygon(evenodd, var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k), var(--k) 0,
+    calc(var(--k) + var(--t) * .414) var(--t), var(--t) calc(var(--k) + var(--t) * .414), var(--t) calc(100% - var(--k) - var(--t) * .414), calc(var(--k) + var(--t) * .414) calc(100% - var(--t)),
+    calc(100% - var(--k) - var(--t) * .414) calc(100% - var(--t)), calc(100% - var(--t)) calc(100% - var(--k) - var(--t) * .414), calc(100% - var(--t)) calc(var(--k) + var(--t) * .414), calc(100% - var(--k) - var(--t) * .414) var(--t), calc(var(--k) + var(--t) * .414) var(--t)); }
+.pyn-hj-edge::after { inset: 6px; --k: calc(var(--c, 34px) + (var(--gap, 11px) - 6px) * .586); --t: 1px; opacity: .55; }
+/* a link to a part of the page rests that part right under the 64 px header (the page keeps 72 px free by itself) */
+#colour, #look-closer, #pieces, #wear-and-care, #next-door { scroll-margin-top: -8px; }
+@media (max-width: 899px) { main .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .13em; } }
+[data-hjc] [hidden], [data-hjg] [hidden] { display: none !important; }
+
+.pyn-hje { position: relative; isolation: isolate; overflow: clip; display: grid; height: calc(100svh - var(--hdr-h)); min-height: 600px; max-height: 1180px;
+  background: linear-gradient(90deg, #EFE9DF 0, #E9E1D5 24%, #E2D7C8 44%, #CDBBA5 100%); }
+.pyn-hje__media { position: absolute; z-index: -3; top: 0; bottom: 0; right: 0; aspect-ratio: 3 / 2;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .35) 12%, #000 30%); mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .35) 12%, #000 30%); }
+.pyn-hje__media picture { display: block; height: 100%; }
+.pyn-hje__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.pyn-hje__stone { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+.pyn-hje__stone.is-on { display: block; }
+.pyn-hje__in { position: relative; align-self: stretch; padding-inline: 0; margin-inline: auto; width: min(var(--content), 100% - 2 * var(--side)); display: flex; flex-direction: column; justify-content: center; }
+.pyn-hje__crumbs { position: absolute; top: 34px; left: 0; margin: 0; display: flex; gap: 10px; font: 500 15px/1.3 var(--f-text); color: var(--ink-2); }
+.pyn-hje__crumbs a { color: inherit; text-decoration: none; }
+.pyn-hje__crumbs a:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+.pyn-hje__crumbs [aria-current] { color: var(--gold-text); font-weight: 600; }
+.pyn-hje__words { position: relative; max-width: 660px; margin-top: 10px; }
+.pyn-hje__words::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -90px -220px; background: radial-gradient(closest-side, rgb(250 246 238 / .78), rgb(250 246 238 / .5) 55%, rgb(250 246 238 / 0)); }
+.pyn-hje__words .pyn-eyebrow { margin-bottom: 10px; }
+/* the name in polished light: ink with one band of gold that crosses it slowly while the entry is on screen */
+.pyn-hje__h1 { margin: 6px 0 0 -.1em; padding-left: .06em; font: 400 clamp(96px, min(10.2vw, 19.5svh), 186px)/.88 var(--f-display); letter-spacing: -.022em; color: var(--ink);
+  background: linear-gradient(105deg, #2A1C1F 0 40%, #7E5B2B 46%, #E9CF97 50%, #7E5B2B 54%, #2A1C1F 60% 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pyn-hje__h1 span { display: block; padding: .04em .04em .08em 0; }
+.pyn-hje__h1 span + span { margin-top: -.08em; }
+.pyn-hje__line { margin-top: 12px; font-size: 21px; color: var(--ink); max-width: 30ch; }
+.pyn-hje__acts { display: flex; align-items: center; gap: 26px; margin-top: 26px; flex-wrap: wrap; }
+.pyn-hje__acts .pyn-link svg { stroke-width: 2; }
+.pyn-hje__acts .pyn-link:hover svg { translate: 0 3px; }
+.pyn-hje__wears { position: absolute; left: 0; bottom: 30px; display: flex; align-items: center; gap: 14px; min-height: 52px; color: var(--ink); text-decoration: none; }
+.pyn-hje__gem { display: grid; place-items: center; width: 52px; height: 52px; color: #1F6B45; }
+.pyn-hje__cut { width: 52px; height: 52px; }
+.pyn-hje__wears strong, .pyn-hje__wears span span { display: block; }
+.pyn-hje__wears strong { font: 600 16.5px/1.3 var(--f-text); }
+.pyn-hje__wears span span { font: 500 16px/1.35 var(--f-text); color: var(--ink-2); font-variant-numeric: lining-nums; }
+.pyn-hje__wears:hover strong { color: var(--crimson); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* light thrown on the wall by the stones: small panes that drift, one after another */
+.pyn-hje__wall { position: absolute; inset: 0 48% 0 0; z-index: -1; pointer-events: none; }
+.pyn-hje__wall i { position: absolute; width: 90px; height: 30px; opacity: 0; filter: blur(3px); transform: rotate(-32deg) skewX(-24deg); border-radius: 3px;
+  background: linear-gradient(90deg, rgb(255 236 190 / 0), rgb(255 246 222 / .95) 30%, rgb(255 214 206 / .8) 62%, rgb(226 199 142 / 0)); }
+.pyn-hje__wall i:nth-child(1) { left: 58%; top: 12%; } .pyn-hje__wall i:nth-child(2) { left: 74%; top: 26%; width: 130px; } .pyn-hje__wall i:nth-child(3) { left: 66%; top: 66%; width: 70px; }
+.pyn-hje__wall i:nth-child(4) { left: 84%; top: 82%; width: 110px; } .pyn-hje__wall i:nth-child(5) { left: 40%; top: 88%; width: 60px; }
+.pyn-hje.is-living .pyn-hje__wall i { animation: hje-pane 11s ease-in-out infinite; }
+.pyn-hje.is-living .pyn-hje__wall i:nth-child(2) { animation-delay: -3s; } .pyn-hje.is-living .pyn-hje__wall i:nth-child(3) { animation-delay: -5.4s; }
+.pyn-hje.is-living .pyn-hje__wall i:nth-child(4) { animation-delay: -7s; } .pyn-hje.is-living .pyn-hje__wall i:nth-child(5) { animation-delay: -9s; }
+@keyframes hje-pane { 0%, 100% { opacity: 0; translate: -26px 14px; } 45% { opacity: .95; } 80% { opacity: .1; translate: 34px -18px; } }
+.pyn-hje__glints i { position: absolute; left: var(--x); top: var(--y); width: 34px; height: 34px; margin: -17px 0 0 -17px; scale: 0; background: radial-gradient(circle, #FFFFFF, #FFF3CF 60%, #FFE9AE);
+  clip-path: polygon(50% 0, 53.5% 46.5%, 100% 50%, 53.5% 53.5%, 50% 100%, 46.5% 53.5%, 0 50%, 46.5% 46.5%); }
+.pyn-hje.is-living .pyn-hje__glints i { animation: hje-glint 6.3s ease-in-out calc(var(--i) * .83s) infinite; }
+@keyframes hje-glint { 0%, 100%, 16% { scale: 0; rotate: 0deg; } 7% { scale: 1; rotate: 35deg; } }
+.pyn-hje.is-living .pyn-hje__h1 { animation: hje-foil 9s var(--ease-travel) 1.4s infinite; }
+@keyframes hje-foil { 0% { background-position: 100% 0; } 32%, 100% { background-position: 0 0; } }
+
+/* arrival (once a visit): the picture waits for its stone at most 1.2 s; the words rise at once */
+html.hje-wait .pyn-hje__media { animation: hje-late 1ms 1200ms both; }
+@keyframes hje-late { from { opacity: 0; } }
+html.hje-wait .pyn-hje__words > * { animation: hje-rise 420ms var(--ease) both; }
+html.hje-wait .pyn-hje__words > :nth-child(n+4) { animation-delay: 80ms; } html.hje-wait .pyn-hje__words > :nth-child(n+5) { animation-delay: 160ms; }
+@keyframes hje-rise { from { opacity: 0; translate: 0 14px; } }
+
+@media (max-width: 899px) {
+  .pyn-hje { height: auto; min-height: 0; max-height: none; display: block; background: #EDE5D9; }
+  .pyn-hje__media { position: relative; z-index: 0; aspect-ratio: 4 / 4.35; width: 100%; -webkit-mask-image: none; mask-image: none; }
+  .pyn-hje__img { object-position: 50% 0; }
+  .pyn-hje__media::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(180deg, rgb(237 229 217 / 0), rgb(237 229 217 / .82) 62%, #EDE5D9); }
+  .pyn-hje__stone { z-index: 0; bottom: auto; -webkit-mask-image: linear-gradient(180deg, #000 55%, rgb(0 0 0 / .18) 83%, transparent); mask-image: linear-gradient(180deg, #000 55%, rgb(0 0 0 / .18) 83%, transparent); }
+  .pyn-hje__in { z-index: 1; width: auto; margin: -140px var(--side) 0; padding-bottom: 26px; }
+  .pyn-hje__crumbs, .pyn-hje__wall { display: none; }
+  .pyn-hje__words { margin: 0; } .pyn-hje__words::before { display: none; }
+  .pyn-hje__words > .pyn-eyebrow { margin-bottom: 2px; }
+  .pyn-hje__h1 { font-size: clamp(66px, 20.5vw, 84px); line-height: .95; margin-top: 6px; }
+  .pyn-hje__h1 span { display: inline; }
+  .pyn-hje__h1 { white-space: nowrap; font-size: clamp(52px, 16.4vw, 72px); }
+  .pyn-hje__line { font-size: 18px; margin-top: 4px; }
+  .pyn-hje__acts { margin-top: 14px; gap: 8px 22px; }
+  .pyn-hje__wears { position: static; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(180 142 82 / .5); }
+  .pyn-hje__glints i { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1400px) { .pyn-hje__h1 span + span { margin-left: .07em; } }
+@media (prefers-reduced-motion: reduce) { .pyn-hje__h1 { background-position: 0 0; } }

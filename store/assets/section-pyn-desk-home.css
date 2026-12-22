@@ -1,0 +1,87 @@
+/* Section · help.html (chunk 28): the front desk. Five arched niches, each with a photograph from the store in it, stand
+   on a counter; the open one is lit and its answer lies on the counter under it. Then a chest with a drawer for every page.
+   Laptops: the niches are one row and share one answer place of one height, so nothing under it moves. Phones: a list,
+   each answer opening under its own niche. */
+.dkh { background: var(--pat-lattice-gold), radial-gradient(90% 70% at 50% 0%, #4E5E47, rgb(78 94 71 / 0) 70%), var(--sage-band) !important; background-size: var(--pat-size), auto, auto !important; }
+.dkh-light { position: absolute; inset: -20% -40%; z-index: -1; pointer-events: none; background: linear-gradient(104deg, rgb(255 240 205 / 0) 40%, rgb(255 240 205 / .1) 50%, rgb(255 240 205 / 0) 60%); translate: -20% 0; }
+.dkh.is-living .dkh-light { animation: dkh-light 18s var(--ease-travel) infinite alternate; }
+@keyframes dkh-light { to { translate: 20% 0; } }
+.dkh .dk-head { margin-bottom: 30px; }
+.dkh-item { display: contents; }
+.dkh-niche { appearance: none; border: 0; background: none; cursor: pointer; padding: 0; color: #FBF2E6; font: 400 21px/1.25 var(--f-display); text-align: center; }
+/* the niche: a gold rim round the photograph, a lamp in its crown when it is the open one */
+.dkh-arch { position: relative; display: block; overflow: clip; border-radius: 999px 999px 0 0; box-shadow: 0 0 0 2px var(--gold-hi), 0 0 0 7px #3B4A36, 0 0 0 8px rgb(226 199 142 / .6); }
+.dkh-pic { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease-out); }
+.dkh-arch.is-order .dkh-pic { object-position: 50% 72%; } .dkh-arch.is-exchange .dkh-pic { object-position: 60% 40%; } .dkh-arch.is-time .dkh-pic { object-position: 50% 8%; } .dkh-arch.is-care .dkh-pic { object-position: 66% 50%; } .dkh-arch.is-size .dkh-pic { object-position: 56% 60%; }
+.dkh-arch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgb(42 34 24 / .3), rgb(42 34 24 / .12) 60%, rgb(42 34 24 / .34)); box-shadow: inset 0 14px 26px rgb(42 28 31 / .4); transition: opacity .4s var(--ease-out); }
+.dkh-niche:hover .dkh-arch::after { opacity: .35; } .is-open > .dkh-niche .dkh-arch::after { opacity: 0; }
+.dkh-niche:hover .dkh-pic, .is-open > .dkh-niche .dkh-pic { scale: 1.05; }
+.is-open > .dkh-niche .dkh-arch { box-shadow: 0 0 0 3px var(--gold-hi), 0 0 0 7px #3B4A36, 0 0 0 9px var(--gold-light), 0 0 44px 6px rgb(255 236 190 / .34); }
+.is-open > .dkh-niche .dkh-q { color: var(--gold-light); }
+.dkh-niche:focus-visible { outline: none; }
+.dkh-niche:focus-visible .dkh-arch { outline: 3px solid var(--gold-light); outline-offset: 11px; }
+.dkh-panel { color: var(--ink); background: linear-gradient(180deg, var(--pearl), #FBF3E4); }
+.dkh-a { font: 400 20px/1.5 var(--f-text); text-wrap: pretty; }
+.dkh-links { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.dkh-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.dkh-btns [data-her]:not(:empty) { padding-left: 10px; border-left: 1px solid rgb(255 255 255 / .4); }
+.dkh .pyn-arr { max-width: 640px; }
+
+@media (min-width: 900px) {
+  .dkh { min-height: 0; padding-block: 100px 84px; }
+  .dkh .dk-head { margin-bottom: 34px; }
+  .dkh-desk { --gap: clamp(24px, 2.6vw, 48px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto minmax(284px, auto); column-gap: var(--gap); max-width: 1240px; margin-inline: auto; padding: 0; }
+  .dkh-niche { grid-row: 1; display: grid; grid-template-rows: auto 1fr; gap: 0; padding-top: 8px; }
+  .dkh-arch { height: clamp(196px, 25svh, 286px); }
+  .dkh-q { display: grid; place-items: center; min-height: 82px; padding: 16px 0 14px; text-wrap: balance; transition: color .2s; }
+  .dkh-down { display: none; }
+  /* every answer has the same place; the hidden ones keep its height */
+  .dkh-panel { grid-row: 2; grid-column: 1 / -1; position: relative; padding: 34px 48px 26px; border-radius: 6px 6px 24px 24px; box-shadow: 0 -5px 0 var(--gold), 0 -6px 0 var(--gold-hi), 0 24px 40px -24px rgb(0 0 0 / .6);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); grid-template-rows: auto auto; gap: 14px 64px; align-content: center; align-items: start; }
+  .dkh-panel::before { content: ""; position: absolute; top: -17px; left: calc((var(--n) - .5) * (100% + var(--gap)) / 5 - var(--gap) / 2); width: 22px; height: 22px; translate: -50% 0; rotate: 45deg; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); border-radius: 3px; }
+  html.js .dkh-item:not(.is-open) .dkh-panel { visibility: hidden; }
+  .is-open .dkh-panel > * { animation: dkh-in .36s var(--ease) both; }
+  .dkh-a { grid-column: 1; } .dkh-links { grid-column: 1; }
+  .dkh-panel:has(a.pyn-btn) { grid-template-columns: minmax(0, 1fr) auto; } .dkh-btns a.pyn-btn { min-width: 236px; min-height: 54px; }
+  .dkh-panel :is(.dk-order, .dkh-btns) { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+  .dkh-panel:has(.dkh-arr) { grid-template-columns: minmax(0, 640px) minmax(0, 1fr); padding-block: 26px; } .dkh-panel .dkh-arr { grid-row: 1 / span 2; } .dkh-panel:has(.dkh-arr) .dkh-links { grid-column: 2; align-self: center; grid-row: 1 / span 2; }
+}
+@keyframes dkh-in { from { opacity: 0; translate: 0 8px; } }
+@media (min-width: 900px) and (max-width: 1500px) { .dkh { padding-block: 100px 60px; } .dkh-niche { font-size: 17.5px; } .dkh-a { font-size: 18px; } .dkh-panel { padding: 26px 30px 20px; gap: 12px 40px; } .dkh-arch { height: clamp(150px, 22svh, 210px); } .dkh-q { min-height: 58px; padding: 12px 0 10px; } .dkh .dk-head { margin-bottom: 18px; } .dkh-desk { grid-template-rows: auto minmax(240px, auto); } .dkh-panel:has(.dkh-arr) { padding-block: 16px; } }
+
+@media (max-width: 899px) {
+  .dkh { padding: 44px var(--side) 44px; }
+  .dkh .dk-head { margin-bottom: 20px; } .dkh .dk-head .pyn-h1 { font-size: 30px; }
+  .dkh-desk { display: grid; gap: 9px; padding: 0; }
+  .dkh-item { display: block; border-radius: 18px; background: rgb(255 248 232 / .08); box-shadow: inset 0 0 0 1px rgb(226 199 142 / .4); overflow: clip; scroll-margin-top: 14px; }
+  .dkh-niche { width: 100%; display: grid; grid-template-columns: 58px minmax(0, 1fr) 24px; align-items: center; gap: 17px; min-height: 80px; padding: 8px 16px 8px 14px; text-align: left; font-size: 20.5px; }
+  .dkh-arch { height: 66px; box-shadow: 0 0 0 1.5px var(--gold-hi) !important; border-radius: 999px 999px 5px 5px; } .dkh-arch::after { opacity: .3; }
+  .dkh-down { width: 22px; height: 22px; color: var(--gold-light); transition: rotate .25s var(--ease-out); }
+  .is-open .dkh-down { rotate: 180deg; }
+  html.js .dkh-item:not(.is-open) .dkh-panel { display: none; }
+  .dkh-panel { display: grid; gap: 14px; padding: 18px 16px 10px; box-shadow: 0 -3px 0 var(--gold); } .is-open .dkh-panel { animation: dkh-in .3s var(--ease) both; }
+  .dkh-a { font-size: 17.5px; }
+  .dkh-btns .pyn-btn { flex: 1 1 100%; }
+}
+
+/* ---------- The chest: a drawer for every page ---------- */
+.dkh2 .pyn-head { margin-bottom: 20px; }
+/* what stands on the chest: her box, two bangles, a potli */
+.dkh-top { position: relative; display: flex; justify-content: space-between; align-items: end; max-width: 1180px; margin: -92px auto 0; padding: 0 clamp(8px, 3vw, 56px); pointer-events: none; }
+.dkh-on { display: block; } .dkh-on__img { display: block; width: 100%; height: auto; margin-bottom: -7px; filter: drop-shadow(0 12px 8px rgb(var(--oxblood) / .3)); } .dkh-on.is-box { width: clamp(150px, 11.5vw, 220px); } .dkh-on.is-bangles { width: clamp(84px, 6.2vw, 118px); margin-left: auto; margin-right: clamp(20px, 2.4vw, 46px); } .dkh-on.is-potli { width: clamp(104px, 7.8vw, 150px); }
+@media (min-width: 900px) { .dkh2 { min-height: 0; padding-block: 84px 88px; } .dkh2 + .dk-foot { padding-top: 72px; } }
+.dkh2 .dkh-chest { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, #A5243B, var(--crimson) 40%, var(--crimson-deep)); box-shadow: inset 0 0 0 1px var(--gold-hi), inset 0 0 0 5px rgb(63 10 22 / .35), 0 30px 40px -30px rgb(var(--oxblood) / .8); }
+.dkh-drawer { position: relative; display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 14px; height: 100%; min-height: 176px; padding: 18px 14px 16px; border-radius: 8px; text-decoration: none; color: var(--ink); text-align: center;
+  background: linear-gradient(180deg, #B32E46, #9A1A30 60%, #8C162A); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -2px 0 rgb(63 10 22 / .4), 0 2px 4px rgb(63 10 22 / .5); transition: translate .28s var(--ease-out), box-shadow .28s var(--ease-out); }
+.dkh-label { align-self: stretch; width: 100%; display: grid; align-content: center; gap: 4px; padding: 12px 12px; border-radius: 5px; background: linear-gradient(180deg, var(--pearl), #F7EEDC); box-shadow: 0 0 0 3px var(--gold), 0 0 0 4px var(--gold-lo), inset 0 1px 3px rgb(63 10 22 / .2); }
+.dkh-label b { font: 400 21px/1.2 var(--f-display); text-wrap: balance; }
+.dkh-label span { font-size: 16px; line-height: 1.35; color: var(--ink-2); text-wrap: balance; }
+/* the brass pull */
+.dkh-drawer i { width: 54px; height: 17px; border: 4px solid var(--gold); border-top: 0; border-radius: 0 0 30px 30px; box-shadow: 0 3px 3px rgb(63 10 22 / .45), inset 0 -2px 0 var(--gold-hi); position: relative; }
+.dkh-drawer i::before, .dkh-drawer i::after { content: ""; position: absolute; top: -7px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold-lo)); }
+.dkh-drawer i::before { left: -8px; } .dkh-drawer i::after { right: -8px; }
+.dkh-drawer:active { translate: 0 2px; }
+@media (hover: hover) and (pointer: fine) { .dkh-drawer:hover { translate: 0 7px; z-index: 1; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -2px 0 rgb(63 10 22 / .4), 0 16px 18px -6px rgb(63 10 22 / .75); } .dkh-drawer:hover b { color: var(--crimson); } }
+.dkh-drawer:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; z-index: 1; }
+@media (min-width: 900px) and (max-width: 1500px) { .dkh-label b { font-size: 18.5px; } .dkh-label { padding: 10px 8px; } .dkh-label span { font-size: 15px; } }
+@media (max-width: 899px) { .dkh2 { padding-block: 56px 60px; } .dkh-top { margin-top: 4px; padding: 0 14px; } .dkh-on.is-box { width: 118px; } .dkh-on.is-bangles { width: 62px; margin-right: 18px; } .dkh-on.is-potli { width: 80px; } .dkh-on__img { margin-bottom: -4px; } .dkh2 .dkh-chest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; } .dkh-drawer { min-height: 160px; padding: 14px 10px 14px; } .dkh-label { padding: 10px 6px; } .dkh-label b { font-size: 18.5px; } .dkh-label span { font-size: 15px; } }

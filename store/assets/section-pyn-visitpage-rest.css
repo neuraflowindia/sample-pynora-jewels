@@ -13,7 +13,7 @@
    itself); behind the answers the lattice fades into the plain sage, so the cream words read at 4.5 : 1 or more against
    the brightest of the ground behind them. Left: the heading and her visiting card (pearl, fine gold border, a marigold
    and two mango leaves tied at each top corner, answering V1's toran; her mark, "Divi" in Parisienne 26 px, three ways
-   to reach her, the WhatsApp row with a small "Send a photo" action); right: the four answers in one column, the first
+   to reach her, Ask Divi on WhatsApp first, her message begun with the photo of the lehenga); right: the four answers in one column, the first
    level with the Hindi eyebrow and the last ending level with the card. The section is as tall as its content with
    balanced padding (it may be shorter than a view). Phone: stacked. */
 
@@ -98,14 +98,7 @@ html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__start, .vp-mark) 
 .pyn-vp4__name { font: 400 26px/1.15 var(--f-script); color: var(--gold-text); }
 .pyn-vp4__role { font: 400 15px/1.35 var(--f-text); color: var(--ink-2); }
 .pyn-vp4__ways { margin-top: 6px; }
-.pyn-vp4__row { display: flex; align-items: center; gap: 12px; }
 .pyn-vp4__way { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 0; text-decoration: none; color: var(--ink); border-radius: 10px; }
-.pyn-vp4__row .pyn-vp4__way { flex: 1 1 auto; min-width: 0; }
-.pyn-vp4__row .pyn-vp4__label { white-space: nowrap; }
-.pyn-vp4__photo { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font: 600 14.5px/1 var(--f-text);
-  color: var(--crimson); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(158 27 50 / .5); transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
-.pyn-vp4__photo:hover { background: rgb(158 27 50 / .06); box-shadow: inset 0 0 0 1.5px var(--crimson); }
-.pyn-vp4__photo:active { scale: .97; }
 .pyn-vp4__way > .pyn-ico { width: 40px; height: 40px; padding: 9px; border-radius: 50%; color: var(--crimson); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .6); transition: background-color .2s var(--ease-out); }
 .pyn-vp4__way > span { display: grid; }
 .pyn-vp4__label { font: 600 16.5px/1.35 var(--f-text); font-variant-numeric: lining-nums; }
@@ -133,8 +126,6 @@ html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__start, .vp-mark) 
   .pyn-vp4__grid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); column-gap: 56px; }
   .pyn-vp4__answers { gap: 24px; }
   .pyn-vp4__card { padding-inline: 24px; }
-  .pyn-vp4__row { gap: 8px; }
-  .pyn-vp4__photo { padding: 0 12px; font-size: 14px; }
   .pyn-vp4__q { font-size: 21px; }
   .pyn-vp4__a { font-size: 16.5px; }
 }
@@ -164,10 +155,9 @@ html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__start, .vp-mark) 
   .pyn-vp4__card { padding: 24px 22px 14px; max-width: none; }
   .pyn-vp4__num { display: none; }
   .pyn-vp4__answers { gap: 26px; padding-top: 0; justify-content: flex-start; }
-  /* the phone: "Send a photo" goes under the WhatsApp line, in line with its words */
-  .pyn-vp4__row { flex-wrap: wrap; row-gap: 0; }
-  .pyn-vp4__row .pyn-vp4__way { flex-basis: 100%; }
-  .pyn-vp4__photo { margin: -4px 0 8px 54px; padding: 0 14px; min-height: 40px; font-size: 14.5px; }
   .pyn-vp4__q { font-size: 20px; }
   .pyn-vp4__a { font-size: 16px; }
 }
+
+/* the seam's flower sits on the edge itself, so this section may not cut it in half */
+.pyn-section.pyn-vp3 { overflow: visible; overflow-x: clip; }

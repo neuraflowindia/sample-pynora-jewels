@@ -100,6 +100,8 @@ html.js .pyn-ppl.is-waiting:not(.is-done):not(.ppl-parts) .pyn-ppl__part { opaci
 .pyn-ppl.ppl-parts:not(.is-done):not(.ppl-h2) .pyn-ppl__part { animation: ppl-drop 300ms var(--ease-out) calc(600ms + var(--i) * 100ms) both; }
 /* H2 scrolled back (pyn:h2undo): the parts are flying back to Decode, so the tray waits empty */
 .pyn-ppl.is-h2away .pyn-ppl__part { opacity: 0; transition: none; }
+/* she tapped a look while the parts were still flying: they are in the tray now, their flight is over */
+body:has(.pyn-ppl.is-tapped) .pyn-ppd-h2 { display: none; }
 @keyframes ppl-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes ppl-fade { from { opacity: 0; } }
 @keyframes ppl-crest { from { opacity: 0; scale: .6; } }
