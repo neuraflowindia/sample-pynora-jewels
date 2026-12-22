@@ -164,6 +164,8 @@ body[data-no-askdivi] .pyn-askdivi { display: none !important; }
 .pyn-pp__delivery { display: flex; align-items: flex-start; gap: 10px; margin: 0;
   font: 400 15px/1.5 var(--f-text); color: var(--ink-2); max-width: 32em; }
 .pyn-pp__delivery .pyn-pp__art { margin-top: -1px; }
+.pyn-pp__dlink { color: inherit; text-decoration: underline; text-decoration-color: rgb(176 144 90 / .7); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .pyn-pp__dlink:hover { color: var(--crimson); text-decoration-color: currentColor; } }
 
 /* ---------- Arrival (once per visit; html.pp-play is set before the first paint) ---------- */
 html.pp-play .pyn-pp__arch.has-lines .pyn-pp__frame path { stroke-dasharray: 100 100; animation: pp-trace 500ms var(--ease-travel) both; }

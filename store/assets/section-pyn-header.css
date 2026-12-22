@@ -63,6 +63,8 @@ html.js .pyn-hdr__right .pyn-hdr__divider { margin-left: auto; }
   background: linear-gradient(90deg, rgb(180 142 82 / 0), var(--gold) 20%, var(--gold) 80%, rgb(180 142 82 / 0)) 50% calc(50% + 15px) / 0 1px no-repeat;
   background-origin: content-box; transition: background-size .26s var(--ease-out), color .2s; }
 @media (hover: hover) and (pointer: fine) { .pyn-hdr__link:hover { background-size: 100% 1px; color: var(--crimson); } }
+/* you are here: the page's own link keeps the gold rule the links draw on hover (chunk 26 review 9) */
+.pyn-hdr__link[aria-current="page"] { background-size: 100% 1px; }
 .pyn-hdr__link:active { color: var(--crimson-deep); }
 .pyn-hdr__divider { width: 1px; height: 22px; margin: 0 10px 0 8px; background: linear-gradient(180deg, rgb(180 142 82 / 0), rgb(180 142 82 / .75), rgb(180 142 82 / 0)); }
 
@@ -216,6 +218,8 @@ html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity:
 .pyn-menu__kind { font-size: 21px; white-space: nowrap; }
 .pyn-menu__link--sub:active { color: var(--crimson); }
 .pyn-menu__visit { margin-top: 14px; }
+/* "Delivery and returns" sits under "Visit us" (chunk 26 review 8), one faint hairline between them */
+.pyn-menu__help .pyn-menu__link { border-bottom: 0; border-top: 1px solid rgb(176 144 90 / .2); border-radius: 0 0 6px 6px; }
 /* only the single items and the links inside the groups slide in, never a group as a whole */
 .pyn-sheet.is-open .pyn-menu__list > li.pyn-menu__group { animation: none; }
 .pyn-sheet.is-open .pyn-menu__label { animation: pyn-menu-in .42s var(--ease) both; animation-delay: calc(60ms + var(--i, 0) * 30ms); }

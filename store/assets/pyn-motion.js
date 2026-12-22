@@ -1,6 +1,7 @@
 /* Pynora store · motion core (chunk 23 §10, reworked for chunk 23b §7 and §13).
    - Arrivals: an element with data-arrive plays once as its top passes 80 % of the view (.is-in), then rests (.is-done).
-   - PynMotion.onArrive(el, fn): fn({ instant }) runs once when el's top passes 80 % of the view. instant is true under the
+     Anything in the view when scrolling rests (or at load) plays about 400 ms later wherever it sits (chunk 26).
+   - PynMotion.onArrive(el, fn): fn({ instant }) runs once when el's top passes 80 % of the view (or it rests in view). instant is true under the
      device's reduced-motion setting and after a fast flick (the section shows its finished state at once).
    - PynMotion.scrub(el, fn): while el is near the view, fn({ enter, leave, through, rect }) runs on every scroll frame:
        enter   0 when el's top is at the view's bottom, 1 when it reaches the view's top;
@@ -38,13 +39,35 @@
     setTimeout(function () { finish(el); }, d + hold);
   }
   var arriveMargin = "0px 0px -20% 0px"; // the top passes 80 % of the view
+  /* Nothing waits while the visitor rests (chunk 26 review 4): the 80 % line gives the scroll its stagger, but anything
+     that is in the view when scrolling stops (or at load) arrives about 400 ms later, wherever it sits. */
+  var waiting = [], arriveTimer = 0, REST = 400;
+  function inView(el) {
+    var r = el.getBoundingClientRect();
+    return (r.width > 0 || r.height > 0) && r.top < window.innerHeight && r.bottom > 0;
+  }
+  function rested() {
+    arriveTimer = 0;
+    waiting = waiting.filter(function (w) {
+      if (w.done()) return false;
+      if (inView(w.el)) { w.go(); return false; }
+      return true;
+    });
+  }
+  function soon() { clearTimeout(arriveTimer); arriveTimer = setTimeout(rested, REST); }
+  function wait(el, go, done) { waiting.push({ el: el, go: go, done: done }); soon(); }
+  window.addEventListener("scroll", function () { if (waiting.length) soon(); }, { passive: true });
+  window.addEventListener("resize", function () { if (waiting.length) soon(); });
   function arrivals(scope) {
     var els = $$("[data-arrive]", scope);
     if (reduce || !("IntersectionObserver" in window)) { els.forEach(finish); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } });
     }, { rootMargin: arriveMargin, threshold: 0 });
-    els.forEach(function (el) { io.observe(el); });
+    els.forEach(function (el) {
+      io.observe(el);
+      wait(el, function () { io.unobserve(el); play(el); }, function () { return el.classList.contains("is-in") || el.classList.contains("is-done"); });
+    });
     /* Anything already scrolled past (for example after a jump to #visit) is finished */
     window.addEventListener("scroll", function () {
       els.forEach(function (el) { if (!el.classList.contains("is-done") && !el.classList.contains("is-in") && el.getBoundingClientRect().bottom < 0) finish(el); });
@@ -59,6 +82,7 @@
       entries.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fire(fast() || el.getBoundingClientRect().bottom < 0); } });
     }, { rootMargin: arriveMargin, threshold: 0 });
     io.observe(el);
+    wait(el, function () { io.disconnect(); fire(false); }, function () { return fired; });
     window.addEventListener("scroll", function onS() {
       if (fired) { window.removeEventListener("scroll", onS); return; }
       if (el.getBoundingClientRect().bottom < 0) { io.disconnect(); fire(true); }

@@ -1,0 +1,123 @@
+/* Section · the help pages (chunk 26 §7, §16): one calm reading template for Delivery, Returns and exchange, Jewellery
+   care, Privacy and Terms (tools/help-template.mjs, words in assets/pyn-help.json).
+   - The title band: ivory with the store lattice and its slow window light (running only while the band owns the view,
+     through the shared arbiter), the eyebrow, the H1, the page's answer in one line, and on the right the page's own
+     gold line drawing, traced once on load (900 ms, the shared "draw" arrival).
+   - One centred group below: a sticky index (220 px, top 88 px) and a reading column of 680 px (about 70 characters).
+     The band's words and drawing sit on the same group, so left balances right and nothing comes nearer than 96 px to a
+     laptop's sides.
+   - Type (1920 / 1210 / 393): H1 44 / 40 / 30; H2 26 / 24 / 22; body 18 / 18 / 17 at 1.65; index 17 (phone chips 15).
+   - The current page in the index: a 3 px gold rule on the index line with a small gold diamond at its middle.
+   - The foot: "Still unsure?" over an outlined WhatsApp button (left with the column; full width on phones).
+   - Phones: the index becomes two centred rows (3 + 2) of short labels under the band.
+   - Motion: the band's words arrive with the store's A3, the reading part fades in over 200 ms; under the device's
+     reduced-motion setting everything shows settled at once and the light stays still. */
+
+.pyn-help__group { --ix: 220px; --gap: clamp(48px, 5vw, 96px); --col: 680px;
+  width: min(100% - 2 * var(--side), var(--ix) + var(--gap) + var(--col)); margin-inline: auto; }
+
+/* ---------- The title band ---------- */
+.pyn-hband { position: relative; isolation: isolate; overflow: clip; background: var(--ivory); padding: 40px 0 44px; }
+.pyn-hband::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, rgb(180 142 82 / 0), rgb(180 142 82 / .55) 20%, rgb(226 199 142 / .9) 50%, rgb(180 142 82 / .55) 80%, rgb(180 142 82 / 0)); }
+.pyn-hband__ground { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.pyn-hband__ground::before { content: ""; position: absolute; inset: 0; background: var(--pat-lattice-ivory); background-size: var(--pat-size); opacity: .5; }
+.pyn-hband__ground::after { content: ""; position: absolute; inset: 0; background: var(--wash); opacity: .8; }
+/* The store's slow window light (as on the category bands): a soft warm band drifting across the lattice */
+.pyn-hband__light { position: absolute; inset: -30% -50%; z-index: 1; translate: -18% 0;
+  background: linear-gradient(104deg, rgb(255 250 236 / 0) 38%, rgb(255 250 236 / .7) 50%, rgb(255 250 236 / 0) 62%); }
+.pyn-hband.is-living .pyn-hband__light { animation: hb-light 16s var(--ease-travel) infinite alternate; }
+@keyframes hb-light { from { translate: -18% 0; } to { translate: 18% 0; } }
+
+.pyn-hband__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
+.pyn-hband__head { margin: 0; }
+.pyn-hband__eyebrow { margin-bottom: 10px; }
+.pyn-hband__hi { font: italic 400 22px/1 var(--f-display); letter-spacing: 0; text-transform: none; color: var(--crimson); }
+.pyn-hband__title { font-size: 44px; line-height: 1.12; }
+.pyn-hband__line { max-width: 54ch; margin-top: 12px; }
+.pyn-hband__art { width: 300px; aspect-ratio: 3 / 2; }
+.pyn-help__art { width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 1.6; }
+.pyn-help__art * { vector-effect: non-scaling-stroke; }
+
+/* ---------- The index and the reading column ---------- */
+.pyn-help { background: var(--ivory); padding: 56px 0 120px; }
+.pyn-help__in { display: grid; grid-template-columns: var(--ix) minmax(0, var(--col)); column-gap: var(--gap); align-items: start; }
+html.js .pyn-help__in { animation: help-fade 200ms var(--ease) both; }
+@keyframes help-fade { from { opacity: 0; } }
+
+.pyn-help__index { position: sticky; top: 88px; }
+.pyn-help__pages { margin: 0; border-left: 1px solid rgb(180 142 82 / .32); }
+.pyn-help__page { position: relative; display: block; padding: 10px 0 10px 22px; color: var(--ink-2); text-decoration: none;
+  font: 500 17px/1.4 var(--f-text); transition: color .2s var(--ease-out); }
+.pyn-help__page:hover { color: var(--crimson); }
+.pyn-help__page[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.pyn-help__page[aria-current="page"]::before { content: ""; position: absolute; left: -2px; top: 7px; bottom: 7px; width: 3px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); }
+.pyn-help__page[aria-current="page"]::after { content: ""; position: absolute; left: -5.5px; top: calc(50% - 5px); width: 10px; height: 10px; rotate: 45deg;
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); box-shadow: 0 0 0 2px var(--ivory); }
+.pyn-help__short { display: none; }
+
+.pyn-help__read { max-width: var(--col); font: 400 18px/1.65 var(--f-text); color: var(--ink); }
+.pyn-help__part + .pyn-help__part { margin-top: 44px; }
+.pyn-help__h2 { font: 400 26px/1.25 var(--f-display); color: var(--ink); text-wrap: balance; margin-bottom: 10px; scroll-margin-top: 88px; }
+.pyn-help__read p + p, .pyn-help__list + p, .pyn-help__read p + .pyn-help__list { margin-top: 12px; }
+.pyn-help__list { margin: 0; padding: 0; list-style: none; }
+.pyn-help__list li { position: relative; padding-left: 26px; }
+.pyn-help__list li + li { margin-top: 8px; }
+.pyn-help__list li::before { content: ""; position: absolute; left: 4px; top: .72em; width: 7px; height: 7px; rotate: 45deg;
+  border: 1px solid var(--gold); background: rgb(226 199 142 / .35); }
+.pyn-help__to { color: var(--crimson); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(158 27 50 / .35);
+  text-underline-offset: 3px; transition: text-decoration-color .2s var(--ease-out); }
+.pyn-help__to:hover { text-decoration-color: currentColor; }
+
+.pyn-help__ask { margin-top: 64px; padding-top: 28px; position: relative; }
+.pyn-help__ask::before { content: ""; position: absolute; left: 0; top: 0; width: 160px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgb(226 199 142 / .9) 60%, rgb(180 142 82 / 0)); }
+.pyn-help__asklead { margin: 0 0 14px; font: 500 19px/1.5 var(--f-text); color: var(--ink-2); }
+.pyn-help__wa { min-height: 52px; padding: 0 30px; white-space: nowrap; }
+.pyn-help__wa .pyn-ico { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+
+/* ---------- Smaller laptops ---------- */
+@media (max-width: 1500px) {
+  .pyn-hband__title { font-size: 40px; }
+  .pyn-help__h2 { font-size: 24px; }
+  .pyn-hband__art { width: 260px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 899px) {
+  .pyn-help__group { width: calc(100% - 2 * var(--side)); }
+  .pyn-hband { padding: 26px 0 28px; }
+  .pyn-hband__in { display: block; position: relative; }
+  .pyn-hband__art { position: absolute; right: -4px; top: -10px; width: 104px; }
+  /* 32 px of air between the drawing's base and the H1 (review 13) */
+  .pyn-hband__eyebrow { margin-bottom: 30px; }
+  .pyn-hband__head .pn-rule { width: min(120px, 40%); }
+  .pyn-hband__hi { font-size: 20px; }
+  .pyn-hband__title { font-size: 30px; }
+  .pyn-hband__line { font-size: 17px; }
+  .pyn-help { padding: 24px 0 88px; }
+  .pyn-help__in { display: block; }
+  .pyn-help__index { position: static; margin-bottom: 36px; }
+  .pyn-help__pages { border: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .pyn-help__pages li { grid-column: span 2; }
+  .pyn-help__pages li:nth-child(4) { grid-column: 2 / span 2; }
+  .pyn-help__page { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 6px; text-align: center; font-size: 15px;
+    border-radius: 999px; background: var(--pearl); box-shadow: inset 0 0 0 1px var(--card-edge); }
+  .pyn-help__page[aria-current="page"] { background: var(--champagne); box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .pyn-help__page[aria-current="page"]::before, .pyn-help__page[aria-current="page"]::after { display: none; }
+  .pyn-help__long { display: none; }
+  .pyn-help__short { display: inline; }
+  .pyn-help__read { font-size: 17px; }
+  .pyn-help__h2 { font-size: 22px; }
+  .pyn-help__part + .pyn-help__part { margin-top: 36px; }
+  .pyn-help__ask { margin-top: 52px; }
+  .pyn-help__ask::before { left: calc(50% - 80px); background: linear-gradient(90deg, rgb(180 142 82 / 0), var(--gold) 30%, rgb(226 199 142 / .9) 70%, rgb(180 142 82 / 0)); }
+  .pyn-help__asklead { font-size: 17px; text-align: center; }
+  .pyn-help__wa { display: flex; width: 100%; min-height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .pyn-help__in { animation: none; }
+  .pyn-hband__light { display: none; }
+}

@@ -1,0 +1,173 @@
+/* Visit us page · V3 Find us and V4 Talk to Divi (chunk 26 §16).
+   V3 (parchment, calm): the words on the left, the home page's own painted map on the right (the same drawing, read
+   from src/section-pyn-visit.html at build time; its strokes and labels styled by section-pyn-visit.css), shown whole
+   in its own painted gilt border and larger than on the home page (600 × 410 / 810 × 554), never cropped on laptops.
+   A numbered route: as the map arrives the gold route draws from "← Delhi" along the Old GT Road, turns into the lane
+   and lands under the crimson arch (1600 ms, even pace), and three small gold markers pop in as it passes them (1 on the
+   GT Road at about 1000 ms, 2 at the turn at about 1220 ms, 3 at the arch at 1600 ms), matching the three numbered lines.
+   Phone: its own framing of the drawing (the gate, the road, the turn and the shop; the crop edges on open ground and
+   trees) in Frame A, the labels 14 px or more (the road's label moved into the view). Reduced motion, without script
+   or after a fast flick: the route and the markers shown at once. Settled: still.
+   V4 (the deep sage band #45553F, light words 7:1 or more): the store lattice in gold, and its slow light: a soft band
+   that brings the lattice up a little as it passes, every 12 s, only while V4 owns the view (no haze on the band
+   itself); behind the answers the lattice fades into the plain sage, so the cream words read at 4.5 : 1 or more against
+   the brightest of the ground behind them. Left: the heading and her visiting card (pearl, fine gold border, a marigold
+   and two mango leaves tied at each top corner, answering V1's toran; her mark, "Divi" in Parisienne 26 px, three ways
+   to reach her, the WhatsApp row with a small "Send a photo" action); right: the four answers in one column, the first
+   level with the Hindi eyebrow and the last ending level with the card. The section is as tall as its content with
+   balanced padding (it may be shorter than a view). Phone: stacked. */
+
+/* A jump to #find or #talk (the footer's Contact, a shared link) lands the section flush under the 64 px scrolled
+   header: the page already keeps 72 px clear above any target (pyn-base.css, scroll-padding-top). */
+.pyn-section:is(.pyn-vp3, .pyn-vp4) { scroll-margin-top: -8px; }
+
+/* ================================================================ V3 · Find us */
+.pyn-vp3__grid { --wc: 470px; --gap: 80px;
+  --mw: min(860px, calc(100% - var(--wc) - var(--gap)), calc((100svh - 64px - 2 * clamp(40px, 6svh, 128px) - 24px) * 760 / 520));
+  display: grid; grid-template-columns: minmax(0, var(--wc)) var(--mw); column-gap: var(--gap); justify-content: space-between; align-items: center; }
+/* laptops: the drawing's own painted gilt border is the frame (Frame A stays undrawn: no second border) */
+.pyn-vp3__frame.pn-pic { padding: 0; background: none; border-radius: 6px; --fo-o: 0; --fi-o: 0; --fc-o: 0;
+  box-shadow: 0 2px 3px rgb(var(--oxblood) / .1), 0 28px 44px -26px rgb(var(--oxblood) / .42); }
+.pyn-vp3__map { position: relative; aspect-ratio: 760 / 520; overflow: hidden; border-radius: 6px; background: #F8F0E1; }
+.pyn-vp3 .pyn-visit__svg { width: 100%; height: 100%; overflow: hidden; filter: none; }
+.pyn-vp3 .pyn-visit__svg .vm-lbl--n { display: none; }
+/* the three numbered markers on the route (drawn in the map's units; --mk-s keeps them about 22–26 px across) */
+.vp-mark__s { transform-box: fill-box; transform-origin: 50% 50%; scale: var(--mk-s, 1.1); }
+.vp-mark__c { fill: #FBF3E2; stroke: #8C6A35; stroke-width: 1.2; }
+.vp-mark__r { fill: url(#vm-gild); stroke: #FFF6DC; stroke-width: .8; }
+.vp-mark__n { font: 700 12.5px/1 var(--f-text); fill: #3A2914; font-variant-numeric: lining-nums; }
+html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__under, .vm-route__line) { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__start, .vp-mark) { opacity: 0; }
+.pyn-vp3__map.is-in :is(.vm-route__under, .vm-route__line) { stroke-dasharray: 100 100; animation: vp3-draw 1600ms linear both; }
+.pyn-vp3__map.is-in .vm-route__start { animation: vp3-fade 200ms var(--ease) both; }
+.pyn-vp3__map.is-in .vp-mark { animation: vp3-fade 160ms var(--ease) var(--at) both; }
+.pyn-vp3__map.is-in .vp-mark__s { animation: vp3-pop 380ms cubic-bezier(.3, .7, .4, 1.3) var(--at) both; }
+.vp-mark:nth-child(1) { --at: 960ms; } .vp-mark:nth-child(2) { --at: 1170ms; } .vp-mark:nth-child(3) { --at: 1560ms; }
+@keyframes vp3-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes vp3-fade { from { opacity: 0; } }
+@keyframes vp3-pop { from { scale: calc(var(--mk-s, 1.1) * .3); } }
+
+.pyn-vp3 .pyn-head { margin-bottom: 0; }
+.pyn-vp3 .pyn-eyebrow--hi, .pyn-vp4 .pyn-eyebrow--hi { font-size: 24px; margin-bottom: 4px; }
+.pyn-vp3 .pyn-eyebrow:not(.pyn-eyebrow--hi), .pyn-vp4 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; margin-bottom: 14px; }
+.pyn-vp3 .pyn-h2, .pyn-vp4 .pyn-h2 { font-size: 40px; }
+.pyn-vp3__steps { margin-top: 22px; display: grid; gap: 14px; }
+.pyn-vp3__step { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; align-items: start; font: 400 19px/1.5 var(--f-text); color: var(--ink); max-width: 40ch; }
+.pyn-vp3__n { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border-radius: 50%; font: 700 14px/1 var(--f-text); color: #3A2914;
+  font-variant-numeric: lining-nums; background: linear-gradient(135deg, #F4E1AE, #C9A465); box-shadow: 0 0 0 1px #8C6A35, inset 0 0 0 1.5px rgb(255 246 220 / .8); }
+.pyn-vp3__note { display: flex; gap: 10px; align-items: baseline; margin-top: 18px; font: italic 400 17px/1.5 var(--f-text); color: var(--ink-2); }
+.pyn-vp3__note::before { content: ""; flex: none; width: 7px; height: 7px; translate: 0 -2px; rotate: 45deg; background: var(--gold); }
+.pyn-vp3__btns { margin-top: 26px; }
+
+/* ================================================================ V4 · Talk to Divi */
+.pyn-section.pyn-vp4 { background: var(--sage-band); color: #FBF2E6; --seam-bg: var(--sage-band); }
+.pyn-vp4__ground { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(60% 70% at 18% 0%, rgb(255 240 200 / .07), rgb(255 240 200 / 0) 70%), var(--sage-band); }
+.pyn-vp4__ground::before { content: ""; position: absolute; inset: 0; background: var(--pat-lattice-gold) 50% 0 / var(--pat-size); opacity: .5; }
+/* the lattice fades out behind the answers (laptops: the right-hand side; phone: the lower part) */
+.pyn-vp4__ground::after { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(46% 78% at 74% 52%, rgb(69 85 63 / .92) 45%, rgb(69 85 63 / 0) 100%); }
+@media (max-width: 899px) { .pyn-vp4__ground::after { background: linear-gradient(180deg, rgb(69 85 63 / 0) 40%, rgb(69 85 63 / .9) 58%); } }
+/* the slow light: the same lattice, brighter, seen only through a soft band that crosses the section */
+.pyn-vp4__light { position: absolute; inset: 0; background: var(--pat-lattice-gold) 50% 0 / var(--pat-size); opacity: 0;
+  -webkit-mask-image: linear-gradient(105deg, transparent 0 35%, #000 50%, transparent 65% 100%); mask-image: linear-gradient(105deg, transparent 0 35%, #000 50%, transparent 65% 100%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+.pyn-vp4.is-living .pyn-vp4__light { opacity: .9; animation: vp4-light 12s var(--ease-travel) infinite; }
+@keyframes vp4-light { 0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } 70%, 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+
+.pyn-section.pyn-vp4 { min-height: 0; padding-block: clamp(72px, 10svh, 112px); }
+.pyn-vp4__grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 640px); column-gap: 80px; justify-content: space-between; align-items: stretch; }
+.pyn-vp4__head { margin-bottom: 30px; }
+.pyn-vp4 .pyn-line { font-size: 19px; max-width: 34ch; }
+
+.pyn-vp4__card { position: relative; max-width: 470px; padding: 28px 30px 20px; border-radius: var(--r-card); background: var(--pearl); color: var(--ink);
+  box-shadow: 0 0 0 1px rgb(226 199 142 / .7), 0 2px 3px rgb(12 20 10 / .25), 0 26px 40px -22px rgb(12 20 10 / .55); }
+.pyn-vp4__card::before { content: ""; position: absolute; inset: 7px; border-radius: 11px; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(180 142 82 / .4); }
+/* the marigold tie at each top corner (the flower sits on the inner hairline's corner) */
+.pyn-vp4__tie { position: absolute; top: -6px; width: 64px; height: 64px; pointer-events: none; overflow: visible; }
+.pyn-vp4__tie--l { left: -6px; }
+.pyn-vp4__tie--r { right: -6px; scale: -1 1; }
+.vp4-leaf path:first-child { fill: #66795A; }
+.vp4-leaf--2 path:first-child { fill: #7D8F74; }
+.vp4-leaf--3 path { fill: #8FA07F; }
+.vp4-rib { fill: none; stroke: #D9C690; stroke-width: .7px; }
+.pyn-vp4__tie .vt-mg { stroke-width: .6px; }
+.pyn-vp4__who { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 16px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgb(180 142 82 / .3); }
+.pyn-vp4__mark { grid-row: span 2; width: 46px; height: auto; }
+.pyn-vp4__name { font: 400 26px/1.15 var(--f-script); color: var(--gold-text); }
+.pyn-vp4__role { font: 400 15px/1.35 var(--f-text); color: var(--ink-2); }
+.pyn-vp4__ways { margin-top: 6px; }
+.pyn-vp4__row { display: flex; align-items: center; gap: 12px; }
+.pyn-vp4__way { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 0; text-decoration: none; color: var(--ink); border-radius: 10px; }
+.pyn-vp4__row .pyn-vp4__way { flex: 1 1 auto; min-width: 0; }
+.pyn-vp4__row .pyn-vp4__label { white-space: nowrap; }
+.pyn-vp4__photo { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font: 600 14.5px/1 var(--f-text);
+  color: var(--crimson); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(158 27 50 / .5); transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.pyn-vp4__photo:hover { background: rgb(158 27 50 / .06); box-shadow: inset 0 0 0 1.5px var(--crimson); }
+.pyn-vp4__photo:active { scale: .97; }
+.pyn-vp4__way > .pyn-ico { width: 40px; height: 40px; padding: 9px; border-radius: 50%; color: var(--crimson); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .6); transition: background-color .2s var(--ease-out); }
+.pyn-vp4__way > span { display: grid; }
+.pyn-vp4__label { font: 600 16.5px/1.35 var(--f-text); font-variant-numeric: lining-nums; }
+.pyn-vp4__note { font: 400 14.5px/1.35 var(--f-text); color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  .pyn-vp4__way:hover .pyn-vp4__label { color: var(--crimson); }
+  .pyn-vp4__way:hover > .pyn-ico { background: rgb(158 27 50 / .06); }
+}
+
+/* one column, its first answer level with the Hindi eyebrow (--lead: the motif rule's height above it), its last
+   ending level with the card */
+.pyn-vp4__answers { position: relative; z-index: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding-top: var(--lead, 34px); }
+.pyn-vp4__qa { padding-top: 18px; border-top: 1px solid rgb(226 199 142 / .4); }
+.pyn-vp4__q { font: 400 23px/1.25 var(--f-display); color: var(--gold-light); text-wrap: balance; }
+.pyn-vp4__a { margin-top: 8px; font: 400 17px/1.55 var(--f-text); color: #F6EBDA; text-wrap: pretty; }
+
+/* ---------- Laptops narrower than the design size ---------- */
+@media (max-width: 1399px) and (min-width: 900px) {
+  .pyn-vp3__grid { --wc: 360px; --gap: 56px; }
+  .pyn-vp3__step { font-size: 17.5px; }
+  .vp-mark__s { --mk-s: 1.3; }
+  .pyn-vp3 .pyn-eyebrow--hi, .pyn-vp4 .pyn-eyebrow--hi { font-size: 22px; }
+  .pyn-vp3 .pyn-h2, .pyn-vp4 .pyn-h2 { font-size: 36px; }
+  .pyn-vp4 .pyn-line { font-size: 18px; }
+  .pyn-vp4__grid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); column-gap: 56px; }
+  .pyn-vp4__answers { gap: 24px; }
+  .pyn-vp4__card { padding-inline: 24px; }
+  .pyn-vp4__row { gap: 8px; }
+  .pyn-vp4__photo { padding: 0 12px; font-size: 14px; }
+  .pyn-vp4__q { font-size: 21px; }
+  .pyn-vp4__a { font-size: 16.5px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 899px) {
+  .pyn-vp3__grid { grid-template-columns: minmax(0, 1fr); row-gap: 30px; --mw: 100%; }
+  /* the phone's own framing of the drawing, in Frame A (the painted border lies outside it) */
+  .pyn-vp3__frame.pn-pic { padding: var(--fm-mount); background: var(--mount-bg); border-radius: var(--r-pic); --fo-o: 1; --fi-o: .6; --fc-o: 1; box-shadow: var(--sh-pic); }
+  .pyn-vp3__map { aspect-ratio: var(--ar-phone, 760 / 520); border-radius: calc(var(--r-pic) - 4px); }
+  .pyn-vp3 .pyn-visit__svg :is(.vm-lbl--end, .vm-compass) { display: none; }
+  .pyn-vp3 .pyn-visit__svg .vm-lbl { stroke-width: 3.5px; }
+  /* the framing: x 305–620, y 30–380 of the drawing (its edges on open ground, the wall and trees); 1 unit is about
+     1.09 px, so 13.5 units is about 14.7 px; the road's label and the gate's are moved into the view */
+  .pyn-vp3 .pyn-visit__svg .vm-lbl--road { font-size: 13.5px; letter-spacing: .1em; transform-box: fill-box; transform-origin: 50% 50%; transform: translate(-88px, 4.5px); }
+  .pyn-vp3 .pyn-visit__svg .vm-lbl--gate { font-size: 13.5px; transform: translate(6px, 0); }
+  .pyn-vp3 .pyn-visit__svg .vm-lbl--shop { font-size: 18px; stroke-width: 4px; }
+  .vp-mark__s { --mk-s: 1.1; }
+  .pyn-vp3__step { font-size: 16.5px; }
+  .pyn-vp3 .pyn-eyebrow--hi, .pyn-vp4 .pyn-eyebrow--hi { font-size: 20px; }
+  .pyn-vp3 .pyn-eyebrow:not(.pyn-eyebrow--hi), .pyn-vp4 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 13px; margin-bottom: 10px; }
+  .pyn-vp3 .pyn-h2, .pyn-vp4 .pyn-h2 { font-size: 30px; }
+  .pyn-vp4 .pyn-line { font-size: 16.5px; }
+  .pyn-vp3__note { font-size: 16px; }
+  .pyn-vp3__btns .pyn-btn { width: 100%; }
+  .pyn-vp4__grid { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .pyn-vp4__card { padding: 24px 22px 14px; max-width: none; }
+  .pyn-vp4__num { display: none; }
+  .pyn-vp4__answers { gap: 26px; padding-top: 0; justify-content: flex-start; }
+  /* the phone: "Send a photo" goes under the WhatsApp line, in line with its words */
+  .pyn-vp4__row { flex-wrap: wrap; row-gap: 0; }
+  .pyn-vp4__row .pyn-vp4__way { flex-basis: 100%; }
+  .pyn-vp4__photo { margin: -4px 0 8px 54px; padding: 0 14px; min-height: 40px; font-size: 14.5px; }
+  .pyn-vp4__q { font-size: 20px; }
+  .pyn-vp4__a { font-size: 16px; }
+}

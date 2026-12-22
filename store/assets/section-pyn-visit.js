@@ -4,36 +4,24 @@
      the map's own timeline runs in CSS (.is-in) and is finished by 1.8 s; the card follows at 1.8 s (500 ms).
    - Reduced motion, or the section already scrolled past: everything finished at once, the card shown. A fast flick or
      a jump waits for the scroll to settle (about 120 ms), then plays here or shows finished if it carried past.
-   - The card's "Open now · until 8 pm" / "Opens at 11 am" line is worked out in Karnal time (Asia/Kolkata) whatever
-     the visitor's own clock zone, and refreshed every minute while the page is open (hidden without script).
+   - The card's "Open now · until 8 pm" / "Opens at 11 am" line comes from the shared hours helper (pyn-hours.js,
+     chunk 26): Karnal time whatever the visitor's own clock zone, refreshed every minute and when the tab comes back
+     (hidden without script). The Directions link follows shop.maps.
    - The living state (the pin breathes, a glint on the route every 10 s) runs through the arbiter, which only lets it
      run while this section owns the view and the tab is visible. */
 (function () {
   "use strict";
-  var OPEN_H = 11, CLOSE_H = 20;
-
-  function karnalNow() {
-    try {
-      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
-      var h = 0, m = 0;
-      parts.forEach(function (p) { if (p.type === "hour") h = +p.value; if (p.type === "minute") m = +p.value; });
-      return h + m / 60;
-    } catch (e) {
-      var d = new Date(), u = d.getUTCHours() + d.getUTCMinutes() / 60 + 5.5;
-      return u >= 24 ? u - 24 : u;
-    }
-  }
+  /* the open-now line and the Directions link, from the shop's data (pyn-hours.js, shop.maps) */
   function openLine(sec) {
     var line = sec.querySelector("[data-open-now]"), txt = sec.querySelector("[data-open-text]");
-    if (!line || !txt) return;
-    function update() {
-      var t = karnalNow(), open = t >= OPEN_H && t < CLOSE_H;
-      txt.textContent = open ? "Open now · until 8 pm" : (t >= CLOSE_H ? "Opens tomorrow at 11 am" : "Opens at 11 am");
-      line.classList.toggle("is-open", open);
+    var dir = sec.querySelector(".pyn-visit__dir"), shop = (window.PynStore && window.PynStore.shop) || {};
+    if (dir && shop.maps) dir.href = shop.maps;
+    if (!line || !txt || !window.PynHours) return;
+    window.PynHours.watch(function (st) {
+      txt.textContent = st.text;
+      line.classList.toggle("is-open", st.open);
       line.hidden = false;
-    }
-    update();
-    setInterval(update, 60000);
+    });
   }
 
   function setup(sec) {

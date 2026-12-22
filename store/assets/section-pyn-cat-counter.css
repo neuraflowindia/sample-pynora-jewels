@@ -80,6 +80,7 @@ html.js .pyn-cc__acts[data-arrive="draw"]:not(.is-in):not(.is-done) .pyn-cc__dis
 .pyn-cc__pm::after { rotate: 90deg; }
 .pyn-cc__q[open] .pyn-cc__pm::after { rotate: 0deg; }
 .pyn-cc__a p { padding: 0 56px 24px 4px; font: 400 18px/1.6 var(--f-text); color: var(--ink-2); max-width: 60ch; }
+.pyn-cc__alink { color: var(--crimson); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .pyn-cc__q[open] .pyn-cc__a p { animation: cc-answer 250ms var(--ease-out) both; }
 @keyframes cc-answer { from { opacity: 0; translate: 0 -4px; } }
 

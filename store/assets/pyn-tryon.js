@@ -1,7 +1,8 @@
 /* Pynora store · the try-on sheet (chunk 23 §8 v2; v2 fix S5): three taps, no typing.
    Opened by any data-open-sheet="tryon" (section 8's "Book a try-on", the saved sheet; later each product page, whose
-   button adds its own piece with data-tryon-piece="id"). Days: the next seven days in Karnal's time ("Today" left out
-   once the shop has closed at 8 pm); Pieces: the saved pieces (plus the opener's piece), each with a remove × that only
+   button adds its own piece with data-tryon-piece="id"; the Visit us page's day chips open it with that day chosen,
+   data-tryon-day="YYYY-MM-DD"). Days: the next seven days in Karnal's time from PynHours (pyn-hours.js: "Today" left
+   out once the shop has closed, closed days skipped); Pieces: the saved pieces (plus the opener's piece), each with a remove × that only
    takes it out of this message. "Send on WhatsApp" opens WhatsApp to Divi with the day and one line per piece.
    Nothing is stored. */
 (function () {
@@ -11,32 +12,12 @@
   var U = window.PynUtil || {};
   var daysBox = sheet.querySelector("[data-tryon-days]"), msg = sheet.querySelector("[data-tryon-msg]");
   var piecesBox = sheet.querySelector("[data-tryon-pieces-box]"), list = sheet.querySelector("[data-tryon-pieces]"), send = sheet.querySelector("[data-tryon-send]");
-  var TZ = "Asia/Kolkata", CLOSE_HOUR = 20;
   var WA = "https://wa.me/" + (Store.whatsapp || "919991263699");
   var chosen = null, pieces = [];
 
   function esc(s) { return U.esc ? U.esc(s) : String(s); }
-  /* today's date and hour in Karnal, whatever the visitor's own clock zone */
-  function karnalNow() {
-    var parts = {};
-    try {
-      new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" })
-        .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
-    } catch (e) { var d = new Date(); parts = { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: d.getHours() }; }
-    return { y: +parts.year, m: +parts.month, d: +parts.day, h: +parts.hour % 24 };
-  }
-  function fmt(date, opts) { return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, opts)).format(date); }
-  function days() {
-    var now = karnalNow(), start = now.h >= CLOSE_HOUR ? 1 : 0, out = [];
-    for (var i = start; i < start + 7; i++) {
-      var date = new Date(Date.UTC(now.y, now.m - 1, now.d + i));
-      var key = date.toISOString().slice(0, 10);
-      var label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : fmt(date, { weekday: "short" }) + " " + date.getUTCDate();
-      var full = fmt(date, { weekday: "long" }) + ", " + date.getUTCDate() + " " + fmt(date, { month: "long" });
-      out.push({ key: key, label: label, full: full });
-    }
-    return out;
-  }
+  /* the next seven days a try-on can be booked, in Karnal's time (pyn-hours.js) */
+  function days() { return window.PynHours ? window.PynHours.days(7) : []; }
 
   var dayList = [];
   function renderDays() {
@@ -105,6 +86,9 @@
     pieces = Store.saved().filter(function (id) { return Store.get(id); });
     var extra = e.detail.opener && e.detail.opener.getAttribute && e.detail.opener.getAttribute("data-tryon-piece");
     if (extra && Store.get(extra) && pieces.indexOf(extra) === -1) pieces.unshift(extra);
+    /* a day chip outside the sheet (the Visit us page) opens it with that day chosen */
+    var day = e.detail.opener && e.detail.opener.getAttribute && e.detail.opener.getAttribute("data-tryon-day");
+    if (day) chosen = day;
     invalid(false); renderDays(); renderPieces(); update();
   });
   renderDays(); update();

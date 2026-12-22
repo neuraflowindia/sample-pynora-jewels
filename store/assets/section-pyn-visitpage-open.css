@@ -1,0 +1,268 @@
+/* Visit us page · V1 Welcome, the hand-over H and V2 How a try-on works (chunk 26 §6 as changed by §16).
+   Type (1920 / 1210 / phone): H1 48 / 44 / 32; H2 40 / 36 / 30; lines 19 / 18 / 16.5; Hindi eyebrows 24 / 22 / 20,
+   caps eyebrows 15 / 15 / 13; facts 16 / 16 / 15; buttons 15.
+   V1 (ivory; fits 970 / 770 below the 110 px header at load): words left (520 / 420 px), the painting right (784 × 588 /
+   540 × 405, 4:3; 784 only at 1700 px and wider with 1000 px of height, where the words grow in step: H1 54, line 21) in a doorway: the picture's head is an arch, a fine double gold line follows it, and a toran of
+   marigolds and mango leaves hangs along the arch with a strand at each end. One hours line: "Open every day, 11 am – 8 pm"
+   in the page, which the script turns into "Open now · until 8 pm, every day from 11 am" or "Opens at 11 am · every day
+   till 8 pm". Phone: the words (eyebrow, H1, the hours line, the address, the two buttons, WhatsApp Divi) first, then the
+   painting (327 × 218, 3:2, inset 13 px so the toran and its strands stay inside the 20 px gutter), then the line.
+   V1's opening (once per page load, as the painting comes into view; section-pyn-visitpage-open.js):
+     0 ms          the painting in warm shade (brightness .86, sepia .12): the shop before it opens
+     300–1880 ms   five warm pools come on one by one, 220 ms apart (her gold mark, then four lit niches): each reveals
+                   the full-colour copy where the light falls (a radial mask growing over 700 ms)
+     900–1900 ms   a soft band of morning sun crosses the picture diagonally, left to right; behind it the picture is whole
+   Settled: the toran's leaves sway (±1.2°, 7 s, out of step), only while V1 owns the view (the arbiter: off-screen and on
+   a hidden tab they stop). Reduced motion and without script: the picture whole at once, the leaves still.
+   H (laptops): a gold thread falls down the page's centre line, on the header pendant's x, from V2's top edge; tied to
+   the scroll it reaches V2's thread at the middle medallion's centre and spreads along it both ways; each drawing traces
+   as the thread reaches it. Reversible. A fast flick or reduced motion: everything in its final place.
+   V2 (sandstone with the jaali light, the page's one living ground): the heading left and, in the same band, a painting
+   of a bride and her mother at Divi's mirror in Frame A on the right (380 × 285 / 540 × 405); the thread falls down the
+   gutter between them. Below: a 1100 / 960 px gold thread with three pearl medallions (a heart, a day page, a hand
+   mirror); the second step carries the seven day chips (a tap opens the try-on sheet with that day chosen) and Book a
+   try-on sits centred under them. Phone: the heading, the painting, then the steps with the thread running down through
+   the medallions' centres (34 px in from the content edge), Book a try-on last. */
+
+@property --r1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --r2 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --r3 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --r4 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --r5 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --sun { syntax: "<percentage>"; inherits: false; initial-value: -20%; }
+
+/* ================================================================ V1 · Welcome */
+.pyn-section.pyn-vp1 { padding-block: clamp(40px, 6svh, 72px); }
+@media (min-width: 900px) { .pyn-section.pyn-vp1 { min-height: calc(100svh - var(--hdr-h)); } }
+.pyn-vp1__grid { --wc: 540px; --gap: 72px;
+  --pw: min(700px, calc(100% - var(--wc) - var(--gap)), calc((100svh - var(--hdr-h) - 2 * clamp(40px, 6svh, 72px) - 70px) * 4 / 3));
+  display: grid; grid-template-columns: minmax(0, var(--wc)) var(--pw); column-gap: var(--gap); justify-content: space-between; align-items: center; }
+.pyn-vp1__words { display: grid; justify-items: start; }
+.pyn-vp1__head { margin-bottom: 0; }
+.pyn-vp1 .pyn-eyebrow--hi { font-size: 24px; margin-bottom: 4px; }
+.pyn-vp1 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; margin-bottom: 14px; }
+.pyn-vp1 .pyn-h1 { font-size: 48px; line-height: 1.1; max-width: 13em; }
+.pyn-vp1 .pyn-vp1__line { font-size: 19px; margin-top: 18px; max-width: 40ch; }
+.pyn-vp1__facts { margin-top: 22px; display: grid; gap: 4px; font: 400 16px/1.5 var(--f-text); color: var(--ink-2); }
+.pyn-vp1__now { display: flex; align-items: center; gap: 10px; font: 600 16px/1.4 var(--f-text); color: var(--ink); font-variant-numeric: lining-nums; margin-bottom: 2px; }
+.pyn-vp1__now[hidden] { display: none; }
+.pyn-vp1__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgb(180 142 82 / .18); flex: none; }
+.pyn-vp1__now.is-open .pyn-vp1__dot { background: #5F7A52; box-shadow: 0 0 0 3px rgb(95 122 82 / .2); }
+.pyn-vp1__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.pyn-vp1__btns .pyn-btn, .pyn-vp3__btns .pyn-btn, .pyn-vp2__cta .pyn-btn { font-size: 15px; padding: 0 26px; }
+.pyn-vp1__wa { margin-top: 14px; }
+/* V1's words are all in the first view at load: they rise in once, readable by 800 ms (no scroll trigger) */
+html.js .pyn-vp1 [data-vp-in] { animation: vp-in 450ms var(--ease) var(--d, 0ms) both; }
+@keyframes vp-in { from { opacity: 0; translate: 0 10px; } }
+
+/* ---------- The painting in its doorway ---------- */
+.pyn-vp1__art { position: relative; margin: 0; width: 100%; }
+.pyn-vp1__pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px; background: var(--parchment);
+  box-shadow: 0 2px 3px rgb(var(--oxblood) / .12), 0 26px 46px -26px rgb(var(--oxblood) / .45); isolation: isolate; }
+.pyn-vp1__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.pyn-vp1__lit { position: absolute; inset: 0; }
+.pyn-vp1__glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .5;
+  background:
+    radial-gradient(9% 12% at var(--l1x) var(--l1y), rgb(255 222 160 / .30), rgb(255 222 160 / 0)),
+    radial-gradient(9% 12% at var(--l2x) var(--l2y), rgb(255 222 160 / .30), rgb(255 222 160 / 0)),
+    radial-gradient(9% 12% at var(--l3x) var(--l3y), rgb(255 222 160 / .30), rgb(255 222 160 / 0)),
+    radial-gradient(9% 12% at var(--l4x) var(--l4y), rgb(255 222 160 / .26), rgb(255 222 160 / 0)),
+    radial-gradient(9% 12% at var(--l5x) var(--l5y), rgb(255 222 160 / .26), rgb(255 222 160 / 0)); }
+.pyn-vp1__sun { position: absolute; top: -10%; bottom: -10%; left: 0; width: 46%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(112deg, rgb(255 238 200 / 0) 20%, rgb(255 238 200 / .34) 48%, rgb(255 244 220 / .42) 52%, rgb(255 238 200 / 0) 80%);
+  transform: translateX(-110%); }
+
+/* the "before" state, only with script and until the opening plays or is finished */
+html.js .pyn-vp1__art:not(.is-done) .pyn-vp1__img:not(.pyn-vp1__img--lit) { filter: brightness(.86) sepia(.12); }
+html.js .pyn-vp1__art:not(.is-done) .pyn-vp1__lit {
+  -webkit-mask-image:
+    radial-gradient(var(--r1) var(--r1) at var(--l1x) var(--l1y), #000 30%, transparent),
+    radial-gradient(var(--r2) var(--r2) at var(--l2x) var(--l2y), #000 30%, transparent),
+    radial-gradient(var(--r3) var(--r3) at var(--l3x) var(--l3y), #000 30%, transparent),
+    radial-gradient(var(--r4) var(--r4) at var(--l4x) var(--l4y), #000 30%, transparent),
+    radial-gradient(var(--r5) var(--r5) at var(--l5x) var(--l5y), #000 30%, transparent),
+    linear-gradient(112deg, #000 calc(var(--sun) - 16%), transparent var(--sun));
+  mask-image:
+    radial-gradient(var(--r1) var(--r1) at var(--l1x) var(--l1y), #000 30%, transparent),
+    radial-gradient(var(--r2) var(--r2) at var(--l2x) var(--l2y), #000 30%, transparent),
+    radial-gradient(var(--r3) var(--r3) at var(--l3x) var(--l3y), #000 30%, transparent),
+    radial-gradient(var(--r4) var(--r4) at var(--l4x) var(--l4y), #000 30%, transparent),
+    radial-gradient(var(--r5) var(--r5) at var(--l5x) var(--l5y), #000 30%, transparent),
+    linear-gradient(112deg, #000 calc(var(--sun) - 16%), transparent var(--sun)); }
+html.js .pyn-vp1__art:not(.is-in):not(.is-done) .pyn-vp1__glow { opacity: 0; }
+.pyn-vp1__art.is-in .pyn-vp1__lit {
+  animation: vp-r1 700ms var(--ease) 300ms both, vp-r2 700ms var(--ease) 520ms both, vp-r3 700ms var(--ease) 740ms both,
+    vp-r4 700ms var(--ease) 960ms both, vp-r5 700ms var(--ease) 1180ms both, vp-sun 1000ms var(--ease-travel) 900ms both; }
+.pyn-vp1__art.is-in .pyn-vp1__glow { animation: vp-glow 1600ms var(--ease) 300ms both; }
+.pyn-vp1__art.is-in .pyn-vp1__sun { animation: vp-sunband 1000ms var(--ease-travel) 900ms both; }
+@keyframes vp-r1 { from { --r1: 0%; } to { --r1: 17%; } }
+@keyframes vp-r2 { from { --r2: 0%; } to { --r2: 15%; } }
+@keyframes vp-r3 { from { --r3: 0%; } to { --r3: 15%; } }
+@keyframes vp-r4 { from { --r4: 0%; } to { --r4: 15%; } }
+@keyframes vp-r5 { from { --r5: 0%; } to { --r5: 15%; } }
+@keyframes vp-sun { from { --sun: -20%; } to { --sun: 135%; } }
+@keyframes vp-glow { from { opacity: 0; } 55% { opacity: 1; } to { opacity: .5; } }
+@keyframes vp-sunband { 0% { opacity: 0; transform: translateX(-110%); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(230%); } }
+
+/* the doorway frame and the toran (viewBox 20 units past the sides, 30 above: see door() in tools/visit-template.mjs) */
+.vp1__door { position: absolute; left: -5%; width: 110%; max-width: none; top: -10%; height: 116.667%; overflow: visible; pointer-events: none; }
+.vp1__door--phone { display: none; top: -11.25%; height: 118.75%; }
+.vt-line { fill: none; stroke: #B48E52; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.vt-line--fine { stroke: #C9A465; stroke-width: .7px; }
+.vt-string { fill: none; stroke: #A9864D; stroke-width: .9px; vector-effect: non-scaling-stroke; }
+.vt-mg { fill: #E3A23A; stroke: #C27C22; stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.vt-mg2 { fill: #F2BE55; }
+.vt-mg3 { fill: #B5701E; }
+.vt-leaf path:first-child { fill: #66795A; }
+.vt-leaf:nth-child(even) path:first-child { fill: #7D8F74; }
+.vt-rib { fill: none; stroke: #D9C690; stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.vt-tassel { fill: #C9A465; stroke: #8C6A35; stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.vt-leaf { transform-box: fill-box; transform-origin: 50% 0; animation: vt-sway 7s ease-in-out infinite alternate paused; animation-delay: calc(var(--i) * -1.37s); }
+.vt-leaf > * { transform: none; }
+.pyn-vp1.is-living .vt-leaf { animation-play-state: running; }
+@keyframes vt-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+
+/* ---------- Laptops narrower than the design size ---------- */
+@media (max-width: 1399px) and (min-width: 900px) {
+  .pyn-vp1__grid { --wc: 420px; --gap: 56px; }
+  .pyn-vp1 .pyn-eyebrow--hi { font-size: 22px; }
+  .pyn-vp1 .pyn-h1 { font-size: 44px; }
+  .pyn-vp1 .pyn-vp1__line { font-size: 18px; }
+}
+
+/* ---------- The design size (1920 × 1080): the painting about 12 % larger, the words in step ---------- */
+@media (min-width: 1700px) and (min-height: 1000px) {
+  .pyn-vp1__grid { --wc: 520px; --gap: 56px;
+    --pw: min(784px, calc(100% - var(--wc) - var(--gap)), calc((100svh - var(--hdr-h) - 2 * clamp(40px, 6svh, 72px) - 70px) * 4 / 3)); }
+  .pyn-vp1 .pyn-eyebrow--hi { font-size: 27px; }
+  .pyn-vp1 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 16px; margin-bottom: 16px; }
+  .pyn-vp1 .pyn-h1 { font-size: 54px; }
+  .pyn-vp1 .pyn-vp1__line { font-size: 21px; margin-top: 20px; }
+  .pyn-vp1__facts, .pyn-vp1__now { font-size: 17.5px; }
+  .pyn-vp1__btns { margin-top: 30px; }
+  .pyn-vp1__btns .pyn-btn { font-size: 16.5px; min-height: 52px; padding: 0 30px; }
+  .pyn-vp1__wa { font-size: 17.5px; margin-top: 16px; }
+}
+
+/* ---------- Phone: the words and the three ways to act first, then the painting, then the line ---------- */
+@media (max-width: 899px) {
+  .pyn-section.pyn-vp1 { padding: 22px var(--side) 56px; }
+  .pyn-vp1__grid { grid-template-columns: minmax(0, 1fr); --pw: 100%; }
+  .pyn-vp1__words { display: contents; }
+  .pyn-vp1__head { order: 1; }
+  .pyn-vp1__facts { order: 2; margin-top: 12px; font-size: 15px; gap: 2px; }
+  .pyn-vp1__btns { order: 3; margin-top: 18px; gap: 10px; flex-wrap: nowrap; }
+  .pyn-vp1__btns .pyn-btn { flex: 1 1 0; min-width: 0; padding: 0 10px; }
+  .pyn-vp1__wa { order: 4; justify-self: start; margin-top: 6px; }
+  .pyn-vp1__art { order: 5; margin-top: 50px; width: auto; margin-inline: 13px; }
+  .pyn-vp1 .pyn-vp1__line { order: 6; font-size: 16.5px; margin-top: 30px; }
+  .pyn-vp1 .pn-rule { display: none; }
+  .pyn-vp1 .pyn-eyebrow--hi { font-size: 20px; margin-bottom: 2px; }
+  .pyn-vp1 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 13px; margin-bottom: 8px; }
+  .pyn-vp1 .pyn-h1 { font-size: 32px; }
+  .pyn-vp1__now { font-size: 15px; }
+  .pyn-vp1__pic { aspect-ratio: 3 / 2; }
+  .vp1__door--wide { display: none; }
+  .vp1__door--phone { display: block; }
+}
+
+/* ================================================================ H and V2 · How a try-on works */
+.pyn-section.pyn-vp2 { scroll-margin-top: -8px; } /* flush under the 64 px header after a jump (see the rest file) */
+.pyn-section.pyn-vp2 { overflow-x: clip; overflow-y: visible; background: none; }
+.pyn-vp2__ground { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 12% 6%, rgb(255 248 230 / .75), rgb(255 248 230 / 0) 70%),
+    radial-gradient(45% 55% at 92% 94%, rgb(232 214 180 / .4), rgb(232 214 180 / 0) 70%),
+    linear-gradient(180deg, #F4EADB, #F2E6D3 55%, #EFE1CB); }
+/* the hero's jaali light, falling from the upper left here, very faint, drifting only while V2 owns the view */
+.pyn-vp2__jaali { position: absolute; inset: -40px; background: url("pyn-hero-jaali-light-wide-2016.webp") 30% 0 / cover no-repeat; opacity: .24;
+  animation: vp2-jaali 18s ease-in-out infinite alternate paused, vp2-breathe 9s ease-in-out infinite alternate paused; }
+.pyn-vp2.is-living .pyn-vp2__jaali { animation-play-state: running; }
+@keyframes vp2-jaali { from { transform: translate(-20px, -6px); } to { transform: translate(22px, 8px); } }
+@keyframes vp2-breathe { from { opacity: .2; } to { opacity: .3; } }
+
+/* laptop: the heading on the left, the painting on the right (the thread falls down the gutter between them, on the
+   page's centre line), the steps on the thread below, Book a try-on centred under the day chips */
+.pyn-vp2__wrap { --pic-w: 380px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 96px;
+  grid-template-areas: "head pic" "path path" "cta cta"; align-items: center; }
+.pyn-vp2__head { grid-area: head; margin-bottom: 0; max-width: 520px; }
+.pyn-vp2__pic { grid-area: pic; justify-self: end; width: var(--pic-w); margin: 0; --ratio: 4 / 3; }
+.pyn-vp2__pic .pn-img { aspect-ratio: 4 / 3; }
+.pyn-vp2__path { grid-area: path; margin-top: clamp(30px, 4.5svh, 56px); }
+.pyn-vp2__cta { grid-area: cta; }
+.pyn-vp2 .pyn-eyebrow--hi { font-size: 24px; margin-bottom: 4px; }
+.pyn-vp2 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; margin-bottom: 14px; }
+.pyn-vp2 .pyn-h2 { font-size: 40px; }
+.pyn-vp2 .pyn-head .pyn-line { font-size: 19px; }
+
+.pyn-vp2__path { --mk: 84px; position: relative; width: min(1100px, 100%); justify-self: center; }
+.pyn-vp2__thread { position: absolute; left: 0; right: 0; top: calc(var(--mk) / 2); height: 1.5px; pointer-events: none; }
+.pyn-vp2__half { position: absolute; top: 0; height: 100%; background: linear-gradient(90deg, #B48E52, #E2C78E 50%, #B48E52); box-shadow: 0 0 5px rgb(255 214 140 / .5); }
+.pyn-vp2__half--a { left: 0; width: var(--land, 50%); transform-origin: 100% 50%; transform: scaleX(var(--qa, 1)); }
+.pyn-vp2__half--b { left: var(--land, 50%); right: 0; transform-origin: 0 50%; transform: scaleX(var(--qb, 1)); }
+.pyn-vp2__steps { position: relative; display: grid; grid-template-columns: 1fr 1.4fr 1fr; column-gap: 40px; }
+.pyn-vp2__step { display: grid; justify-items: center; align-content: start; text-align: center; }
+.pyn-vp2__mark { position: relative; display: grid; place-items: center; width: var(--mk); height: var(--mk); border-radius: 50%; background: var(--pearl); color: var(--gold-text);
+  box-shadow: 0 0 0 1px var(--card-edge), inset 0 0 0 5px var(--pearl), inset 0 0 0 6px rgb(180 142 82 / .35), var(--sh-card); }
+.pyn-vp2__knot { display: none; }
+.vp2__art { width: 52px; height: 52px; overflow: visible; }
+.vp2__art .pn-line { stroke-dasharray: 100 100; stroke-dashoffset: 0; transition: stroke-dashoffset 480ms var(--ease-travel) var(--pd, 0ms); }
+html.js .pyn-vp2__step:not(.is-traced) .vp2__art .pn-line { stroke-dashoffset: 100; transition-duration: 240ms; transition-delay: 0ms; }
+.pyn-vp2__words { display: grid; justify-items: center; margin-top: 18px; }
+.pyn-vp2__n { font: 700 13px/1 var(--f-text); letter-spacing: .16em; color: var(--gold-text); margin-bottom: 8px; }
+.pyn-vp2__title { font: 400 23px/1.25 var(--f-display); color: var(--ink); text-wrap: balance; }
+.pyn-vp2__text { font: 400 17px/1.5 var(--f-text); color: var(--ink-2); margin-top: 6px; max-width: 30ch; text-wrap: pretty; }
+.pyn-vp2__saved { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: 600 15px/1.4 var(--f-text); color: var(--crimson); }
+.pyn-vp2__saved[hidden] { display: none; }
+.pyn-vp2__saved svg { width: 17px; height: 17px; fill: var(--crimson); }
+.pyn-vp2__days { justify-content: center; margin-top: 14px; align-content: flex-start; max-width: 420px; }
+.pyn-vp2__days .pyn-chip { min-height: 44px; padding: 0 13px; font-size: 15px; white-space: nowrap; transition: background-color .18s var(--ease-out), box-shadow .18s var(--ease-out), scale .12s var(--ease-out); }
+.pyn-vp2__days .pyn-chip:active { scale: .97; }
+.pyn-vp2__cta { display: flex; justify-content: center; margin-top: 18px; }
+
+/* H: the thread that hangs from the toran (placed and scaled by the script; without script it is not there) */
+.pyn-vp2__drop { position: absolute; z-index: 2; left: var(--dx, 0); top: var(--dy, 0); width: 1.5px; height: var(--dh, 0); pointer-events: none; display: none; }
+.pyn-vp2__drop.is-set { display: block; }
+.pyn-vp2__drop span { position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(var(--qd, 1));
+  background: linear-gradient(180deg, #B48E52, #E2C78E 40%, #C9A465); box-shadow: 0 0 5px rgb(255 214 140 / .45); }
+
+@media (min-width: 1700px) { .pyn-vp2__wrap { --pic-w: 540px; } }
+@media (max-width: 1399px) and (min-width: 900px) {
+  .pyn-vp2__path { width: min(960px, 100%); --mk: 76px; }
+  .pyn-vp2__head { max-width: 430px; }
+  .pyn-vp2 .pyn-eyebrow--hi { font-size: 22px; }
+  .pyn-vp2 .pyn-h2 { font-size: 36px; }
+  .pyn-vp2 .pyn-head .pyn-line { font-size: 18px; }
+  .pyn-vp2__steps { column-gap: 28px; }
+  .pyn-vp2__title { font-size: 21px; }
+  .pyn-vp2__text { font-size: 16.5px; }
+}
+
+/* Phone: the thread runs down the left (under the toran's strand), the steps beside it */
+@media (max-width: 899px) {
+  .pyn-section.pyn-vp2 { padding-block: 64px 56px; }
+  .pyn-vp2 .pyn-eyebrow--hi { font-size: 20px; }
+  .pyn-vp2 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 13px; margin-bottom: 10px; }
+  .pyn-vp2 .pyn-h2 { font-size: 30px; }
+  .pyn-vp2 .pyn-head .pyn-line { font-size: 16.5px; }
+  .pyn-vp2__path { --mk: 52px; --tx: calc(8px + var(--mk) / 2 - .75px); }
+  .pyn-vp2__thread { left: var(--tx); right: auto; top: calc(var(--mk) / 2); bottom: var(--tb, calc(var(--mk) / 2)); width: 1.5px; height: auto; }
+  .pyn-vp2__half { left: 0; width: 100%; background: linear-gradient(180deg, #B48E52, #E2C78E 50%, #B48E52); }
+  .pyn-vp2__half--a { top: 0; height: 100%; transform-origin: 50% 0; transform: scaleY(var(--qa, 1)); }
+  .pyn-vp2__half--b { display: none; }
+  .pyn-vp2__steps { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+  .pyn-vp2__step { grid-template-columns: var(--mk) minmax(0, 1fr); column-gap: 16px; justify-items: start; text-align: start; padding-left: 8px; }
+  .pyn-vp2__mark { justify-self: start; }
+  .vp2__art { width: 34px; height: 34px; }
+  .pyn-vp2__words { justify-items: start; margin-top: 0; }
+  .pyn-vp2__n { display: none; }
+  .pyn-vp2__title { font-size: 19px; }
+  .pyn-vp2__text { font-size: 16px; margin-top: 4px; }
+  .pyn-vp2__days { justify-content: flex-start; min-height: 0; margin-top: 12px; gap: 6px; }
+  .pyn-vp2__days .pyn-chip { padding: 0 11px; font-size: 14.5px; }
+  .pyn-vp2__wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "pic" "path" "cta"; }
+  .pyn-vp2__pic { width: 100%; justify-self: stretch; margin-top: 28px; }
+  .pyn-vp2__path { margin-top: 34px; }
+  .pyn-vp2__cta { margin-top: 30px; }
+  .pyn-vp2__cta .pyn-btn { width: 100%; }
+}
