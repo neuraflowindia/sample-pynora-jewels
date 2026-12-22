@@ -147,8 +147,9 @@
   .pyn-bp__home { order: 5; }
   .pyn-bp__bar { order: 6; position: sticky; bottom: 0; z-index: 5; margin: 24px calc(-1 * var(--side)) 0; padding: 11px var(--side) calc(11px + env(safe-area-inset-bottom)); border: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center;
     background: var(--pearl); box-shadow: 0 -1px 0 rgb(176 144 90 / .5), 0 -14px 24px -18px rgb(var(--oxblood) / .5); }
-  .pyn-bp__total { grid-template-columns: auto 1fr; gap: 0 7px; font-size: 15px; } .pyn-bp__total .pyn-price { font-size: 20px; } .pyn-bp__total small { white-space: nowrap; }
+  .pyn-bp__total { grid-template-columns: auto 1fr; gap: 0 6px; font-size: 15px; white-space: nowrap; } .pyn-bp__total .pyn-price { font-size: 20px; } .pyn-bp__total small { white-space: nowrap; }
   .pyn-bp__go { margin: 0; padding-inline: 10px; gap: 7px; font-size: 16px; white-space: nowrap; }
 }
-@media (max-width: 387px) { .pyn-bp__go .pyn-ico { display: none; } }
+@media (max-width: 399px) { .pyn-bp__go .pyn-ico { display: none; } }
+@media (max-width: 379px) { .pyn-bp__bar { column-gap: 9px; } .pyn-bp__go { padding-inline: 6px; font-size: 15px; } }
 @media (max-width: 349px) { .pyn-bp__bar { grid-template-columns: 1fr; gap: 8px; } }

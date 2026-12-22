@@ -19,7 +19,7 @@
 
 .dkq-body { padding: 64px var(--side) 92px; background: var(--pat-lattice-ivory), linear-gradient(180deg, var(--silk), #F0E6D3); background-size: var(--pat-size), auto; }
 @media (min-width: 900px) { .dkq-all { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 2.6vw, 48px); align-items: start; } .dkq-all.is-finding { grid-template-columns: minmax(0, 820px); justify-content: center; } }
-.dkq-col { display: grid; gap: clamp(28px, 2.6vw, 48px); } .dkq-all.is-finding .dkq-col { gap: 24px; } .dkq-all.is-finding .dkq-col + .dkq-col:has(.dkq-g:not([hidden])) { margin-top: 24px; }
+.dkq-col { display: grid; gap: clamp(28px, 2.6vw, 48px); }
 .dkq-g { position: relative; border-radius: 22px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 34px 40px -36px rgb(var(--oxblood) / .5); overflow: clip; scroll-margin-top: 38px; }
 /* the head of a group: the drawing in gold on deep sage */
 .dkq-h { position: relative; display: flex; align-items: center; min-height: 108px; padding: 18px 210px 18px 32px; font: 400 29px/1.2 var(--f-display); color: var(--gold-light); background: radial-gradient(70% 160% at 82% 40%, #5C6C53, rgb(92 108 83 / 0) 70%), var(--sage-deep); text-wrap: balance; }
@@ -33,7 +33,9 @@
 .dkq-q summary .pyn-ico { flex: none; width: 20px; height: 20px; color: var(--crimson); transition: rotate .25s var(--ease-out); }
 .dkq-q[open] summary .pyn-ico { rotate: 45deg; }
 .dkq-a { padding: 0 66px 24px 32px; font-size: 18px; line-height: 1.6; } .dkq-a p + p { margin-top: 14px; }
-.dkq-q[hidden], .dkq-g[hidden], .dkq-col:not(:has(.dkq-g:not([hidden]))) { display: none; }
+/* what she asked for, the best answer first, in one card */
+.dkq-found { grid-column: 1 / -1; border-radius: 22px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 34px 40px -36px rgb(var(--oxblood) / .5); overflow: clip; }
+.dkq-all.is-finding .dkq-col, .dkq-found[hidden] { display: none; }
 .dkq-none { grid-column: 1 / -1; display: grid; justify-items: center; gap: 20px; padding: 6px 0 30px; text-align: center; font: 400 26px/1.35 var(--f-display); } .dkq-none[hidden] { display: none; } .dkq-none .pyn-btn { font: 600 17px/1 var(--f-text); min-height: 52px; }
 /* nothing found: her own question is the one message to Divi on the page */
 body:has(.dkq-none:not([hidden])) .dk-foot { display: none; }
@@ -43,6 +45,6 @@ body:has(.dkq-none:not([hidden])) .dk-foot { display: none; }
   .dkq-form { margin-top: 24px; } .dkq-field input { height: 58px; font-size: 17px; padding: 0 16px 0 52px; } .dkq-field .pyn-ico { left: 18px; width: 22px; height: 22px; }
   .dkq-jump { margin-top: 22px; } .dkq-n { font-size: 17px; margin-top: 12px; }
   .dkq.dk-open { padding-bottom: 22px; } .dkq-body { padding-block: 34px 56px; } .dkq-col + .dkq-col { margin-top: 28px; }
-  .dkq-g { scroll-margin-top: 24px; margin-inline: -6px; border-radius: 18px; } .dkq-h { min-height: 84px; padding: 12px 132px 12px 20px; font-size: 24px; } .dkq-art { width: 104px; height: 64px; right: 14px; top: 10px; }
+  .dkq-g { scroll-margin-top: 24px; } .dkq-g, .dkq-found { margin-inline: -6px; border-radius: 18px; } .dkq-h { min-height: 84px; padding: 12px 132px 12px 20px; font-size: 24px; } .dkq-art { width: 104px; height: 64px; right: 14px; top: 10px; }
   .dkq-q summary { font-size: 19px; min-height: 58px; padding: 12px 16px 12px 20px; } .dkq-a { padding: 0 20px 20px; font-size: 17px; } .dkq-none { font-size: 22px; } .dkq-none .pyn-btn { width: 100%; } .dkq-a .pyn-btn { width: 100%; }
 }

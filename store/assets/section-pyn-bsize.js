@@ -99,13 +99,19 @@
   function fromStrip(v) { var d = v * 10 / Math.PI, i; for (i = 0; i < ORDER.length; i++) if (S.BANGLE[ORDER[i]] >= d - .35) return { size: ORDER[i], mm: d }; return { size: null, mm: d }; }
   cm.addEventListener("input", function () {
     var clean = cm.value.replace(",", ".").replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1"); if (clean !== cm.value) cm.value = clean;
-    var v = parseFloat(clean); strip = null;
-    if (!v || clean.length < 2) res.textContent = "";
-    else if (v < 14 || v > 26) res.textContent = "Type it in centimetres, about 17 to 21.";
-    else { strip = fromStrip(v); res.textContent = strip.size ? "You are a " + strip.size + "." : "Bigger than 2.10. Ask Divi, or choose a piece that opens."; if (v < 16) { res.textContent = "Smaller than 2.2. Ask Divi before you choose."; strip = null; } }
-    cm.setAttribute("aria-invalid", v && clean.length > 1 && (v < 14 || v > 26) ? "true" : "false");
-    take2.disabled = !(strip && strip.size); take2.textContent = takeText(strip && strip.size);
+    read(/^[12]?$/.test(clean) && cm.getAttribute("aria-invalid") !== "true");
   });
+  /* what she typed stays; a length no hand has is told, at once or as she leaves the box. early: "1" or "2" may still become one */
+  function read(early) {
+    var v = parseFloat(cm.value), bad = !!cm.value && !early && !(v >= 14 && v <= 26); strip = null;
+    if (!cm.value || early) res.textContent = "";
+    else if (bad) res.textContent = res.getAttribute("data-bad");
+    else { strip = fromStrip(v); res.textContent = strip.size ? "You are a " + strip.size + "." : "Bigger than 2.10. Ask Divi, or choose a piece that opens."; if (v < 16) { res.textContent = "Smaller than 2.2. Ask Divi before you choose."; strip = null; } }
+    cm.setAttribute("aria-invalid", String(bad));
+    take2.disabled = !(strip && strip.size); take2.textContent = takeText(strip && strip.size);
+  }
+  cm.addEventListener("blur", function () { read(); });
+  cm.addEventListener("keydown", function (e) { if (e.key === "Enter") read(); });
   take2.addEventListener("click", function () { if (strip && strip.size) take(strip.size, true); });
 
   Store.on("size", show);

@@ -74,7 +74,7 @@
     if (!lines.length) return; /* the last words stay while the tray empties */
     var due = Store.due(), far = !!(window.PynArrives && window.PynArrives.place().abroad), cards = Store.cards(), card = lines.some(isCard);
     var big = lines.every(function (l) { return /^(bags|gifts)$/.test(Store.get(l.id).kind); });
-    var is = { cards: cards, pieces: !cards, big: big && !cards, jewel: !big, far: far && !cards, home: !far || cards, made: due.later > 0, plain: !due.later, allmade: lines.every(function (l) { return isCard(l) || Store.get(l.id).madeToOrder; }), whatsapp: Store.checkout === "whatsapp" };
+    var is = { cards: cards, pieces: !cards, big: big && !cards, jewel: !big, far: far && !cards, home: !far || cards, made: due.later > 0, plain: !due.later, allmade: lines.every(function (l) { return isCard(l) || Store.get(l.id).madeToOrder; }), whatsapp: Store.byDivi() };
     is.allmade = is.allmade && !cards; is.stock = !cards && !is.allmade; is.cod = is.home && is.plain && !card; is.nocod = !is.cod;
     ifs.forEach(function (el) { el.hidden = !el.getAttribute("data-if").split(" ").every(function (k) { return is[k]; }); });
     put("[data-bp-total]", Store.price(due.now)); put("[data-bp-all]", Store.price(due.total)); put("[data-bp-later]", Store.price(due.later));

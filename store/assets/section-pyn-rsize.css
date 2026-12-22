@@ -28,6 +28,8 @@
 .pyn-rz__range:focus-visible ~ .pyn-rz__ring .pyn-rz__n { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 12px; }
 .pyn-rz__row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 12px; }
 .pyn-rz__mm { display: flex; align-items: center; gap: 14px; font: 500 17px/1.2 var(--f-text); color: var(--ink); } .pyn-rz__box { position: relative; display: block; } .pyn-rz__box input { width: 128px; height: 50px; padding: 0 48px 0 20px; border: 1px solid rgb(176 144 90 / .9); border-radius: 14px; background: var(--pearl); font: 500 19px/1 var(--f-text); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); text-align: right; } .pyn-rz__box input:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; } .pyn-rz__box i { position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-style: normal; color: var(--ink-2); }
+.pyn-rz:has(.pyn-rz__box input[aria-invalid="true"]) .pyn-rz__says { color: var(--crimson); }
+.pyn-rz__go .pyn-btn:disabled { opacity: .55; cursor: default; }
 .pyn-rz__box input[aria-invalid="true"] { border-color: var(--crimson); box-shadow: 0 0 0 1px var(--crimson); }
 .pyn-rz__says { margin: 20px 0 0; min-height: 1.45em; text-align: center; font: 400 clamp(21px, 1.6vw, 26px)/1.4 var(--f-display); color: var(--ink); text-wrap: balance; }
 .pyn-rz__go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; margin-top: 16px; }

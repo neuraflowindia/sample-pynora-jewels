@@ -491,6 +491,7 @@
     if (add && Store && window.PynSheets) {
       e.preventDefault();
       if (inBag()) { window.PynSheets.open("bag", add); return; }
+      if (window.PynPiece && window.PynPiece.ready && !window.PynPiece.ready()) return; // the gift card's address
       if (window.PynPiece && window.PynPiece.changes && window.PynPiece.changes()) { window.PynPiece.save(); window.PynSheets.open("bag", add); return; }
       if (add._busy) return; add._busy = true;
       var c = choice(); c.opener = add;

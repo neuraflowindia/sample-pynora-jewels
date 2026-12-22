@@ -21,11 +21,13 @@
      atCounter() → true when the post is too slow for her day but she is near enough to Karnal to fetch it
      orderUrl() → Divi's chat with that order in it · empty() → the bag and its gift note, gone (the order is with Divi)
      on("saved" | "bag" | "note" | "size" | "added", fn) → a function that stops listening. "added" comes after every
-       add() or addAll() that went in, from any page: fn(store, { ids, opener }). pyn-added.js answers it in words
-   Checkout: every <button data-checkout>. While PYN_CHECKOUT is "whatsapp" (the store runs without Shopify) this file
-   writes "Order on WhatsApp" on it, and a tap opens Divi's chat with the order, then says "pyn:ordered" on document:
-   pyn-order.js shows what happens next. With "shopify" the button keeps its own
-   word, "Checkout", and the theme's pyn-cart.js answers the tap. The theme converter sets that one line.
+       add() or addAll() that went in, from any page: fn(store, { ids, opener, lines }), lines: the bag's lines that
+       grew, with the size each went in with. pyn-added.js answers it in words
+   Checkout: every <button data-checkout>. byDivi() → true when Divi takes this bag's order: always while PYN_CHECKOUT is
+   "whatsapp" (the store runs without Shopify); with "shopify" for a bag that holds a made-to-order piece or goes abroad.
+   Then the button says "Order on WhatsApp", and a tap opens her chat with the order and says "pyn:ordered" on document:
+   pyn-order.js shows what happens next. Otherwise the button keeps its own word, "Checkout", and the theme's pyn-cart.js
+   answers the tap. The theme converter sets PYN_CHECKOUT.
    Every button.pn-heart[data-save] and button.pyn-bagbtn[data-add] (with data-add-size="2.6" where the button already
    says the size) on the page is wired here by delegation, so copies added later (the strip's copies, later sections)
    work too; hearts with the same id are kept in step.
@@ -217,13 +219,22 @@
     var A = window.PynArrives, at = A && A.place ? A.place() : {}, a = at.date && !at.abroad && !api.cards() ? A.by("bag", at.pin, at.date) : null;
     return !!(a && a.status === "no" && a.near && !a.made);
   };
+  /* a gift card's note may hold where it goes: "For Simran, simran@mail.com: Happy birthday" (section-pyn-piece-part.js) →
+     { mail, words }; askEmail() → how many cards in the bag still need an address */
+  function sent(l) {
+    var m = isCard(byId[l.id]) ? /^For (?:([^@]{1,40}?), )?([^\s@:,]+@[^\s@:,]+)(?:: ([\s\S]+))?$/.exec(l.note) : null;
+    return m ? { mail: m[2], words: m[1] ? "For " + m[1] + (m[3] ? ": " + m[3] : "") : m[3] || "" } : { mail: "", words: l.note };
+  }
+  api.askEmail = function () { return state.bag.filter(function (l) { return isCard(byId[l.id]) && !sent(l).mail; }).length; };
   function orderText() {
     var d = api.due(), out = ["Hi Divi, I would like to order:", ""], A = window.PynArrives, at = A && A.place ? A.place() : {};
-    var cards = state.bag.filter(function (l) { return isCard(byId[l.id]); }).length, only = api.cards(), fetch = api.atCounter(), ask = [];
+    var cards = api.askEmail(), only = api.cards(), fetch = api.atCounter(), ask = [];
     state.bag.forEach(function (l, i) {
       var p = byId[l.id];
       out.push((i + 1) + ". " + p.name + (l.size ? ", size " + l.size : "") + (l.qty > 1 ? ", quantity " + l.qty : "") + " · " + price(unit(l) * l.qty) + (p.madeToOrder ? " (made to order)" : ""));
-      if (l.note) out.push("   Words on it: “" + l.note + "”");
+      var go = sent(l);
+      if (go.mail) out.push("   Email it to " + go.mail);
+      if (go.words) out.push("   Words on it: “" + go.words + "”");
     });
     out.push("", "Total " + price(d.total));
     if (d.later) out.push(price(d.now) + " now, " + price(d.later) + " before it leaves");
@@ -237,33 +248,47 @@
         : a && a.status === "close" ? ". It will be close. Can you hurry it?" : "."));
       if (!fetch) ask.push("Shall I send you my address here" + (cards ? ", and the email address for the gift card?" : "?"));
       else if (cards) ask.push("Shall I send you the email address for the gift card here?");
-    } else ask.push("Shall I send you the email address for the " + (cards > 1 || state.bag[0].qty > 1 ? "gift cards" : "gift card") + " here?");
+    } else if (cards) ask.push("Shall I send you the email address for the " + (cards > 1 || state.bag[0].qty > 1 ? "gift cards" : "gift card") + " here?");
     ask.push(at.abroad && !only ? "What will the delivery cost, and how do I pay?" : "How do I pay?");
     out.push("", ask.join(" "));
     return out.join("\n").replace(/\n{3,}/g, "\n\n");
   }
-  if (PYN_CHECKOUT === "whatsapp") {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-checkout]"), function (b) {
-      b.classList.add("is-wa");
-      b.innerHTML = '<svg class="pyn-ico pyn-ico--fill" aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span>';
-    });
-    /* bubble phase: pyn-size.js, in the capture phase, first asks for a size that is missing */
-    document.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("[data-checkout]");
-      if (!b || e.defaultPrevented || !state.bag.length) return;
-      e.preventDefault();
-      var url = api.orderUrl(), w = window.open(url, "_blank");
-      if (w) w.opener = null; else location.href = url; /* a browser that opens no second window */
-      document.dispatchEvent(new CustomEvent("pyn:ordered", { detail: { opener: b } }));
+  /* Who takes this bag's order. While PYN_CHECKOUT is "whatsapp": Divi, always. With "shopify": Shopify's checkout, but Divi
+     still takes a bag it cannot serve: made to order (half now, half before it leaves; the checkout only knows the full
+     price) and a land abroad (she names the delivery cost first) */
+  api.byDivi = function () {
+    var A = window.PynArrives, at = A && A.place ? A.place() : {};
+    return PYN_CHECKOUT === "whatsapp" || api.due().later > 0 || !!at.abroad && !api.cards();
+  };
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-checkout]")), kept = buttons.map(function (b) { return b.innerHTML; });
+  function label() {
+    var divi = api.byDivi();
+    buttons.forEach(function (b, i) {
+      if (b.classList.contains("is-wa") === divi) return;
+      b.classList.toggle("is-wa", divi);
+      b.innerHTML = divi ? '<svg class="pyn-ico pyn-ico--fill" aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span>' : kept[i];
     });
   }
+  label(); api.on("bag", label);
+  document.addEventListener("pyn:arrives", label); document.addEventListener("DOMContentLoaded", label);
+  /* bubble phase: pyn-size.js, in the capture phase, first asks for a size that is missing */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-checkout]");
+    if (!b || e.defaultPrevented || !state.bag.length || !api.byDivi()) return;
+    e.preventDefault();
+    var url = api.orderUrl(), w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url; /* a browser that opens no second window */
+    document.dispatchEvent(new CustomEvent("pyn:ordered", { detail: { opener: b } }));
+  });
   /* "added" once the piece is truly in: wrapped last, after the theme's pyn-cart.js has put Shopify's answer in between */
   document.addEventListener("DOMContentLoaded", function () {
     ["add", "addAll"].forEach(function (k) {
       var own = api[k];
       api[k] = function (what, o) {
-        var p = own.apply(api, arguments), opener = k === "add" ? o && o.opener : o;
-        p.then(function () { emit("added", { ids: [].concat(what), opener: opener || null }); }, function () { /* the caller says so */ });
+        var was = {}, p, opener = k === "add" ? o && o.opener : o;
+        api.bag().forEach(function (l) { was[l.key] = l.qty; });
+        p = own.apply(api, arguments);
+        p.then(function () { emit("added", { ids: [].concat(what), opener: opener || null, lines: api.bag().filter(function (l) { return l.qty > (was[l.key] || 0); }) }); }, function () { /* the caller says so */ });
         return p;
       };
     });

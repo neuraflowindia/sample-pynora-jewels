@@ -17,6 +17,7 @@
     if (ago === null || !why) return null;
     if (why === "loose") return "loose";
     var fault = why !== "mind" && why !== "size";
+    if (why === "notas") return +ago > 7 ? "pastlook" : "look";   // "not as shown" has a last day; a hidden fault has none
     return +ago > 7 ? (fault ? "pastfault" : "past") : (fault ? "fault" : "swap");
   }
   function draw() {
@@ -27,12 +28,12 @@
     card.setAttribute("data-step", ago === null ? "1" : key ? "done" : "2");
     if (key === "swap") { var n = 7 - ago; left = (n > 1 ? W.left : n ? W.left1 : W.left0).replace("{n}", n).replace("{day}", dayAt(n)); }
     if (key) {
-      var a = W.answers[key], sage = /^(swap|fault|pastfault|loose)$/.test(key);
+      var a = W.answers[key], sage = /^(swap|fault|look|pastfault|loose)$/.test(key);
       html = p("dkr-a__t", a.t) + p("dkr-a__left", left) + p("dkr-a__p", a.p) + p("dkr-a__n", a.note);
       if (a.btn) html += '<a class="pyn-btn ' + (sage ? "pyn-btn--ivory" : "pyn-btn--crimson") + '" target="_blank" rel="noopener" href="' +
         U.esc(U.waUrl(a.wa.replace("{date}", (/^\d$/.test(ago) ? dayAt(-ago) : "")).replace("{why}", W.says[why] || ""))) + '"><svg class="pyn-ico pyn-ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>' + U.esc(a.btn) + "</a>";
       if (a.link) html += '<a class="pyn-btn pyn-btn--line-dark" href="' + a.link[1] + '">' + U.esc(a.link[0]) + "</a>";
-      box.setAttribute("data-tone", sage ? "yes" : key === "past" ? "no" : "late");
+      box.setAttribute("data-tone", sage ? "yes" : /^past/.test(key) ? "no" : "late");
     } else box.setAttribute("data-tone", "rest");
     if (last === html) return;
     last = html; say.innerHTML = html; say.classList.remove("is-new"); void say.offsetWidth; say.classList.add("is-new");

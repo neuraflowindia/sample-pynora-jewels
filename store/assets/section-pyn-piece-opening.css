@@ -119,6 +119,8 @@ body[data-no-askdivi] .pyn-askdivi { display: none !important; }
 .pyn-pp__open { appearance: none; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
 .pyn-pp__open:focus-visible { outline: 2px solid var(--navy); outline-offset: -6px; }
 .pyn-pp__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the gift card with her own words, drawn over the first picture as she types (section-pyn-piece-part.js) */
+.pyn-pp__open:has(.pyn-pp__own) { position: relative; } .pyn-pp__own { position: absolute; inset: 0; } .pyn-pp__own[hidden] { display: none; }
 /* the heart sits on the tile border at the arch's right shoulder (40° up the curve) */
 .pyn-pp__heart { position: absolute; z-index: 4; width: 44px; height: 44px;
   left: calc(50% + (var(--pw) / 2 + var(--bw) / 2) * .766 - 22px);

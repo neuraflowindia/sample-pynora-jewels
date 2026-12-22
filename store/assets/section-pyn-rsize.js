@@ -24,7 +24,8 @@
     function draw(keepBox) {
       stick.style.setProperty("--k", ((size - 6) / 20).toFixed(3)); range.value = size;
       $("[data-rz-n]").textContent = size; range.setAttribute("aria-valuetext", size + ", " + S.RING[size] + " millimetres inside");
-      if (!keepBox) { box.value = S.RING[size].toFixed(1); box.setAttribute("aria-invalid", "false"); }
+      if (!keepBox) box.value = S.RING[size].toFixed(1);
+      box.setAttribute("aria-invalid", "false"); use.disabled = false;
       says.textContent = told ? verdict(size) : F ? F.say(null) : T.start;
       var out = told && !made(size), can = F && F.can(made(size)); ask.hidden = !out && !(F && !can); see.hidden = !!out || !!F;
       use.hidden = !can; if (can) use.textContent = F.label(made(size)); if (F && made(size)) ask.href = F.ask(made(size));
@@ -46,11 +47,14 @@
     $$("[data-rz-by]").forEach(function (b) { b.addEventListener("click", function () { to(size + Number(b.getAttribute("data-rz-by"))); }); });
     box.addEventListener("input", function () {
       var clean = box.value.replace(",", ".").replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1"); if (clean !== box.value) box.value = clean;
-      var v = parseFloat(clean), good = v >= 14.2 && v <= 21.4;
-      box.setAttribute("aria-invalid", clean.length > 1 && !good ? "true" : "false");
-      if (good) to(+S.ring(v).size, true); else if (clean.length > 1) says.textContent = says.getAttribute("data-bad");
+      if (wide()) to(+S.ring(wide()).size, true); else if (/^(\.?|[12]|14\.?)$/.test(clean) && box.getAttribute("aria-invalid") !== "true" || !clean) draw(true); else wrong();
     });
-    box.addEventListener("blur", function () { draw(); });
+    /* what she typed stays: a width no ring has is told, never changed; the box fills again only when she leaves it empty */
+    function wide() { var v = parseFloat(box.value); return v >= 14.2 && v <= 21.4 ? v : 0; }
+    function wrong() { box.setAttribute("aria-invalid", "true"); says.textContent = says.getAttribute("data-bad"); use.disabled = true; }
+    function leave() { if (!box.value) draw(); else if (!wide()) wrong(); }
+    box.addEventListener("blur", leave);
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter") leave(); });
 
     /* a ring of hers laid on the screen */
     var know = $("[data-rz-know]"), lay = $("[data-rz-lay]"), card = $("[data-ruler]"), fill = $("[data-rz-fill]"), hole = $("[data-rz-hole]"), fr = $("[data-rz-fill-range]"), swap = $("[data-rz-swap]"), mm = 17.3;

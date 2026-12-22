@@ -307,9 +307,9 @@ html.js .pyn-ppk.is-waiting:not(.is-in) .pyn-ppk__pic { opacity: 0; }
   .pyn-ppb--parcel :is(.pyn-ppb__words, .pyn-ppb__know) { position: relative; z-index: 1; width: min(46%, 620px); }
 }
 
-/* hands: the gift card drawn out of its envelope, tall in a gilt edge */
-.pyn-ppb--hands .pyn-ppb__in { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); }
-.pyn-ppb__hands { position: relative; width: min(100%, calc((var(--bh) + 40px) * .84)); margin-inline: auto; padding: 7px; border-radius: 18px; background: linear-gradient(140deg, #F6E9C8, #D9BC82 46%, #F0DFB8 72%, #C9A266);
+/* mail: the foot of the gift card's email on crimson velvet, tall in a gilt edge */
+.pyn-ppb--mail .pyn-ppb__in { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); }
+.pyn-ppb__mail { position: relative; width: min(100%, calc((var(--bh) + 40px) * .84)); margin-inline: auto; padding: 7px; border-radius: 18px; background: linear-gradient(140deg, #F6E9C8, #D9BC82 46%, #F0DFB8 72%, #C9A266);
   box-shadow: inset 0 0 0 1px var(--gold-lo), 0 22px 30px -18px rgb(var(--oxblood) / .45); }
 .pyn-ppb__pane { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--gold-lo); }
 /* the packed-goods facts, one quiet line until she asks */
@@ -367,7 +367,7 @@ html.js .pyn-ppk.is-waiting:not(.is-in) .pyn-ppk__pic { opacity: 0; }
   .pyn-ppb__parcel { aspect-ratio: 1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 9%, #000 88%, transparent); }
   .pyn-ppb__parcel .pyn-ppb__stage { margin-top: -12.5%; }
   .pyn-ppb__parcel :is(.pyn-ppb__mark, .pyn-ppb__glow) { left: calc(var(--tx) * 1%); top: calc(var(--ty) * 1%); }
-  .pyn-ppb__hands { width: 100%; box-sizing: border-box; }
+  .pyn-ppb__mail { width: 100%; box-sizing: border-box; }
   .pyn-ppb__pane { aspect-ratio: 1; }
   .pyn-ppb__pane .pyn-ppb__stage { margin-top: -11%; }
   .pyn-ppb__seller { order: 5; margin-top: 14px; }

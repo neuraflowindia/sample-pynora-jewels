@@ -4,7 +4,7 @@
   "use strict";
   var box = document.querySelector("[data-dk-device]"); if (!box) return;
   var W = JSON.parse(box.getAttribute("data-dk-device")), list = box.querySelector("[data-dkp-list]"), none = box.querySelector("[data-dkp-none]"), all = box.querySelector("[data-dkp-all]"), gone = box.querySelector("[data-dkp-gone]");
-  var KEY = { "pyn.bag.v1": "bag", "pyn.saved.v1": "saved", "pyn.note.v1": "note", "pyn.sizes.v1": "sizes", "pyn.arrives.v1": "arrives" }, kept = null;
+  var KEY = { "pyn.bag.v1": "bag", "pyn.saved.v1": "saved", "pyn.note.v1": "note", "pyn.sizes.v1": "sizes", "pyn.arrives.v1": "arrives", "pyn.fivedays.v1": "days", "pyn.scale.v1": "scale" }, kept = null;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function keys() { var a = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^pyn/.test(k)) a.push(k); } } catch (e) {} return a; }
   function count(id, n) { return n === 1 ? W.rows[id][2] : W.rows[id][1].replace("{n}", n); }
@@ -15,7 +15,7 @@
     if (id === "note") { var t = typeof v === "string" ? v : v && (v.text || v.note) || ""; return t ? "“" + (t.length > 60 ? t.slice(0, 57).trim() + "…" : t) + "”" : ""; }
     if (id === "sizes") return [v && v.ring ? W.ring.replace("{s}", v.ring) : "", v && v.bangle ? W.bangle.replace("{s}", v.bangle) : ""].filter(Boolean).join(", ");
     if (id === "arrives") return [v && v.pin ? W.pin.replace("{s}", v.pin) : "", v && v.date ? new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(v.date + "T00:00:00Z")) : ""].filter(Boolean).join(", ");
-    return raw && raw !== "{}" && raw !== "[]" && raw !== "null" ? W.rows.other[1] : "";
+    return raw && raw !== "{}" && raw !== "[]" && raw !== "null" ? W.rows[id][1] : "";
   }
   function rows() {
     var out = {}, order = Object.keys(W.rows);

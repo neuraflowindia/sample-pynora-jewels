@@ -16,5 +16,6 @@
 .pyn-jrb__mlink:hover .pyn-jrb__mimg { scale: 1.06; }
 .pyn-jrb__mt { display: grid; gap: 2px; min-width: 0; } .pyn-jrb__mname { font: 400 18px/1.25 var(--f-display); text-wrap: balance; } .pyn-jrb__mlink:hover .pyn-jrb__mname { color: var(--crimson); }
 .pyn-jrb__mini .pyn-price { font-size: 17px; }
+.pyn-jrb__mto { font: 400 15px/1.3 var(--f-text); color: var(--navy); text-wrap: balance; }
 .pyn-jrb__mini .pyn-bagbtn { width: 44px; height: 44px; }
 .pyn-ico--fill { fill: currentColor; stroke: none; }

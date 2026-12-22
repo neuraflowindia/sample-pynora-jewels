@@ -6,7 +6,7 @@
 .pyn-hjg__head { margin: 0; }
 .pyn-hjg__cuts { display: flex; gap: clamp(14px, 1.6vw, 28px); perspective: 600px; }
 .pyn-hjg__cuts span { display: block; } .pyn-hjg__cut { width: clamp(56px, 5.4vw, 92px); height: clamp(56px, 5.4vw, 92px); display: block; stroke-width: 1; }
-.is-emerald { color: #1F6B45; } .is-amethyst { color: #6B3F90; } .is-aqua { color: #3D8090; } .is-sapphire { color: #2B4A8A; } .is-pink { color: #B65F72; } .is-crystal { color: #7C7466; }
+.is-emerald { color: #1F6B45; } .is-amethyst { color: #6B3F90; } .is-aqua { color: #3D8090; } .is-champagne { color: #A8764A; } .is-pink { color: #B65F72; } .is-crystal { color: #7C7466; }
 .pyn-hjg__cuts.is-live span { animation: hjg-turn 7.2s ease-in-out calc(var(--i) * 420ms) infinite; }
 @keyframes hjg-turn { 0%, 46%, 100% { transform: rotateY(0); } 23% { transform: rotateY(180deg); } }
 

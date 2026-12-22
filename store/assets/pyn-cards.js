@@ -376,7 +376,7 @@
       return !!r.about;
     });
     r.said = rules.map(function (x) { return x.w; });
-    if (of("none").length) { r.none = of("none")[0].w; return r; }
+    if (of("none").length) { r.none = of("none")[0].w; delete r.about; return r; }   /* "nose ring size" is not about rings */
     if (of("cheap").length) r.order = "price-asc"; else if (of("dear").length) r.order = "price-desc";
     var real = rules.filter(function (x) { return x.fit; });
     if (outfit) real = real.map(function (x) {               /* a red lehenga asks for what sits well beside red */

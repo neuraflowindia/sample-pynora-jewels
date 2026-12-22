@@ -33,6 +33,7 @@
 .pyn-bagfit__label { position: absolute; z-index: 5; left: 50%; width: max-content; top: calc(100% + 10px); translate: -50% 0; white-space: nowrap; text-align: center; font: 600 15.5px/1.25 var(--f-text); padding: 3px 11px 4px; border-radius: 16px; background: rgb(255 252 244 / .82); transition: background-color .2s, color .2s; }
 .pyn-bagfit__label > .pyn-ico { display: none; width: 15px; height: 15px; margin: -2px 5px 0 -2px; vertical-align: middle; stroke-width: 2.6; } .pyn-bagfit__spot[aria-pressed="true"] .pyn-bagfit__label > .pyn-ico { display: inline-block; }
 .pyn-bagfit__label small { font: italic 400 15px/1.25 var(--f-text); color: var(--crimson); display: block; } .pyn-bagfit__label small[hidden] { display: none; }
+.pyn-bagfit__label .is-phone { display: none; }
 .pyn-bagfit__spot[aria-pressed="true"] .pyn-bagfit__label { background: var(--crimson); color: #FFF8EE; } .pyn-bagfit__spot[aria-pressed="true"] small { color: #FFE9D2; }
 @media (hover: hover) and (pointer: fine) { .pyn-bagfit__spot:hover .pyn-bagfit__label { background: var(--pearl); color: var(--crimson); box-shadow: 0 0 0 1px var(--gold); } .pyn-bagfit__spot[aria-pressed="true"]:hover .pyn-bagfit__label { color: #FFF8EE; background: var(--crimson-deep); } }
 .pyn-bagfit__thing { z-index: 3; pointer-events: none; rotate: calc(var(--ar) * 1deg); filter: drop-shadow(0 1px 1px rgb(82 46 12 / .45)) drop-shadow(3px 6px 6px rgb(82 46 12 / .32)); }
@@ -62,12 +63,15 @@ html:not(.js) .pyn-bagfit__pick { display: none; }
 @media (max-width: 899px) {
   .pyn-bagfit { --cm: min(calc((100vw - 32px) / 33.4), 11.6px, max(8.8px, calc((100svh - 247px) / 46.3))); --stage-w: 33; --stage-h: 46.3; --bag-x: 16.5; --bag-y: 24; padding: 36px 16px 0; overflow: visible; } .pyn-bagfit .pyn-tb { margin-inline: -16px; }
   .pyn-bagfit__silk { background: radial-gradient(90% 40% at 50% 38%, rgb(255 250 238 / .8), rgb(255 250 238 / 0) 78%), url("pyn-champagne-silk-960.webp") 60% 50% / cover; }
-  .pyn-bagfit__head { order: 0; justify-self: center; text-align: center; margin: 0; } .pyn-bagfit__pick { order: 1; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; scroll-margin-top: 70px; }
-  .pyn-bagfit__bag { grid-template-rows: 44px auto; padding: 5px 0 6px; font-size: 15px; letter-spacing: -.02em; border-radius: 12px; } .pyn-bagfit__bag img { height: calc(var(--ph) * 44px); }
+  .pyn-bagfit__head { order: 0; justify-self: center; text-align: center; margin: 0; } .pyn-bagfit__pick { order: 1; grid-template-columns: repeat(6, auto); justify-content: stretch; gap: 2px; scroll-margin-top: 70px; }
+  .pyn-bagfit__bag { grid-template-rows: 44px auto; min-width: 46px; padding: 5px 0 6px; font-size: 15px; letter-spacing: -.02em; border-radius: 12px; } .pyn-bagfit__bag img { height: calc(var(--ph) * 44px); }
   .pyn-bagfit__spot, .pyn-bagfit__thing { left: calc((var(--tx) - var(--sw) / 2) * var(--cm)); top: calc((var(--ty) - var(--sh) / 2) * var(--cm)); }
   .pyn-bagfit__mark, .pyn-bagfit__thing { rotate: calc(var(--tr) * 1deg); }
   .pyn-bagfit__spot::before { inset: -2px -2px -22px; min-width: 44px; left: 50%; right: auto; width: 100%; translate: -50% 0; }
   .pyn-bagfit__label { font-size: 15px; top: calc(100% + 1px); padding: 0 6px 1px; line-height: 1.2; background: rgb(255 252 244 / .9); }
+  .pyn-bagfit__label .is-wide { display: none; } .pyn-bagfit__label .is-phone { display: inline; }
+  /* the two lowest labels lie on the foot of their things, clear of the bar at her thumb */
+  .pyn-bagfit__spot[data-thing="envelope"] .pyn-bagfit__label { top: calc(100% - 16px); } .pyn-bagfit__spot[data-thing="keys"] .pyn-bagfit__label { top: calc(100% - 6px); left: calc(50% - 8px); }
   .pyn-bagfit__label small { line-height: 1.1; }
   /* name, answer, price and button stand in the bar at her thumb; here only its size and Mummy */
   .pyn-bagfit__bar { min-height: 0; padding: 0; margin: 4px 0 8px; background: none; box-shadow: none; justify-content: center; } .pyn-bagfit__say { display: flex; } .pyn-bagfit__name, .pyn-bagfit__answer, .pyn-bagfit__size, .pyn-bagfit__buy { display: none; } .pyn-bagfit__mummy { min-height: 44px; }

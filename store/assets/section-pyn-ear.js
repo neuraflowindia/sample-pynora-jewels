@@ -11,7 +11,7 @@
   var box = $("[data-ear-answer]"), W = JSON.parse(box.getAttribute("data-words")), COIN = 7.7;
   var taps = $$("[data-ear]"), coins = $$("[data-coin]"), scale = $("[data-ear-scale]"), line = $("[data-ear-line]"), timers = [];
 
-  function verdict(g) { return g < 10 ? "light" : g <= 17 ? "hours" : "chain"; }
+  function verdict(g) { return g < 10 ? "light" : g < 15 ? "hours" : "chain"; }
   function coinWords(g) { var n = g / COIN; return n < .98 ? "0" : n < 1.25 ? "1" : n < 1.62 ? "1.5" : n < 1.9 ? "1.8" : n < 2.5 ? "2" : "3"; }
   function later(fn, ms) { if (reduce || !ms) fn(); else timers.push(setTimeout(fn, ms)); }
   function set(sel, text) { $(sel).textContent = text; }

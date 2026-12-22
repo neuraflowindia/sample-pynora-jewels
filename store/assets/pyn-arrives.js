@@ -73,7 +73,7 @@
   /* ---------- The form ---------- */
   var kept = { pin: "", date: "", land: "" }, forms = [], n = 0;
   function load() {
-    try { var k = JSON.parse(window.localStorage.getItem(KEY)) || {}; kept = { pin: String(k.pin || "").slice(0, 6), date: validDate(k.date) && k.date >= today() ? k.date : "", land: k.land === "?" || countryOf(k.land) ? k.land : "" }; } catch (e) { /* nothing kept */ }
+    try { var k = JSON.parse(window.localStorage.getItem(KEY)) || {}; kept = { pin: /^[1-9]\d{5}$/.test(k.pin) ? k.pin : "", date: validDate(k.date) && k.date >= today() ? k.date : "", land: k.land === "?" || countryOf(k.land) ? k.land : "" }; } catch (e) { /* nothing kept */ }
   }
   function save() {
     try { window.localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* private mode: kept for this visit */ }
@@ -99,11 +99,12 @@
     if (kept.land) return slow(what) ? "Made for you in 3 to 4 weeks, then posted from Karnal." : "Leaves Karnal within 48 hours. Which country is it for?";
     return slow(what) ? "Made for you in 3 to 4 weeks, then posted free in India." : "Leaves Karnal within 48 hours, free in India.";
   }
-  /* → { html, tone, bad: "pin" | "date" } */
-  function answer(what, pin, date) {
+  /* → { html, tone, bad: "pin" | "date" }. left: she has left the PIN box with too few digits in it */
+  function answer(what, pin, date, left) {
     if (date && date < today()) return { html: "Pick a day that is still to come.", tone: "bad", bad: "date" };
     if (pin === "other") return { html: (slow(what) ? "Made in 3 to 4 weeks, then usually" : "Usually") + " 7 to 14 days once it leaves Karnal. " + waLink(what, pin, date, "Ask Divi for the days") + ".", tone: "rest" };
     if (/^0/.test(pin)) return { html: "An Indian PIN code starts with 1 to 9.", tone: "bad", bad: "pin" };
+    if (left && /^\d{1,5}$/.test(pin)) return { html: "Type all six digits of the PIN code.", tone: "bad", bad: "pin" };
     if (/^9/.test(pin)) return { html: "Army post takes a little longer. " + waLink(what, pin, date, "Ask Divi for the days") + ".", tone: "rest" };
     var a = by(what, pin, date);
     if (!a && date && pin !== "?") return { html: "Add your PIN code for the days.", tone: "rest" };
@@ -122,14 +123,14 @@
     var what = box.getAttribute("data-arrives"), id = "arrives-" + (++n);
     box.classList.add("pyn-arr"); box.setAttribute("role", "group"); box.setAttribute("aria-labelledby", id + "-t");
     box.innerHTML = '<p class="pyn-arr__t" id="' + id + '-t"><svg class="pyn-arr__ico" viewBox="0 0 40 28" aria-hidden="true"><path d="M12 5h16v18H12z"/><path d="M20 5v18M12 11h16M20 5c-5-5-8-1-5 0h5c5-5 8-1 5 0h-5"/><path d="M2 10h6M4 16h4M1 22h7"/></svg>Will it reach me in time?</p>' +
-      '<div class="pyn-arr__f"><label class="pyn-arr__l"><span>PIN code</span><input class="pyn-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" data-pin aria-describedby="' + id + '-a"></label>' +
+      '<div class="pyn-arr__f"><label class="pyn-arr__l"><span>PIN code</span><input class="pyn-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="7" data-pin aria-describedby="' + id + '-a"></label>' +
       '<label class="pyn-arr__l" data-land-l hidden><span>Country</span><select class="pyn-input" autocomplete="country" data-land aria-describedby="' + id + '-a"><option value="?">Choose</option>' + COUNTRIES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + "</option>"; }).join("") + "</select></label>" +
       '<label class="pyn-arr__l"><span>I need it by</span><input class="pyn-input" type="date" min="' + today() + '" data-by aria-describedby="' + id + '-a"></label></div>' +
       '<button class="pyn-arr__swap" type="button" data-swap></button>' +
       '<div class="pyn-arr__room"><p class="pyn-arr__a" id="' + id + '-a" aria-live="polite" data-answer></p>' +
       '<p class="pyn-arr__a pyn-arr__size" aria-hidden="true"><strong>Cutting it fine:</strong> it should reach Kurukshetra side between Wed 26 May and Wed 28 May. <strong>Ask Divi to hurry it</strong>.</p></div>' +
       '<p class="pyn-arr__far" data-far hidden>' + FAR + "</p>";
-    var pin = box.querySelector("[data-pin]"), date = box.querySelector("[data-by]"), land = box.querySelector("[data-land]"), swap = box.querySelector("[data-swap]"), far = box.querySelector("[data-far]"), out = box.querySelector("[data-answer]"), last = null;
+    var pin = box.querySelector("[data-pin]"), date = box.querySelector("[data-by]"), land = box.querySelector("[data-land]"), swap = box.querySelector("[data-swap]"), far = box.querySelector("[data-far]"), out = box.querySelector("[data-answer]"), last = null, left = false;
     function show() {
       if (pin.value !== kept.pin) pin.value = kept.pin;
       if (date.value !== kept.date && document.activeElement !== date) date.value = kept.date;
@@ -138,7 +139,7 @@
       if (kept.land && land.value !== kept.land) land.value = kept.land;
       far.hidden = !kept.land;
       swap.textContent = kept.land ? "I live in India" : "I live outside India";
-      var a = answer(box.getAttribute("data-arrives") || what, spot(), kept.date);
+      var a = answer(box.getAttribute("data-arrives") || what, spot(), kept.date, left);
       box.setAttribute("data-tone", a.tone);
       pin.setAttribute("aria-invalid", String(a.bad === "pin")); date.setAttribute("aria-invalid", String(a.bad === "date"));
       if (a.html === last) return;
@@ -148,8 +149,13 @@
     pin.addEventListener("input", function () {
       var v = pin.value.replace(/\D/g, "").slice(0, 6);
       if (v !== pin.value) pin.value = v;
+      if (!v || v.length === 6) left = false; /* whole or empty: the reminder goes at once */
       kept.pin = v; save(); showAll();
     });
+    /* a half-typed PIN stays as she typed it, and says what is missing once she leaves the box */
+    function leave() { if (pin.value && pin.value.length < 6 && !left) { left = true; show(); } }
+    pin.addEventListener("blur", leave);
+    pin.addEventListener("keydown", function (e) { if (e.key === "Enter") leave(); });
     date.addEventListener("input", function () {
       /* a year half typed on a keyboard ("0002-…") is not a day yet */
       kept.date = validDate(date.value) && date.value.slice(0, 2) === "20" ? date.value : ""; save(); showAll();

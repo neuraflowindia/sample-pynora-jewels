@@ -198,7 +198,7 @@
     ["journal.html", "Journal", "Short reads on wearing and keeping jewellery", "notebook", "journal blog read articles tips guide"],
     ["journal-kundan-polki-jadau.html", "Kundan, polki, jadau: what is the difference?", "Told with two rings on Divi’s counter", "kundan", "kundan polki jadau difference meaning farak"],
     ["journal-red-lehenga.html", "What jewellery goes with a red lehenga?", "Three reds, three answers", "red", "red lal laal lehenga lehnga maroon rani goes"],
-    ["journal-necklines.html", "Which necklace suits my blouse?", "Five necklines, and what sits in each", "necklines", "neckline necklines blouse necklace choker long haar suits"],
+    ["journal-necklines.html", "Which necklace suits my blouse?", "Six necklines, and what sits in each", "necklines", "neckline necklines blouse necklace choker long haar suits"],
     ["journal-heavy-earrings.html", "How do I wear heavy earrings all day?", "Small tricks that take the weight", "ears", "heavy earrings earring jhumka jhumki jhumke pain ear support chain sahara bhari"],
     ["journal-storing.html", "How do I keep artificial jewellery from turning black?", "Two minutes, the night you wear it", "storing", "black tarnish storing keep artificial imitation kala"],
     ["collection-gifts.html#gift-card", "Gift card", "She picks, you pay", "gift", "gift gifts card voucher present shagun gifting"],
@@ -209,13 +209,16 @@
      were found too, so a page must hold every word; otherwise the pages holding the most of them */
   function findPages(q, narrow) {
     if (!Cards) return [];
-    var ws = Cards.terms(q).filter(function (w) { return w.length > 1; }).map(Cards.fold);
+    /* a thing the shop does not make ("nose ring", "nath") leads to Divi, not to the ring sizes; "nath return" still has its answer */
+    var r = Cards.search(q, []), no = r.none ? Cards.terms(r.none).map(Cards.fold) : [];
+    if (r.none && !r.info) return [];
+    var ws = Cards.terms(q).filter(function (w) { return w.length > 1; }).map(Cards.fold).filter(function (w) { return no.indexOf(w) === -1; });
     if (!ws.length || ws.join("").length < 3) return [];
     var hits = PAGES.map(function (p, i) {
       var hay = Cards.flat(p[1] + " " + p[4]).split(/[^a-z0-9\u0900-\u097f]+/).map(Cards.fold), n = 0;
       ws.forEach(function (w) { if (hay.some(function (h) { return h === w || (w.length > 2 && h.indexOf(w) === 0); })) n++; });
       return { n: n, i: i, p: p };
-    }).filter(function (h) { return narrow ? h.n === ws.length : h.n * 2 >= ws.length && h.n > 0; });
+    }).filter(function (h) { return (narrow ? h.n === ws.length : h.n * 2 >= ws.length && h.n > 0) && !(r.none && /size-guide/.test(h.p[0])); });
     var most = Math.max.apply(null, [0].concat(hits.map(function (h) { return h.n; })));
     return hits.filter(function (h) { return h.n === most; }).map(function (h) { return { href: h.p[0], name: h.p[1], line: h.p[2], img: h.p[3] }; });
   }

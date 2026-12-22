@@ -4,7 +4,8 @@
           { slots: [{ slot, id, others: [ids she can swap to] }], lead, tone, sit, why: [colour, neckline], note, total }
           late: made to order is left out · have: { id: day } what her other days' pouches hold (it leads only if nothing else fits)
         PynMatch.plan(table, pieces) → which piece leads each of the 720 answers, shared out so that no colour, day or neckline
-          keeps getting the same one; made at build time into table.plan. A sold piece falls back to the next best by points.
+          keeps getting the same one, and so that for one outfit, day and neckline every Light idea costs less than every Grand
+          one, its main piece and its total alike; made at build time into table.plan. A sold piece falls back to the next best.
         PynMatch.valid(table, pieces, answers, ids) → true when a set of ids (from a shared address) keeps the rules.
       The table is src/words/match.json: what may lead each day, what is never worn that day, its limits, what the eye sees
       first in a piece (the colour's reason is said of that and nothing else), where a necklace sits on each neckline.
@@ -14,7 +15,7 @@
   var win = typeof window === "undefined" ? {} : window;
 
   /* ---------- 1 · The rules ---------- */
-  var NEUTRAL = ["gold", "polki", "pearl", "crystal"];
+  var NEUTRAL = ["gold", "polki", "pearl", "crystal"], CLEAR = { polki: "clear", crystal: "clear" };
   function by(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
   function at(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return -1; }
   function has(a, x) { return (a || []).indexOf(x) !== -1; }
@@ -22,6 +23,8 @@
   function smallEar(t, p) { return p.spec.weight <= t.rules.smallEar.weight && p.spec.drop <= t.rules.smallEar.drop; }
   function heavy(t, p) { return (kindOf(p) === "neck" && p.spec.weight >= t.rules.heavyNeck) || (kindOf(p) === "ear" && (p.spec.weight >= t.rules.heavyEar || !smallEar(t, p))); }
   function metal(t, p) { return has(t.rules.bothTones, p.id) ? "both" : has(t.rules.silver, p.id) ? "silver" : "gold"; }
+  /* earrings beside a necklace repeat one of its stones (polki-style glass and crystal are both clear stones) */
+  function shares(t, a, b) { var mine = t.shows[a.id].map(function (x) { return CLEAR[x] || x; }); return t.shows[b.id].some(function (x) { return has(mine, CLEAR[x] || x); }); }
   function agree(t, a, b) { a = metal(t, a); b = metal(t, b); return a === b || a === "both" || b === "both"; }
   function eyeOf(t, col, p) { /* what the eye sees first in this piece, and where that stands among the outfit's stones */
     var best = null;
@@ -61,7 +64,7 @@
   function key(t, a) { return ((at(t.colours, a.colour) * t.days.length + at(t.days, a.day)) * t.necks.length + at(t.necks, a.neck)) * t.styles.length + at(t.styles, a.style); }
   function order(t, pieces, a) {
     var all = leads(t, pieces, a), out = [];
-    if (t.plan) t.plan.rows.forEach(function (row) { var id = t.plan.ids[row.charCodeAt(key(t, a)) - 48]; all.forEach(function (x) { if (x.p.id === id && out.indexOf(x) === -1) out.push(x); }); });
+    if (t.plan) t.plan.rows.forEach(function (row) { var id = t.plan.ids[row.charCodeAt(key(t, a)) - 48]; all.forEach(function (x) { if (x.p.id === id && out.indexOf(x) === -1) { x.planned = true; out.push(x); } }); });
     all.forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); });
     if (!a.have) return out;
     return out.filter(function (x) { return !a.have[x.p.id]; }).concat(out.filter(function (x) { return a.have[x.p.id]; }));
@@ -71,7 +74,7 @@
     var col = by(t.colours, a.colour), day = by(t.days, a.day), mine = t.shows[lead.id], multi = has(mine, "multi"), plainLead = !mine.some(function (x) { return !has(NEUTRAL, x); }), list = [];
     pool(t, pieces, a).forEach(function (p) {
       if (p.id === lead.id || !has(kinds, kindOf(p)) || p.price > left) return;
-      if (kindOf(p) === "ear" && !(heavy(t, lead) ? smallEar(t, p) : p.spec.weight < t.rules.heavyEar)) return;
+      if (kindOf(p) === "ear" && (!(heavy(t, lead) ? smallEar(t, p) : p.spec.weight < t.rules.heavyEar) || !shares(t, p, lead) || p.price > lead.price)) return; /* the necklace stays the main piece */
       if (kindOf(p) === "finger" && chosen.some(function (q) { return q.id === "kundan-haathphool"; })) return; /* it has a ring of its own */
       var tone = t.shows[p.id][0], plain = has(NEUTRAL, tone), s = 0;
       var others = chosen.slice(1).map(function (q) { return t.shows[q.id][0]; }).filter(function (x) { return !has(NEUTRAL, x); });
@@ -128,14 +131,24 @@
     return { slots: slots, lead: p.id, tone: m ? m.tone : null, sit: kindOf(p) === "neck" ? (s ? s.sit : p.spec.sit) : "ears", why: [m ? col.why[m.tone] : "", neckWhy(t, neck, p)], note: day.note || "",
       total: slots.reduce(function (n, x) { return n + (x.off ? 0 : by(pieces, x.id).price); }, 0) };
   }
+  /* the plan keeps Light below Grand; when her other days or a near date change either look, the ideas still below Grand come first */
+  function light(t, pieces, a, all) {
+    if (a.style !== "light" || !t.plan || !(a.have || a.late)) return all;
+    var g = {}, k, top, G; for (k in a) g[k] = a[k]; g.style = "grand"; top = order(t, pieces, g); if (!top.length) return all;
+    G = build(t, pieces, g, top[0], top, 0);
+    function under(x, i) { return x.p.price < top[0].p.price && build(t, pieces, a, x, all, i).total < G.total; }
+    return all.filter(function (x) { return under(x, 0); }).concat(all.filter(function (x) { return !under(x, 0); }));
+  }
   function known(t, a) { return at(t.colours, a.colour) !== -1 && at(t.days, a.day) !== -1 && at(t.necks, a.neck) !== -1 && at(t.styles, a.style) !== -1; }
   function look(t, pieces, a, n) {
     n = n || 0; if (!known(t, a)) return null;
-    var all = order(t, pieces, a); return all[n] ? build(t, pieces, a, all[n], all, n) : null;
+    var all = light(t, pieces, a, order(t, pieces, a));
+    if (n && t.plan && n >= all.filter(function (x) { return x.planned; }).length) return null; /* two good ideas are better than a third that breaks the order of Light and Grand */
+    return all[n] ? build(t, pieces, a, all[n], all, n) : null;
   }
   /* the same look round another lead piece (she swapped the necklace) */
   function withLead(t, pieces, a, id, n) {
-    var all = order(t, pieces, a), L = all.filter(function (x) { return x.p.id === id; })[0];
+    var all = light(t, pieces, a, order(t, pieces, a)), L = all.filter(function (x) { return x.p.id === id; })[0];
     return L ? build(t, pieces, a, L, all, n) : null;
   }
   function heavies(t, pieces, ids) { return ids.filter(function (id) { var p = by(pieces, id); return p && heavy(t, p); }); }
@@ -144,7 +157,9 @@
     return ids.length > 0 && ids.every(function (id) { var p = by(pieces, id); return p && !p.soldOut && p.spec && t.shows[id] && allowed(day, p); }) && heavies(t, pieces, ids).length <= 1;
   }
   /* Who leads what: every answer starts with its best piece, then answers change hands as long as the whole gets better.
-     A repeat costs more the closer it is: the same colour, the same day, and most of all the same blouse on another of her days. */
+     A repeat costs more the closer it is: the same colour, the same day, and most of all the same blouse on another of her days.
+     Light and Grand of one question are chosen as a pair: a piece may lead Light only when it, and the whole look round it,
+     costs less than every look already given to Grand, and the other way about. */
   function plan(t, pieces) {
     var A = [], ids = [], rows = [], pins = t.pins || {};
     t.colours.forEach(function (c) { t.days.forEach(function (d) { t.necks.forEach(function (k) { t.styles.forEach(function (s) { A.push({ colour: c.id, day: d.id, neck: k.id, style: s.id }); }); }); }); });
@@ -152,6 +167,20 @@
     all.forEach(function (l) { l.forEach(function (x) { if (ids.indexOf(x.p.id) === -1) ids.push(x.p.id); }); }); ids.sort();
     var COST = [[.045, function (a) { return ""; }], [.3, function (a) { return "c" + a.colour; }], [.14, function (a) { return "d" + a.day; }], [.5, function (a) { return "cd" + a.colour + a.day; }],
       [2.6, function (a) { return "me" + a.colour + a.neck + a.style; }], [1.1, function (a) { return "cn" + a.neck + a.style + a.day; }], [1.2, function (a) { return "mine" + a.neck + a.style; }], [1.6, function (a) { return "ls" + a.colour + a.day + a.neck; }]];
+    /* Grand takes its turn first: it has the dear pieces to itself, and Light always finds something below them */
+    var pair = A.map(function (a, i) { return a.style === "light" ? i + 1 : i - 1; }), turns = A.map(function (a, i) { return i; }).filter(function (i) { return A[i].style !== "light"; }).concat(A.map(function (a, i) { return i; }).filter(function (i) { return A[i].style === "light"; })), made = {};
+    /* the whole look round one lead piece, as her n-th idea: what it costs, and whether it leaves her ears bare */
+    function whole(i, id, n) { var q = i + " " + id + " " + n; if (!made[q]) { var x = all[i].filter(function (y) { return y.p.id === id; })[0], b = build(t, pieces, A[i], x, all[i], n); made[q] = { lead: x.p.price, total: b.total, bare: x.sit !== "ears" && !has(t.rules.withEarrings, id) && !b.slots.some(function (s) { return s.slot === "ears"; }) }; } return made[q]; }
+    function inOrder(i, id, who) {
+      var x = whole(i, id, taken[i].length), light = A[i].style === "light", j = pair[i];
+      return taken[j].map(function (o, k) { return whole(j, o, k); }).concat(who[j] ? [whole(j, who[j], taken[j].length)] : []).every(function (y) { return light ? x.lead < y.lead && x.total < y.total : x.lead > y.lead && x.total > y.total; });
+    }
+    /* how far this piece is from leaving three ideas to the other one of the pair */
+    function short(i, id) {
+      var q = "short " + i + " " + id, light = A[i].style === "light", x = whole(i, id, 0);
+      if (made[q] === undefined) made[q] = Math.pow(Math.max(0, 3 - all[pair[i]].filter(function (o) { var y = whole(pair[i], o.p.id, 0); return light ? y.lead > x.lead && y.total > x.total : y.lead < x.lead && y.total < x.total; }).length), 2);
+      return made[q];
+    }
     var KEYS = A.map(function (a) { return COST.map(function (c) { return c[1](a); }); });
     for (var r = 0; r < 3; r++) {
       var n = {}, who = A.map(function () { return null; }), moved = 1, round = 0;
@@ -159,12 +188,12 @@
       var put = function (i, id, d) { for (var k = 0; k < COST.length; k++) { var q = k + KEYS[i][k] + id; n[q] = (n[q] || 0) + d; } };
       while (moved && round++ < 40) {
         moved = 0;
-        A.forEach(function (a, i) {
-          var pin = r === 0 && pins[[a.colour, a.day, a.neck, a.style].join(" ")], was = who[i], best = null;
+        turns.forEach(function (i) {
+          var a = A[i], pin = r === 0 && pins[[a.colour, a.day, a.neck, a.style].join(" ")], was = who[i], best = null;
           if (was) put(i, was, -1);
           all[i].forEach(function (x) {
-            if (taken[i].indexOf(x.p.id) !== -1 || (pin && x.p.id !== pin)) return;
-            var v = x.s - cost(i, x.p.id);
+            if (taken[i].indexOf(x.p.id) !== -1 || (pin && x.p.id !== pin) || !inOrder(i, x.p.id, who)) return;
+            var v = x.s - cost(i, x.p.id) - (whole(i, x.p.id, taken[i].length).bare ? 1.5 : 0) - 1.6 * short(i, x.p.id); /* a necklace that leaves her ears bare gives way to one that does not */
             if (r === 1 && taken[i][0] && (kindOf(x.p) === "ear") !== (kindOf(by(pieces, taken[i][0])) === "ear")) v += 2.5; /* the second idea is another kind of look where it can be */
             if (!best || v > best.v + 1e-9) best = { id: x.p.id, v: v };
           });

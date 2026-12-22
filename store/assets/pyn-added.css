@@ -8,7 +8,8 @@
 .pyn-added__t { min-width: 0; font: 400 16px/1.3 var(--f-text); }
 .pyn-added__t b { display: block; font: 400 19px/1.25 var(--f-display); }
 .pyn-added__wa { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sage-deep); color: #FFF8EE; } .pyn-added__wa svg { width: 26px; height: 26px; } .pyn-added__t.is-wide { grid-column: span 2; padding-block: 4px; }
-.pyn-added__n { display: block; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pyn-added__n { display: block; color: var(--ink-2); text-wrap: balance; }
+.pyn-added__more { display: block; text-wrap: balance; font-size: 15.5px; color: var(--ink-2); }
 .pyn-added__go { appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 17px; border-radius: 999px; background: var(--crimson); color: #FFF8EE; font: 600 16px/1 var(--f-text); white-space: nowrap; transition: background-color .18s var(--ease-out), scale .12s var(--ease-out); }
 .pyn-added__go:active { scale: .97; }
 .pyn-added__go:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }

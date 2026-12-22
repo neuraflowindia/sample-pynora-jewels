@@ -141,7 +141,7 @@ html.js .pyn-nk__set[data-later] { display: none; }
   .pyn-nk__ask { display: grid; margin: 12px 0 0; padding: 0 14px; }
   .pyn-nk__q, .pyn-nk__why { grid-area: 1 / 1; align-self: end; } .pyn-nk__q { font-size: 18px; line-height: 1.2; padding-left: 6px; min-height: 40px; display: flex; align-items: end; }
   .pyn-nk__why { font-size: 15px; line-height: 1.33; margin: 0; min-height: 0; padding-left: 6px; } .pyn-nk.has-neck .pyn-nk__q { visibility: hidden; }
-  .pyn-nk__necks { grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 6px; } .pyn-nk__neck { padding: 5px 0; min-height: 44px; place-content: center; } .pyn-nk__neck svg { width: 42px; height: 36px; } .pyn-nk__neck span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  /* six in one row, each as wide as its name asks */ .pyn-nk__necks { display: flex; gap: 5px; margin-top: 6px; } .pyn-nk__neck { flex: 1 0 auto; min-width: 45px; padding: 4px 2px 3px; min-height: 44px; place-content: center; } .pyn-nk__neck svg { width: 38px; height: 32px; } .pyn-nk__neck span { font-size: 15px; line-height: 1.2; } .pyn-nk__neck[aria-pressed="true"] { font-weight: 500; }
   .pyn-nk__show { align-self: stretch; padding-top: 12px; min-width: 0; }
   .pyn-nk__sethead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .pyn-nk__set .pyn-nk__list.pyn-nk__list { --pic: 100%; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 14px; padding: 5px 14px 8px; scrollbar-width: none; }
