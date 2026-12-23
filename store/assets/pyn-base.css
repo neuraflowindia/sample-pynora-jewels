@@ -48,6 +48,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .pyn-name { font: 400 21px/1.3 var(--f-display); color: var(--ink); text-wrap: balance; }
 .pyn-name--feature { font-size: 24px; line-height: 1.25; }
 .pyn-price { font: 600 19px/1.3 var(--f-text); color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; }
+/* the price before, when a piece's price came down */
+.pyn-was { font-weight: 400; font-size: .84em; letter-spacing: 0; color: var(--ink-2); white-space: nowrap; }
 .pyn-caps { font: 600 13.5px/1.3 var(--f-text); letter-spacing: .08em; text-transform: uppercase; }
 .pyn-small { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 .pyn-mto { color: var(--navy); }

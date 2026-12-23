@@ -81,7 +81,7 @@
     return l;
   }
 
-  var state = { saved: [], bag: [], note: "", sizes: {} };
+  var state = { saved: [], bag: [], note: "", sizes: {}, offers: [] };
   function load() {
     var s = read(KEYS.saved, []), b = read(KEYS.bag, []), n = read(KEYS.note, "");
     state.saved = Array.isArray(s) ? s.filter(function (id) { return byId[id]; }) : [];
@@ -102,7 +102,7 @@
     emit("bag");
   }
 
-  var listeners = { saved: [], bag: [], note: [], size: [], added: [] };
+  var listeners = { saved: [], bag: [], note: [], size: [], added: [], offers: [] };
   function emit(name, detail) {
     (listeners[name] || []).slice().forEach(function (fn) { try { fn(api, detail); } catch (e) { setTimeout(function () { throw e; }); } });
     document.dispatchEvent(new CustomEvent("pyn:store", { detail: { name: name } }));
@@ -110,6 +110,8 @@
 
   var fmt = (window.Intl && Intl.NumberFormat) ? new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }) : null;
   function price(n) { n = Math.round(Number(n) || 0); return "₹" + (fmt ? fmt.format(n) : String(n)); }
+  /* a price that came down: the one before it, struck through (piece.was; n pieces). "" when there is none */
+  function was(p, n) { return p && p.was > p.price ? ' <s class="pyn-was"><span class="pyn-vh">before </span>' + price(p.was * (n || 1)) + "</s>" : ""; }
 
   /* by key; a plain id while only one line has it */
   function line(key) {
@@ -135,6 +137,7 @@
     noteMax: NOTE_MAX,
     get: function (id) { return byId[id] || null; },
     price: price,
+    was: was,
     isSaved: function (id) { return state.saved.indexOf(id) !== -1; },
     toggleSave: function (id) {
       if (!byId[id]) return false;
@@ -145,6 +148,18 @@
     saved: function () { return state.saved.slice(); },
     bag: function () { return state.bag.map(copy); },
     count: function () { return state.bag.reduce(function (s, l) { return s + l.qty; }, 0); },
+    /* what the shop takes off the whole bag by itself, as Shopify answers it: [{ title, amount }] (pyn-cart.js) */
+    offers: function () { return state.bag.length ? state.offers.slice() : []; },
+    setOffers: function (list) {
+      list = (list || []).filter(function (o) { return o.amount > 0; });
+      if (JSON.stringify(list) === JSON.stringify(state.offers)) return;
+      state.offers = list; emit("offers");
+    },
+    offerRows: function (cls) {
+      return api.offers().map(function (o) { return '<p class="' + cls + '"><span>' + String(o.title).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span><span>\u2212" + price(o.amount) + "</span></p>"; }).join("");
+    },
+    /* what she pays: the pieces, less the offers, with delivery abroad */
+    total: function () { return Math.max(0, api.subtotal() - api.offers().reduce(function (s, o) { return s + o.amount; }, 0)) + api.far(); },
     subtotal: function () { return state.bag.reduce(function (s, l) { return s + unit(l) * l.qty; }, 0); },
     farPrice: PYN_FAR,
     far: function () {

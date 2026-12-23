@@ -8,7 +8,7 @@
 .dkd-kinds button[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; }
 /* the tray: a gold rim, crimson velvet, the pearls lying in it */
 .dkd-tray { padding: 12px; border-radius: 30px; background: linear-gradient(150deg, #F4E2B6, var(--gold-hi) 18%, var(--gold) 46%, #E9D2A0 62%, var(--gold-lo)); box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 44px 50px -40px rgb(var(--oxblood) / .75), 0 8px 14px -8px rgb(var(--oxblood) / .4); }
-.dkd-velvet { padding: 30px 30px 22px; border-radius: 20px; color: #FFF4E4; background: radial-gradient(90% 70% at 30% 0%, rgb(255 205 190 / .16), transparent 70%), linear-gradient(rgb(92 12 30 / .3), rgb(70 8 22 / .5)), url("pyn-tray-velvet-900.webp") center / cover; box-shadow: inset 0 10px 22px rgb(30 4 10 / .6), inset 0 -2px 6px rgb(255 214 170 / .18), inset 0 0 0 1px rgb(90 10 28 / .8); }
+.dkd-velvet { padding: 30px 30px 22px; border-radius: 20px; color: #FFF4E4; background: radial-gradient(90% 70% at 30% 0%, rgb(255 205 190 / .16), transparent 70%), linear-gradient(rgb(92 12 30 / .3), rgb(70 8 22 / .5)), url("pyn-tray-velvet-900.webp") center / cover #86182F; box-shadow: inset 0 10px 22px rgb(30 4 10 / .6), inset 0 -2px 6px rgb(255 214 170 / .18), inset 0 0 0 1px rgb(90 10 28 / .8); }
 .dkd-tray__t { font: 400 25px/1.25 var(--f-display); color: var(--gold-light); }
 .dkd-velvet ol { margin: 14px -14px 0; padding: 0; list-style: none; }
 .dkd-velvet li { position: relative; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 0 20px; align-items: center; min-height: 82px; padding: 10px 14px; border-radius: 14px; box-shadow: inset 0 1px 0 rgb(230 211 166 / .22); transition: background-color .3s, box-shadow .3s; }

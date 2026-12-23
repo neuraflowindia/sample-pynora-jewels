@@ -239,7 +239,7 @@
        to three fit, or the page only answers, two more of the kind she named follow under its name */
     var row = function (p) {
       return '<li><a class="pyn-prow" href="' + esc(p.url) + '">' + thumb(p, 56) +
-        '<span class="pyn-prow__info"><span class="pyn-prow__name">' + esc(p.name) + '</span><span class="pyn-price">' + Store.price(p.price) + "</span></span></a></li>";
+        '<span class="pyn-prow__info"><span class="pyn-prow__name">' + esc(p.name) + '</span><span class="pyn-price">' + Store.price(p.price) + Store.was(p) + "</span></span></a></li>";
     }, more = r.more || (hits.length ? null : r.about);
     var also = more ? '<li class="pyn-search__more">' + esc(more.label) + "</li>" + more.pieces.slice(0, 2).map(row).join("") : "";
     var rows = hits.slice(0, 4).map(row).join("") + (hits.length > 4 ? '<li class="pyn-search__allrow"><a class="pyn-link pyn-prow__all" href="' + searchHref(q) + '">See all ' + hits.length +
@@ -271,7 +271,7 @@
     savedList.innerHTML = pieces.map(function (p) {
       var her = p.sizes && Store.size(p.sizeOf), size = p.soldOut ? '<span class="pyn-prow__choice">Sold out</span>' : p.madeToOrder ? '<span class="pyn-prow__choice">Made to order</span>' : her && p.sizes.indexOf(her) !== -1 ? '<span class="pyn-prow__choice">Size ' + esc(her) + "</span>" : "";
       return '<li class="pyn-prow" data-id="' + esc(p.id) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64) + '</a>' +
-        '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" + size + '<span class="pyn-price">' + Store.price(p.price) + "</span></span>" +
+        '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" + size + '<span class="pyn-price">' + Store.price(p.price) + Store.was(p) + "</span></span>" +
         '<button class="pyn-iconbtn" type="button" data-unsave="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
     }).join("");
     savedEmpty.hidden = pieces.length > 0;
@@ -309,7 +309,7 @@
   });
 
   /* ---------- Bag ---------- */
-  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), bagFar = $("[data-bag-far]"), bagHome = $("[data-bag-home]"), gift = $("[data-giftnote]");
+  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), bagOffers = $("[data-bag-offers]"), bagFar = $("[data-bag-far]"), bagHome = $("[data-bag-home]"), gift = $("[data-giftnote]");
   var ICON_MINUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-minus"/></svg>', ICON_PLUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-plus"/></svg>';
   function bagRow(l) {
     /* the price stands under the name, so a gift card's amount is not said twice */
@@ -329,7 +329,7 @@
     if (bagList.getAttribute("data-ids") !== ids) { bagList.innerHTML = lines.map(bagRow).join(""); bagList.setAttribute("data-ids", ids); }
     lines.forEach(function (l) {
       var row = bagList.querySelector('[data-key="' + l.key + '"]'); if (!row) return;
-      row.querySelector("[data-line-price]").textContent = Store.price(l.price * l.qty);
+      row.querySelector("[data-line-price]").innerHTML = Store.price(l.price * l.qty) + Store.was(Store.get(l.id), l.qty);
       row.querySelector("[data-qty-n]").textContent = l.qty;
       var minus = row.querySelector('[data-qty="-1"]'), plus = row.querySelector('[data-qty="1"]');
       minus.setAttribute("aria-disabled", l.qty <= 1 ? "true" : "false");
@@ -338,7 +338,8 @@
     var empty = lines.length === 0;
     bagEmpty.hidden = !empty; bagFoot.hidden = empty; if (gift) gift.hidden = empty || (Store.cards() && !Store.note()); /* a gift card carries its own words */
     var far = Store.far();
-    if (bagSub) bagSub.textContent = Store.price(Store.subtotal() + far);
+    if (bagSub) bagSub.textContent = Store.price(Store.total());
+    if (bagOffers) bagOffers.innerHTML = Store.offerRows("pyn-bag__off");
     [bagFar, bagHome].forEach(function (p) { if (p) $("[data-far]", p).textContent = Store.price(Store.farPrice); });
     if (bagFar) bagFar.hidden = !far;
     if (bagHome) bagHome.hidden = !!far || Store.cards(); /* a gift card goes by email */
@@ -468,6 +469,7 @@
   if (Store) {
     Store.on("saved", function () { refreshCounts(); renderSaved(); });
     Store.on("bag", function () { refreshCounts(); renderBag(); });
+    Store.on("offers", renderBag);
     Store.on("size", renderSaved);
     refreshCounts(); renderSaved(); renderBag();
   }

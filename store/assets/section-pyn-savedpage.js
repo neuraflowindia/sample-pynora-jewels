@@ -18,7 +18,7 @@
     return '<div class="pyn-sp__card' + (known.indexOf(p.id) === -1 ? " is-new" : "") + '" role="listitem" data-id="' + esc(p.id) + '" style="--i:' + (i % 10) + '"><span class="pyn-sp__pin" aria-hidden="true"></span>' +
       '<a class="pyn-sp__pic" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true"><img class="pyn-sp__img" src="assets/pyn-' + esc(p.img) + '-400.webp" width="400" height="500" alt="" loading="' + (i < 5 ? "eager" : "lazy") + '" decoding="async"></a>' +
       '<button class="pn-heart pyn-sp__heart" type="button" aria-pressed="true" data-save="' + esc(p.id) + '" aria-label="Take ' + name + ' off your list">' + ico("heart") + "</button>" +
-      '<a class="pyn-sp__name" href="' + esc(p.url) + '">' + name + '</a><span class="pyn-sp__foot"><span class="pyn-price">' + Store.price(p.price) + "</span>" + size + "</span>" +
+      '<a class="pyn-sp__name" href="' + esc(p.url) + '">' + name + '</a><span class="pyn-sp__foot"><span class="pyn-price">' + Store.price(p.price) + Store.was(p) + "</span>" + size + "</span>" +
       (p.soldOut ? '<a class="pyn-btn pyn-btn--ivory pyn-sp__make" href="' + esc(U.waUrl("Hi Divi, the " + p.name + " is sold out. Can you make one for me?\n" + U.pieceLink(p))) + '" target="_blank" rel="noopener">Ask Divi to make one</a>' : '<button class="pyn-btn pyn-btn--crimson pyn-bagbtn pyn-sp__add" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + name + ' to bag">' + ico("bag") + "Add to bag</button>") + "</div>";
   }
   function perRow() { var w = sec.clientWidth; return w < 900 ? 2 : w < 1100 ? 3 : w < 1500 ? 4 : 5; }

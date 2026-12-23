@@ -35,7 +35,7 @@
 .pyn-bp__img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9px; }
 .pyn-bp__info { display: grid; justify-items: start; gap: 7px; min-width: 0; }
 .pyn-bp__name { font: 400 21px/1.25 var(--f-display); color: #FFF6E6; text-decoration: none; text-wrap: balance; padding-right: 34px; }
-.pyn-bp__well .pyn-price { color: var(--gold-light); }
+.pyn-bp__well .pyn-price { color: var(--gold-light); } .pyn-bp__well .pyn-was { color: inherit; opacity: .8; }
 .pyn-bp__each { font: 400 15.5px/1.3 var(--f-text); color: #F6EBDA; margin-left: 8px; letter-spacing: 0; }
 .pyn-bp__sub { font: 400 16px/1.35 var(--f-text); color: #F6EBDA; overflow-wrap: anywhere; }
 .pyn-bp__off { position: absolute; top: 6px; right: 6px; color: #FBE7D8; }

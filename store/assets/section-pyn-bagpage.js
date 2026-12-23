@@ -59,7 +59,7 @@
     }
     lines.forEach(function (l) {
       var row = list.querySelector('[data-key="' + l.key + '"]'); if (!row) return;
-      row.querySelector("[data-price]").innerHTML = Store.price(l.price * l.qty) + (l.qty > 1 ? '<span class="pyn-bp__each">' + Store.price(l.price) + " each</span>" : "");
+      row.querySelector("[data-price]").innerHTML = Store.price(l.price * l.qty) + Store.was(Store.get(l.id), l.qty) + (l.qty > 1 ? '<span class="pyn-bp__each">' + Store.price(l.price) + " each</span>" : "");
       row.querySelector("[data-price]").hidden = isCard(l) && l.qty === 1; /* its amount stands in the choice below */
       row.querySelector("[data-n]").textContent = l.qty;
       row.querySelector('[data-step="-1"]').setAttribute("aria-disabled", String(l.qty <= 1));
@@ -75,7 +75,8 @@
     var is = { cards: cards, pieces: !cards, big: big && !cards, jewel: !big, far: far > 0, home: !far, made: lines.some(made), allmade: !cards && lines.every(function (l) { return isCard(l) || made(l); }) };
     is.stock = !cards && !is.allmade; is.mixed = is.made && lines.some(function (l) { return !isCard(l) && !made(l); });
     ifs.forEach(function (el) { el.hidden = !el.getAttribute("data-if").split(" ").every(function (k) { return is[k]; }); });
-    put("[data-bp-far]", Store.price(far)); put("[data-bp-total]", Store.price(Store.subtotal() + far));
+    put("[data-bp-far]", Store.price(far)); put("[data-bp-total]", Store.price(Store.total()));
+    sec.querySelector("[data-bp-offers]").innerHTML = Store.offerRows("pyn-bp__row");
   }
   function at(key) { return Store.bag().map(function (l) { return l.key; }).indexOf(key); }
   function focus(sel) { var el = list.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
@@ -115,7 +116,7 @@
   function live() { sec.classList.toggle("is-live", seen && !document.hidden); }
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; live(); }).observe(sec.querySelector(".pyn-bp__tray"));
   document.addEventListener("visibilitychange", live);
-  Store.on("bag", render);
+  Store.on("bag", render); Store.on("offers", render);
   document.addEventListener("pyn:arrives", function () { says(Store.bag()); });
   render();
 })();

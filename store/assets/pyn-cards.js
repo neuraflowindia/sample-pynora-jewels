@@ -491,7 +491,7 @@
       (p.desc ? '<span class="pyn-ccard__desc">' + esc(p.desc).replace(/\S+-[^\s,]+/g, "<span>$&</span>") + "</span>" : "") + "</a>" +
       '<button class="pn-heart" type="button" aria-pressed="false" data-save="' + esc(p.id) + '" aria-label="Save ' + name + '">' +
       '<svg class="pyn-ico" aria-hidden="true"><use href="#i-heart"/></svg><svg class="pn-motif pn-bloom" viewBox="0 0 68 68" aria-hidden="true"><use href="#m-lat"/></svg></button>' +
-      '<div class="pyn-card__line"><span class="pyn-price">' + price(p.price) + "</span>" +
+      '<div class="pyn-card__line"><span class="pyn-price">' + price(p.price) + (p.was > p.price ? ' <s class="pyn-was"><span class="pyn-vh">before </span>' + price(p.was) + "</s>" : "") + "</span>" +
       (wa ? '<a class="pyn-ccard__ask" href="' + esc(wa) + '" target="_blank" rel="noopener"><svg class="pyn-ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="pyn-ccard__askt">Ask Divi</span></a>' : "") +
       (p.soldOut ? '<span class="pyn-ccard__sold">Sold out</span>' :
         '<button class="pyn-bagbtn" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + name + ' to bag"><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg></button>') +
