@@ -111,6 +111,8 @@
     var lEnd = lastL ? lastL.getBoundingClientRect().right : lb.right;
     var cell = rightNav.parentElement.getBoundingClientRect();
     var want = (gb.left - lEnd) - (cell.left - gb.right);
+    var line = rightNav.parentElement.querySelector(".pyn-hdr__divider"); /* never further than the room there is before the three signs */
+    if (line) want = Math.min(want, line.getBoundingClientRect().left - rightNav.getBoundingClientRect().right - 8);
     inner.style.setProperty("--hdr-rnav", Math.max(0, Math.round(want)) + "px");
   }
   window.addEventListener("resize", balance);

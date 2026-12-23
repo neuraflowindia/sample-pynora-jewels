@@ -162,7 +162,7 @@ html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity:
 }
 .pyn-hdr__door:focus-visible { outline-offset: 2px; }
 
-.pyn-hdr .pyn-iconbtn { color: var(--ink); }
+.pyn-hdr .pyn-iconbtn { color: var(--ink); flex: none; }   /* the three signs keep their size, whatever the words beside them take */
 .pyn-hdr .pyn-iconbtn:active svg { scale: .92; }
 .pyn-hdr .pyn-iconbtn svg { width: 23px; height: 23px; transition: scale .12s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .pyn-hdr .pyn-iconbtn:hover { color: var(--crimson); background: rgb(176 144 90 / .12); } }
