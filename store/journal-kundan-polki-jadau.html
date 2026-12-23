@@ -37,7 +37,6 @@
 <link rel="stylesheet" href="assets/pyn-motion.css">
 <link rel="stylesheet" href="assets/pyn-added.css">
 <link rel="stylesheet" href="assets/pyn-arrives.css">
-<link rel="stylesheet" href="assets/pyn-order.css">
 <link rel="stylesheet" href="assets/pyn-sheets.css">
 <link rel="stylesheet" href="assets/pyn-tray.css">
 <link rel="stylesheet" href="assets/section-pyn-footer.css">
@@ -513,35 +512,9 @@
   </div>
   <div class="pyn-sheet__foot pyn-bag__foot" data-bag-foot hidden>
     <p class="pyn-bag__sub pyn-bag__all"><span>Total</span><span class="pyn-price" data-bag-subtotal></span></p>
-    <p class="pyn-bag__sub" data-bag-now hidden><span>To pay first</span><span class="pyn-price" data-now></span></p>
-    <p class="pyn-bag__far" data-bag-far hidden>Divi tells you the delivery cost before you pay. Your country may add duty.</p>
+    <p class="pyn-bag__far" data-bag-home>Free delivery in India, <span data-far></span> abroad.</p>
+    <p class="pyn-bag__far" data-bag-far hidden>With <span data-far></span> for delivery abroad. Your country may add duty.</p>
     <button class="pyn-btn pyn-btn--crimson pyn-btn--wide" type="button" data-checkout>Checkout</button>
-  </div>
-</div>
-
-<div class="pyn-sheet is-bottom-on-phone pyn-order" id="sheet-order" data-sheet="order" role="dialog" aria-modal="true" aria-labelledby="sheet-order-t">
-  <button class="pyn-iconbtn pyn-order__x" type="button" data-close-sheet><span class="pyn-vh">Close</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <div class="pyn-order__top" aria-hidden="true">
-    <svg class="pyn-order__env" viewBox="0 0 260 160" focusable="false">
-      <rect class="pyn-env__pocket" x="2" y="2" width="256" height="156" rx="10"/>
-      <path class="pyn-env__crease" d="M6 154 118 100M254 154 142 100"/>
-      <path class="pyn-env__foldshadow" d="M7 9 126 96.4A9 9 0 0 0 134 96.4L253 9"/>
-      <path class="pyn-env__flappaper" d="M12 2H248A10 10 0 0 1 254.7 4.6L135.6 91.4A9 9 0 0 1 124.4 91.4L5.3 4.6A10 10 0 0 1 12 2Z"/>
-      <path class="pyn-env__deckle" d="M5.3 4.6 124.4 91.4A9 9 0 0 0 135.6 91.4L254.7 4.6"/>
-      <g transform="translate(130 88)"><g class="pyn-order__seal"><circle class="pyn-seal__wax" r="17"/><circle class="pyn-seal__wax" cx="12.4" cy="9" r="4.1"/><circle class="pyn-seal__wax" cx="-13.1" cy="7.5" r="3.3"/><circle class="pyn-seal__wax" cx="3.2" cy="-15.8" r="2.9"/><circle class="pyn-seal__ring" r="12.6"/><use class="pyn-seal__flower" href="#pyn-lat-1" x="-11" y="-11" width="22" height="22"/><path class="pyn-seal__shine" d="M-11.7-6.8A13.4 13.4 0 0 1-4.1-12.6"/></g></g>
-    </svg>
-  </div>
-  <div class="pyn-order__body">
-    <p class="pyn-order__hi" lang="hi">बस एक टैप और</p>
-    <h2 class="pyn-sheet__title" id="sheet-order-t" tabindex="-1" data-sheet-title>Press send in WhatsApp</h2>
-    <ol class="pyn-order__steps" role="list">
-      <li><b>Your order is written out</b><span data-order-sum></span></li>
-      <li><b data-order-says></b><span>She confirms, then tells you how to pay.</span></li>
-      <li><b data-order-then></b><span data-order-when></span></li>
-    </ol>
-    <p class="pyn-order__late" data-order-late hidden></p>
-    <button class="pyn-btn pyn-btn--crimson pyn-btn--wide" type="button" data-order-sent>I have sent it, empty my bag</button>
-    <p class="pyn-order__more"><a class="pyn-link" href="https://wa.me/919991263699" target="_blank" rel="noopener" data-order-again>Open WhatsApp again</a><a class="pyn-link" href="tel:+919991263699">Or call Divi</a></p>
   </div>
 </div>
 
@@ -601,7 +574,6 @@
 <script src="assets/pyn-added.js" defer></script>
 <script src="assets/pyn-ambient.js" defer></script>
 <script src="assets/pyn-arrives.js" defer></script>
-<script src="assets/pyn-order.js" defer></script>
 <script src="assets/pyn-size.js" defer></script>
 <script src="assets/section-pyn-footer.js" defer></script>
 <script src="assets/section-pyn-header.js" defer></script>

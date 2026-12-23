@@ -309,16 +309,16 @@
   });
 
   /* ---------- Bag ---------- */
-  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), bagNow = $("[data-bag-now]"), bagFar = $("[data-bag-far]"), gift = $("[data-giftnote]");
+  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), bagFar = $("[data-bag-far]"), bagHome = $("[data-bag-home]"), gift = $("[data-giftnote]");
   var ICON_MINUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-minus"/></svg>', ICON_PLUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-plus"/></svg>';
   function bagRow(l) {
     /* the price stands under the name, so a gift card's amount is not said twice */
-    var p = Store.get(l.id), words = choice({ note: l.note }), name = esc(p.name + (l.size ? ", size " + l.size : ""));
+    var p = Store.get(l.id), to = p.amounts || /gift-card$/.test(p.id) ? Store.gift(l.note) : {}, words = to.mail ? "To " + (to.who || to.mail) : choice({ note: l.note }), name = esc(p.name + (l.size ? ", size " + l.size : ""));
     return '<li class="pyn-prow" data-id="' + esc(p.id) + '" data-key="' + esc(l.key) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64) + '</a>' +
       '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" +
       (p.sizes ? '<button class="pyn-prow__choice" type="button" data-pick-size aria-label="' + (l.size ? "Size " + esc(l.size) + ", change it" : "Pick your size") + '">' + (l.size ? "Size " + esc(l.size) + '<svg class="pyn-ico" aria-hidden="true"><use href="#i-down"/></svg>' : "Pick your size") + "</button>" : words ? '<span class="pyn-prow__choice">' + esc(words) + "</span>" : "") +
-      (p.madeToOrder ? '<span class="pyn-prow__choice">Made for you in 3 to 4 weeks. <span class="pyn-prow__nx">No exchange.</span></span>' : "") +
-      '<span class="pyn-price" data-line-price></span>' + (p.madeToOrder ? '<span class="pyn-prow__choice pyn-prow__due" data-line-due></span>' : "") +
+      (p.madeToOrder ? '<span class="pyn-prow__choice">Made for you in 3 to 4 weeks. Free to cancel for 48 hours. No exchange unless faulty.</span>' : "") +
+      '<span class="pyn-price" data-line-price></span>'+
       '<span class="pyn-qty"><button type="button" data-qty="-1" aria-label="One less ' + name + '">' + ICON_MINUS + '</button><output data-qty-n aria-live="polite"></output>' +
       '<button type="button" data-qty="1" aria-label="One more ' + name + '">' + ICON_PLUS + "</button></span></span>" +
       '<button class="pyn-iconbtn" type="button" data-bag-remove="' + esc(l.key) + '" aria-label="Remove ' + name + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
@@ -330,8 +330,6 @@
     lines.forEach(function (l) {
       var row = bagList.querySelector('[data-key="' + l.key + '"]'); if (!row) return;
       row.querySelector("[data-line-price]").textContent = Store.price(l.price * l.qty);
-      var due = row.querySelector("[data-line-due]"), half = Store.due(l);
-      if (due) due.innerHTML = "<span>" + Store.price(half.now) + " now,</span> <span>" + Store.price(half.later) + " before it leaves</span>";
       row.querySelector("[data-qty-n]").textContent = l.qty;
       var minus = row.querySelector('[data-qty="-1"]'), plus = row.querySelector('[data-qty="1"]');
       minus.setAttribute("aria-disabled", l.qty <= 1 ? "true" : "false");
@@ -339,10 +337,11 @@
     });
     var empty = lines.length === 0;
     bagEmpty.hidden = !empty; bagFoot.hidden = empty; if (gift) gift.hidden = empty || (Store.cards() && !Store.note()); /* a gift card carries its own words */
-    var d = Store.due(), at = window.PynArrives ? window.PynArrives.place() : {};
-    if (bagSub) bagSub.textContent = Store.price(d.total);
-    if (bagNow) { bagNow.hidden = !d.later; $("[data-now]", bagNow).textContent = Store.price(d.now); }
-    if (bagFar) bagFar.hidden = !at.abroad || Store.cards();
+    var far = Store.far();
+    if (bagSub) bagSub.textContent = Store.price(Store.subtotal() + far);
+    [bagFar, bagHome].forEach(function (p) { if (p) $("[data-far]", p).textContent = Store.price(Store.farPrice); });
+    if (bagFar) bagFar.hidden = !far;
+    if (bagHome) bagHome.hidden = !!far || Store.cards(); /* a gift card goes by email */
   }
   function rowsAt(row) { return Array.prototype.indexOf.call(bagList.children, row); }
   doc.addEventListener("pyn:arrives", renderBag);

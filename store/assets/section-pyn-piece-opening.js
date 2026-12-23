@@ -706,17 +706,26 @@
       setTimeout(function () { gliding = false; }, 900);
     }, 180);
   }
+  /* "Will it reach me in time?" makes the buy box taller than the pinned stage: while its form is open the page scrolls as
+     an ordinary page, and the hand-over is back once the form is closed and she is at the top again */
+  var formFoot = $("[data-pp-foot]"), held = false;
   function t3set() {
-    var on = !!(run && layer && t3mq.matches && !reduce);
+    if (formFoot && formFoot.classList.contains("is-open")) held = true;
+    else if (window.scrollY < 60) held = false;
+    var on = !!(run && layer && t3mq.matches && !reduce && !held);
     if (on !== t3on) {
+      var was = formFoot ? formFoot.getBoundingClientRect().top : 0;
       t3on = on;
       sec.classList.toggle("is-t3", on);
       if (!on) t3reset();
+      if (formFoot && window.scrollY > 0) window.scrollBy({ top: formFoot.getBoundingClientRect().top - was, behavior: "instant" });
     }
     t3p = -2; t3from = null;
     if (t3on) t3frame();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  sec.addEventListener("pyn:form", t3set);
+  window.addEventListener("scroll", function () { if (held && window.scrollY < 60) t3set(); }, { passive: true });
 
   /* ---------- Start ---------- */
   // a name of two lines on a phone: the picture gives that line back, so the whole name stands above the bottom bar

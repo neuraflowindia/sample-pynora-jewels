@@ -8,26 +8,24 @@
      add(id, { size, amount, note, opener }) → Promise (resolves with the bag; all options may be left out). A piece that
        comes in sizes never goes in without one: the size given, else her known size when it is made, else the size
        sheet (PynSize, pyn-size.js) asks. When she closes the sheet it rejects with an error whose cancelled is true.
+       A gift card never goes in without the address it is emailed to: its own page asks (openCard), with the same error.
      addAll(ids, opener) → the same for several pieces: asks what it must first, then adds them all (or none)
      setQty(key, n) · remove(key) (a plain id also works while only one line has it)
      change(key, { size, amount, note }) → the line's new key (same place; joins an equal line)
      put(line, place) → a removed line back where it was (undo)
+     gift(note) → { who, mail, say, whole }: what a gift card's line, "For Simran, simran@mail.com: Happy birthday", says;
+       whole: the address has the right shape · giftLine({ who, mail, say }) → that line · isMail(text)
+     openCard({ key } | { amount, note }) → the gift card's own page, showing that line of the bag or starting a new card
      size("ring" | "bangle") → her size or null · setSize(kind, value) (remembered on the device; empty forgets it)
      note() → the order's gift note · setNote(text) (an empty note removes it)
-     due() → { total, now, later }: what she pays now and what before it leaves. A made-to-order piece is half now, half
-       before it leaves; everything else is paid now. due(line) → the same for one line of the bag
+     farPrice → what one order abroad costs to send (PYN_FAR) · far() → what of it this bag adds: farPrice once she has said
+       that she lives outside India, else 0
      cards() → true when the bag holds nothing but gift cards
-     checkout → "whatsapp" or "shopify" (PYN_CHECKOUT below) · orderText() → the whole order written out for Divi
-     atCounter() → true when the post is too slow for her day but she is near enough to Karnal to fetch it
-     orderUrl() → Divi's chat with that order in it · empty() → the bag and its gift note, gone (the order is with Divi)
      on("saved" | "bag" | "note" | "size" | "added", fn) → a function that stops listening. "added" comes after every
        add() or addAll() that went in, from any page: fn(store, { ids, opener, lines }), lines: the bag's lines that
        grew, with the size each went in with. pyn-added.js answers it in words
-   Checkout: every <button data-checkout>. byDivi() → true when Divi takes this bag's order: always while PYN_CHECKOUT is
-   "whatsapp" (the store runs without Shopify); with "shopify" for a bag that holds a made-to-order piece or goes abroad.
-   Then the button says "Order on WhatsApp", and a tap opens her chat with the order and says "pyn:ordered" on document:
-   pyn-order.js shows what happens next. Otherwise the button keeps its own word, "Checkout", and the theme's pyn-cart.js
-   answers the tap. The theme converter sets PYN_CHECKOUT.
+   Checkout: every <button data-checkout> opens the shop's own checkout, for every bag: ready pieces, made to order, gift
+   cards, India and abroad. In Shopify the theme's pyn-cart.js does it; where the checkout cannot be reached, one line says so.
    Every button.pn-heart[data-save] and button.pyn-bagbtn[data-add] (with data-add-size="2.6" where the button already
    says the size) on the page is wired here by delegation, so copies added later (the strip's copies, later sections)
    work too; hearts with the same id are kept in step.
@@ -36,11 +34,12 @@
   "use strict";
   var KEYS = { saved: "pyn.saved.v1", bag: "pyn.bag.v1", note: "pyn.note.v1", sizes: "pyn.sizes.v1" };
   var MAX_QTY = 9, NOTE_MAX = 150;
-  var PYN_CHECKOUT = "whatsapp"; /* "whatsapp" or "shopify" */
+  var PYN_FAR = 2500; /* delivery abroad, in rupees for each order: the same price as Shopify's delivery zone for abroad (the theme's own setting comes first) */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var data = { whatsapp: "", shop: {}, pieces: [] };
   try { data = JSON.parse(document.getElementById("pyn-data").textContent); } catch (e) { /* the page still works without pieces */ }
+  if (data.shop && Number(data.shop.far) >= 0) PYN_FAR = Number(data.shop.far);
   var byId = {};
   (data.pieces || []).forEach(function (p) { byId[p.id] = p; });
 
@@ -53,6 +52,18 @@
   function tidy(text) { return String(text == null ? "" : text).trim().slice(0, NOTE_MAX); }
   function hash(text) { for (var h = 5381, i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0; return h.toString(36); }
   function isCard(p) { return !!(p && (p.amounts || /gift-card$/.test(p.id))); } /* only a gift card's price is hers to choose */
+  function isMail(text) { return /^[^\s@:,]+@[^\s@.:,]+(\.[^\s@.:,]+)*\.[a-z]{2,}$/i.test(String(text || "").trim()); }
+  /* An address that stands inside her words ("write to me at priya@mail.com") is part of the words, not where the card goes */
+  function gift(text) {
+    text = String(text || "").trim();
+    var m = /[^\s@:,]+@[^\s@:,]+/.exec(text), say = function (t) { return t.replace(/\s+/g, " ").trim(); };
+    var before = m ? text.slice(0, m.index).replace(/[\s,:]+$/, "") : "", named = /^For\b\s*/i.exec(before);
+    if (!m || before && !(named && before.length < 46)) { var n = /^For ([^:]{1,40}?): ([\s\S]+)$/.exec(text) || /^For ((?:\S+ ?){1,3})$/.exec(text); return { who: n ? say(n[1]) : "", mail: "", say: n ? say(n[2] || "") : say(text), whole: false }; }
+    var mail = m[0].replace(/[.;]+$/, "");
+    return { who: named ? before.slice(named[0].length).replace(/[\r\n\t]+/g, " ") : "", mail: mail, say: say(text.slice(m.index + m[0].length).replace(/^\s*[:,]?\s*/, "")), whole: isMail(mail) };
+  }
+  function giftLine(g) { var who = [g.who, g.mail].filter(Boolean).join(", "); return (who ? "For " + who + (g.say ? ": " : "") : "") + (g.say || ""); }
+  function goes(note) { return gift(note).whole; } /* the card has somewhere to go */
   function makes(p, size) { return !!(p && p.sizes && size != null && p.sizes.indexOf(String(size)) !== -1); }
   function clampQty(n) { return Math.max(1, Math.min(MAX_QTY, parseInt(n, 10) || 1)); }
   function makeLine(id, o) {
@@ -106,7 +117,7 @@
     if (!hits.length) hits = state.bag.filter(function (l) { return l.id === key; });
     return hits.length === 1 ? hits[0] : null;
   }
-  function cancelled() { var e = new Error("no size chosen"); e.cancelled = true; return e; }
+  function cancelled() { var e = new Error("not chosen yet"); e.cancelled = true; return e; }
   /* the size a piece goes in with: the one given, her own, or the one she picks in the size sheet */
   function sizeFor(id, given, opener) {
     var p = byId[id];
@@ -135,36 +146,39 @@
     bag: function () { return state.bag.map(copy); },
     count: function () { return state.bag.reduce(function (s, l) { return s + l.qty; }, 0); },
     subtotal: function () { return state.bag.reduce(function (s, l) { return s + unit(l) * l.qty; }, 0); },
-    checkout: PYN_CHECKOUT,
-    due: function (one) {
-      var d = { total: 0, now: 0, later: 0 };
-      (one ? [one] : state.bag).forEach(function (l) {
-        var sum = unit(l) * l.qty, p = byId[l.id], half = p && p.madeToOrder ? Math.floor(sum / 2) : 0;
-        d.total += sum; d.later += half; d.now += sum - half;
-      });
-      return d;
+    farPrice: PYN_FAR,
+    far: function () {
+      var A = window.PynArrives;
+      return state.bag.length && !api.cards() && A && A.place().abroad ? PYN_FAR : 0;
+    },
+    gift: gift,
+    giftLine: giftLine,
+    isMail: isMail,
+    openCard: function (o) {
+      var p = (data.pieces || []).filter(isCard)[0]; if (!p) return;
+      try { window.sessionStorage.setItem("pyn.card.v1", JSON.stringify(o || {})); } catch (e) { /* private mode: the page opens as it is */ }
+      window.location.href = p.url + "#pp-card";
     },
     cards: function () { return state.bag.length > 0 && state.bag.every(function (l) { return isCard(byId[l.id]); }); },
-    orderText: orderText,
-    orderUrl: function () { return "https://wa.me/" + (api.whatsapp || "919991263699") + "?text=" + encodeURIComponent(orderText()); },
-    empty: function () { if (state.bag.length) { state.bag = []; keep(); } api.setNote(""); },
     add: function (id, opts) {
       if (!byId[id]) return Promise.reject(new Error("unknown piece"));
       var o = opts || {};
       function go(size) { place(state.bag, makeLine(id, { size: size, amount: o.amount, note: o.note, qty: 1 })); keep(); return api.bag(); }
       var p = byId[id];
+      if (isCard(p) && !goes(o.note)) { api.openCard({ amount: o.amount, note: o.note }); return Promise.reject(cancelled()); }
       if (!p.sizes) return Promise.resolve(go(null)); /* in the bag at once, as before */
       if (makes(p, o.size)) return Promise.resolve(go(o.size));
       if (makes(p, api.size(p.sizeOf))) return Promise.resolve(go(api.size(p.sizeOf)));
       return sizeFor(id, null, o.opener).then(go);
     },
     addAll: function (ids, opener) {
-      var sizes = {};
-      return ids.filter(function (id) { return byId[id]; }).reduce(function (q, id) {
+      var sizes = {}, card = ids.some(function (id) { return isCard(byId[id]); });
+      ids = ids.filter(function (id) { return byId[id] && !isCard(byId[id]); });
+      return ids.reduce(function (q, id) {
         return q.then(function () { return sizeFor(id, null, opener); }).then(function (size) { sizes[id] = size; });
       }, Promise.resolve()).then(function () {
-        ids.forEach(function (id) { if (byId[id]) place(state.bag, makeLine(id, { size: sizes[id], qty: 1 })); });
-        keep(); return api.bag();
+        ids.forEach(function (id) { place(state.bag, makeLine(id, { size: sizes[id], qty: 1 })); });
+        keep(); if (card) api.openCard(); return api.bag();
       });
     },
     setQty: function (key, n) {
@@ -211,74 +225,16 @@
   window.PynStore = api;
 
   /* ---------- Checkout ---------- */
-  /* The order as she would write it to Divi: every piece with its size and price, what she pays when, her note, where to
-     and by when (and what to do when the post is too slow for her day), then the two things still open: her address (or the
-     gift card's email) and how to pay */
-  /* too soon by post, but near enough to Karnal for her to fetch it: then nobody needs her address */
-  api.atCounter = function () {
-    var A = window.PynArrives, at = A && A.place ? A.place() : {}, a = at.date && !at.abroad && !api.cards() ? A.by("bag", at.pin, at.date) : null;
-    return !!(a && a.status === "no" && a.near && !a.made);
-  };
-  /* a gift card's note may hold where it goes: "For Simran, simran@mail.com: Happy birthday" (section-pyn-piece-part.js) →
-     { mail, words }; askEmail() → how many cards in the bag still need an address */
-  function sent(l) {
-    var m = isCard(byId[l.id]) ? /^For (?:([^@]{1,40}?), )?([^\s@:,]+@[^\s@:,]+)(?:: ([\s\S]+))?$/.exec(l.note) : null;
-    return m ? { mail: m[2], words: m[1] ? "For " + m[1] + (m[3] ? ": " + m[3] : "") : m[3] || "" } : { mail: "", words: l.note };
-  }
-  api.askEmail = function () { return state.bag.filter(function (l) { return isCard(byId[l.id]) && !sent(l).mail; }).length; };
-  function orderText() {
-    var d = api.due(), out = ["Hi Divi, I would like to order:", ""], A = window.PynArrives, at = A && A.place ? A.place() : {};
-    var cards = api.askEmail(), only = api.cards(), fetch = api.atCounter(), ask = [];
-    state.bag.forEach(function (l, i) {
-      var p = byId[l.id];
-      out.push((i + 1) + ". " + p.name + (l.size ? ", size " + l.size : "") + (l.qty > 1 ? ", quantity " + l.qty : "") + " · " + price(unit(l) * l.qty) + (p.madeToOrder ? " (made to order)" : ""));
-      var go = sent(l);
-      if (go.mail) out.push("   Email it to " + go.mail);
-      if (go.words) out.push("   Words on it: “" + go.words + "”");
-    });
-    out.push("", "Total " + price(d.total));
-    if (d.later) out.push(price(d.now) + " now, " + price(d.later) + " before it leaves");
-    if (state.note) out.push("", "Gift note: “" + state.note + "”");
-    if (!only) {
-      var a = A && at.date ? A.by("bag", at.country || at.pin, at.date) : null, army = /^9/.test(at.pin || "");
-      out.push("");
-      if (at.abroad) out.push(at.name ? "Please send it to " + at.name + "." : "I live outside India.");
-      else if (at.pin) out.push("PIN code " + at.pin + (army ? ", army post. How many days will it take?" : ""));
-      if (at.date) out.push("I need it by " + A.day(at.date) + (a && a.status === "no" ? ". That is too soon by post. " + (fetch ? "Can you keep it for me at the counter in Karnal?" : "What is possible?")
-        : a && a.status === "close" ? ". It will be close. Can you hurry it?" : "."));
-      if (!fetch) ask.push("Shall I send you my address here" + (cards ? ", and the email address for the gift card?" : "?"));
-      else if (cards) ask.push("Shall I send you the email address for the gift card here?");
-    } else if (cards) ask.push("Shall I send you the email address for the " + (cards > 1 || state.bag[0].qty > 1 ? "gift cards" : "gift card") + " here?");
-    ask.push(at.abroad && !only ? "What will the delivery cost, and how do I pay?" : "How do I pay?");
-    out.push("", ask.join(" "));
-    return out.join("\n").replace(/\n{3,}/g, "\n\n");
-  }
-  /* Who takes this bag's order. While PYN_CHECKOUT is "whatsapp": Divi, always. With "shopify": Shopify's checkout, but Divi
-     still takes a bag it cannot serve: made to order (half now, half before it leaves; the checkout only knows the full
-     price) and a land abroad (she names the delivery cost first) */
-  api.byDivi = function () {
-    var A = window.PynArrives, at = A && A.place ? A.place() : {};
-    return PYN_CHECKOUT === "whatsapp" || api.due().later > 0 || !!at.abroad && !api.cards();
-  };
-  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-checkout]")), kept = buttons.map(function (b) { return b.innerHTML; });
-  function label() {
-    var divi = api.byDivi();
-    buttons.forEach(function (b, i) {
-      if (b.classList.contains("is-wa") === divi) return;
-      b.classList.toggle("is-wa", divi);
-      b.innerHTML = divi ? '<svg class="pyn-ico pyn-ico--fill" aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span>' : kept[i];
-    });
-  }
-  label(); api.on("bag", label);
-  document.addEventListener("pyn:arrives", label); document.addEventListener("DOMContentLoaded", label);
+  /* a gift card with nowhere to go asks for its address first, on its own page */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-checkout]"), l = b && state.bag.filter(function (x) { return isCard(byId[x.id]) && !goes(x.note); })[0]; if (!l) return;
+    e.preventDefault(); e.stopPropagation(); api.openCard({ key: l.key });
+  }, true);
   /* bubble phase: pyn-size.js, in the capture phase, first asks for a size that is missing */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-checkout]");
-    if (!b || e.defaultPrevented || !state.bag.length || !api.byDivi()) return;
-    e.preventDefault();
-    var url = api.orderUrl(), w = window.open(url, "_blank");
-    if (w) w.opener = null; else location.href = url; /* a browser that opens no second window */
-    document.dispatchEvent(new CustomEvent("pyn:ordered", { detail: { opener: b } }));
+    if (!b || e.defaultPrevented || window.PynShop || !state.bag.length) return; /* PynShop: pyn-cart.js opens Shopify's */
+    e.preventDefault(); tell(b.parentElement, "Couldn't open it. Try again.");
   });
   /* "added" once the piece is truly in: wrapped last, after the theme's pyn-cart.js has put Shopify's answer in between */
   document.addEventListener("DOMContentLoaded", function () {
@@ -334,13 +290,10 @@
     setIcon(btn, "#i-check"); btn.classList.add("is-added");
     btn._pynTick = setTimeout(function () { setIcon(btn, null); btn.classList.remove("is-added"); }, 1800);
   }
-  function failed(btn) {
-    btn.classList.remove("is-shake"); void btn.offsetWidth;
-    if (!reduce.matches) btn.classList.add("is-shake");
-    setTimeout(function () { btn.classList.remove("is-shake"); }, 260);
-    var card = btn.closest(".pyn-card"), host = card || btn.parentElement, note;
+  /* one short line beside a button, for three seconds */
+  function tell(host, words) {
     if (!host) return;
-    note = host.querySelector(":scope > .pyn-card__fail, :scope > .pyn-fail");
+    var card = host.matches(".pyn-card"), note = host.querySelector(":scope > .pyn-card__fail, :scope > .pyn-fail");
     if (!note) {
       note = document.createElement("span");
       note.className = card ? "pyn-card__fail" : "pyn-fail";
@@ -348,9 +301,15 @@
       if (!card && getComputedStyle(host).position === "static") host.style.position = "relative";
       host.appendChild(note);
     }
-    note.textContent = "Couldn't add. Try again.";
+    note.textContent = words;
     clearTimeout(note._pynHide);
     note._pynHide = setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 3000);
+  }
+  function failed(btn) {
+    btn.classList.remove("is-shake"); void btn.offsetWidth;
+    if (!reduce.matches) btn.classList.add("is-shake");
+    setTimeout(function () { btn.classList.remove("is-shake"); }, 260);
+    tell(btn.closest(".pyn-card") || btn.parentElement, "Couldn't add. Try again.");
   }
 
   /* Bubble phase, so a section that cancels a click (the strip after a drag) can stop it first */

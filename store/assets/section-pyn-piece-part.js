@@ -71,7 +71,7 @@
     };
     /* where it goes: checked as she types; told only once she has left the field or pressed the button; the slips of the
        finger people make most ("gmial.com") are offered put right */
-    var good = function () { return /^[^\s@:,]+@[^\s@.:,]+(\.[^\s@.:,]+)*\.[a-z]{2,}$/i.test(mail.value.trim()); };
+    var good = function () { return Store.isMail(mail.value); };
     var SLIPS = [[/^g(?:mial|mal|amil|nail|mai|maill|mali)\.com$|^gmail\.(?:co|cm|con|cim|om|in)$/i, "gmail.com"], [/^ya(?:ho|hooo|hho)\.com$|^yahoo\.(?:con|cm|om)$/i, "yahoo.com"], [/^hot(?:mial|mal|mai)\.com$|^hotmail\.(?:con|co|cm)$/i, "hotmail.com"], [/^out(?:lok|llook|look)\.(?:con|co|cm)$|^outlok\.com$/i, "outlook.com"], [/^rediffmail\.(?:con|co|cm)$|^redifmail\.com$/i, "rediffmail.com"]];
     var tell = function (el, box, text, fix) {
       if (text) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
@@ -143,8 +143,7 @@
     var mine = "", place = -1, many = 0, another = $("[data-pp-another]");
     var cards = function () { return Store.bag().filter(function (l) { return l.id === id; }); };
     var show = function (l) {
-      var m = /^For (?:([^@]{1,40}?), )?([^\s@:,]+@[^\s@:,]+)(?:: ([\s\S]+))?$/.exec(l.note), n = m ? null : /^For ([^:]{1,40}?): ([\s\S]+)$/.exec(l.note) || /^For ((?:\S+ ?){1,3})$/.exec(l.note);
-      mine = l.key; to.value = (m || n || [])[1] || ""; to.value = to.value.trim(); mail.value = m ? m[2] : ""; words.value = m ? m[3] || "" : n ? n[2] || "" : l.note;
+      var g = Store.gift(l.note); mine = l.key || ""; to.value = g.who; mail.value = g.mail; words.value = g.say;
       pay(l.amount || picked.amount);
     };
     var sync = function () {
@@ -156,16 +155,16 @@
       another.hidden = !mine; many = all.length; place = all.map(function (l) { return l.key; }).indexOf(mine);
     };
     another.addEventListener("click", function () { mine = ""; to.value = mail.value = words.value = ""; left = false; another.hidden = true; edited(); to.focus(); });
-    var last = cards().pop(); if (last) { show(last); sync(); }
+    /* what she comes with (PynStore.openCard): the card she wants to change, or the amount and the words of a new one */
+    var sent = null; try { sent = JSON.parse(window.sessionStorage.getItem("pyn.card.v1")); window.sessionStorage.removeItem("pyn.card.v1"); } catch (e) { /* private mode */ }
+    var last = cards().filter(function (l) { return sent && l.key === sent.key; })[0] || (sent && !sent.key ? null : cards().pop());
+    if (last) { show(last); sync(); } else if (sent) { show({ amount: amounts.some(function (b) { return +b.getAttribute("data-pp-amount") === +sent.amount; }) && +sent.amount, note: sent.note || "" }); sync(); }
     Store.on("bag", function () { sync(); changed(); });
     var differs = function () { return !!mine && !cards().some(function (l) { return l.key === mine && l.amount === picked.amount && l.note === cardNote(); }); };
     var save = function () { var old = mine; mine = ""; mine = Store.change(old, { amount: picked.amount, note: cardNote() }) || ""; sync(); changed(); };
   }
   /* one line that travels with the card into the bag and the order: "For Simran, simran@mail.com: Happy birthday" */
-  function cardNote() {
-    var who = [to.value.trim(), mail.value.trim()].filter(Boolean).join(", "), say = words.value.trim().replace(/\s+/g, " ");
-    return (who ? "For " + who + (say ? ": " : "") : "") + say;
-  }
+  function cardNote() { return Store.giftLine({ who: to.value.trim(), mail: mail.value.trim(), say: words.value.trim().replace(/\s+/g, " ") }); }
   window.PynPiece = { choice: function () { return card ? { amount: picked.amount, note: cardNote() } : picked.size ? { size: picked.size } : {}; }, ready: function () { return !(card && Store) || ready(); }, changes: function () { return !!(card && Store && differs()); }, save: function () { save(); } };
   changed();
 
@@ -175,25 +174,25 @@
   function open(on, back) {
     if (!when) return;
     when.setAttribute("aria-expanded", String(on)); foot.classList.toggle("is-open", on);
+    foot.dispatchEvent(new CustomEvent("pyn:form", { bubbles: true })); /* the opening's hand-over waits while the form is open */
     says();
-    if (on) { var f = box.querySelector("label:not([hidden]) :is(input, select)"); if (f && (laptop.matches || !f.value)) f.focus({ preventScroll: laptop.matches }); }
-    else if (back) when.focus({ preventScroll: true });
+    if (on) {
+      var f = box.querySelector("label:not([hidden]) :is(input, select)"); if (f && (laptop.matches || !f.value)) f.focus({ preventScroll: laptop.matches });
+      var below = laptop.matches ? box.getBoundingClientRect().top + box.firstElementChild.scrollHeight + 24 - window.innerHeight : 0; /* where the window ends before the form does */
+      if (below > 0) window.scrollBy({ top: below, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    } else if (back) when.focus({ preventScroll: true });
   }
-  /* once she has said where, the line says the day (open on a phone, the form right under it does); abroad, what the post costs
-     (while the form stands open above it on a laptop, the form says that, so this line says when it leaves) */
+  /* once she has said where, the closed line says the day; abroad, the line under it what the post costs */
   function says() {
     var l = A && A.line ? A.line(id) : "", far = A && A.place && A.place().abroad;
-    label.textContent = l && (laptop.matches || when.getAttribute("aria-expanded") !== "true") ? l : asks;
-    if (ship) ship.textContent = !far ? home : when.getAttribute("aria-expanded") !== "true" ? "Divi tells you the delivery cost before you pay."
-      : /once it is made/.test(home) ? "It leaves Karnal once it is made." : home.split(",")[0].replace(/\.$/, "") + ".";
+    label.textContent = l && when.getAttribute("aria-expanded") !== "true" ? l : asks;
+    if (ship) ship.textContent = far ? "Delivery is " + window.PynStore.price(window.PynStore.farPrice) + " an order. Your country may add duty." : home;
   }
   if (when && box && A) {
     foot.classList.add("has-form"); when.hidden = false;
     when.addEventListener("click", function () { open(when.getAttribute("aria-expanded") !== "true", true); });
     doc.addEventListener("pyn:arrives", says);
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && laptop.matches && when.getAttribute("aria-expanded") === "true") open(false, true); });
-    doc.addEventListener("pointerdown", function (e) { if (laptop.matches && when.getAttribute("aria-expanded") === "true" && !foot.contains(e.target)) open(false); });
-    if (laptop.addEventListener) laptop.addEventListener("change", function () { open(false); });
     says();
   }
 

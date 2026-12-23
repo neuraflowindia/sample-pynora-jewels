@@ -152,18 +152,14 @@
 /* ---------- Bag ---------- */
 .pyn-bag__sub { display: flex; justify-content: space-between; align-items: baseline; font: 600 16.5px/1.3 var(--f-text); }
 .pyn-bag__sub .pyn-price { font-size: 19px; }
-/* anything made to order: the whole sum steps back, what she pays now leads */
-.pyn-bag__all:has(+ :not([hidden])) { font-weight: 400; } .pyn-bag__all:has(+ :not([hidden])) .pyn-price { font-size: 17.5px; color: var(--ink); }
 .pyn-bag__far { font: 400 15.5px/1.4 var(--f-text); color: var(--ink-2); }
-.pyn-prow__due span, .pyn-prow__nx { white-space: nowrap; } .pyn-prow__due { font-size: 15.5px; }
-[data-checkout].is-wa .pyn-ico { width: 21px; height: 21px; }
 .pyn-sheet__foot { transition: translate .24s var(--ease-out), opacity .2s var(--ease-out); }
 /* phone, while the gift note is being typed (keyboard up): Subtotal and Checkout stay on screen, in one slimmer row */
 @media (max-width: 899px) {
   .pyn-bag.is-typing .pyn-bag__foot { grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); }
   .pyn-bag.is-typing .pyn-bag__sub { justify-content: flex-start; gap: 10px; }
-  .pyn-bag.is-typing .pyn-bag__foot .pyn-btn--wide { width: auto; padding-inline: 18px; white-space: nowrap; } .pyn-bag.is-typing [data-checkout].is-wa .pyn-ico { display: none; }
-  .pyn-bag.is-typing :is(.pyn-bag__far, .pyn-bag__all:has(+ :not([hidden]))) { display: none; }
+  .pyn-bag.is-typing .pyn-bag__foot .pyn-btn--wide { width: auto; padding-inline: 18px; white-space: nowrap; }
+  .pyn-bag.is-typing .pyn-bag__far { display: none; }
 }
 
 /* ---------- The gift note (one row that opens into the envelope; timeline G) ---------- */

@@ -97,9 +97,6 @@
 .pyn-mfy__more summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px 12px; border: solid var(--crimson); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .25s var(--ease), margin .25s var(--ease); }
 .pyn-mfy__more[open] summary::after { rotate: 225deg; margin-bottom: -4px; }
 .pyn-mfy__more summary:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; border-radius: 6px; }
-.pyn-mfy__facts { padding-bottom: 12px; display: grid; gap: 7px; font-size: 16px; line-height: 1.36; }
-.pyn-mfy__facts li { position: relative; padding-left: 21px; text-wrap: pretty; }
-.pyn-mfy__facts li::before { content: ""; position: absolute; left: 1px; top: .42em; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 14%, color-mix(in srgb, var(--mfy-c) 70%, #fff) 30%, var(--mfy-c) 72%); box-shadow: 0 0 0 1.5px var(--gold); }
 .pyn-mfy__day { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 5px; padding: 2px 0 12px; }
 .pyn-mfy__day label { font: 500 16.5px/1.25 var(--f-text); }
 .pyn-mfy__day .pyn-input { min-height: 44px; height: 44px; padding: 6px 12px; border-radius: 12px; font-variant-numeric: lining-nums tabular-nums; }

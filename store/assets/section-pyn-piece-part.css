@@ -49,16 +49,19 @@
 .pyn-pp__offer { grid-template-columns: minmax(0, 1fr); }
 .pyn-pp__do { grid-template-columns: minmax(0, 1fr); }
 
-/* the arrival form, one tap away: on laptops it opens above its line, on phones in place, under it */
+/* the arrival form, one tap away: it opens in place, right under its line (never over Add to bag). Closed, it takes no room;
+   open, what the form says is not said again under it */
 html:not(.js) .pyn-pp__arrives { display: none; }
 /* the line she opened it with is its title (it still names the form for a screen reader) */
 .pyn-pp__arrives .pyn-arr__t { display: none; }
+.pyn-pp__arrives { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s var(--ease-out), visibility 0s .3s; }
+.pyn-pp__arrin { min-height: 0; overflow: hidden; }
+.pyn-pp__foot.is-open .pyn-pp__arrives { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.pyn-pp__foot.is-open .pyn-pp__arrin { overflow: visible; }
+.pyn-pp__arrives .pyn-arr { margin: 4px 0 14px; padding-top: 6px; }
+.pyn-pp__foot.is-open [data-pp-ship] { display: none; }
 @media (min-width: 900px) {
   .pyn-pp__gap { min-height: 10px; }
-  .pyn-pp__arrives { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(100% + 8px); visibility: hidden; opacity: 0; translate: 0 8px;
-    transition: opacity .2s var(--ease-out), translate .24s var(--ease-out), visibility 0s .24s; }
-  .pyn-pp__arrives .pyn-arr { box-shadow: 0 0 0 1px rgb(176 144 90 / .6), 0 26px 44px -18px rgb(var(--oxblood) / .5); }
-  .pyn-pp__foot.is-open .pyn-pp__arrives { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
 }
 @media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) { .pyn-pp[data-one] { --h1: 38px; --price: 25px; --line: 17px; }
   /* a made-to-order or sold-out piece carries its strip as well: the name a size smaller, on one line, and all of it in one view */
@@ -79,13 +82,6 @@ html:not(.js) .pyn-pp__arrives { display: none; }
   .pyn-pp__delivery { font-size: 15.5px; }
   .pyn-pp__tax { font-size: 15px; }
   .pyn-crumbs.pyn-pp__crumbs { font-size: 15px; }
-  /* closed, the form takes no room; open, its line is its title, and what the form says is not said again under it */
-  .pyn-pp__arrives { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s var(--ease-out), visibility 0s .3s; }
-  .pyn-pp__arrin { min-height: 0; overflow: hidden; }
-  .pyn-pp__foot.is-open .pyn-pp__arrives { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
-  .pyn-pp__foot.is-open .pyn-pp__arrin { overflow: visible; }
-  .pyn-pp__arrives .pyn-arr { margin: 4px 0 14px; padding-top: 6px; }
-  .pyn-pp__foot.is-open [data-pp-ship] { display: none; }
 }
 @media (max-width: 359px) { .pyn-ppf { --draw: 92px; } }
 @media (prefers-reduced-motion: reduce) { .pyn-pp__arrives { transition: none; } }

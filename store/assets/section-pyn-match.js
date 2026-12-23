@@ -405,7 +405,7 @@
       (L.note ? '<p class="mt-say__day"><i class="mt-dot mt-dot--day"></i>' + esc(L.note) + "</p>" : "");
     el.rows.innerHTML = L.slots.map(function (x) {
       var p = by(pieces, x.id), k = p.spec, notes = [];
-      if (p.madeToOrder) { var half = Math.floor(p.price / 2); notes.push(R.made, R.half.replace("{now}", Store.price(p.price - half)).replace("{later}", Store.price(half))); }
+      if (p.madeToOrder) notes.push(R.made);
       if (x.lead && T.rules.withEarrings.indexOf(p.id) !== -1) notes.push(R.setears);
       if (k.kind === "ear" && k.weight >= T.rules.chainFrom) notes.push((k.chain ? R.chain : R.chainAsk).replace("{g}", k.weight));
       if (k.kind === "bag" && day.bag) notes.push(day.bag);

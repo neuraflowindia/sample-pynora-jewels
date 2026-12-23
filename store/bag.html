@@ -38,7 +38,6 @@
 <link rel="stylesheet" href="assets/pyn-motion.css">
 <link rel="stylesheet" href="assets/pyn-added.css">
 <link rel="stylesheet" href="assets/pyn-arrives.css">
-<link rel="stylesheet" href="assets/pyn-order.css">
 <link rel="stylesheet" href="assets/pyn-sheets.css">
 <link rel="stylesheet" href="assets/pyn-tray.css">
 <link rel="stylesheet" href="assets/section-pyn-bagpage.css">
@@ -154,14 +153,14 @@
   </header>
 </div>
 <main id="main" tabindex="-1">
-<section class="pyn-section pyn-bp" id="bag" data-section="pyn-bagpage" data-ground="silk" data-layout="tray" data-rich="rich" data-bp data-gone="{name} is off the tray." data-back="Put it back" data-more="{&quot;room&quot;:{&quot;any&quot;:[&quot;Room for one more&quot;,&quot;collection-all.html&quot;],&quot;neck&quot;:[&quot;Room for a necklace&quot;,&quot;collection-necklaces.html&quot;],&quot;ears&quot;:[&quot;Room for earrings&quot;,&quot;collection-earrings.html&quot;],&quot;wrist&quot;:[&quot;Room for bangles&quot;,&quot;collection-bangles.html&quot;],&quot;finger&quot;:[&quot;Room for a ring&quot;,&quot;collection-rings.html&quot;]},&quot;words&quot;:{&quot;change&quot;:&quot;Change the words&quot;,&quot;add&quot;:&quot;Add your words&quot;,&quot;label&quot;:&quot;Words on the card&quot;,&quot;done&quot;:&quot;Done&quot;},&quot;amounts&quot;:[2000,5000,10000,25000]}" aria-labelledby="bp-h">
+<section class="pyn-section pyn-bp" id="bag" data-section="pyn-bagpage" data-ground="silk" data-layout="tray" data-rich="rich" data-bp data-gone="{name} is off the tray." data-back="Put it back" data-more="{&quot;room&quot;:{&quot;any&quot;:[&quot;Room for one more&quot;,&quot;collection-all.html&quot;],&quot;neck&quot;:[&quot;Room for a necklace&quot;,&quot;collection-necklaces.html&quot;],&quot;ears&quot;:[&quot;Room for earrings&quot;,&quot;collection-earrings.html&quot;],&quot;wrist&quot;:[&quot;Room for bangles&quot;,&quot;collection-bangles.html&quot;],&quot;finger&quot;:[&quot;Room for a ring&quot;,&quot;collection-rings.html&quot;]},&quot;card&quot;:{&quot;to&quot;:&quot;To&quot;,&quot;change&quot;:&quot;Change&quot;},&quot;made&quot;:&quot;Made for you in 3 to 4 weeks. Free to cancel for 48 hours. No exchange unless faulty.&quot;,&quot;amounts&quot;:[2000,5000,10000,25000]}" aria-labelledby="bp-h">
   <div class="pyn-bp__silk" aria-hidden="true"></div>
   <div class="pyn-wrap pyn-bp__in" data-state="empty" data-bp-in>
     <div class="pyn-head pyn-head--start pyn-bp__head">
-      <p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi" data-full>अब बस पैक करना है</p><p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi" data-empty data-unsent>चलिए, शुरू करें</p><p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi" data-empty data-sent>धन्यवाद</p>
+      <p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi" data-full>अब बस पैक करना है</p><p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi" data-empty>चलिए, शुरू करें</p>
       <p class="pyn-eyebrow">On Divi’s tray</p>
       <h1 class="pyn-h1" id="bp-h">Your bag</h1>
-      <p class="pyn-line pyn-bp__line" data-full><span data-if="pieces">Divi sends you a photo of each piece on WhatsApp before she packs it.</span><span data-if="cards" hidden>It goes out by email, the same day.</span></p>
+      <p class="pyn-line pyn-bp__line" data-full><span data-if="pieces">Divi sends you a photo of each piece on WhatsApp before she packs it.</span><span data-if="cards" hidden>For any piece on the website. She picks.</span></p>
     </div>
     <div class="pyn-bp__main">
       <div class="pyn-bp__tray"><div class="pyn-bp__velvet">
@@ -169,8 +168,7 @@
         <div class="pyn-bp__well pyn-bp__none" data-empty>
           <div class="pyn-hollows" aria-hidden="true"><span class="pyn-hole pyn-hole--neck"><i></i></span><span class="pyn-hole pyn-hole--ears"><i></i></span><span class="pyn-hole pyn-hole--wrist"><i></i></span></div>
           <div class="pyn-bp__start">
-            <p class="pyn-bp__nonet" data-unsent>Your tray is empty</p>
-            <p class="pyn-bp__nonet" data-sent tabindex="-1" data-bp-thanks>Your order is with Divi<small>She answers you on WhatsApp.</small></p>
+            <p class="pyn-bp__nonet">Your tray is empty</p>
             <a class="pyn-btn pyn-btn--ivory" href="collection-all.html">Shop everything</a>
             <a class="pyn-bp__bride" href="bridal.html">Planning a wedding? See the five days<svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
@@ -211,27 +209,23 @@
         <span class="pyn-bp__box" data-if="cards" hidden><img data-wh width="400" height="600" class="pyn-bp__boximg" src="assets/pyn-gc-hands-400.webp" srcset="assets/pyn-gc-hands-400.webp 400w, assets/pyn-gc-hands-800.webp 800w, assets/pyn-gc-hands-1024.webp 1024w" sizes="150px" alt="Pynora’s gift card half out of its gold-lined envelope" loading="lazy" decoding="async"></span>
         <p class="pyn-bp__fact" data-if="jewel"><b>In velvet, in the crimson box</b>Each piece in its own pouch, with a care card.</p>
         <p class="pyn-bp__fact" data-if="big" hidden><b>Tied with gold ribbon</b>In the crimson box, with a cotton pouch and a care card.</p>
-        <p class="pyn-bp__fact" data-if="stock"><b>7 days to change your mind</b>Exchange any piece in stock, unworn and in its box. <span data-if="made" hidden>A piece made for you cannot be exchanged.</span> <span data-if="far" hidden>From abroad, you pay the post back.</span></p>
-        <p class="pyn-bp__fact" data-if="allmade" hidden><b>Made only for you</b>So it cannot be exchanged, unless it has a fault.</p>
+        <p class="pyn-bp__fact" data-if="stock"><b>7 days to change your mind</b>Exchange ready pieces, unworn, in their box. <span data-if="far" hidden>From abroad, you pay the post back.</span></p>
+        <p class="pyn-bp__fact" data-if="allmade" hidden><b>Changed your mind?</b>Tell Divi on WhatsApp within 48 hours of ordering.</p>
         <p class="pyn-bp__fact" data-if="cards" hidden><b>A printed one, if you like</b>In its gold-lined envelope. <a class="pyn-bp__ask" href="https://wa.me/919991263699?text=Hi%20Divi%2C%20can%20my%20gift%20card%20be%20printed%2C%20in%20its%20envelope%3F" target="_blank" rel="noopener">Ask Divi</a>.</p>
-        <p class="pyn-bp__fact" data-if="cards" hidden><b>Good for one year</b>On the website, at the counter or over WhatsApp. What is left stays on it.</p>
+        <p class="pyn-bp__fact" data-if="cards" hidden><b>Good for one year</b>On the whole website. What is left stays on it.</p>
       </div>
     </div>
     <div class="pyn-bp__side" data-full>
-      <div class="pyn-bp__arr" data-if="pieces"><div data-arrives="bag"></div></div>
+      <div class="pyn-bp__arr" data-if="pieces"><div data-arrives="bag"></div><p class="pyn-bp__mixed" data-if="mixed" hidden>Your ready pieces can come first. Divi will ask you.</p></div>
       <div class="pyn-bp__gift" data-bp-gift></div>
       <div class="pyn-bp__money">
-        <p class="pyn-bp__row"><span>Delivery</span><span data-if="home pieces">Free in India</span><span data-if="far pieces" hidden>Divi tells you the cost before you pay</span><span data-if="cards" hidden>By email, the same day</span></p>
+        <p class="pyn-bp__row"><span>Delivery</span><span data-if="home pieces">Free in India</span><span data-if="far" data-bp-far hidden></span><span data-if="cards" hidden>By email, the same day</span></p>
         <p class="pyn-bp__row" data-if="home"><span>Taxes</span><span>Included</span></p>
-        <p class="pyn-bp__row" data-if="far pieces" hidden><span>Duty</span><span>Your country may add it</span></p>
-        <p class="pyn-bp__row"><span>Pay by</span><span data-if="cod">UPI, card, net banking or cash on delivery</span><span data-if="nocod home" hidden>UPI, card or net banking</span><span data-if="far pieces" hidden>Card</span></p>
-        <p class="pyn-bp__row" data-if="made" hidden><span>Whole order</span><span class="pyn-bp__sum" data-bp-all></span></p>
-        <p class="pyn-bp__row" data-if="made" hidden><span>Before it leaves Karnal</span><span class="pyn-bp__sum" data-bp-later></span></p>
-        <p class="pyn-bp__after" data-if="whatsapp" hidden>Divi confirms on WhatsApp, then you pay.</p>
+        <p class="pyn-bp__row" data-if="far" hidden><span>Duty</span><span>Your country may add it</span></p>
+        <p class="pyn-bp__row"><span>Pay by</span><span data-if="home">UPI, card or net banking</span><span data-if="far" hidden>Card</span></p>
       </div>
       <div class="pyn-bp__bar" data-bp-bar data-hide-askdivi>
-        <p class="pyn-bp__total" aria-live="polite"><span><span data-if="plain">Total</span><span data-if="made" hidden>To pay first</span></span> <span class="pyn-price" data-bp-total></span>
-          <small data-if="made" hidden><span data-bp-later></span> before it leaves</small><small data-if="far plain pieces" hidden>plus delivery</small></p>
+        <p class="pyn-bp__total" aria-live="polite"><span>Total</span> <span class="pyn-price" data-bp-total></span></p>
         <button class="pyn-btn pyn-btn--crimson pyn-bp__go" type="button" data-checkout>Checkout</button>
       </div>
     </div>
@@ -515,35 +509,9 @@
   </div>
   <div class="pyn-sheet__foot pyn-bag__foot" data-bag-foot hidden>
     <p class="pyn-bag__sub pyn-bag__all"><span>Total</span><span class="pyn-price" data-bag-subtotal></span></p>
-    <p class="pyn-bag__sub" data-bag-now hidden><span>To pay first</span><span class="pyn-price" data-now></span></p>
-    <p class="pyn-bag__far" data-bag-far hidden>Divi tells you the delivery cost before you pay. Your country may add duty.</p>
+    <p class="pyn-bag__far" data-bag-home>Free delivery in India, <span data-far></span> abroad.</p>
+    <p class="pyn-bag__far" data-bag-far hidden>With <span data-far></span> for delivery abroad. Your country may add duty.</p>
     <button class="pyn-btn pyn-btn--crimson pyn-btn--wide" type="button" data-checkout>Checkout</button>
-  </div>
-</div>
-
-<div class="pyn-sheet is-bottom-on-phone pyn-order" id="sheet-order" data-sheet="order" role="dialog" aria-modal="true" aria-labelledby="sheet-order-t">
-  <button class="pyn-iconbtn pyn-order__x" type="button" data-close-sheet><span class="pyn-vh">Close</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <div class="pyn-order__top" aria-hidden="true">
-    <svg class="pyn-order__env" viewBox="0 0 260 160" focusable="false">
-      <rect class="pyn-env__pocket" x="2" y="2" width="256" height="156" rx="10"/>
-      <path class="pyn-env__crease" d="M6 154 118 100M254 154 142 100"/>
-      <path class="pyn-env__foldshadow" d="M7 9 126 96.4A9 9 0 0 0 134 96.4L253 9"/>
-      <path class="pyn-env__flappaper" d="M12 2H248A10 10 0 0 1 254.7 4.6L135.6 91.4A9 9 0 0 1 124.4 91.4L5.3 4.6A10 10 0 0 1 12 2Z"/>
-      <path class="pyn-env__deckle" d="M5.3 4.6 124.4 91.4A9 9 0 0 0 135.6 91.4L254.7 4.6"/>
-      <g transform="translate(130 88)"><g class="pyn-order__seal"><circle class="pyn-seal__wax" r="17"/><circle class="pyn-seal__wax" cx="12.4" cy="9" r="4.1"/><circle class="pyn-seal__wax" cx="-13.1" cy="7.5" r="3.3"/><circle class="pyn-seal__wax" cx="3.2" cy="-15.8" r="2.9"/><circle class="pyn-seal__ring" r="12.6"/><use class="pyn-seal__flower" href="#pyn-lat-1" x="-11" y="-11" width="22" height="22"/><path class="pyn-seal__shine" d="M-11.7-6.8A13.4 13.4 0 0 1-4.1-12.6"/></g></g>
-    </svg>
-  </div>
-  <div class="pyn-order__body">
-    <p class="pyn-order__hi" lang="hi">बस एक टैप और</p>
-    <h2 class="pyn-sheet__title" id="sheet-order-t" tabindex="-1" data-sheet-title>Press send in WhatsApp</h2>
-    <ol class="pyn-order__steps" role="list">
-      <li><b>Your order is written out</b><span data-order-sum></span></li>
-      <li><b data-order-says></b><span>She confirms, then tells you how to pay.</span></li>
-      <li><b data-order-then></b><span data-order-when></span></li>
-    </ol>
-    <p class="pyn-order__late" data-order-late hidden></p>
-    <button class="pyn-btn pyn-btn--crimson pyn-btn--wide" type="button" data-order-sent>I have sent it, empty my bag</button>
-    <p class="pyn-order__more"><a class="pyn-link" href="https://wa.me/919991263699" target="_blank" rel="noopener" data-order-again>Open WhatsApp again</a><a class="pyn-link" href="tel:+919991263699">Or call Divi</a></p>
   </div>
 </div>
 
@@ -603,7 +571,6 @@
 <script src="assets/pyn-added.js" defer></script>
 <script src="assets/pyn-ambient.js" defer></script>
 <script src="assets/pyn-arrives.js" defer></script>
-<script src="assets/pyn-order.js" defer></script>
 <script src="assets/pyn-size.js" defer></script>
 <script src="assets/section-pyn-bagpage.js" defer></script>
 <script src="assets/section-pyn-footer.js" defer></script>

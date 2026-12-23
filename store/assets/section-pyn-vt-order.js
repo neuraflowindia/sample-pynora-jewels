@@ -1,13 +1,12 @@
-/* Vantara · made to order: the picked piece changes both halves of the price and the WhatsApp message; the stem draws and
-   its three blooms open as the section comes up. */
+/* Vantara · made to order: the picked piece is the one the button puts in the bag; the stem draws and its three blooms open
+   as the section comes up. */
 (function () {
   "use strict";
   var sec = document.getElementById("made-to-order"); if (!sec) return;
-  var M = window.PynMotion || {}, ask = sec.querySelector("[data-ask].pyn-btn"), money = [].slice.call(sec.querySelectorAll(".pyn-vto__money"));
+  var M = window.PynMotion || {}, add = sec.querySelector("[data-add]");
   function show(input) {
     if (!input) return;
-    ask.href = input.getAttribute("data-ask");
-    money.forEach(function (m) { if (m.textContent === input.getAttribute("data-half")) return; m.textContent = input.getAttribute("data-half"); m.classList.remove("is-new"); void m.offsetWidth; m.classList.add("is-new"); });
+    add.setAttribute("data-add", input.value); add.setAttribute("aria-label", "Add " + input.getAttribute("data-name") + " to bag");
   }
   sec.addEventListener("change", function (e) { if (e.target.name === "vt-made") show(e.target); });
   show(sec.querySelector('input[name="vt-made"]:checked')); /* a choice the browser kept after going back */

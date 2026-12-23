@@ -87,13 +87,13 @@
     function inBag(id) { return !!(Store && Store.bag().some(function (l) { return l.id === id; })); }
     function soldOut(c) { var p = Store && Store.get(c.getAttribute("data-id")); return c.classList.contains("is-sold") || !!(p && p.soldOut); }
     comps.forEach(function (c) { var t = c.querySelector("[data-look-id]"); want[c.getAttribute("data-id")] = !!(t && t.checked); });
-    /* "The Vantara Elephant Collar is made for you in 3 to 4 weeks: ₹9,250 now." (as madeNote in tools/piece-tail.mjs) */
+    /* "The Vantara Elephant Collar is made for you in 3 to 4 weeks." (as madeNote in tools/piece-tail.mjs) */
     function says(list) {
       if (!note) return;
       note.hidden = !list.length; if (!list.length) return;
       var names = list.map(function (t) { return "the " + t.getAttribute("data-made"); }), one = list.length < 2, last = names.pop();
-      var who = (names.length ? names.join(", ") + " and " : "") + last, now = list.reduce(function (s, t) { return s + Math.ceil(+t.getAttribute("data-price") / 2); }, 0);
-      note.textContent = who.charAt(0).toUpperCase() + who.slice(1) + (one ? " is" : " are") + " made for you in 3 to 4 weeks: " + price(now) + " now, the rest before " + (one ? "it leaves." : "they leave.");
+      var who = (names.length ? names.join(", ") + " and " : "") + last;
+      note.textContent = who.charAt(0).toUpperCase() + who.slice(1) + (one ? " is" : " are") + " made for you in 3 to 4 weeks.";
     }
     function sync(announce) {
       var slow = [];

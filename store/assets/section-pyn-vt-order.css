@@ -1,5 +1,5 @@
-/* Vantara · made to order (chunk 28): the three pieces that are made after she asks. Pick one: both halves of its price stand
-   on a flowering stem (bud today, leaves while it is made, the open flower as it leaves), and the button writes to Divi. */
+/* Vantara · made to order (chunk 28): the three pieces that are made after she orders. Pick one: its days stand on a
+   flowering stem (bud today, leaves while it is made, the open flower as it leaves), and the button puts it in her bag. */
 .pyn-vto__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: clamp(20px, 4svh, 48px); }
 .pyn-vto .pyn-vto__head { margin: 0; } .pyn-vto__head .pyn-h2 { max-width: 13em; }
 .pyn-vto__pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
@@ -22,16 +22,14 @@
 @keyframes vto-open { from { opacity: 0; scale: .2; rotate: -60deg; } 30% { opacity: 1; } }
 .pyn-vto__when { margin-top: 10px; font: 700 15px/1.3 var(--f-text); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
 .pyn-vto__what { margin-top: 6px; font: 400 24px/1.25 var(--f-display); text-wrap: balance; }
-.pyn-vto__money { margin-top: 4px; font: 600 30px/1.2 var(--f-text); color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; }
-.pyn-vto__money.is-new { animation: vto-new .5s var(--ease); }
-@keyframes vto-new { from { opacity: 0; translate: 0 8px; } }
-.pyn-vto__tail { margin-top: 2px; font: 400 17px/1.45 var(--f-text); color: var(--ink-2); }
+.pyn-vto__tail { margin-top: 2px; text-wrap: balance; font: 400 17px/1.45 var(--f-text); color: var(--ink-2); }
 .pyn-vto__foot { margin-top: clamp(24px, 4.4svh, 52px); display: flex; align-items: center; justify-content: center; gap: 14px 28px; flex-wrap: wrap; }
+.pyn-vto__foot .pyn-bagbtn { width: auto; height: auto; border-radius: 999px; } /* the store's own Add to bag wiring, in the shape of a full button */
 .pyn-vto__foot p { font: 400 16.5px/1.45 var(--f-text); color: var(--ink-2); max-width: 36em; } .pyn-vto__foot p a { color: var(--crimson); text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
 @media (min-width: 900px) and (max-width: 1360px) { .pyn-vto__top { align-items: end; gap: 28px; } .pyn-vto__pick { flex: 0 0 auto; max-width: 590px; } .pyn-vto__opt span { padding: 10px 16px 11px; font-size: 17px; } .pyn-vto__head .pyn-h2 { font-size: 36px; } }
 @media (max-width: 899px) {
   .pyn-vto__top { display: block; margin-bottom: 26px; } .pyn-vto__pick { margin-top: 22px; display: grid; } .pyn-vto__opt span { display: flex; justify-content: space-between; align-items: baseline; }
   .pyn-vto__steps { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pyn-vto__stem { display: none; }
   .pyn-vto__step { grid-template-columns: 76px minmax(0, 1fr); justify-items: start; text-align: start; column-gap: 14px; } .pyn-vto__bloom { width: 76px; height: 76px; grid-row: 1 / span 5; } .pyn-vto__step > p { grid-column: 2; margin-top: 2px; }
-  .pyn-vto__what { font-size: 21px; } .pyn-vto__money { font-size: 25px; } .pyn-vto__foot { margin-top: 28px; } .pyn-vto__foot .pyn-btn { width: 100%; }
+  .pyn-vto__what { font-size: 21px; } .pyn-vto__foot { margin-top: 28px; } .pyn-vto__foot .pyn-btn { width: 100%; }
 }

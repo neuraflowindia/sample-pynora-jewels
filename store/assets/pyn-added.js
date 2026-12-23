@@ -3,8 +3,7 @@
    made-to-order piece takes, and the way to the bag. It listens to
    PynStore's "added" event, so no page has to do anything. It stays 5 s, or as long as she points at it or has the keyboard
    in it, takes no focus, and is read out (aria-live). It keeps still when the page itself answers: the bag sheet opens, the
-   bag page packs it on the tray, or the same part of the page shows its own way to the bag (data-open-sheet="bag").
-   Once she has sent her order to Divi ("pyn:sent", pyn-order.js) the same card says that it is with her. */
+   bag page packs it on the tray, or the same part of the page shows its own way to the bag (data-open-sheet="bag"). */
 (function () {
   "use strict";
   var doc = document, Store = window.PynStore, U = window.PynUtil, Sheets = window.PynSheets;
@@ -35,13 +34,6 @@
     box.classList.remove("is-on"); void box.offsetWidth; box.classList.add("is-on");
     wait();
   }
-  /* the order is with Divi (pyn-order.js): the same card says so */
-  doc.addEventListener("pyn:sent", function () {
-    var bar = doc.querySelector(".pyn-hdr__bar");
-    box.style.top = Math.max(0, bar ? bar.getBoundingClientRect().bottom : 0) + 12 + "px";
-    box.innerHTML = '<span class="pyn-added__wa" aria-hidden="true"><svg class="pyn-ico pyn-ico--fill"><use href="#i-wa"/></svg></span><p class="pyn-added__t is-wide"><b>Your order is with Divi</b>She answers you on WhatsApp.</p>';
-    box.classList.remove("is-on"); void box.offsetWidth; box.classList.add("is-on"); wait();
-  });
   /* a page that opens the bag by itself does so in the same moment; let it */
   Store.on("added", function (s, what) { setTimeout(function () { if (!answered(what.opener)) show(what.ids, what.lines); }, 60); });
   doc.addEventListener("pyn:sheet", function (e) { if (e.detail.open) hide(); });

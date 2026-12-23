@@ -38,7 +38,6 @@
 <link rel="stylesheet" href="assets/pyn-motion.css">
 <link rel="stylesheet" href="assets/pyn-added.css">
 <link rel="stylesheet" href="assets/pyn-arrives.css">
-<link rel="stylesheet" href="assets/pyn-order.css">
 <link rel="stylesheet" href="assets/pyn-sheets.css">
 <link rel="stylesheet" href="assets/pyn-tray.css">
 <link rel="stylesheet" href="assets/section-pyn-footer.css">
@@ -454,11 +453,11 @@
 <section class="pyn-section pyn-vto" id="made-to-order" data-section="pyn-vt-order" data-ground="parchment" data-layout="timeline" data-side="left" data-rich="calm" aria-labelledby="vto-h">
   <div class="pyn-wrap">
     <div class="pyn-vto__top">
-      <div class="pyn-head pyn-head--start pyn-vto__head" data-arrive="a3"><span class="pn-rule"><svg class="pn-motif" viewBox="0 0 68 68" aria-hidden="true"><use href="#m-lat"/></svg></span><p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi">आपके लिए बना</p><p class="pyn-eyebrow">Made to order</p><h2 class="pyn-h2" id="vto-h">Three of them are made after you ask</h2></div>
+      <div class="pyn-head pyn-head--start pyn-vto__head" data-arrive="a3"><span class="pn-rule"><svg class="pn-motif" viewBox="0 0 68 68" aria-hidden="true"><use href="#m-lat"/></svg></span><p class="pyn-eyebrow pyn-eyebrow--hi" lang="hi">आपके लिए बना</p><p class="pyn-eyebrow">Made to order</p><h2 class="pyn-h2" id="vto-h">Three of them are made after you order</h2></div>
       <fieldset class="pyn-vto__pick"><legend>Which one?</legend>
-        <label class="pyn-vto__opt"><input type="radio" name="vt-made" value="vantara-elephant-collar" data-half="₹9,250" data-ask="https://wa.me/919991263699?text=Hi%20Divi%2C%20I%20would%20like%20the%20Vantara%20Elephant%20Collar%20(%E2%82%B918%2C500)%20made%20for%20me.%20When%20could%20it%20be%20ready%3F" checked><span>Elephant Collar<b>₹18,500</b></span></label>
-        <label class="pyn-vto__opt"><input type="radio" name="vt-made" value="vantara-elephant-kada" data-half="₹4,725" data-ask="https://wa.me/919991263699?text=Hi%20Divi%2C%20I%20would%20like%20the%20Vantara%20Elephant%20Kada%20(%E2%82%B99%2C450)%20made%20for%20me.%20When%20could%20it%20be%20ready%3F"><span>Elephant Kada<b>₹9,450</b></span></label>
-        <label class="pyn-vto__opt"><input type="radio" name="vt-made" value="vantara-lotus-cuff" data-half="₹3,825" data-ask="https://wa.me/919991263699?text=Hi%20Divi%2C%20I%20would%20like%20the%20Vantara%20Lotus%20Cuff%20(%E2%82%B97%2C650)%20made%20for%20me.%20When%20could%20it%20be%20ready%3F"><span>Lotus Cuff<b>₹7,650</b></span></label>
+        <label class="pyn-vto__opt"><input type="radio" name="vt-made" value="vantara-elephant-collar" data-name="Vantara Elephant Collar" checked><span>Elephant Collar<b>₹18,500</b></span></label>
+        <label class="pyn-vto__opt"><input type="radio" name="vt-made" value="vantara-elephant-kada" data-name="Vantara Elephant Kada"><span>Elephant Kada<b>₹9,450</b></span></label>
+        <label class="pyn-vto__opt"><input type="radio" name="vt-made" value="vantara-lotus-cuff" data-name="Vantara Lotus Cuff"><span>Lotus Cuff<b>₹7,650</b></span></label>
       </fieldset>
     </div>
     <ol class="pyn-vto__steps" role="list" data-steps>
@@ -466,8 +465,7 @@
       <li class="pyn-vto__step" style="--k:0">
         <svg class="pyn-vto__bloom" viewBox="-40 -40 80 80" aria-hidden="true"><g transform="translate(-4 10) rotate(-112) scale(0.2)"><g class="lf" style="--i:90"><use href="#vt-leaf" style="--lf:#4C5E45"/></g></g><g transform="translate(4 10) rotate(112) scale(0.2)"><g class="lf" style="--i:91"><use href="#vt-leaf" style="--lf:#63755A"/></g></g><use href="#vt-flower" transform="scale(0.95)"/></svg>
         <p class="pyn-vto__when">Today</p>
-        <p class="pyn-vto__what">You pay half</p>
-        <p class="pyn-vto__money" data-half aria-live="polite">₹9,250</p>
+        <p class="pyn-vto__what">You order and pay here</p>
         
       </li>
       <li class="pyn-vto__step" style="--k:1">
@@ -475,19 +473,17 @@
         <p class="pyn-vto__when">3 to 4 weeks</p>
         <p class="pyn-vto__what">Your piece is made in Karnal</p>
         
-        
       </li>
       <li class="pyn-vto__step" style="--k:2">
         <svg class="pyn-vto__bloom" viewBox="-40 -40 80 80" aria-hidden="true"><g transform="translate(-4 10) rotate(-112) scale(0.2)"><g class="lf" style="--i:90"><use href="#vt-leaf" style="--lf:#4C5E45"/></g></g><g transform="translate(4 10) rotate(112) scale(0.2)"><g class="lf" style="--i:91"><use href="#vt-leaf" style="--lf:#63755A"/></g></g><use href="#vt-flower" transform="scale(1.35)"/></svg>
         <p class="pyn-vto__when">Before it leaves</p>
-        <p class="pyn-vto__what">You pay the other half</p>
-        <p class="pyn-vto__money" data-half>₹9,250</p>
+        <p class="pyn-vto__what">Divi sends you its photo</p>
         <p class="pyn-vto__tail">Free to your door in India, 3 to 6 days.</p>
       </li>
     </ol>
     <div class="pyn-vto__foot">
-      <a class="pyn-btn pyn-btn--crimson" href="https://wa.me/919991263699?text=Hi%20Divi%2C%20I%20would%20like%20the%20Vantara%20Elephant%20Collar%20(%E2%82%B918%2C500)%20made%20for%20me.%20When%20could%20it%20be%20ready%3F" target="_blank" rel="noopener" data-ask><svg class="pyn-ico" aria-hidden="true"><use href="#i-wa"/></svg>Ask Divi on WhatsApp</a>
-      <p>Your advance comes back in full if the work has not started. <a href="help-returns.html">Made to order and exchanges</a></p>
+      <button class="pyn-btn pyn-btn--crimson pyn-bagbtn" type="button" data-add="vantara-elephant-collar" aria-label="Add Vantara Elephant Collar to bag"><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg>Add to bag</button>
+      <p>Cancel free within 48 hours of ordering. <a href="help-returns.html">How made to order works</a></p>
     </div>
   </div>
 </section>
@@ -787,35 +783,9 @@
   </div>
   <div class="pyn-sheet__foot pyn-bag__foot" data-bag-foot hidden>
     <p class="pyn-bag__sub pyn-bag__all"><span>Total</span><span class="pyn-price" data-bag-subtotal></span></p>
-    <p class="pyn-bag__sub" data-bag-now hidden><span>To pay first</span><span class="pyn-price" data-now></span></p>
-    <p class="pyn-bag__far" data-bag-far hidden>Divi tells you the delivery cost before you pay. Your country may add duty.</p>
+    <p class="pyn-bag__far" data-bag-home>Free delivery in India, <span data-far></span> abroad.</p>
+    <p class="pyn-bag__far" data-bag-far hidden>With <span data-far></span> for delivery abroad. Your country may add duty.</p>
     <button class="pyn-btn pyn-btn--crimson pyn-btn--wide" type="button" data-checkout>Checkout</button>
-  </div>
-</div>
-
-<div class="pyn-sheet is-bottom-on-phone pyn-order" id="sheet-order" data-sheet="order" role="dialog" aria-modal="true" aria-labelledby="sheet-order-t">
-  <button class="pyn-iconbtn pyn-order__x" type="button" data-close-sheet><span class="pyn-vh">Close</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <div class="pyn-order__top" aria-hidden="true">
-    <svg class="pyn-order__env" viewBox="0 0 260 160" focusable="false">
-      <rect class="pyn-env__pocket" x="2" y="2" width="256" height="156" rx="10"/>
-      <path class="pyn-env__crease" d="M6 154 118 100M254 154 142 100"/>
-      <path class="pyn-env__foldshadow" d="M7 9 126 96.4A9 9 0 0 0 134 96.4L253 9"/>
-      <path class="pyn-env__flappaper" d="M12 2H248A10 10 0 0 1 254.7 4.6L135.6 91.4A9 9 0 0 1 124.4 91.4L5.3 4.6A10 10 0 0 1 12 2Z"/>
-      <path class="pyn-env__deckle" d="M5.3 4.6 124.4 91.4A9 9 0 0 0 135.6 91.4L254.7 4.6"/>
-      <g transform="translate(130 88)"><g class="pyn-order__seal"><circle class="pyn-seal__wax" r="17"/><circle class="pyn-seal__wax" cx="12.4" cy="9" r="4.1"/><circle class="pyn-seal__wax" cx="-13.1" cy="7.5" r="3.3"/><circle class="pyn-seal__wax" cx="3.2" cy="-15.8" r="2.9"/><circle class="pyn-seal__ring" r="12.6"/><use class="pyn-seal__flower" href="#pyn-lat-1" x="-11" y="-11" width="22" height="22"/><path class="pyn-seal__shine" d="M-11.7-6.8A13.4 13.4 0 0 1-4.1-12.6"/></g></g>
-    </svg>
-  </div>
-  <div class="pyn-order__body">
-    <p class="pyn-order__hi" lang="hi">बस एक टैप और</p>
-    <h2 class="pyn-sheet__title" id="sheet-order-t" tabindex="-1" data-sheet-title>Press send in WhatsApp</h2>
-    <ol class="pyn-order__steps" role="list">
-      <li><b>Your order is written out</b><span data-order-sum></span></li>
-      <li><b data-order-says></b><span>She confirms, then tells you how to pay.</span></li>
-      <li><b data-order-then></b><span data-order-when></span></li>
-    </ol>
-    <p class="pyn-order__late" data-order-late hidden></p>
-    <button class="pyn-btn pyn-btn--crimson pyn-btn--wide" type="button" data-order-sent>I have sent it, empty my bag</button>
-    <p class="pyn-order__more"><a class="pyn-link" href="https://wa.me/919991263699" target="_blank" rel="noopener" data-order-again>Open WhatsApp again</a><a class="pyn-link" href="tel:+919991263699">Or call Divi</a></p>
   </div>
 </div>
 
@@ -875,7 +845,6 @@
 <script src="assets/pyn-added.js" defer></script>
 <script src="assets/pyn-ambient.js" defer></script>
 <script src="assets/pyn-arrives.js" defer></script>
-<script src="assets/pyn-order.js" defer></script>
 <script src="assets/pyn-size.js" defer></script>
 <script src="assets/section-pyn-footer.js" defer></script>
 <script src="assets/section-pyn-header.js" defer></script>

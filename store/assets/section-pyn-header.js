@@ -103,6 +103,7 @@
   var logo = hdr.querySelector(".pyn-hdr__logo"), inner = hdr.querySelector(".pyn-hdr__in");   /* the link, not the image: the image scales once scrolled */
   function balance() {
     if (!leftNav || !rightNav || !logo || phone.matches) return;
+    inner.style.setProperty("--hdr-rnav", "0px"); /* measured afresh, whatever the last width gave */
     var lb = leftNav.getBoundingClientRect(), gb = logo.getBoundingClientRect();
     var lastL = leftNav.querySelector(".pyn-hdr__links > li:last-child .pyn-hdr__link");
     var lEnd = lastL ? lastL.getBoundingClientRect().right : lb.right;

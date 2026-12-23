@@ -17,20 +17,20 @@
    itself in one line whose room is kept from the start, so nothing on the page moves.
    "I live outside India" puts a short list of countries in the PIN code's place (remembered too): a piece usually takes 7
    to 14 days once it has left Karnal; for any other country Divi says it on WhatsApp.
-   The rules (assets/pyn-help.json, delivery): a piece in stock leaves Karnal within 48 hours, every day of the week, then
+   The rules: a piece in stock leaves Karnal within 48 hours, every day of the week, then
    takes 3 to 6 days in India, by PIN; a made-to-order piece is made first, in 3 to 4 weeks. All days are Karnal's. */
 (function () {
   "use strict";
   var Store = window.PynStore, U = window.PynUtil;
   if (!Store || !U) return;
   var KEY = "pyn.arrives.v1", MAKE = [21, 28], LEAVES = [1, 2], ABROAD = [7, 14];
-  var COUNTRIES = [["GB", "United Kingdom", "the UK"], ["US", "United States", "the USA"], ["CA", "Canada", "Canada"], ["AU", "Australia", "Australia"], ["NZ", "New Zealand", "New Zealand"],
+  var COUNTRIES = [["GB", "UK", "the UK"], ["US", "USA", "the USA"], ["CA", "Canada", "Canada"], ["AU", "Australia", "Australia"], ["NZ", "New Zealand", "New Zealand"],
     ["AE", "UAE", "the UAE"], ["SG", "Singapore", "Singapore"], ["DE", "Germany", "Germany"], ["other", "Another country", ""]];
   /* the longest beginning that matches wins (Ambala city and Panipat share their first three digits with a neighbour) */
   var PLACES = { "132": "Karnal", "13210": "Panipat", "133": "Ambala", "1340": "Ambala", "1341": "Panchkula", "136": "Kurukshetra", "110": "Delhi", "160": "Chandigarh",
     "141": "Ludhiana", "122": "Gurugram", "2013": "Noida", "400": "Mumbai", "560": "Bengaluru", "500": "Hyderabad", "700": "Kolkata", "600": "Chennai", "411": "Pune" };
   var NEAR = /^1[12346]/; /* close enough to come to the counter in Karnal instead */
-  var FAR = "Divi tells you the delivery cost before you pay. Your country may add duty.";
+  var FAR = "Delivery is " + Store.price(Store.farPrice) + " an order. Your country may add duty.";
   var ROOMY = /^(12|13|14)/; /* a district round Karnal reads "Ambala side"; a city by its name */
 
   function countryOf(code) { for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i][0] === code) return COUNTRIES[i]; return null; }
@@ -137,7 +137,7 @@
       date.classList.toggle("is-blank", !kept.date);
       pin.parentNode.hidden = !!kept.land; land.parentNode.hidden = !kept.land;
       if (kept.land && land.value !== kept.land) land.value = kept.land;
-      far.hidden = !kept.land;
+      far.hidden = !kept.land || what === "bag"; /* the bag page says it with the sums */
       swap.textContent = kept.land ? "I live in India" : "I live outside India";
       var a = answer(box.getAttribute("data-arrives") || what, spot(), kept.date, left);
       box.setAttribute("data-tone", a.tone);

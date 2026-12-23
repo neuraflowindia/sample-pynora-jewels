@@ -18,7 +18,6 @@
 .dz-it span a { font: 400 17.5px/1.2 var(--f-display); text-decoration: none; display: block; } .dz-it span a:hover { text-decoration: underline; text-underline-offset: 3px; } .dz-it em { display: block; font: 600 15.5px/1.3 var(--f-text); color: var(--crimson); font-variant-numeric: lining-nums; }
 .dz-x { appearance: none; border: 0; background: none; cursor: pointer; width: 44px; height: 44px; margin-left: -4px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); } .dz-x .pyn-ico { width: 19px; height: 19px; } .dz-x:hover { background: rgb(176 144 90 / .16); }
 .dz-acts { padding-top: 18px; display: grid; gap: 12px; } .dz-total { display: flex; justify-content: space-between; align-items: baseline; font: 600 19px/1.3 var(--f-text); } .dz-total em { font: 500 17px/1.3 var(--f-text); color: var(--ink-2); margin-left: 12px; } .dz-total b { font-size: 30px; }
-.dz-half { font: 600 16.5px/1.4 var(--f-text); color: var(--crimson); margin-top: -6px; }
 .dz-send { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .dz-send .pyn-btn { padding-left: 12px; padding-right: 12px; } .dz .pyn-ico--fill, .dz-send .pyn-ico--fill, .dz-sit .pyn-ico--fill { fill: currentColor; stroke: none; }
 
 .dz-sit { padding-left: 0; padding-right: 0; align-content: center; } .dz-sit__pic { position: absolute; inset: 0 auto 0 0; width: 50%; z-index: 0; } .dz-sit__img { width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%; border-radius: 0 260px 0 0; }

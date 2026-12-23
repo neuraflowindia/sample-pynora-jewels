@@ -29,7 +29,7 @@
     if (key === "swap") { var n = 7 - ago; left = (n > 1 ? W.left : n ? W.left1 : W.left0).replace("{n}", n).replace("{day}", dayAt(n)); }
     if (key) {
       var a = W.answers[key], sage = /^(swap|fault|look|pastfault|loose)$/.test(key);
-      html = p("dkr-a__t", a.t) + p("dkr-a__left", left) + p("dkr-a__p", a.p) + p("dkr-a__n", a.note);
+      html = p("dkr-a__t", a.t) + p("dkr-a__left", left) + (key === "swap" ? p("dkr-a__n is-first", a.note) : "") + p("dkr-a__p", a.p) + (key === "swap" ? "" : p("dkr-a__n", a.note));
       if (a.btn) html += '<a class="pyn-btn ' + (sage ? "pyn-btn--ivory" : "pyn-btn--crimson") + '" target="_blank" rel="noopener" href="' +
         U.esc(U.waUrl(a.wa.replace("{date}", (/^\d$/.test(ago) ? dayAt(-ago) : "")).replace("{why}", W.says[why] || ""))) + '"><svg class="pyn-ico pyn-ico--fill" aria-hidden="true"><use href="#i-wa"/></svg>' + U.esc(a.btn) + "</a>";
       if (a.link) html += '<a class="pyn-btn pyn-btn--line-dark" href="' + a.link[1] + '">' + U.esc(a.link[0]) + "</a>";

@@ -29,6 +29,7 @@
 .dkr-a__t { font: 400 28px/1.2 var(--f-display); text-wrap: balance; } .dkr-rest .dkr-a__t { font-size: 23px; } .dkr-rest .dkr-a__p { margin-top: 4px; }
 .dkr-a__left { font: 600 17.5px/1.4 var(--f-text); color: var(--gold-text); }
 .dkr-a__p { font-size: 17.5px; line-height: 1.5; text-wrap: balance; }
+.dkr-a__n.is-first { margin-bottom: 8px; opacity: 1; font-weight: 600; }
 .dkr-a__n { font-size: 16px; line-height: 1.45; opacity: .92; text-wrap: balance; }
 .dkr-a .pyn-btn { margin-top: 6px; }
 .dkr-a[data-tone="yes"] { background: var(--sage-deep); color: #FBF2E6; } .dkr-a[data-tone="yes"] :is(.dkr-a__t, .dkr-a__left) { color: var(--gold-light); }
@@ -66,7 +67,7 @@ ul.dkr-line { position: relative; display: grid; grid-template-columns: repeat(3
 /* ---------- The three figures ---------- */
 .dkr-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(36px, 4.5vw, 84px); margin: 0; padding: 0; list-style: none; }
 .dkr-three li + li { position: relative; } .dkr-three li + li::before { content: ""; position: absolute; left: calc(clamp(36px, 4.5vw, 84px) / -2); top: 4px; bottom: 4px; width: 1.5px; background: linear-gradient(180deg, rgb(180 142 82 / 0), var(--gold) 20% 80%, rgb(180 142 82 / 0)); }
-.dkr-three h2 { font: 700 16.5px/1.35 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
+.dkr-three p { text-wrap: pretty; } .dkr-three h2 { font: 700 16.5px/1.35 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
 .dkr-sec, .dkr-big { font-variant-numeric: lining-nums; } .dk-sec .dkr-big { margin: 6px 0 10px; font: 400 25px/1.2 var(--f-display); color: var(--crimson); } .dkr-big b { font: 400 54px/1 var(--f-display); margin-right: 4px; }
 
 @media (min-width: 900px) and (max-width: 1500px) { .dkr-q { padding: 24px 20px 22px; } .dkr-q legend { font-size: 22px; } .dkr-say { padding: 22px; } .dkr-a__t { font-size: 24px; } .dkr-why .pyn-chip { font-size: 16px; padding-inline: 15px; } .dkr__in { gap: 22px; } .dkr-rest > div { padding: 16px 20px 22px; } .dkr-rest .dkr-a__t { font-size: 21px; } .dkr-a__p { font-size: 17px; }
