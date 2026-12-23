@@ -1,8 +1,9 @@
 /* Section 3 · New in: the zari runner and its moving row (chunk 23c §5.3, §17 rows 6, 12, 17, E).
    - Opening (once, as the runner's top passes 80 % of the view; PynMotion.onArrive):
-       1. 0–1100 ms: the runner unrolls from the centre to both edges; two slim gold rollers ride its edges out of the
+       1. 0–900 ms: the runner unrolls from the centre to both edges; two slim gold rollers ride its edges out of the
           screen (travel easing);
-       2. from 1100 ms: the pieces in view appear one by one, left to right (rise 16 px + fade, 80 ms apart);
+       2. each piece in view rises and fades in as the cloth's edge passes it, from the middle out, so the cloth is never
+          empty; the photographs are fetched one screen before the runner comes into view;
        3. then the row starts moving; its speed eases up over 800 ms.
      Reduced motion, a fast flick or arriving from below: the open runner and a still or moving row at once.
    - The row moves left at 80 px/s on laptops, 56 px/s on phones. It slows to a stop while the mouse is anywhere over
@@ -179,23 +180,33 @@
         if (runner) runner.classList.remove("is-rolled", "is-waiting");
         startAt = performance.now() + 300; run(); return;
       }
-      var unroll = 1100, w = view.getBoundingClientRect(), inView = [];
+      var unroll = 900, w = view.getBoundingClientRect(), half = w.width / 2, inView = [];
       Array.prototype.forEach.call(track.children, function (el) {
         var r = el.getBoundingClientRect();
         if (r.right > w.left && r.left < w.right) inView.push(el);
       });
-      inView.sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
-      inView.forEach(function (el, i) { el.style.setProperty("--pi", String(i)); });
+      /* when the cloth's edge reaches the middle of a piece: the unrolling's easing, read backwards (one --pi is 80 ms) */
+      inView.forEach(function (el) {
+        var r = el.getBoundingClientRect(), e = Math.min(1, Math.abs(r.left + r.width / 2 - w.left - half) / (half + 40));
+        var t = e < .5 ? Math.cbrt(e / 4) : 1 - Math.cbrt(2 * (1 - e)) / 2;
+        el.style.setProperty("--pi", (t * unroll / 80).toFixed(2));
+      });
       unrollCloth(unroll);
-      setTimeout(function () {
-        runner.classList.add("is-showing"); runner.classList.remove("is-waiting");
-      }, unroll);
-      var shown = unroll + Math.max(0, inView.length - 1) * 80 + 620;
+      void runner.offsetWidth;
+      runner.classList.add("is-showing"); runner.classList.remove("is-waiting");
+      var shown = unroll + 620;
       startAt = performance.now() + shown; run();
       setTimeout(function () {
         runner.classList.remove("is-showing");
         Array.prototype.forEach.call(track.children, function (el) { el.style.removeProperty("--pi"); });
       }, shown + 100);
+    }
+    if (runner && "IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (es) {
+        if (!es.some(function (x) { return x.isIntersecting; })) return;
+        near.disconnect(); track.querySelectorAll("img[loading]").forEach(function (im) { im.loading = "eager"; });
+      }, { rootMargin: "100% 0px" });
+      near.observe(runner);
     }
     if (runner && M && M.onArrive) {
       var top = runner.getBoundingClientRect().top;

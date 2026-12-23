@@ -1,6 +1,6 @@
 /* Section · the pieces of a category, and the search results (chunk 24 §5.3–5.8, §6, §9).
    - The build writes the first 24 cards into the page; this script takes them over (same markup: PynCards.card).
-   - Filters (Price · Stone · Function · Collection or Kind · Made to order; only values the page's pieces have, a group
+   - Filters (Price · Stone · Function · Collection or Kind; only values the page's pieces have, a group
      with one value is not shown) apply at once. Each choice shows how many pieces it would leave; a choice that would
      leave none is dimmed. Chosen values show as pills above the grid with Clear all. Filters, sort and how many are
      shown live in the address, so a filtered page can be shared on WhatsApp.
@@ -66,21 +66,22 @@
   var few = !tpl && !isSearch && base.length <= 12;   /* a short shelf is read at a glance: only Price and Stone (and what the address asks for) */
   var groups = C.groups(isSearch ? null : { type: type }).filter(function (g) { return opts(g).length > 1 && (!(few || isSearch) || g === "price" || g === "stone" || (isSearch && (g === "kind" || g === "fn")) || state[g].length > 0); });
   if (tpl) groups.sort(function (a, b) { var o = ["place", "stone", "fn", "price"]; return (o.indexOf(a) + 1 || 9) - (o.indexOf(b) + 1 || 9); });
-  var mtoOn = (!(few || isSearch) || state.mto) && base.some(function (p) { return p.madeToOrder; }) && !base.every(function (p) { return p.madeToOrder; });
-  var canFilter = (!isSearch || base.length > 12) && (groups.length > 0 || mtoOn);
+  var canFilter = (!isSearch || base.length > 12) && groups.length > 0;
   /* Values in the address that this page cannot show are dropped */
   C.KEYS.forEach(function (g) {
     if (groups.indexOf(g) === -1) { state[g] = []; return; }
     var have = opts(g).map(function (o) { return o.v; });
     state[g] = state[g].filter(function (v) { return have.indexOf(v) !== -1; });
   });
-  if (!mtoOn) state.mto = false;
   if (!canFilter) sec.classList.add("is-quiet");
   if (isSearch && !canFilter && base.length < 4) sec.classList.add("is-bare");
 
   /* ---------- Cards: the build's own, then made here as needed ---------- */
   var els = {};
   $$(".pyn-card[data-id]", grid).forEach(function (li) { els[li.getAttribute("data-id")] = li; });
+  /* One rule for what is found: hers above (C.search). In Shopify the page comes with what Shopify found, which also reads the
+     descriptions ("a", "in" and "to" stand in most of them): where nothing is found, those cards leave with the heading's word. */
+  if (isSearch && !base.length) grid.textContent = "";
   function el(p) {
     if (!els[p.id]) {
       var t = document.createElement("template");
@@ -103,22 +104,18 @@
         ' <span class="pyn-opt__n"></span></button>';
     }).join("");
   }
-  function mtoButton(cls) {
-    return '<button class="pyn-chip ' + cls + '" type="button" aria-pressed="false" data-mto>Made to order</button>';
-  }
   if (canFilter && filtersEl) {
     filtersEl.innerHTML = (tpl && groups.indexOf("place") !== -1 ? '<div class="pyn-fplaces" role="group" aria-label="' + C.GROUP_NAMES.place + '">' + optButtons("place") + "</div>" : "") +
       groups.map(function (g) {
       return '<div class="pyn-fgroup"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-' + g + '" data-open="' + g + '">' +
         C.GROUP_NAMES[g] + '<span class="pyn-fchip__n" data-n="' + g + '"></span>' + caret + "</button>" +
         '<div class="pyn-pop" id="pop-' + g + '" role="group" aria-label="' + C.GROUP_NAMES[g] + '" hidden>' + optButtons(g) + "</div></div>";
-    }).join("").replace('<div class="pyn-fgroup"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-place"', '<div class="pyn-fgroup pyn-fgroup--place"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-place"') +
-      (mtoOn ? mtoButton("pyn-fchip") : "");
+    }).join("").replace('<div class="pyn-fgroup"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-place"', '<div class="pyn-fgroup pyn-fgroup--place"><button class="pyn-chip pyn-fchip" type="button" aria-expanded="false" aria-controls="pop-place"');
   }
   if (canFilter && sheetGroups) {
     sheetGroups.innerHTML = groups.map(function (g) {
       return '<div class="pyn-fsheet__group" role="group" aria-labelledby="fs-' + g + '"><h3 id="fs-' + g + '">' + C.GROUP_NAMES[g] + '</h3><div class="pyn-chips">' + optButtons(g) + "</div></div>";
-    }).join("") + (mtoOn ? '<div class="pyn-fsheet__group"><div class="pyn-chips">' + mtoButton("") + "</div></div>" : "");
+    }).join("");
   }
   if (sortSel) sortSel.value = state.sort;
   if (base.length < 4 && sortSel) sortSel.closest(".pyn-sort").hidden = true;   /* three pieces need no sorting */
@@ -137,7 +134,6 @@
       b.querySelector(".pyn-opt__n").textContent = k;
       if (!on && !k) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
     });
-    $$("[data-mto]", sec).concat(sheet ? $$("[data-mto]", sheet) : []).forEach(function (b) { b.setAttribute("aria-pressed", state.mto ? "true" : "false"); });
     groups.forEach(function (g) {
       var span = $('[data-n="' + g + '"]'), k = state[g].length;
       if (span) { span.textContent = k || ""; span.parentNode.classList.toggle("is-on", k > 0); }
@@ -157,7 +153,6 @@
             '<svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button>';
         });
       });
-      if (state.mto) html += '<button class="pyn-pick" type="button" data-mto-off aria-label="Remove Made to order">Made to order<svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button>';
       if (html) html += '<button class="pyn-link pyn-linkbtn" type="button" data-clear>Clear all</button>';
       picked.innerHTML = html;
       picked.hidden = !html;
@@ -257,7 +252,7 @@
     var was = C.read(window.location.search), q = C.write(was);
     if (q === C.write(state)) return;                         /* a step to a part of the page */
     C.KEYS.forEach(function (g) { state[g] = was[g].filter(function () { return groups.indexOf(g) !== -1; }); });
-    state.mto = mtoOn && was.mto; state.sort = was.sort; state.n = was.n;
+    state.sort = was.sort; state.n = was.n;
     if (sortSel) sortSel.value = state.sort;
     stepped = !!(e.state && e.state.pynTool);
     update("back");
@@ -346,11 +341,9 @@
       if (i === -1) state[g].push(v); else state[g].splice(i, 1);
       changed(); return;
     }
-    if (t.closest("[data-mto]")) { state.mto = !state.mto; changed(); return; }
     var pick = t.closest(".pyn-pick");
     if (pick) {
-      if (pick.hasAttribute("data-mto-off")) state.mto = false;
-      else { var pg = pick.getAttribute("data-g"); state[pg] = state[pg].filter(function (x) { return x !== pick.getAttribute("data-v"); }); }
+      var pg = pick.getAttribute("data-g"); state[pg] = state[pg].filter(function (x) { return x !== pick.getAttribute("data-v"); });
       var next = pick.nextElementSibling && pick.nextElementSibling.classList.contains("pyn-pick") ? pick.nextElementSibling : null;
       var nextKey = next && (next.getAttribute("data-g") + "|" + next.getAttribute("data-v"));
       changed();
@@ -361,7 +354,7 @@
       return;
     }
     if (t.closest("[data-clear]")) {
-      C.KEYS.forEach(function (k) { state[k] = []; }); state.mto = false;
+      C.KEYS.forEach(function (k) { state[k] = []; });
       var fromSheet = sheet && sheet.contains(t);
       changed();
       if (!fromSheet && canFilter && filtersEl.querySelector("button")) filtersEl.querySelector("button").focus();

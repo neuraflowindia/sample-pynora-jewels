@@ -108,6 +108,6 @@
   .pyn-coll__words { left: 22px; right: 16px; bottom: 20px; }
   .pyn-coll__name { font-size: 31px; }
   .pyn-coll__kind .pyn-kind { font-size: 28px; }
-  .pyn-coll__go { margin-top: 8px; font-size: 13px; }
+  .pyn-coll__go { margin-top: 8px; font-size: 15px; }
   .pyn-coll__lead { background: linear-gradient(180deg, rgb(69 85 63 / 0) 78%, rgb(69 85 63 / .12)); }
 }

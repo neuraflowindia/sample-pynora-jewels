@@ -14,7 +14,7 @@
   --ground: #EDDECB;                                  /* the silk plate's own mean colour: the plate settles on it */
   --hh: max(560px, calc(100svh - var(--hdr-h)));
   --cw: min(calc(100vw - 2 * var(--side)), var(--content));
-  --ww: min(560px, calc(var(--cw) * 5 / 12 - 24px));   /* the words' column */
+  --ww: clamp(416px, calc(var(--cw) * 5 / 12 - 24px), 560px);   /* the words' column: never so narrow that the headline leaves one word alone */
   --set-h: min(52svh, 560px);                          /* the set's height on screen, necklace top to the pendant's last drop */
   /* the photograph's width on screen: the set's height (93 % of the photograph's) or, on narrow laptops, what leaves 56 px
      between the words and the left earring (the pieces span 64.5 % of the photograph's width) */
@@ -122,9 +122,10 @@ html:not(.js) .pyn-counter__motes { display: none; }
   background: linear-gradient(100deg, var(--ink) 0 40%, #9C7638 45.5%, #E9CF92 50%, #9C7638 54.5%, var(--ink) 60% 100%) 100% 0 / 260% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text; animation: pyn-ctr-hglint 1200ms var(--ease-travel) both; }
 @keyframes pyn-ctr-hglint { from { background-position: 100% 0; } to { background-position: 0 0; } }
-/* the buttons arrive with the heading block (A3), so they never wait for their own place in the view */
-html.js .pyn-counter__words:not(.is-in):not(.is-done) .pyn-counter__cta { opacity: 0; }
-.pyn-counter__words.is-in .pyn-counter__cta { animation: a3-small 480ms var(--ease) 400ms both; }
+/* the shop's first words never wait for a script or a picture: the heading, the line and the buttons are there with the
+   first paint; the rule and the Hindi line still draw themselves beside them */
+html.js .pyn-counter .pyn-counter__words[data-arrive] :is(.pyn-h1, .pyn-line) { opacity: 1; }
+.pyn-counter .pyn-counter__words.is-in[data-arrive] :is(.pyn-h1:not(.is-glint), .pyn-line) { animation: none; }
 
 /* ---------- Setting the scene (section-pyn-counter.js; timeline H, about 2.8 s) ---------- */
 html.js .pyn-counter:not(.is-set):not(.is-playing) .pyn-counter__fly,
@@ -184,7 +185,7 @@ html.js .pyn-counter:not(.is-set):not(.is-playing) :is(.pyn-counter__fly, .pyn-c
   .pyn-counter__chip { min-height: 44px; padding: 0 14px 0 16px; gap: 8px; }
 }
 @media (min-width: 900px) and (max-width: 1499px) {
-  .pyn-counter__cta .pyn-btn { padding-inline: 22px; }
+  .pyn-counter__cta { gap: 9px; } .pyn-counter__cta .pyn-btn { padding-inline: clamp(15px, 1.4vw, 22px); }   /* the three stay on one row from 1210 up */
   .pyn-counter__chipname { font-size: 16px; } .pyn-counter__chip .pyn-price { font-size: 16px; }
   .pyn-counter__chip { min-height: 44px; padding: 0 14px 0 16px; gap: 8px; }
 }
@@ -198,12 +199,12 @@ html.js .pyn-counter:not(.is-set):not(.is-playing) :is(.pyn-counter__fly, .pyn-c
   .pyn-counter__piece--ear-l { left: 3.6%; right: -3.6%; } .pyn-counter__piece--ear-r { left: -3.6%; right: 3.6%; }
   .pyn-counter__piece--ear-l { translate: calc(var(--dis) * -70px) 0; } .pyn-counter__piece--ear-r { translate: calc(var(--dis) * 70px) 0; }
   .pyn-counter__photo { display: none; }
-  .pyn-counter__chip { left: 0; right: 0; top: calc(var(--sh) * .80); width: max-content; max-width: calc(100vw - 40px); margin-inline: auto; translate: 0 calc(var(--dis) * -40px);
+  .pyn-counter__chip { left: 0; right: 0; top: calc(var(--sh) * .835); width: max-content; max-width: calc(100vw - 40px); margin-inline: auto; translate: 0 calc(var(--dis) * -40px);
     min-height: 44px; padding: 0 14px 0 16px; gap: 8px; }
   .pyn-counter__chipname { font-size: 16px; } .pyn-counter__chip .pyn-price { font-size: 15.5px; }
   .pyn-counter__haze { width: 520px; height: 520px; }
   .pyn-counter__jaali { inset: -24px; background-image: url("pyn-hero-jaali-light-540.webp"); background-position: 50% 0; background-size: 100% auto; }
-  .pyn-counter__in { height: auto; display: block; margin-top: 18px; }   /* 20 px or more of air between the pill and the Hindi line */
+  .pyn-counter__in { height: auto; display: block; margin-top: 28px; }   /* 20 px or more of air between the pill and the Hindi line */
   .pyn-counter__words { width: 100%; justify-items: center; text-align: center; }
   .pyn-counter__words .pn-rule { display: none; }
   .pyn-counter .pyn-h1 { max-width: none; line-height: 1.08; }

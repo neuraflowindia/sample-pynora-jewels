@@ -5,8 +5,8 @@
      line she points at. The set, on phones: "More details" opens Details A's other rows in place (then "Fewer details"). The silk's sheen drifts only while P4 is the view's one living ground.
    - P5: the ledge draws and the cards drop onto it, once; the slow light along the ledge runs only while P5 is on screen
      and the tab is shown, never under reduced motion; the candle-light haze drifts only while P5 is the living ground.
-   - P6: the tray follows the ticks. Each compartment's piece is ticked unless it is sold out (unticked, cannot be ticked,
-     "Sold out · Ask Divi") or already in the bag ("In your bag"); the button reads "Add the look · ₹…" for two or more,
+   - P6: the tray follows the ticks. Each compartment's piece is ticked unless it is sold (unticked, cannot be ticked,
+     "Sold. Want one made for you?") or already in the bag ("In your bag"); the button reads "Add the look · ₹…" for two or more,
      "Add to bag · ₹…" for one, "Add the other three · ₹…" when some of the look is already in the bag, is disabled with
      nothing ticked, and reads "In your bag · View bag" once the whole look is in the bag. Adding puts the ticked pieces in
      the store's bag (pyn-store.js) and opens it, as everywhere in the store. */
@@ -80,24 +80,15 @@
   (function () {
     var sec = doc.getElementById("look"), tray = sec && sec.querySelector("[data-look-tray]"); if (!tray) return;
     var comps = all(".pyn-ppk__comp", tray), btn = sec.querySelector("[data-look-add]"), label = btn && btn.querySelector("[data-look-label]");
-    var words = btn ? (btn.getAttribute("data-words") || "").split(",") : [], note = sec.querySelector("[data-look-made]");
+    var words = btn ? (btn.getAttribute("data-words") || "").split(",") : [];
     var want = {}, mode = "add", busy = false;
     var live = doc.createElement("p"); live.className = "pyn-vh"; live.setAttribute("aria-live", "polite"); sec.appendChild(live);
     function price(n) { return Store ? Store.price(n) : "₹" + n; }
     function inBag(id) { return !!(Store && Store.bag().some(function (l) { return l.id === id; })); }
     function soldOut(c) { var p = Store && Store.get(c.getAttribute("data-id")); return c.classList.contains("is-sold") || !!(p && p.soldOut); }
     comps.forEach(function (c) { var t = c.querySelector("[data-look-id]"); want[c.getAttribute("data-id")] = !!(t && t.checked); });
-    /* "The Vantara Elephant Collar is made for you in 3 to 4 weeks." (as madeNote in tools/piece-tail.mjs) */
-    function says(list) {
-      if (!note) return;
-      note.hidden = !list.length; if (!list.length) return;
-      var names = list.map(function (t) { return "the " + t.getAttribute("data-made"); }), one = list.length < 2, last = names.pop();
-      var who = (names.length ? names.join(", ") + " and " : "") + last;
-      note.textContent = who.charAt(0).toUpperCase() + who.slice(1) + (one ? " is" : " are") + " made for you in 3 to 4 weeks.";
-    }
     function sync(announce) {
-      var slow = [];
-      var n = 0, total = 0, bagged = 0, open = 0;
+      var n = 0, total = 0, bagged = 0, open = 0, from = ""; /* "from" while one of them has a choice to make that changes its price */
       comps.forEach(function (c) {
         var id = c.getAttribute("data-id"), t = c.querySelector("[data-look-id]"), note = c.querySelector("[data-inbag]");
         var s = soldOut(c), b = !s && inBag(id);
@@ -107,9 +98,8 @@
         if (s) { t.checked = false; t.disabled = true; c.classList.add("is-sold"); return; }
         if (b) { t.checked = false; t.disabled = true; bagged++; return; }
         t.disabled = false; t.checked = !!want[id]; open++;
-        if (t.checked) { n++; total += +t.getAttribute("data-price") || 0; if (t.hasAttribute("data-made")) slow.push(t); }
+        if (t.checked) { var p = Store && Store.get(id); n++; total += +t.getAttribute("data-price") || 0; if (p && p.from) from = "from "; }
       });
-      says(slow);
       if (!btn || !label) return;
       var text;
       if (!open && bagged) { mode = "view"; text = btn.getAttribute("data-view"); btn.disabled = false; }
@@ -117,7 +107,7 @@
       else {
         mode = "add"; btn.disabled = false;
         text = (n === 1 ? btn.getAttribute("data-one")
-          : bagged ? btn.getAttribute("data-rest").replace("{n}", words[n] || n) : btn.getAttribute("data-all")) + " · " + price(total);
+          : bagged ? btn.getAttribute("data-rest").replace("{n}", words[n] || n) : btn.getAttribute("data-all")) + " · " + from + price(total);
       }
       label.textContent = text;
       if (announce) live.textContent = text;

@@ -149,12 +149,16 @@ html:not(.js) .pyn-hdr__more:is(:hover, :focus-within) .pyn-hdr__drop { opacity:
 .pyn-hdr__arch img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
 .pyn-hdr__dropname { font: 400 19px/1.25 var(--f-display); transition: color .18s var(--ease-out); }
 .pyn-hdr__dropkind { font-size: 20px; line-height: 1.1; white-space: nowrap; }
+/* the kinds of jewellery, plain words in one row under the three pictures */
+.pyn-hdr__kinds { margin: 12px 0 0; padding: 4px 6px 0; list-style: none; display: flex; justify-content: space-between; border-top: 1px solid rgb(176 144 90 / .4); }
+.pyn-hdr__kind { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/1.3 var(--f-text); color: var(--ink); text-decoration: none; border-radius: 6px; transition: color .18s var(--ease-out); }
+.pyn-hdr__kinds + .pyn-hdr__dropmore { margin-top: 2px; }
 .pyn-hdr__dropmore { margin: 12px 0 0; padding: 4px 6px 0; list-style: none; display: flex; justify-content: space-between; border-top: 1px solid rgb(176 144 90 / .4); }
 .pyn-hdr__dropitem--more { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font: 500 15.5px/1.3 var(--f-text); color: var(--crimson); text-decoration: none; border-radius: 6px; white-space: nowrap; }
 .pyn-hdr__dropitem--more .pyn-ico { width: 17px; height: 17px; transition: translate .18s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .pyn-hdr__door:hover .pyn-hdr__dropname { color: var(--crimson); } .pyn-hdr__door:hover .pyn-hdr__arch { box-shadow: 0 0 0 1.5px var(--gold-text); } .pyn-hdr__door:hover img { scale: 1.04; }
-  .pyn-hdr__dropitem--more:hover .pyn-ico { translate: 3px 0; }
+  .pyn-hdr__dropitem--more:hover .pyn-ico { translate: 3px 0; } .pyn-hdr__kind:hover { color: var(--crimson); }
 }
 .pyn-hdr__door:focus-visible { outline-offset: 2px; }
 

@@ -4,9 +4,8 @@
    last well stays free, with the shape of what her tray has not got yet pressed into it: "Room for earrings". The gift
    note is the bag sheet's own envelope (pyn-giftnote.js), moved into the slip, so there is one note and one behaviour. Whatever holds only
    sometimes carries data-if with the words that must all be true: pieces or cards (the bag holds nothing but gift cards),
-   jewel or big (bags and jewellery boxes only: they travel in the wrapped box), stock or allmade (every piece is made to
-   order), mixed (some are ready, some are made to order), home or far (she lives outside India, PynArrives.place: delivery costs
-   PynStore.far() and is in the total). The header's bag button comes back up to the tray instead of opening the small bag
+   jewel or big (bags and jewellery boxes only: they travel in the wrapped box), home or far (she lives outside India,
+   PynArrives.place: delivery costs PynStore.far() and is in the total). A line that has sold (PynStore.sold) says so in its well and is in no sum. The header's bag button comes back up to the tray instead of opening the small bag
    over it. */
 (function () {
   "use strict";
@@ -17,25 +16,34 @@
   var gone = null, drawn = null, known = [], still = false, esc = U.esc, more = JSON.parse(sec.getAttribute("data-more"));
   function ico(n) { return '<svg class="pyn-ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 
-  function choose(name, attr, value, all, say) { /* a choice changed in place: her size, a gift card's amount */
-    return '<label class="pyn-bp__size' + (value ? "" : " is-missing") + '"><span class="pyn-vh">' + name + "</span><select " + attr + ">" + (value ? "" : '<option value="">Pick your size</option>') +
-      all.map(function (v) { return '<option value="' + v + '"' + (String(v) === String(value) ? " selected" : "") + ">" + say(v) + "</option>"; }).join("") + "</select>" + ico("down") + "</label>";
+  function choose(name, attr, value, all, say, asks) { /* a choice changed in place: her size, a gift card's amount */
+    return '<label class="pyn-bp__size' + (value ? "" : " is-missing") + '"><span class="pyn-vh">' + name + "</span><select " + attr + ">" + (value ? "" : '<option value="">' + asks + "</option>") +
+      all.map(function (v) { return '<option value="' + esc(v) + '"' + (String(v) === String(value) ? " selected" : "") + ">" + esc(say(v)) + "</option>"; }).join("") + "</select>" + ico("down") + "</label>";
   }
+  function sizes(p, name, value) { return choose((p.options ? "Your choice of " : "Size of ") + name, "data-size-of", value, p.sizes, function (v) { return Store.says(p, v); }, Store.asks(p)); }
+  /* a piece that has sold while it lay on the tray: it says so, costs nothing, and comes off with one tap; where only its
+     size has sold, another can be picked in the same place */
+  function soldWell(l, p, name) {
+    var other = !p.soldOut && p.sizes && p.sizes.length;
+    return '<li class="pyn-bp__well is-sold" data-key="' + esc(l.key) + '" data-sold>' + picture(p, l) +
+      '<div class="pyn-bp__info"><a class="pyn-bp__name" href="' + esc(p.url) + '">' + name + '</a><span class="pyn-bp__sold"><b>' + esc(!other ? more.sold : p.options ? more.soldChoice.replace("{choice}", Store.says(p, l.size)) : more.soldSize.replace("{size}", l.size)) + '</b> <a href="' + esc(Store.askSold(l)) + '" target="_blank" rel="noopener">' + esc(more.askSold) + "</a></span>" +
+      (other ? '<span class="pyn-bp__tools">' + sizes(p, name, "") + "</span>" : "") + "</div>" + off(name) + "</li>";
+  }
+  function picture(p, l) { return '<a class="pyn-bp__pic" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true"><img class="pyn-bp__img" src="assets/pyn-' + esc(U.face(p, l)) + '-400.webp" width="400" height="500" alt="" decoding="async"></a>'; }
+  function off(name) { return '<button class="pyn-iconbtn pyn-bp__off" type="button" data-off aria-label="Remove ' + name + '">' + ico("x") + "</button>"; }
   function well(l, i) {
     var p = Store.get(l.id), name = esc(p.name), card = isCard(l), sub = "", pick = "";
+    if (Store.sold(l)) return soldWell(l, p, name);
     if (card) {
       var g = Store.gift(l.note), to = [g.who, g.mail].filter(Boolean).join(", ");
       sub = (to ? '<span class="pyn-bp__sub">' + esc(more.card.to + " " + to) + "</span>" : "") + (g.say ? '<span class="pyn-bp__sub">“' + esc(g.say) + "”</span>" : "") + '<button class="pyn-bp__edit" type="button" data-card-change aria-label="' + esc(more.card.change + (to ? ", " + to : "")) + '">' + esc(more.card.change) + "</button>";
     }
-    if (p.madeToOrder) sub = '<span class="pyn-bp__sub">' + esc(more.made) + "</span>";
-    if (p.sizes) pick = choose("Size of " + name, "data-size-of", l.size, p.sizes, function (v) { return "Size " + v; });
-    if (card) pick = choose("Amount on the " + name, "data-amount-of", l.price, more.amounts, Store.price);
-    return '<li class="pyn-bp__well' + (still || known.indexOf(l.key) !== -1 ? "" : " is-new") + '" data-key="' + esc(l.key) + '" style="--i:' + Math.min(i, 6) + '">' +
-      '<a class="pyn-bp__pic" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true"><img class="pyn-bp__img" src="assets/pyn-' + esc(p.img) + '-400.webp" width="400" height="500" alt="" decoding="async"></a>' +
+    if (p.sizes) pick = sizes(p, name, l.size);
+    if (card) pick = choose("Amount on the " + name, "data-amount-of", l.price, p.amounts || more.amounts, Store.price);
+    return '<li class="pyn-bp__well' + (still || known.indexOf(l.key) !== -1 ? "" : " is-new") + '" data-key="' + esc(l.key) + '" style="--i:' + Math.min(i, 6) + '">' + picture(p, l) +
       '<div class="pyn-bp__info"><a class="pyn-bp__name" href="' + esc(p.url) + '">' + name + "</a>" + (card ? "" : sub) +
       '<span class="pyn-price" data-price></span>' + (card ? sub : "") + '<span class="pyn-bp__tools">' + pick +
-      '<span class="pyn-qty"><button type="button" data-step="-1" aria-label="One less ' + name + '">' + ico("minus") + '</button><output data-n aria-live="polite"></output><button type="button" data-step="1" aria-label="One more ' + name + '">' + ico("plus") + "</button></span></span></div>" +
-      '<button class="pyn-iconbtn pyn-bp__off" type="button" data-off aria-label="Remove ' + name + '">' + ico("x") + "</button></li>";
+      '<span class="pyn-qty"><button type="button" data-step="-1" aria-label="One less ' + name + '">' + ico("minus") + '</button><output data-n aria-live="polite"></output><button type="button" data-step="1" aria-label="One more ' + name + '">' + ico("plus") + "</button></span></span></div>" + off(name) + "</li>";
   }
   function isCard(l) { return /gift-card$/.test(l.id); }
   /* what the tray has not got yet, in the order a bride builds a look; a set brings its earrings along. Nothing but gifts
@@ -58,8 +66,8 @@
       list.innerHTML = html.join("") + (lines.length ? room(lines) : ""); drawn = look; known = lines.map(function (l) { return l.key; });
     }
     lines.forEach(function (l) {
-      var row = list.querySelector('[data-key="' + l.key + '"]'); if (!row) return;
-      row.querySelector("[data-price]").innerHTML = Store.price(l.price * l.qty) + Store.was(Store.get(l.id), l.qty) + (l.qty > 1 ? '<span class="pyn-bp__each">' + Store.price(l.price) + " each</span>" : "");
+      var row = list.querySelector('[data-key="' + l.key + '"]'); if (!row || row.hasAttribute("data-sold")) return;
+      row.querySelector("[data-price]").innerHTML = Store.price(l.price * l.qty) + Store.was(Store.get(l.id), l.qty, l.size) + (l.qty > 1 ? '<span class="pyn-bp__each">' + Store.price(l.price) + " each</span>" : "");
       row.querySelector("[data-price]").hidden = isCard(l) && l.qty === 1; /* its amount stands in the choice below */
       row.querySelector("[data-n]").textContent = l.qty;
       row.querySelector('[data-step="-1"]').setAttribute("aria-disabled", String(l.qty <= 1));
@@ -70,10 +78,10 @@
   function put(sel, words) { Array.prototype.forEach.call(sec.querySelectorAll(sel), function (el) { el.textContent = words; }); }
   function says(lines) {
     if (!lines.length) return; /* the last words stay while the tray empties */
-    var far = Store.far(), cards = Store.cards(), made = function (l) { return Store.get(l.id).madeToOrder; };
+    var ready = lines.filter(function (l) { return !Store.sold(l); }); if (ready.length) lines = ready; /* what has sold decides nothing */
+    var far = Store.far(), cards = Store.cards();
     var big = lines.every(function (l) { return /^(bags|gifts)$/.test(Store.get(l.id).kind); });
-    var is = { cards: cards, pieces: !cards, big: big && !cards, jewel: !big, far: far > 0, home: !far, made: lines.some(made), allmade: !cards && lines.every(function (l) { return isCard(l) || made(l); }) };
-    is.stock = !cards && !is.allmade; is.mixed = is.made && lines.some(function (l) { return !isCard(l) && !made(l); });
+    var is = { cards: cards, pieces: !cards, big: big && !cards, jewel: !big, far: far > 0, home: !far };
     ifs.forEach(function (el) { el.hidden = !el.getAttribute("data-if").split(" ").every(function (k) { return is[k]; }); });
     put("[data-bp-far]", Store.price(far)); put("[data-bp-total]", Store.price(Store.total()));
     sec.querySelector("[data-bp-offers]").innerHTML = Store.offerRows("pyn-bp__row");
@@ -96,7 +104,7 @@
     var a = e.target.closest("[data-amount-of]");
     if (a) { still = true; var to = Store.change(a.closest("[data-key]").getAttribute("data-key"), { amount: a.value }); still = false; focus('[data-key="' + to + '"] select'); return; }
     var s = e.target.closest("[data-size-of]"); if (!s || !s.value) return;
-    var key = s.closest("[data-key]").getAttribute("data-key"), p = Store.get(key.split("|")[0]);
+    var key = s.closest("[data-key]").getAttribute("data-key"), p = Store.get(Store.bag()[at(key)].id);
     if (!Store.size(p.sizeOf)) Store.setSize(p.sizeOf, s.value);
     still = true; /* the same piece: it does not land again */
     var next = Store.change(key, { size: s.value }); still = false;

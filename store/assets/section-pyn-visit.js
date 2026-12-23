@@ -1,7 +1,7 @@
-/* Section 9 · Visit us in Karnal (chunk 23c §5.9): the painted map assembles, then the card slides in.
-   - Starts when about 35 % of the section's height is in view (or the section fills most of the view). T1: the gold
+/* Section 9 · Visit us in Karnal (chunk 23c §5.9): the painted map assembles and the card slides in beside it.
+   - Starts when about 20 % of the section's height is in view (or the section fills a third of the view). T1: the gold
      thread draws across the seam with Kind words (520 ms) and gathers into the route's start on the map (340 ms);
-     the map's own timeline runs in CSS (.is-in) and is finished by 1.8 s; the card follows at 1.8 s (500 ms).
+     the map's own timeline runs in CSS (.is-in) and is finished by 1.8 s; the card, with her words, is in within 0.6 s (on a phone it stands there from the start).
    - Reduced motion, or the section already scrolled past: everything finished at once, the card shown. A fast flick or
      a jump waits for the scroll to settle (about 120 ms), then plays here or shows finished if it carried past.
    - The card's "Open now · until 8 pm" / "Opens at 11 am" line comes from the shared hours helper (pyn-hours.js,
@@ -65,8 +65,8 @@
       threadIn();
       map.classList.add("is-in");
       later(function () { map.classList.remove("is-in"); map.classList.add("is-done"); }, 1900);
-      later(function () { card.classList.add("is-in"); }, 1800);
-      later(function () { card.classList.remove("is-in"); card.classList.add("is-done"); }, 2350);
+      later(function () { card.classList.add("is-in"); }, 80);
+      later(function () { card.classList.remove("is-in"); card.classList.add("is-done"); }, 620);
     }
     function instant() { if (started) return; started = true; finishAll(); }
 
@@ -76,7 +76,7 @@
     function enough() {
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
       var vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-      return vis >= Math.min(r.height * .35, vh * .6);
+      return vis >= Math.min(r.height * .2, vh * .33);
     }
     function settle() {
       waiting = 0;
@@ -90,7 +90,7 @@
       if (!enough()) return;
       if (M.fast && M.fast()) { if (!waiting) waiting = setTimeout(settle, 60); } else play();
     }
-    var io = new IntersectionObserver(function () { check(); if (started) io.disconnect(); }, { threshold: [0, .1, .2, .3, .35, .4, .5, .6, .8, 1] });
+    var io = new IntersectionObserver(function () { check(); if (started) io.disconnect(); }, { threshold: [0, .1, .15, .2, .25, .3, .4, .5, .6, .8, 1] });
     io.observe(sec);
     window.addEventListener("scroll", function onS() { lastScroll = performance.now(); if (started) { window.removeEventListener("scroll", onS); return; } check(); }, { passive: true });
   }

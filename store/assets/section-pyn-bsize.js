@@ -18,10 +18,10 @@
 
   /* does it fit? comes in her size, opens or adjusts, or is not made in it */
   function fit(p, size) {
-    if (p.sizes) return p.sizes.indexOf(size) !== -1 ? "Comes in " + size : null;
+    var made = Store.sizesOf(p); if (made) return made.indexOf(size) !== -1 ? "Comes in " + size : null;
     var t = (p.spec && p.spec.fit) || "", m = t.match(/fits (2\.\d+) to (2\.\d+)/);
     if (m) return NUM[size] >= NUM[m[1]] && NUM[size] <= NUM[m[2]] ? "Fits " + size : null;
-    return /every wrist/.test(t) ? "Fits every wrist" : "Adjusts to your wrist";
+    return !t ? null : /every wrist/.test(t) ? "Fits every wrist" : "Adjusts to your wrist";
   }
   function join(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   function show() {
@@ -29,9 +29,9 @@
     $$("[data-bz-size]").forEach(function (b, i) { var on = b.getAttribute("data-bz-size") === size; b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on || (!size && i === 0) ? 0 : -1; });
     one(size);
     if (!size) { $("[data-bz-fits]").textContent = ""; mark(); return; }
-    if (F) { $("[data-bz-fits]").textContent = ("You are a " + size + ". " + F.say(size)).trim(); mark(); return; }
+    if (F) { $("[data-bz-fits]").textContent = ("Your size is " + size + ". " + F.say(size)).trim(); mark(); return; }
     pieces.forEach(function (p) { if (!fit(p, size)) out.push(p.name); });
-    $("[data-bz-fits]").textContent = "You are a " + size + ". " + (out.length ? "All fit you but the " + join(out) + "." : "Every piece here fits you.");
+    $("[data-bz-fits]").textContent = "Your size is " + size + ". " + (out.length ? "All fit you but the " + join(out) + "." : "Every piece here fits you.");
     mark();
   }
   function mark() {
@@ -106,7 +106,7 @@
     var v = parseFloat(cm.value), bad = !!cm.value && !early && !(v >= 14 && v <= 26); strip = null;
     if (!cm.value || early) res.textContent = "";
     else if (bad) res.textContent = res.getAttribute("data-bad");
-    else { strip = fromStrip(v); res.textContent = strip.size ? "You are a " + strip.size + "." : "Bigger than 2.10. Ask Divi, or choose a piece that opens."; if (v < 16) { res.textContent = "Smaller than 2.2. Ask Divi before you choose."; strip = null; } }
+    else { strip = fromStrip(v); res.textContent = strip.size ? "Your size is " + strip.size + "." : "Bigger than 2.10. Ask Divi, or choose a piece that opens."; if (v < 16) { res.textContent = "Smaller than 2.2. Ask Divi before you choose."; strip = null; } }
     cm.setAttribute("aria-invalid", String(bad));
     take2.disabled = !(strip && strip.size); take2.textContent = takeText(strip && strip.size);
   }

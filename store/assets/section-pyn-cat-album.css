@@ -163,7 +163,7 @@ html:not(.js) .pyn-alb__page { visibility: visible; flex: 0 0 50%; scroll-snap-a
   .pyn-alb__page::before { inset: 12px 12px 12px 20px; }
   .pyn-alb__quote p { font-size: 15.5px; }
   .pyn-alb__name { font-size: 22px; }
-  .pyn-alb__meta { font-size: 14.5px; }
+  .pyn-alb__meta, .pyn-alb__piece { font-size: 15px; }
   .pyn-alb__ask { font-size: 26px; }
   .pyn-alb__askline { font-size: 15.5px; }
   .pyn-alb__cover { left: 0; right: -4px; }

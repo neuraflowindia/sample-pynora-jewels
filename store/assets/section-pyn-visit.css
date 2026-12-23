@@ -16,7 +16,9 @@
      4    700–1300 ms   the Kalandri Gate draws in fine gold line, then fills.
      5    860–1500 ms   the gold route traces from the Delhi side along the road, up the lane, to her door.
      6   1450–1800 ms   the pin drops onto her roof; the labels are in by 1450 ms.
-     7   1800–2300 ms   the card slides in from the right (24 px, 500 ms). Before that it is not visible.
+     7     80–580 ms    the card slides in from the right (24 px, 500 ms): her words come with the map, never after it
+                        (review of 23 December 2026). On a phone the card stands there from the start, and the bare cloth is
+                        always laid out before the map is drawn on it, so she never meets an empty screen of sand.
    Then (only while this section owns the view, through the arbiter): the pin breathes (3.4 s), a gold glint travels the
    route every 10 s. Without script, under reduced motion and after a fast flick: everything finished, the card shown. */
 
@@ -73,15 +75,14 @@
 .pyn-visit__svg .vm-pin__body { transform-box: view-box; transform-origin: 490px 230px; }
 .pyn-visit__svg .vm-sign { font: 400 6px/1 var(--f-display); letter-spacing: .14em; fill: #EBD19A; }
 .pyn-visit__svg .vm-lbl { font-family: var(--f-text); fill: #4A3520; paint-order: stroke; stroke: #FBF6EC; stroke-width: 3px; stroke-linejoin: round; }
-.pyn-visit__svg .vm-lbl--road { font-size: 10.5px; font-weight: 600; letter-spacing: .22em; stroke: #EBDDC3; }
-.pyn-visit__svg .vm-lbl--end { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; }
+.pyn-visit__svg .vm-lbl--road { font-size: 13px; font-weight: 600; letter-spacing: .22em; stroke: #EBDDC3; }
+.pyn-visit__svg .vm-lbl--end { font-size: 13px; font-weight: 600; letter-spacing: .14em; }
 .pyn-visit__svg .vm-lbl--gate { font-size: 14px; font-style: italic; }
 .pyn-visit__svg .vm-lbl--shop { font: 400 18px/1 var(--f-display); fill: var(--ink); stroke-width: 4px; }
-.pyn-visit__svg .vm-lbl--n { font-size: 9px; font-weight: 600; letter-spacing: .1em; }
+.pyn-visit__svg .vm-lbl--n { font-size: 13px; font-weight: 600; letter-spacing: .1em; }
 
 /* ---------- The arrival (only under html.js: the before state until the script plays or finishes it) ---------- */
-html.js .pyn-visit__map:not(.is-in):not(.is-done) .pyn-visit__svg { opacity: 0; }
-.pyn-visit__map.is-in .pyn-visit__svg { animation: vm-ground 320ms var(--ease) both; }
+html.js .pyn-visit__map:not(.is-in):not(.is-done) .pyn-visit__svg > :not(rect) { opacity: 0; }
 .pyn-visit__map.is-in .vm-frame .vm-ln { stroke-dasharray: 100 100; animation: vm-draw 640ms var(--ease-travel) calc(60ms + var(--pd, 0ms)) both; }
 .pyn-visit__map.is-in :is(.vm-florets, [href="#vm-rosette"]) { animation: vm-fade 400ms var(--ease) 300ms both; }
 .pyn-visit__map.is-in .vm-rd { stroke-dasharray: 100 100; animation: vm-draw 600ms var(--ease-travel) 220ms both; }
@@ -96,7 +97,6 @@ html.js .pyn-visit__map:not(.is-in):not(.is-done) .pyn-visit__svg { opacity: 0; 
 .pyn-visit__map.is-in .vm-pin { animation: vm-fade 120ms linear 1450ms both; }
 .pyn-visit__map.is-in .vm-pin__body { animation: vm-drop 350ms cubic-bezier(.3, .7, .4, 1.25) 1450ms both; }
 .pyn-visit__map.is-in .vm-pin__halo { animation: vm-halo 420ms var(--ease) 1650ms both; }
-@keyframes vm-ground { from { opacity: 0; scale: .985; } }
 @keyframes vm-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes vm-fade { from { opacity: 0; } }
 @keyframes vm-rise { from { opacity: 0; translate: 0 6px; } }
@@ -115,7 +115,7 @@ html.js .pyn-visit__map:not(.is-in):not(.is-done) .pyn-visit__svg { opacity: 0; 
   20% { stroke-dashoffset: -96; opacity: 1; }
   22%, 100% { stroke-dashoffset: -100; opacity: 0; } }
 
-/* ---------- The card: it waits for the map, then slides in from the right ---------- */
+/* ---------- The card: it slides in from the right as the map begins ---------- */
 .pyn-visit__card { position: relative; width: var(--card-w); padding: 34px 36px 36px; border-radius: var(--r-card); background: var(--pearl);
   box-shadow: 0 0 0 1px var(--card-edge), 0 2px 3px rgb(var(--oxblood) / .08), 0 26px 44px -24px rgb(var(--oxblood) / .42); }
 .pyn-visit__card::before { content: ""; position: absolute; inset: 7px; border-radius: 11px; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(180 142 82 / .32); }
@@ -131,8 +131,10 @@ html.js .pyn-visit__map:not(.is-in):not(.is-done) .pyn-visit__svg { opacity: 0; 
 .pyn-visit__btns .pyn-btn { padding: 0 22px; }
 .pyn-visit__dir { background: transparent; color: var(--crimson); box-shadow: inset 0 0 0 1px rgb(158 27 50 / .55); }
 .pyn-visit__dir:hover { background: rgb(158 27 50 / .05); box-shadow: inset 0 0 0 1.5px var(--crimson); }
-html.js .pyn-visit__card:not(.is-in):not(.is-done) { opacity: 0; translate: 24px 0; }
-.pyn-visit__card.is-in { animation: vk-card 500ms var(--ease-out) both; }
+@media (min-width: 900px) {
+  html.js .pyn-visit__card:not(.is-in):not(.is-done) { opacity: 0; translate: 24px 0; }
+  .pyn-visit__card.is-in { animation: vk-card 500ms var(--ease-out) both; }
+}
 @keyframes vk-card { from { opacity: 0; translate: 24px 0; } }
 
 /* ---------- Laptops narrower than the design size ---------- */
@@ -141,6 +143,11 @@ html.js .pyn-visit__card:not(.is-in):not(.is-done) { opacity: 0; translate: 24px
   .pyn-visit__card { padding: 30px 32px 32px; }
   .pyn-visit__card .pyn-h2 { font-size: 38px; }
   .pyn-visit__btns { flex-wrap: wrap; }
+  /* the map is drawn at about three quarters here: its labels are written larger, so they stay 13 px on the screen */
+  .pyn-visit__svg .vm-lbl:is(.vm-lbl--road, .vm-lbl--end) { font-size: 17.5px; letter-spacing: .1em; }
+  .pyn-visit__svg .vm-lbl--gate { font-size: 18px; }
+  .pyn-visit__svg .vm-lbl--shop { font-size: 23px; }
+  .pyn-visit__svg .vm-lbl--n { display: none; }
 }
 
 /* ---------- Phone: the map, then the card ---------- */
@@ -151,16 +158,13 @@ html.js .pyn-visit__card:not(.is-in):not(.is-done) { opacity: 0; translate: 24px
   .pyn-visit__where { font-size: 16.5px; }
   .pyn-visit .pyn-visit__try { font-size: 16.5px; }
   .pyn-visit__btns { gap: 10px; margin-top: 22px; }
-  .pyn-visit__btns .pyn-btn { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: 16px; }
-  html.js .pyn-visit__card:not(.is-in):not(.is-done) { translate: 0 16px; }
-  @keyframes vk-card-up { from { opacity: 0; translate: 0 16px; } }
-  .pyn-visit__card.is-in { animation-name: vk-card-up; }
+  .pyn-visit__btns .pyn-btn { flex: 1 1 auto; min-width: 0; padding: 0 12px; font-size: 16px; white-space: nowrap; } .pyn-visit__btns .pyn-visit__dir { gap: 6px; }
   /* the map's labels grow so they stay readable at about 46 % scale */
   .pyn-visit__svg .vm-lbl { stroke-width: 5px; }
-  .pyn-visit__svg .vm-lbl--road { font-size: 24px; letter-spacing: .08em; }
-  .pyn-visit__svg .vm-lbl--end { font-size: 24px; letter-spacing: .04em; }
-  .pyn-visit__svg .vm-lbl--gate { font-size: 26px; }
-  .pyn-visit__svg .vm-lbl--shop { font-size: 32px; stroke-width: 6px; }
+  .pyn-visit__svg .vm-lbl--road { font-size: 28.5px; letter-spacing: .04em; stroke-width: 3px; translate: -372px 21px; }
+  .pyn-visit__svg .vm-lbl--end { font-size: 28.5px; letter-spacing: 0; }
+  .pyn-visit__svg .vm-lbl--gate { font-size: 30px; }
+  .pyn-visit__svg .vm-lbl--shop { font-size: 34px; stroke-width: 6px; }
   .pyn-visit__svg .vm-lbl--n { display: none; }
   .pyn-visit__jaali { inset: -24px; background-image: url("pyn-hero-jaali-light-540.webp"); background-size: 100% auto; }
   .pyn-visit__svg { filter: drop-shadow(0 12px 18px rgb(var(--oxblood) / .14)); }

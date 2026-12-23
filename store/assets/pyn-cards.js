@@ -5,7 +5,7 @@
      inList(list, pieces)  → the pieces of one list (type all · new · kind · gifts · collection · function)
      groups(list)          → the filter groups that make sense on that list (a kind page has no Kind filter …)
      options(pieces, g)    → [{ v, label, gem }] the values of group g that its pieces actually have
-     apply(pieces, state)  → filtered and sorted · state: { price:[], stone:[], fn:[], coll:[], kind:[], mto, sort, n }
+     apply(pieces, state)  → filtered and sorted · state: { price:[], stone:[], fn:[], coll:[], kind:[], sort, n }
      active(state)         → how many filter values are chosen
      read(query) · write(state) → the address's query, so a filtered page can be shared on WhatsApp
      search(q, pieces)     → what she means by the words she typed (English, Hinglish, Devanagari, prices), the most
@@ -16,7 +16,7 @@
                              for the phone's swipe between the piece and the worn picture; o.reveal: it opens from an arch
      price(n)              → "₹24,500" (Indian grouping)
    }
-   Shopify (chunk 27): Search & Discovery filters (price, stone, function, made to order, product type) replace
+   Shopify (chunk 27): Search & Discovery filters (price, stone, function, product type) replace
    apply(); the card markup moves into snippets/card-product.liquid unchanged. */
 (function (root) {
   "use strict";
@@ -84,8 +84,8 @@
     });
   }
 
-  function blank() { return { place: [], price: [], stone: [], fn: [], coll: [], kind: [], mto: false, sort: "featured", n: PAGE }; }
-  function active(s) { var k = 0; KEYS.forEach(function (g) { k += s[g].length; }); return k + (s.mto ? 1 : 0); }
+  function blank() { return { place: [], price: [], stone: [], fn: [], coll: [], kind: [], sort: "featured", n: PAGE }; }
+  function active(s) { var k = 0; KEYS.forEach(function (g) { k += s[g].length; }); return k; }
 
   function passes(p, s, skip) {
     for (var i = 0; i < KEYS.length; i++) {
@@ -95,7 +95,7 @@
       for (var j = 0; j < s[g].length; j++) if (vals.indexOf(s[g][j]) !== -1) { hit = true; break; }
       if (!hit) return false;
     }
-    return !(s.mto && !p.madeToOrder);
+    return true;
   }
   /* A page can open with its own pieces: shallow copies of the named ones get a rank ahead of the rest (featured order only). */
   function lead(pieces, ids) {
@@ -116,7 +116,7 @@
     return out.sort(by[s.sort] || by.featured);
   }
 
-  /* The address: ?stone=polki,pearl&price=u5&mto=1&sort=price-asc&n=48 (search pages keep their ?q= too) */
+  /* The address: ?stone=polki,pearl&price=u5&sort=price-asc&n=48 (search pages keep their ?q= too) */
   function read(query) {
     var s = blank(), q = {};
     String(query || "").replace(/^\?/, "").split("&").forEach(function (kv) {
@@ -124,7 +124,6 @@
       try { q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = decodeURIComponent((i < 0 ? "" : kv.slice(i + 1)).replace(/\+/g, " ")); } catch (e) {}
     });
     KEYS.forEach(function (g) { if (q[g]) s[g] = q[g].split(",").filter(function (v) { return LABELS[g][v]; }); });
-    s.mto = q.mto === "1";
     if (q.sort && SORTS.some(function (x) { return x[0] === q.sort; })) s.sort = q.sort;
     var n = parseInt(q.n, 10); if (n > PAGE) s.n = Math.min(n, 480);
     s.q = q.q || "";
@@ -134,7 +133,6 @@
     var parts = [];
     if (s.q) parts.push("q=" + encodeURIComponent(s.q));
     KEYS.forEach(function (g) { if (s[g].length) parts.push(g + "=" + s[g].map(encodeURIComponent).join(",")); });
-    if (s.mto) parts.push("mto=1");
     if (s.sort && s.sort !== "featured") parts.push("sort=" + s.sort);
     if (s.n > PAGE) parts.push("n=" + s.n);
     return parts.join("&");
@@ -254,13 +252,12 @@
     ["gift", "gift|gifts|gifting|return gift|return gifts|present|tohfa|tofa|shagun|birthday|anniversary|rakhi|bhai dooj|गिफ्ट|तोहफा|तोहफ़ा|शगुन|उपहार|जन्मदिन", function (p) { return p.kind === "gifts" ? 2 : p.gift ? 3 : 0; }],
     ["who", "mother|mom|mummy|mumma|mata|maa|ma|saas|mother in law|sister|behen|behan|bahan|didi|bhabhi|nanad|friend|saheli|bestie|wife|patni|biwi|her|girlfriend|daughter|beti|aunty|chachi|mami|masi|dadi|nani|माँ|मां|मम्मी|सास|बहन|दीदी|भाभी|ननद|सहेली|पत्नी|बीवी|बेटी|दादी|नानी", function (p) { return p.kind === "gifts" ? 2 : p.gift ? 3 : 0; }],
     ["new", "new|new in|latest|naya|nayi|naye|new arrival|new arrivals|trending|नया|नई|नये|नए", function (p) { return p.isNew ? 3 : 0; }],
-    ["made", "made to order|custom|customise|customize|customised|customized|bespoke|order pe", function (p) { return p.madeToOrder ? 3 : 0; }],
     ["light", "light|lightweight|light weight|halka|halki|halke|small|chota|chhota|chhoti|choti|chhote|delicate|tiny|हल्का|हल्की|हल्के|छोटा|छोटी|छोटे", null],
     ["heavy", "heavy|bhari|bhaari|big|bada|badi|bade|large|grand|royal|भारी|बड़ा|बड़ी|बड़े", null],
     ["cheap", "cheap|cheapest|sasta|sasti|saste|affordable|budget|low price|kam daam|sale|discount|offer|sabse sasta|सस्ता|सस्ती|सस्ते", null],
     ["dear", "expensive|costly|mehnga|mehngi|mahanga|premium|luxury|महंगा|महंगी", null],
     ["outfit", "lehenga|lehnga|lehnega|lehanga|lahenga|lehngha|ghagra|saree|sari|saari|dupatta|chunni|suit|salwar|anarkali|gown|blouse|outfit|dress|kurta|sharara|लहंगा|लहंगे|साड़ी|दुपट्टा|सूट|गाउन|ब्लाउज", null],
-    ["info", "size|sizes|size guide|size chart|measure|measurement|ring size|bangle size|fit|return|returns|exchange|refund|cancel|cancellation|delivery|shipping|ship|courier|parcel|track|tracking|order status|my order|mera order|where is my order|cod|cash on delivery|payment|upi|emi|bill|gst|guarantee|guaranty|gaurantee|garantee|warranty|waranty|care|clean|cleaning|polish|tarnish|repair|repairs|broken|broke|toot gaya|fix|address|location|directions|timing|timings|contact|phone|number|whatsapp|call|allergy|nickel|real|asli|nakli|fake|original|hallmark|carat|karat|22k|18k|24k|22kt|18kt|925|kaala|privacy|terms|how|difference|साइज|साइज़|नाप|वापसी|रिटर्न|एक्सचेंज|डिलीवरी|डिलिवरी|गारंटी|गारन्टी|वारंटी|पता|असली|नकली|ऑर्डर", null],
+    ["info", "size|sizes|size guide|size chart|measure|measurement|ring size|bangle size|fit|return|returns|exchange|refund|cancel|cancellation|made to order|made for you|made for me|can you make|can u make|can divi make|can she make|my colour|my color|own colour|own color|own design|custom|custom made|customise|customize|customised|customized|customisation|customization|bespoke|order pe|banwana|banwani|banwane|apne rang|apne rang mein|apna rang|अपने रंग|अपने रंग में|अपना रंग|बनवाना|बनवानी|बनवाने|ऑर्डर पर|मेड टू ऑर्डर|मेड टु ऑर्डर|कस्टम|delivery|shipping|ship|courier|parcel|track|tracking|order status|my order|mera order|where is my order|cod|cash on delivery|payment|upi|emi|bill|gst|guarantee|guaranty|gaurantee|garantee|warranty|waranty|care|clean|cleaning|polish|tarnish|repair|repairs|broken|broke|toot gaya|fix|address|location|directions|timing|timings|contact|phone|number|whatsapp|call|allergy|nickel|real|asli|nakli|fake|original|hallmark|carat|karat|22k|18k|24k|22kt|18kt|925|kaala|privacy|terms|how|difference|साइज|साइज़|नाप|वापसी|रिटर्न|एक्सचेंज|डिलीवरी|डिलिवरी|गारंटी|गारन्टी|वारंटी|पता|असली|नकली|ऑर्डर", null],
     ["none", "ear cuff|ear cuffs|earcuff|nath|nathni|nathini|nose ring|nose pin|nosering|nosepin|payal|paayal|pajeb|anklet|anklets|bichiya|bichhiya|toe ring|mangalsutra|mangalsutr|mangal sutra|kamarbandh|kamar bandh|kamarband|waist belt|waist chain|bajuband|baju band|armlet|brooch|watch|mens|men|gents|groom|dulha|rent|rental|on rent|kiraya|नथ|नथनी|पायल|पाजेब|बिछिया|मंगलसूत्र|कमरबंद|बाजूबंद|दूल्हा", null]
   ];
   var SKIP = "hello hi hey saath sath sang goes suits matching match under wear pahne pehne pehnne for with my a an the and in of on to me i am is it its im need want show buy get have find looking look please pls price prices rate rates cost best beautiful nice good pretty design designs new jewellery jewelry jewellary jwellery jewelery jewels jewel accessories artificial imitation fashion wala wali wale vala vali ka ki ke ko mein main me se hai hain chahiye chaiye dikhao dikhaiye dikha do de aur ya or piece pieces item items collection collections online stone stones nag color colour colours colors rang matching match go goes that which what wear wearing woman women ladies girl girls indian ethnic traditional pynora divi kya kaise kare karna hota liye lie or by at from all some any type style wear combination year under le lena under " +
@@ -323,7 +320,7 @@
     /* a word of a piece's own name, or the beginning of one */
     function byName(w) {
       var f = fold(w), any = false, fit = function (p) {
-        for (var n = 0, best = 0; n < names[p.id].length; n++) { var x = names[p.id][n], y = fold(x); if (x === w || y === f) return 4; if (w.length > 2 && (x.indexOf(w) === 0 || y.indexOf(f) === 0)) best = 2; }
+        for (var n = 0, best = 0; n < names[p.id].length; n++) { var x = names[p.id][n], y = fold(x); if (x === w || y === f) return 4; if (w.length > 2 && (x.indexOf(w) === 0 || (f.length > 2 && y.indexOf(f) === 0))) best = 2; }
         return best;
       };
       pieces.forEach(function (p) { if (fit(p)) any = true; });
@@ -345,6 +342,7 @@
       }
       if (hit) continue;
       var w = toks[i++];
+      if (w.length > 1 && fold(w).length < 2) { lost.push(w); continue; }   /* "zzzz" folds to one letter, which half the shop holds */
       if (SKIPS[fold(w)] || (/^[\d.]+$/.test(w) && !byName(w))) continue;
       var own = byName(w), begun = i === toks.length ? starts(w) : null;
       if (own || begun) (function (own, begun) {
@@ -355,7 +353,7 @@
     }
     /* one wrong letter, where the word means nothing as it stands */
     lost = lost.filter(function (w) {
-      if (w.length < 4) return true;
+      if (w.length < 4 || fold(w).length < 2) return true;
       var f = fold(w), near = Object.keys(LEX).filter(function (x) { var e = LEX[x]; return e.k[0] !== "none" && x.length > 2 && e.raw.length > 3 && (close1(x, f) || close1(e.raw, w) || close1(x, f.replace(/s$/, ""))); });
       if (!near.length && Object.keys(SKIPS).some(function (x) { return x.length > 2 && close1(x, f); })) return false;
       var a = near.filter(function (x) { return x[0] === f[0]; })[0] || near[0];
@@ -388,7 +386,7 @@
     if (of("set").length) real = real.filter(function (x) { return !(x.g === "kind" && x.fit === EARS); });
     if (real.some(function (x) { return x.g !== "who"; })) real = real.filter(function (x) { return x.g !== "who"; });  /* "necklace for mother": the necklaces */
     if (!real.length && !r.price && !light && !heavy && r.order === "featured") {
-      if (outfit) real = [{ g: "place", w: "", fit: function (p) { return has(["neck", "ears", "head", "wrists"], p.place) ? 1 : 0; } }];
+      if (outfit) r.beside = true, real = [{ g: "place", w: "", fit: function (p) { return has(["neck", "ears", "head", "wrists"], p.place) ? 1 : 0; } }];
       else if (r.info || lost.length || !toks.length || !/jew|jwel|ज्व|गहन|जेवर|आभूषण|piece|collection|\ball\b|shop|everything/.test(flat(r.q))) return r;
     }
     if (r.info && lost.length && !of("kind").length) return r;
@@ -423,7 +421,7 @@
     var found = sift("");
     /* a word that only narrows ("set", "light") never empties the shelf; then the nearest, one thing given up at a time */
     if (!found.length && of("set").length && real.some(function (x) { return x.g !== "set"; })) { real = real.filter(function (x) { return x.g !== "set"; }); found = sift(""); }
-    if (!found.length) ["gift", "day", "light", "stone", "metal", "colour", "style", "price", "new", "made", "word"].some(function (g) {
+    if (!found.length) ["gift", "day", "light", "stone", "metal", "colour", "style", "price", "new", "word"].some(function (g) {
       if (!(g === "price" ? r.price : g === "light" ? light || heavy : real.some(function (x) { return x.g === g; }))) return false;
       if (real.length + (r.price ? 1 : 0) + (light || heavy ? 1 : 0) < 2 && g !== "price") return false;
       found = sift(g); r.near = found.length > 0;
@@ -432,7 +430,7 @@
     });
     if (!found.length && of("kind").length) { real = of("kind"); r.price = null; light = heavy = false; found = sift(""); r.near = found.length > 0; }
     r.pieces = found;
-    if (r.order !== "featured") r.pieces = apply(found, { place: [], price: [], stone: [], fn: [], coll: [], kind: [], mto: false, sort: r.order });
+    if (r.order !== "featured") r.pieces = apply(found, { place: [], price: [], stone: [], fn: [], coll: [], kind: [], sort: r.order });
     r.lost = lost;
     /* few fit: the rest of their kind stands below, under its own name */
     if (found.length && found.length < 4) {
@@ -449,6 +447,7 @@
     var q = "\u201c" + (r.q.length > 40 ? r.q.slice(0, 38).trim() + "\u2026" : r.q) + "\u201d", n = r.pieces.length;
     if (!r.q) return "What are you looking for?";
     if (n && r.near) return "Nearest to " + q;
+    if (n && r.beside) return "To wear with " + q;   /* "dress": the shop sells what goes with it */
     if (n && !(r.info && pages)) return n + (n === 1 ? " piece" : " pieces") + " for " + q;
     return (pages ? "About " : "Nothing for ") + q;
   }
@@ -456,13 +455,13 @@
   function terms(q) { lex(); var ws = split(prices(String(q || "")).rest), told = ws.filter(function (w) { return !SKIPS[fold(w)]; }); return told.length ? told : ws.filter(function (w) { return w === "divi" || w === "pynora"; }); }
   /* the first piece of four kinds, for a page with nothing else to show */
   function starters(pieces) {
-    var ready = pieces.filter(function (p) { return !p.soldOut && !p.madeToOrder; }).sort(function (a, b) { return a.rank - b.rank; });
+    var ready = pieces.filter(function (p) { return !p.soldOut; }).sort(function (a, b) { return a.rank - b.rank; });
     return ["necklaces", "earrings", "bags", "rings"].map(function (k) { return ready.filter(function (p) { return p.kind === k; })[0]; }).filter(Boolean);
   }
 
   function src(name, w) { return "assets/pyn-" + name + "-" + w + ".webp"; }
   function pic(name, cls, alt, eager, sizes) {
-    return '<img class="' + cls + '" src="' + src(name, 400) + '" srcset="' + src(name, 400) + " 400w, " + src(name, 800) + ' 800w" ' +
+    return '<img class="' + cls + '" src="' + src(name, 400) + '" srcset="' + (window.PynWidths || [400, 800]).map(function (w) { return src(name, w) + " " + w + "w"; }).join(", ") + '" ' +
       'sizes="' + (sizes || "(max-width: 899px) 46vw, 300px") + '" width="400" height="500" alt="' + esc(alt) + '"' +
       (eager ? "" : ' loading="lazy"') + ' decoding="async">';
   }
@@ -472,15 +471,14 @@
     var u = p.url || "";
     return o && o.from && u && u.charAt(0) !== "#" ? u + (u.indexOf("?") === -1 ? "?" : "&") + "from=" + encodeURIComponent(o.from) : u;
   }
-  /* The store's one card (README "Card A"): the picture with its notes (New or Divi's pick, Made to order) and the heart;
+  /* The store's one card (README "Card A"): the picture with its note (New or Divi's pick) and the heart;
      then the name, a short line, and a row with the price, "Ask Divi" and the bag button, always in that one place.
      o: { from, wa(text), eager, hideNew, reveal (it opens from an arch as it arrives), d } */
   function card(p, o) {
     o = o || {};
     var name = esc(p.name), second = !!p.img2, sz = "(max-width: 899px) 46vw, (max-width: 1439px) 22vw, 300px";
-    var tags = (p.isNew && !o.hideNew ? '<span class="pyn-ccard__new">New</span>' : p.pick ? '<span class="pyn-ccard__pick">Divi\u2019s pick</span>' : "") +
-      (p.madeToOrder ? '<span class="pyn-ccard__mto">Made to order</span>' : "");
-    var wa = o.wa ? o.wa("Hi Divi, I'm looking at the " + p.name + " (" + price(p.price) + ").") : "";
+    var tags = p.isNew && !o.hideNew ? '<span class="pyn-ccard__new">New</span>' : p.pick ? '<span class="pyn-ccard__pick">Divi\u2019s pick</span>' : "";
+    var wa = o.wa ? o.wa("Hi Divi, I'm looking at the " + p.name + " (" + (p.from ? "from " : "") + price(p.price) + ").") : "";
     return '<li class="pyn-card pyn-ccard is-rich' + (p.soldOut ? " is-sold" : "") + '" data-id="' + esc(p.id) + '"' + (second ? " data-second" : "") +
       (o.reveal ? ' data-arrive="reveal" style="--d:' + (o.d || 0) + 'ms"' : "") + ">" +
       '<a class="pyn-card__link" href="' + esc(link(p, o)) + '"><span class="pn-pic">' + pic(p.img, "pn-img", "", o.eager, sz) +
@@ -491,10 +489,10 @@
       (p.desc ? '<span class="pyn-ccard__desc">' + esc(p.desc).replace(/\S+-[^\s,]+/g, "<span>$&</span>") + "</span>" : "") + "</a>" +
       '<button class="pn-heart" type="button" aria-pressed="false" data-save="' + esc(p.id) + '" aria-label="Save ' + name + '">' +
       '<svg class="pyn-ico" aria-hidden="true"><use href="#i-heart"/></svg><svg class="pn-motif pn-bloom" viewBox="0 0 68 68" aria-hidden="true"><use href="#m-lat"/></svg></button>' +
-      '<div class="pyn-card__line"><span class="pyn-price">' + price(p.price) + (p.was > p.price ? ' <s class="pyn-was"><span class="pyn-vh">before </span>' + price(p.was) + "</s>" : "") + "</span>" +
+      '<div class="pyn-card__line"><span class="pyn-price">' + (p.from ? "From " : "") + price(p.price) + (p.was > p.price ? ' <s class="pyn-was"><span class="pyn-vh">before </span>' + price(p.was) + "</s>" : "") + "</span>" +
       (wa ? '<a class="pyn-ccard__ask" href="' + esc(wa) + '" target="_blank" rel="noopener"><svg class="pyn-ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="pyn-ccard__askt">Ask Divi</span></a>' : "") +
-      (p.soldOut ? '<span class="pyn-ccard__sold">Sold out</span>' :
-        '<button class="pyn-bagbtn" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + name + ' to bag"><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg></button>') +
+      (p.soldOut ? '<span class="pyn-ccard__sold">Sold</span>' :
+        '<button class="pyn-bagbtn" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + name + ' to bag"' + (p.options ? ' aria-haspopup="dialog"' : "") + '><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg></button>') +
       "</div></li>";
   }
 

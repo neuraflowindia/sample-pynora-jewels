@@ -163,26 +163,23 @@ html:not(.js) .pyn-footer__stars { display: none; }
 }
 /* ---------- Phone: the sliding pattern and the flower row; no lamp (no pointer) ---------- */
 @media (max-width: 899px) {
-  .pyn-footer { padding: 120px var(--side) 0; }
+  .pyn-footer { padding: 84px var(--side) 0; }
   /* on a phone the words fill the footer, so the lattice is drawn stronger: behind the veil it still shows at 60 % */
   .pyn-footer__pat { opacity: .92; }
-  .pyn-footer__join { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 40px; margin-bottom: 40px; text-align: center; }
+  .pyn-footer__join { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 30px; margin-bottom: 28px; text-align: center; }
   .pyn-footer__title { font-size: 25px; }
-  /* two even columns: Shop then Help on the left, Collections then Visit on the right (the rows overlap, so no gap opens
-     under the shorter list); then the logo */
-  .pyn-footer__cols { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); gap: 0 20px; }
+  /* two even columns, Help and Visit, then the logo. Shop and Collections stay for laptops: on a phone the menu at the top,
+     always in reach, holds every one of those links, and the footer is a screen shorter without them */
+  .pyn-footer__cols { grid-template-columns: 1fr 1fr; gap: 0 20px; }
   .pyn-footer__col { padding-bottom: 28px; }
-  .pyn-footer__col[aria-labelledby="ft-shop"] { grid-column: 1; grid-row: 1 / span 2; }
-  .pyn-footer__colls { grid-column: 2; grid-row: 1; }
-  .pyn-footer__col[aria-labelledby="ft-help"] { grid-column: 1; grid-row: 3; }
-  .pyn-footer__visit { grid-column: 2; grid-row: 2 / span 2; }
+  .pyn-footer__col:is([aria-labelledby="ft-shop"], .pyn-footer__colls) { display: none; }
   /* the travelling warmth stands upright here: slanted in so narrow a band, its edge showed as a line */
   .pyn-footer__band { width: 100%; translate: -100% 0; background: linear-gradient(90deg, rgb(255 214 150 / 0), rgb(255 214 150 / .045) 28%, rgb(255 226 172 / .08) 50%, rgb(255 214 150 / .045) 72%, rgb(255 214 150 / 0)); animation-name: pyn-ft-band-s; }
-  .pyn-footer__brand { grid-column: 1 / -1; grid-row: 4; display: grid; justify-items: center; }
+  .pyn-footer__brand { grid-column: 1 / -1; order: 3; display: grid; justify-items: center; }
   .pyn-footer__logo img { width: 176px; }
   .pyn-footer__h { font-size: 20px; margin-bottom: 4px; }
   .pyn-footer__social { justify-content: center; margin: 12px 0 0; }
-  .pyn-footer__base { margin-top: 40px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .pyn-footer__base { margin-top: 26px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   .pyn-footer__base, .pyn-footer__base a { font-size: 15px; }
   /* the copyright takes its own line; the dot that would hang at its end goes (Privacy · Terms keep theirs) */
   .pyn-footer__copy { flex-basis: 100%; text-align: center; }

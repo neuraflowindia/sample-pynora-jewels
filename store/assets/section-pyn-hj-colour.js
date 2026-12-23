@@ -19,24 +19,29 @@
   var light = $("[data-light]"), beam = $("[data-beam]"), live = $("[data-live]"), chips = $("[data-chips]"), stage = $("[data-stage]");
   var phone = window.matchMedia("(max-width: 899px)"), cuts = JSON.parse($("[data-cuts]").textContent);
 
-  function ids(p) { return $("[data-add-set]", p).getAttribute("data-add-set").split(","); }
+  /* the pieces of a suite that are in the shop; one that has sold keeps its line, and the sum and the button wait */
+  function ids(p) { return $("[data-add-set]", p).getAttribute("data-add-set").split(",").filter(Store.get); }
+  function whole(p) { return ids(p).length === $("[data-add-set]", p).getAttribute("data-add-set").split(",").length && ids(p).every(function (id) { return !Store.get(id).soldOut; }); }
+  function open(p) { var on = whole(p); $("[data-add-set]", p).hidden = $("[data-total]", p).parentElement.hidden = !on; return on; }
+  /* "From " while a piece of the suite still has a choice to make that changes its price */
+  function from_(p) { return ids(p).some(function (id) { return Store.get(id).from; }) ? "From " : ""; }
   function sum(p) { return ids(p).reduce(function (n, id) { return n + Store.get(id).price; }, 0); }
   function link(p) { var u = new URL(location.href); u.search = "?colour=" + p.getAttribute("data-panel"); u.hash = "colour"; return u.href; }
   function words(p) {
     $("[data-send]", p).href = "https://wa.me/?text=" + encodeURIComponent(sec.getAttribute("data-send-text").replace("{name}", p.getAttribute("data-name")) + "\n" +
-      ids(p).map(function (id) { var x = Store.get(id); return x.name + " · " + Store.price(x.price); }).join("\n") + "\nTogether " + Store.price(sum(p)) + "\n" + link(p));
+      ids(p).map(function (id) { var x = Store.get(id); return x.name + " · " + (x.soldOut ? "sold" : Store.said(x)); }).join("\n") + (whole(p) ? "\nTogether " + from_(p).toLowerCase() + Store.price(sum(p)) : "") + "\n" + link(p));
   }
   function count(p, from) {
     var el = $("[data-total]", p), to = sum(p), t0 = 0;
-    if (reduce || from == null || from === to) { el.textContent = Store.price(to); return; }
+    if (reduce || from == null || from === to) { el.textContent = from_(p) + Store.price(to); return; }
     (function step(t) {
       if (!t0 && t) t0 = t;
       var q = Math.min(1, (t ? t - t0 : 0) / 520), e = 1 - Math.pow(1 - q, 3);
-      el.textContent = Store.price(Math.round((from + (to - from) * e) / 50) * 50);
-      if (q < 1) requestAnimationFrame(step); else el.textContent = Store.price(sum(p));
+      el.textContent = from_(p) + Store.price(Math.round((from + (to - from) * e) / 50) * 50);
+      if (q < 1) requestAnimationFrame(step); else el.textContent = from_(p) + Store.price(sum(p));
     })(0);
   }
-  function say(p) { live.textContent = p.getAttribute("data-label") + ": " + ids(p).map(function (id) { return Store.get(id).name; }).join(", ") + ". Together " + Store.price(sum(p)) + "."; }
+  function say(p) { live.textContent = p.getAttribute("data-label") + ": " + ids(p).map(function (id) { return Store.get(id).name; }).join(", ") + (whole(p) ? ". Together " + from_(p).toLowerCase() + Store.price(sum(p)) : "") + "."; }
 
   function shine(dish) {
     ["left", "top", "width", "height"].forEach(function (k) { light.style[k] = dish.style[k]; });
@@ -53,7 +58,7 @@
       now = p;
       $$("button[data-suite]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-suite") === key)); });
       Object.keys(panels).forEach(function (k) { panels[k].classList.remove("is-on", "is-in", "is-out"); });
-      p.classList.add("is-on"); words(p);
+      p.classList.add("is-on"); open(p); words(p);
       if (old && !reduce && !o.first) { old.classList.add("is-out"); p.classList.add("is-in"); setTimeout(function () { old.classList.remove("is-out"); }, 640); setTimeout(function () { p.classList.remove("is-in"); }, 1300); }
       count(p, o.first ? null : from);
       shine($('.pyn-hjc__dish[data-suite="' + key + '"]'));
@@ -66,11 +71,12 @@
   }
   function swap(p) {
     var a = p.getAttribute("data-lead"), b = p.getAttribute("data-other"), from = sum(p), set = ids(p), was = set[0], next = was === a ? b : a;
-    set[0] = next; $("[data-add-set]", p).setAttribute("data-add-set", set.join(","));
+    if (!Store.get(a) || !Store.get(b)) return; /* the other one has left the shop */
+    set[0] = next; $("[data-add-set]", p).setAttribute("data-add-set", set.join(",")); open(p);
     $$("[data-row]", p).forEach(function (r) { var id = r.getAttribute("data-row"); if (id !== a && id !== b) return; r.hidden = id !== next; r.classList.toggle("is-new", id === next); });
     $$(".pyn-hjc__img", p).forEach(function (i) { i.hidden = i.classList.contains("is-other") !== (next === b); });
     var x = Store.get(was);
-    $("[data-swap-name]", p).textContent = x.name; $("[data-swap-price]", p).textContent = Store.price(x.price);
+    $("[data-swap-name]", p).textContent = x.name; $("[data-swap-price]", p).innerHTML = Store.cost(x);
     var im = $("[data-swap-img]", p); im.removeAttribute("srcset"); im.src = "assets/pyn-" + x.img + "-400.webp";
     if (!reduce) { p.classList.remove("is-in"); var l = $(".pyn-hjc__look", p); l.style.animation = "none"; void l.offsetWidth; l.style.animation = "hjc-open 560ms var(--ease-travel) both"; setTimeout(function () { l.style.animation = ""; }, 600); }
     count(p, from); words(p); say(p);

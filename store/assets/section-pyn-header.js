@@ -78,11 +78,13 @@
 
   function shine() { hdr.classList.toggle("is-shining", !reduce.matches && !document.hidden); }
 
+  /* a line that is not showing (phones show one at a time) is not reached with the Tab key either */
+  function hide(li, away) { li.setAttribute("aria-hidden", away ? "true" : "false"); Array.prototype.forEach.call(li.querySelectorAll("a, button"), function (b) { b.tabIndex = away ? -1 : 0; }); }
   function show(n) {
     notes.forEach(function (li, k) {
       li.classList.toggle("is-on", k === n);
       li.classList.toggle("is-off", k === i && k !== n);
-      li.setAttribute("aria-hidden", phone.matches && k !== n ? "true" : "false");
+      hide(li, phone.matches && k !== n);
     });
     i = n;
   }
@@ -93,8 +95,8 @@
   function tick() { if (canRun()) show((i + 1) % notes.length); }
   function update() {
     clearInterval(timer); timer = 0;
-    if (!phone.matches) { notes.forEach(function (li) { li.classList.remove("is-off"); li.setAttribute("aria-hidden", "false"); }); }
-    else if (!notes.some(function (li) { return li.classList.contains("is-on"); })) show(0);
+    if (!phone.matches) { notes.forEach(function (li) { li.classList.remove("is-off"); hide(li, false); }); }
+    else show(i);
     if (canRun()) timer = setInterval(tick, 3000);
     shine();
   }

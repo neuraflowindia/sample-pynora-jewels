@@ -1,8 +1,11 @@
 /* Pynora store · the product page, the part each kind of piece needs (chunk 28 J), in the buy box:
    - Sizes (rings, bangles): her known size (PynStore.size) is chosen already; a pick shows its inner width, becomes her
      size everywhere (setSize) and goes into the bag with the piece. No size chosen: Add to bag opens the size sheet.
-     "Find my size" opens the size sheet over the page; its way on to the full size finder (the rings' or the bangles' page)
-     carries ?for=<this piece>, so that page can bring her back, and the size she found is chosen when she is back.
+     "Find my size" goes straight to the size finder (the rings' or the bangles' page) with ?for=<this piece>, so that page
+     can bring her back, and the size she found is chosen when she is back; the size sheet's own link does the same.
+   - Choices of its own (colour, size, finish; up to three rows): PynSize.chooser (pyn-size.js) keeps them; the price here
+     and in the bars, the price before it, and the picture follow what she picks. Add to bag asks for what is still open.
+   - A link that names one of the piece's variants (?variant=…, as Google and Shopify write it) opens the page at that one.
    - The gift card: the amount she picks is the price on the page and in the bars; "To", the address it is emailed to and
      "Your words" travel with it, and the first picture shows them as she types. No card goes into the bag without an address
      that can be one.
@@ -22,41 +25,63 @@
   function $(s) { return sec.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(sec.querySelectorAll(s)); }
   function changed() { sec.dispatchEvent(new CustomEvent("pyn-choice")); }
+  var self = Store && Store.get(id), asked = new URLSearchParams(location.search).get("variant") || "";
+  asked = asked && self && self.variants && Object.keys(self.variants).filter(function (k) { return String(self.variants[k]) === asked; })[0] || "";
+  /* the price up here, in the bars, and among the seller's details (there without the price before it) */
+  function costs(html) {
+    var now = html.replace(/\s*<s\b[\s\S]*?<\/s>/, "");
+    Array.prototype.forEach.call(doc.querySelectorAll(".pyn-pp__price .pyn-price, .pyn-pp-bar__price .pyn-price, [data-pp-cost]"), function (p) { var says = p.hasAttribute("data-pp-cost") ? now : html; if (p.innerHTML !== says) p.innerHTML = says; });
+  }
+
+  /* ---------- Choices of its own ---------- */
+  var choices = $('[data-pp-kind="choice"]'), pick = null, shown = "";
+  if (choices && self && self.options && window.PynSize) {
+    var pickSay = $("[data-pick-say]");
+    var follow = function (now, tapped) {
+      var c = now.combo, of = self.options.map(function (o, i) { return o.of && now.picks[i] ? window.PynSize.mm(o.of, now.picks[i]) : 0; }).filter(Boolean)[0];
+      picked.size = c ? c.name : ""; costs(now.price);
+      pickSay.textContent = [now.note, of ? of + " mm across, inside." : "", pickSay.getAttribute("data-rest")].filter(Boolean).join(" "); pickSay.hidden = !pickSay.textContent;
+      if (tapped && c) self.options.forEach(function (o, i) { if (o.of && window.PynSize.mm(o.of, c.values[i])) Store.setSize(o.of, c.values[i]); });
+      /* the colour's own picture, as soon as every variant still possible shares it */
+      var at = self.combos.filter(function (x) { return x.on && now.picks.every(function (v, i) { return !v || x.values[i] === v; }); }).map(function (x) { return x.pic ? x.at + "" : ""; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      if (at.length === 1 && at[0] && (tapped || asked) && at[0] !== shown) { shown = at[0]; setTimeout(function () { sec.dispatchEvent(new CustomEvent("pyn-show", { detail: +shown })); }, 0); }
+      var bar = doc.querySelector(".pyn-pp-bar__pic"); if (bar && c && c.pic) bar.src = "assets/pyn-" + window.PynUtil.face(self, { size: c.name }) + "-120.webp";
+      changed();
+    };
+    pick = window.PynSize.chooser(self, choices, { name: asked, on: follow });
+    Store.on("size", function () { pick.again(); }); /* found in the size finder, in another tab */
+    doc.addEventListener("pyn:picked", function (e) { if (e.detail.id === id) pick.set(e.detail.size); });
+  }
 
   /* ---------- Her size ---------- */
   var part = $('[data-pp-kind="size"]');
   if (part && Store) {
-    var kind = part.getAttribute("data-size-kind"), chips = $$("[data-pp-size]"), line = $("[data-pp-size-line]"), rest = line.getAttribute("data-rest");
+    var kind = part.getAttribute("data-size-kind"), chips = $$("[data-pp-size]:not([data-gone])"), line = $("[data-pp-size-line]"), rest = line.getAttribute("data-rest");
     var has = function (v) { return chips.some(function (c) { return c.getAttribute("data-pp-size") === v; }); };
     var mark = function (v) {
       picked.size = v;
       chips.forEach(function (c) {
         var on = c.getAttribute("data-pp-size") === v; c.setAttribute("aria-pressed", String(on));
-        if (on) line.textContent = c.getAttribute("data-mm") + " mm across, inside. " + rest;
+        if (on) line.textContent = (c.getAttribute("data-mm") ? c.getAttribute("data-mm") + " mm across, inside. " : "") + rest;
       });
       if (!v) line.textContent = rest;
+      if (self && self.combos) { var c = Store.combo(self, v); costs(c ? Store.price(c.price) + Store.was(self, 1, v) : Store.cost(self)); }
       changed();
     };
-    var finder = function (href) { return href.split(/[?#]/)[0] + "?for=" + encodeURIComponent(id) + "#size"; };
-    chips.forEach(function (c) { c.addEventListener("click", function () { var v = c.getAttribute("data-pp-size"); mark(v); Store.setSize(kind, v); }); });
+    chips.forEach(function (c) { c.addEventListener("click", function () { var v = c.getAttribute("data-pp-size"); mark(v); if (c.getAttribute("data-mm")) Store.setSize(kind, v); }); });
     var hers = function () {
       var v = Store.size(kind) || "";
       if (has(v)) { if (v !== picked.size) mark(v); }
       else if (v && !picked.size) line.textContent = "Your size is " + v + "; this one is not made in it. " + rest;
     };
-    Store.on("size", hers); hers();
+    Store.on("size", hers); if (asked && has(asked)) mark(asked); else hers();
+    doc.addEventListener("pyn:picked", function (e) { if (e.detail.id === id && has(e.detail.size)) mark(e.detail.size); });
     // back from the size finder with the browser's Back: the page is as she left it, so read her size again
     window.addEventListener("pageshow", function (e) { if (e.persisted) window.dispatchEvent(new StorageEvent("storage", { key: "pyn.sizes.v1" })); });
-    var find = $(".pyn-ppf__find"), guide = doc.querySelector('[data-size-guide="' + kind + '"]');
-    if (guide) guide.setAttribute("href", finder(guide.getAttribute("href")));
-    if (find) {
-      find.setAttribute("href", finder(find.getAttribute("href")));
-      if (window.PynSize) find.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); window.PynSize.ask(id, find).then(function (v) { if (v && v !== picked.size) mark(v); });
-      });
-    }
   }
+  /* "Find my size", here and in the size sheet, brings her back to this piece */
+  var find = $(".pyn-ppf__find"), guide = find && doc.querySelector('[data-size-guide="' + find.getAttribute("data-of") + '"]');
+  [find, guide].forEach(function (a) { if (a) a.setAttribute("href", a.getAttribute("href").split(/[?#]/)[0] + "?for=" + encodeURIComponent(id) + "#size"); });
 
   /* ---------- The gift card ---------- */
   var card = $('[data-pp-kind="card"]');
@@ -66,7 +91,7 @@
     var pay = function (n) {
       picked.amount = n;
       amounts.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-pp-amount") === n)); });
-      Array.prototype.forEach.call(doc.querySelectorAll(".pyn-pp__price .pyn-price, .pyn-pp-bar__price .pyn-price"), function (p) { p.textContent = Store.price(n); });
+      costs(Store.price(n));
       edited();
     };
     /* where it goes: checked as she types; told only once she has left the field or pressed the button; the slips of the
@@ -85,6 +110,8 @@
       if (!typed) left = false;
       tell(mail, mailSays, typed && !ok && left ? "Check the email address" : "", slip ? at[0] + "@" + slip[1] : "");
       tell(words, wordsSay, long > 0 ? long + (long === 1 ? " letter" : " letters") + " too many" : "", "");
+      /* the field stops at its last letter: from fifteen before it, the count stands under it */
+      var near = long <= 0 && words.value.length >= words.maxLength - 15; wordsSay.classList.toggle("is-count", near); if (near) wordsSay.textContent = words.value.length + " / " + words.maxLength;
       adds.forEach(function (b) { if ((typed && !ok) || long > 0) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); });
     };
     /* Add to bag asks first: true, or the field that still needs her is marked and has the cursor */
@@ -165,7 +192,7 @@
   }
   /* one line that travels with the card into the bag and the order: "For Simran, simran@mail.com: Happy birthday" */
   function cardNote() { return Store.giftLine({ who: to.value.trim(), mail: mail.value.trim(), say: words.value.trim().replace(/\s+/g, " ") }); }
-  window.PynPiece = { choice: function () { return card ? { amount: picked.amount, note: cardNote() } : picked.size ? { size: picked.size } : {}; }, ready: function () { return !(card && Store) || ready(); }, changes: function () { return !!(card && Store && differs()); }, save: function () { save(); } };
+  window.PynPiece = { choice: function () { return card ? { amount: picked.amount, note: cardNote() } : picked.size ? { size: picked.size } : {}; }, ready: function () { return !(card && Store) || ready(); }, picks: function (of) { return pick && of === id ? pick.now().picks : null; }, changes: function () { return !!(card && Store && differs()); }, save: function () { save(); } };
   changed();
 
   /* ---------- Will it reach me in time? ---------- */

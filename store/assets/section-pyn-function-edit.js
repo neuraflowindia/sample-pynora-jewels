@@ -5,7 +5,7 @@
      while the section is at least half in view on a visible tab, and never by itself under reduced motion.
    - The active stop's thin gold ring fills over the current wait (the cycle's progress callback).
    - A day change: the tinted mount crossfades (800 ms, CSS), the giant day word swaps letter by letter (each letter
-     fades up 12 px, 24 ms apart), the picture crossfades with a 40 px slide (520 ms, CSS).
+     fades up 12 px, 24 ms apart), the new picture is drawn across the old one (520 ms, CSS).
    - T3, the hand-over into Decode: as the section scrolls away, its stage rises a little faster than the page (depth);
      Decode's own arrival does the rest (section-pyn-decode.js).
    - The day's motifs (marigold petals, a henna vine, rose petals, small gold lattice flowers, champagne flecks) drift
@@ -87,6 +87,14 @@
     var run = sec.querySelector(".pyn-fe__timer .t-run"), stage = sec.querySelector(".pyn-fe__stage");
     if (!grid || !days.length || !tabs.length) return;
     var shown = 0, api = null;
+
+    /* The other days' pictures come as the section nears, before their turn: one still waiting would be drawn across blank */
+    var pics = $$(".pyn-fe__day img[loading]", sec);
+    function fetchPics() { pics.forEach(function (i) { i.loading = "eager"; }); }
+    if ("IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); fetchPics(); } }, { rootMargin: "700px 0px" });
+      near.observe(sec);
+    } else fetchPics();
 
     /* ---------- Showing a day ---------- */
     function placeBead() {

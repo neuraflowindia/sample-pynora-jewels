@@ -9,7 +9,10 @@
                   Friday at 11 am" after a closed day)
      days(n)    → the next n (default 7) days a try-on can be booked: { key, label ("Today", "Tomorrow", "Fri 26"),
                   full ("Friday, 26 December") }; today is left out once the shop has closed; closed days are skipped
+     abroad()   → true when her own clock is not the shop's, so that a line can add "India time"
      watch(fn)  → calls fn(status) now, every minute and when the tab comes back; returns a function that stops it
+     tell(root) → keeps every [data-live] line in root true: its words ([data-live-text]), its dot (.is-open) and, for her
+                  who is abroad, the words that say whose clock it is ([data-zone])
      label(t)   → "8 pm", "11 am", "11:30 am" */
 (function () {
   "use strict";
@@ -41,6 +44,7 @@
   function keyOf(date) { return date.toISOString().slice(0, 10); }
   function isClosedDay(key) { return CLOSED.indexOf(key) !== -1; }
   function isOpen() { var n = now(); return !isClosedDay(n.key) && n.t >= OPEN && n.t < CLOSE; }
+  function abroad() { var n = now(), her = new Date(); return n.h !== her.getHours() || n.min !== her.getMinutes(); }
   function fmt(date, opts) { return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, opts)).format(date); }
 
   function status() {
@@ -75,5 +79,12 @@
     return function () { clearInterval(id); document.removeEventListener("visibilitychange", run); };
   }
 
-  window.PynHours = { now: now, isOpen: isOpen, status: status, days: days, watch: watch, label: label, open: OPEN, close: CLOSE, tz: TZ };
+  function tell(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-live]"), function (l) {
+      var zone = l.querySelector("[data-zone]");
+      watch(function (st) { l.querySelector("[data-live-text]").textContent = st.text; l.classList.toggle("is-open", st.open); if (zone) zone.hidden = !abroad(); });
+    });
+  }
+
+  window.PynHours = { now: now, isOpen: isOpen, status: status, days: days, abroad: abroad, watch: watch, tell: tell, label: label, open: OPEN, close: CLOSE, tz: TZ };
 })();

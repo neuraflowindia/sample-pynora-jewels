@@ -22,6 +22,10 @@
   var ARM = [[780, 244], [840, 223], [900, 211], [960, 213], [1020, 219], [1080, 226], [1140, 233], [1200, 243], [1260, 253], [1320, 264], [1380, 274], [1440, 284], [1536, 300]];
   function armAt(y) { for (var i = 1; i < ARM.length; i++) if (y <= ARM[i][0]) { var a = ARM[i - 1], b = ARM[i], k = Math.max(0, (y - a[0]) / (b[0] - a[0])); return a[1] + (b[1] - a[1]) * k; } return 300; }
 
+  /* a piece that has sold, or that the shop no longer shows, leaves the row; with none left there is nothing to wear */
+  function here(id) { var p = Store.get(id); return !!p && !p.soldOut; }
+  var tiles = $$("[data-bs-tile]").filter(function (b) { if (here(b.getAttribute("data-bs-tile"))) return true; (b.closest("li") || b).remove(); return false; });
+  if (!tiles.length) { sec.remove(); return; }
   var state = { on: [], chooda: false, arms: 1 }, pending = null, nodes = {}, first = true;
   var view = $("[data-bs-view]"), cam = $("[data-bs-cam]"), arms = $$("[data-bs-arm]"), say = $("[data-bs-say]"), both = $("[data-bs-both]"), sum = $("[data-bs-sum]");
 
@@ -138,7 +142,7 @@
     arms[1].style.transform = "translateX(" + (off + (two ? 0 : 700) - 508) + "px) scaleX(-1)";
   }
 
-  var shown = { mm: 0, g: 0, p: 0 }, raf = 0;
+  var shown = { mm: 0, g: 0, p: 0 }, raf = 0, from_ = ""; /* "From " while a piece on the arm still has a choice to make that changes its price */
   function count(to, wideText) {
     var from = { mm: shown.mm, g: shown.g, p: shown.p }, t0 = performance.now(), ms = reduce.matches || first ? 0 : 620;
     var W = $("[data-bs-wide]"), G = $("[data-bs-weight]"), P = $("[data-bs-price]");
@@ -146,7 +150,7 @@
     (function step(now) {
       var k = ms ? Math.min(1, (now - t0) / ms) : 1, q = 1 - Math.pow(1 - k, 3);
       shown = { mm: from.mm + (to.mm - from.mm) * q, g: from.g + (to.g - from.g) * q, p: from.p + (to.p - from.p) * q };
-      W.textContent = k === 1 || state.arms === 2 ? wideText : Math.round(shown.mm) + " mm"; G.textContent = Math.round(shown.g) + " g"; P.textContent = Store.price(shown.p);
+      W.textContent = k === 1 || state.arms === 2 ? wideText : Math.round(shown.mm) + " mm"; G.textContent = Math.round(shown.g) + " g"; P.textContent = from_ + Store.price(shown.p);
       if (k < 1) raf = requestAnimationFrame(step);
     })(t0);
   }
@@ -167,7 +171,7 @@
     $$('input[name="bs-chooda"]').forEach(function (r) { r.checked = (r.value === "0") === state.chooda; });
     $$('input[name="bs-arms"]').forEach(function (r) { r.checked = (r.value === "1") === (state.arms === 2); });
     var ps = state.on.map(Store.get).filter(Boolean), to = { mm: layout[0].mm + (state.arms === 2 ? layout[1].mm : 0), g: 0, p: 0 };
-    ps.forEach(function (p) { to.g += DATA[p.id].g; to.p += p.price; });
+    ps.forEach(function (p) { to.g += DATA[p.id].g; to.p += p.price; }); from_ = ps.some(function (p) { return p.from; }) ? "From " : "";
     var two = state.arms === 2, wide = two && ps.length ? (layout[0].mm === layout[1].mm ? "2 × " + layout[0].mm : layout[0].mm + " + " + layout[1].mm) + " mm" : to.mm + " mm";
     $("[data-bs-widel]").textContent = sum.getAttribute(two ? "data-wide-both" : "data-wide");
     count(to, wide);
@@ -177,8 +181,8 @@
     $("[data-bs-addt]").textContent = addText; clearTimeout(addT); $("[data-bs-bag]").hidden = true;
     if (!pending) { both.hidden = true; say.textContent = ps.length ? tell || "" : sum.getAttribute("data-empty"); say.classList.toggle("pyn-vh", !!ps.length); }
     var q = "?stack=" + state.on.join(",") + (state.chooda ? "&chooda=1" : "") + (two ? "&arms=2" : ""), here = window.location.href.split(/[?#]/)[0];
-    $("[data-bs-send]").href = "https://wa.me/?text=" + encodeURIComponent("My stack from Pynora" + (state.chooda ? ", worn with my chooda" : "") + ":\n" + ps.map(function (p) { return p.name + " · " + Store.price(p.price); }).join("\n") +
-      "\nTogether " + Store.price(to.p) + " · " + wide + " wide · " + to.g + " g\nSee it on an arm: " + here + q);
+    $("[data-bs-send]").href = "https://wa.me/?text=" + encodeURIComponent("My stack from Pynora" + (state.chooda ? ", worn with my chooda" : "") + ":\n" + ps.map(function (p) { return p.name + " · " + Store.said(p); }).join("\n") +
+      "\nTogether " + from_.toLowerCase() + Store.price(to.p) + " · " + wide + " wide · " + to.g + " g\nSee it on an arm: " + here + q);
     try { window.sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* not kept */ }
     first = false;
   }
@@ -225,12 +229,13 @@
   $("[data-bs-send]").addEventListener("click", function (e) { if (!state.on.length) e.preventDefault(); });
 
   /* ---------- Start: a stack she was sent, the one she was building, else one pair of kadas ---------- */
-  function known(l) { return (l || []).filter(function (id, i, a) { return DATA[id] && a.indexOf(id) === i; }); }
+  function known(l) { return (l || []).filter(function (id, i, a) { return DATA[id] && here(id) && a.indexOf(id) === i; }); }
   var q = new URLSearchParams(window.location.search), kept = null;
   try { kept = JSON.parse(window.sessionStorage.getItem(KEY) || "null"); } catch (e) { /* none */ }
-  if (q.has("stack")) state = { on: known(q.get("stack").split(",")), chooda: q.get("chooda") === "1", arms: q.get("arms") === "2" ? 2 : 1 };
-  else if (kept) state = { on: known(kept.on), chooda: !!kept.chooda, arms: kept.arms === 2 ? 2 : 1 };
-  else state.on = known([sec.getAttribute("data-start")]);
+  function lost(l) { return l.length && !known(l).length; } /* every piece of it has sold since: the row's first piece starts a new one */
+  if (q.has("stack") && !lost(q.get("stack").split(",").filter(Boolean))) state = { on: known(q.get("stack").split(",")), chooda: q.get("chooda") === "1", arms: q.get("arms") === "2" ? 2 : 1 };
+  else if (kept && !q.has("stack") && !lost(kept.on || [])) state = { on: known(kept.on), chooda: !!kept.chooda, arms: kept.arms === 2 ? 2 : 1 };
+  else state.on = known([sec.getAttribute("data-start")].concat(tiles.map(function (b) { return b.getAttribute("data-bs-tile"); }))).slice(0, 1);
   if (!fits(state.on, state.chooda, state.arms)) state.arms = 2;
   render();
   sec.classList.add("is-on");

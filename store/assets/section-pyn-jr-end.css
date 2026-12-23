@@ -10,7 +10,6 @@
 .pyn-jre__img { width: 100%; height: auto; aspect-ratio: 3 / 4.3; object-fit: cover; border-radius: 999px 999px 10px 10px; }
 .pyn-jre__why { font: italic 400 17.5px/1.4 var(--f-text); color: var(--gold-text); margin-bottom: 8px; text-wrap: balance; }
 .pyn-jre__name { display: block; text-decoration: none; margin-bottom: 4px; } .pyn-jre__name:hover { color: var(--crimson); }
-.pyn-jre__mto { font: 400 15.5px/1.35 var(--f-text); color: var(--navy); margin-top: 2px; }
 .pyn-jre .pyn-jre__add { width: auto; height: auto; min-height: 44px; margin-top: 14px; padding: 0 20px 0 16px; border-radius: var(--r-btn); display: inline-flex; font-size: 16px; background: transparent; color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson); }
 .pyn-jre .pyn-jre__add::after { display: none; }
 .pyn-jre__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin-top: clamp(40px, 6svh, 64px); text-align: center; } .pyn-jre__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } .pyn-jre__ask p { font: 400 23px/1.35 var(--f-display); text-wrap: balance; }

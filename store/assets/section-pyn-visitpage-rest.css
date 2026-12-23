@@ -53,7 +53,7 @@ html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__start, .vp-mark) 
 .pyn-vp3 .pyn-h2, .pyn-vp4 .pyn-h2 { font-size: 40px; }
 .pyn-vp3__steps { margin-top: 22px; display: grid; gap: 14px; }
 .pyn-vp3__step { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; align-items: start; font: 400 19px/1.5 var(--f-text); color: var(--ink); max-width: 40ch; }
-.pyn-vp3__n { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border-radius: 50%; font: 700 14px/1 var(--f-text); color: #3A2914;
+.pyn-vp3__n { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border-radius: 50%; font: 700 15px/1 var(--f-text); color: #3A2914;
   font-variant-numeric: lining-nums; background: linear-gradient(135deg, #F4E1AE, #C9A465); box-shadow: 0 0 0 1px #8C6A35, inset 0 0 0 1.5px rgb(255 246 220 / .8); }
 .pyn-vp3__note { display: flex; gap: 10px; align-items: baseline; margin-top: 18px; font: italic 400 17px/1.5 var(--f-text); color: var(--ink-2); }
 .pyn-vp3__note::before { content: ""; flex: none; width: 7px; height: 7px; translate: 0 -2px; rotate: 45deg; background: var(--gold); }
@@ -102,7 +102,7 @@ html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__start, .vp-mark) 
 .pyn-vp4__way > .pyn-ico { width: 40px; height: 40px; padding: 9px; border-radius: 50%; color: var(--crimson); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .6); transition: background-color .2s var(--ease-out); }
 .pyn-vp4__way > span { display: grid; }
 .pyn-vp4__label { font: 600 16.5px/1.35 var(--f-text); font-variant-numeric: lining-nums; }
-.pyn-vp4__note { font: 400 14.5px/1.35 var(--f-text); color: var(--ink-2); }
+.pyn-vp4__note { font: 400 15px/1.35 var(--f-text); color: var(--ink-2); }
 @media (hover: hover) and (pointer: fine) {
   .pyn-vp4__way:hover .pyn-vp4__label { color: var(--crimson); }
   .pyn-vp4__way:hover > .pyn-ico { background: rgb(158 27 50 / .06); }
@@ -140,13 +140,13 @@ html.js .pyn-vp3__map:not(.is-in):not(.is-done) :is(.vm-route__start, .vp-mark) 
   .pyn-vp3 .pyn-visit__svg .vm-lbl { stroke-width: 3.5px; }
   /* the framing: x 305–620, y 30–380 of the drawing (its edges on open ground, the wall and trees); 1 unit is about
      1.09 px, so 13.5 units is about 14.7 px; the road's label and the gate's are moved into the view */
-  .pyn-vp3 .pyn-visit__svg .vm-lbl--road { font-size: 13.5px; letter-spacing: .1em; transform-box: fill-box; transform-origin: 50% 50%; transform: translate(-88px, 4.5px); }
+  .pyn-vp3 .pyn-visit__svg .vm-lbl--road { translate: none; stroke: #EBDDC3; font-size: 13.5px; letter-spacing: .1em; transform-box: fill-box; transform-origin: 50% 50%; transform: translate(-88px, 4.5px); }
   .pyn-vp3 .pyn-visit__svg .vm-lbl--gate { font-size: 13.5px; transform: translate(6px, 0); }
   .pyn-vp3 .pyn-visit__svg .vm-lbl--shop { font-size: 18px; stroke-width: 4px; }
   .vp-mark__s { --mk-s: 1.1; }
   .pyn-vp3__step { font-size: 16.5px; }
   .pyn-vp3 .pyn-eyebrow--hi, .pyn-vp4 .pyn-eyebrow--hi { font-size: 20px; }
-  .pyn-vp3 .pyn-eyebrow:not(.pyn-eyebrow--hi), .pyn-vp4 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 13px; margin-bottom: 10px; }
+  .pyn-vp3 .pyn-eyebrow:not(.pyn-eyebrow--hi), .pyn-vp4 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .1em; margin-bottom: 10px; }
   .pyn-vp3 .pyn-h2, .pyn-vp4 .pyn-h2 { font-size: 30px; }
   .pyn-vp4 .pyn-line { font-size: 16.5px; }
   .pyn-vp3__note { font-size: 16px; }

@@ -235,7 +235,8 @@ html:not(.cs-play) .pyn-cstory.is-live:not(.is-past) .pyn-clabel .pyn-glint { an
 @media (max-width: 899px) {
   .pyn-cstory { --stage-h: max(560px, calc(100svh - var(--hdr-h))); }
   .pyn-cstory__stage { height: auto; overflow: visible; display: grid; grid-template-areas: "m" "w" "s"; grid-template-columns: minmax(0, 1fr); }
-  .pyn-cstory__media { position: relative; grid-area: m; height: clamp(360px, calc(100svh - var(--hdr-h) - 186px), 600px); }
+  .pyn-cstory__media { position: relative; grid-area: m; height: clamp(360px, calc(100svh - var(--hdr-h) - 186px), 600px);
+    -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 99%); mask-image: linear-gradient(180deg, #000 74%, transparent 99%); }   /* no edge where the photograph ends: the ground under it is not one flat colour */
   .pyn-cstory__layer img, img.pyn-cstory__layer { object-position: 50% 18%; transform: none; }
   .pyn-cstory__veil { background: linear-gradient(0deg, rgb(241 233 218) 0%, rgb(241 233 218 / .93) 16%, rgb(241 233 218 / .55) 30%, rgb(241 233 218 / 0) 44%); }
   .pyn-cstory__labels { display: none; }
@@ -249,15 +250,16 @@ html:not(.cs-play) .pyn-cstory.is-live:not(.is-past) .pyn-clabel .pyn-glint { an
   .pyn-cstory__acts .pyn-btn--crimson { flex: 1 1 100%; }
   .pyn-cstory__acts .pyn-btn--line-dark { flex: 1 1 auto; min-height: 44px; }
   .pyn-cstory__ask { margin-top: 12px; }
-  .pyn-cstory__facts { margin-top: 12px; font-size: 13px; }
+  .pyn-cstory__facts { margin-top: 12px; font-size: 15px; }
+  html.cs-play .pyn-cset { animation: none; } /* below the photograph on a phone: there at once, whenever she scrolls */
   .pyn-cset { grid-area: s; position: relative; right: auto; bottom: auto; display: block; padding: 22px 20px 4px; }
-  .pyn-cset__t { display: block; margin: 0 0 12px; font: 700 13px/1.3 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+  .pyn-cset__t { display: block; margin: 0 0 12px; font: 700 15px/1.3 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
   .pyn-cset__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
   .pyn-cset__piece { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 8px; border-radius: 14px;
     background: var(--pearl); text-decoration: none; color: inherit; box-shadow: inset 0 0 0 1px rgb(180 142 82 / .45); }
   .pyn-cset__img { grid-row: 1 / span 2; width: 52px; height: 65px; object-fit: cover; border-radius: 8px; }
-  .pyn-cset__name { font: 600 14px/1.25 var(--f-text); align-self: end; }
-  .pyn-cset__price { font: 500 13.5px/1.25 var(--f-text); color: var(--gold-text); align-self: start; }
+  .pyn-cset__name { font: 600 15px/1.2 var(--f-text); align-self: end; }
+  .pyn-cset__price { font: 500 15px/1.25 var(--f-text); color: var(--gold-text); align-self: start; }
   .pyn-cset__add { width: 100%; }
   .pyn-cstory__cue { display: none; }
   .pyn-cstory__story { padding: 64px 20px 72px; }
@@ -265,17 +267,17 @@ html:not(.cs-play) .pyn-cstory.is-live:not(.is-past) .pyn-clabel .pyn-glint { an
   .pyn-cstory__head { margin-bottom: 36px; }
   .pyn-cch, .pyn-cch:nth-of-type(even) { display: block; padding-bottom: 56px; }
   .pyn-cch__pic { width: min(300px, 82%); margin: 0 auto 26px; }
-  .pyn-cch__pic figcaption { font-size: 14.5px; margin-top: 18px; }
+  .pyn-cch__pic figcaption { font-size: 15px; margin-top: 18px; }
   .pyn-cch__num { font-size: 22px; }
   .pyn-cch__title { font-size: 28px; margin-bottom: 16px; padding-bottom: 12px; }
   .pyn-cch__body p { font-size: 16.5px; }
-  .pyn-cch__detail { gap: 12px; font-size: 13px; }
+  .pyn-cch__detail { gap: 12px; font-size: 15px; } .pyn-cch__sub, .pyn-cch__role, .pyn-crumbs, .pyn-clabel__price { font-size: 15px; } .pyn-cch__sub { letter-spacing: .08em; }
   .pyn-cdraw--facade { width: 120px; }
   .pyn-crooms { gap: 10px; }
   .pyn-croom__art, .pyn-croom__art .pyn-cdraw { width: 34px; height: 34px; }
-  .pyn-croom__room { font-size: 11px; letter-spacing: .08em; }
-  .pyn-croom__name { font-size: 14px; }
-  .pyn-croom__price { font-size: 13.5px; }
+  .pyn-croom__room { font-size: 15px; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+  .pyn-croom__name { font-size: 15px; line-height: 1.22; }
+  .pyn-croom__price { font-size: 15px; }
   .pyn-cch__quote p { font-size: 20px; }
   .pyn-cch__sign { font-size: 32px; }
   .pyn-cch__acts .pyn-btn { flex: 1 1 auto; }
@@ -314,3 +316,5 @@ html.js .pyn-cch:not(.is-in):not(.is-done) .pyn-cdraw path, html.js .pyn-cch:not
 .pyn-cch.is-in .pyn-cch__acts { animation: cs-rise 500ms var(--ease) 440ms both; }
 @keyframes cs-stroke { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .pyn-cch.is-in * { animation: none !important; } }
+/* a very narrow window (a laptop zoomed to 400 %) */
+@media (max-width: 379px) { .pyn-cstory__caps { max-width: 100%; } .pyn-cstory__cap { padding-inline: 14px; } }

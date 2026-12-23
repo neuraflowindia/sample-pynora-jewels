@@ -1,8 +1,8 @@
 /* Pynora store · the saved pieces' page (chunk 28). Hangs PynStore.saved() on the ribbon, as many to a row as fit, draws
    the ribbon's wave for the screen's width and sets each card where the ribbon runs. "Send my list" opens WhatsApp with
    the list and no number, so she picks Mummy or a friend herself; "Try these on in Karnal" is the try-on sheet, which
-   already holds the saved pieces. A piece taken off can be pinned again. A sold-out piece stays on the ribbon but out of the
-   sum, and offers "Ask Divi to make one" in place of Add to bag. */
+   already holds the saved pieces. A piece taken off can be pinned again. A piece that has sold stays on the ribbon but out
+   of the sum: a jewel offers "Want one made for you?" (made-for-you.html?piece=…) in place of Add to bag, a bag or a box Divi's WhatsApp. */
 (function () {
   "use strict";
   var Store = window.PynStore, U = window.PynUtil, sec = document.querySelector("[data-sp]");
@@ -14,12 +14,12 @@
   function ico(n) { return '<svg class="pyn-ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 
   function card(p, i) {
-    var name = esc(p.name), her = p.sizes && Store.size(p.sizeOf), size = p.soldOut ? '<span class="pyn-sp__size pyn-sp__sold">Sold out</span>' : p.madeToOrder ? '<span class="pyn-sp__size">Made to order</span>' : her && p.sizes.indexOf(her) !== -1 ? '<span class="pyn-sp__size">Size ' + esc(her) + "</span>" : "";
+    var name = esc(p.name), her = Store.hers(p), size = p.soldOut ? '<span class="pyn-sp__size pyn-sp__sold">Sold</span>' : her ? '<span class="pyn-sp__size">Size ' + esc(her) + "</span>" : "";
     return '<div class="pyn-sp__card' + (known.indexOf(p.id) === -1 ? " is-new" : "") + '" role="listitem" data-id="' + esc(p.id) + '" style="--i:' + (i % 10) + '"><span class="pyn-sp__pin" aria-hidden="true"></span>' +
       '<a class="pyn-sp__pic" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true"><img class="pyn-sp__img" src="assets/pyn-' + esc(p.img) + '-400.webp" width="400" height="500" alt="" loading="' + (i < 5 ? "eager" : "lazy") + '" decoding="async"></a>' +
       '<button class="pn-heart pyn-sp__heart" type="button" aria-pressed="true" data-save="' + esc(p.id) + '" aria-label="Take ' + name + ' off your list">' + ico("heart") + "</button>" +
-      '<a class="pyn-sp__name" href="' + esc(p.url) + '">' + name + '</a><span class="pyn-sp__foot"><span class="pyn-price">' + Store.price(p.price) + Store.was(p) + "</span>" + size + "</span>" +
-      (p.soldOut ? '<a class="pyn-btn pyn-btn--ivory pyn-sp__make" href="' + esc(U.waUrl("Hi Divi, the " + p.name + " is sold out. Can you make one for me?\n" + U.pieceLink(p))) + '" target="_blank" rel="noopener">Ask Divi to make one</a>' : '<button class="pyn-btn pyn-btn--crimson pyn-bagbtn pyn-sp__add" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + name + ' to bag">' + ico("bag") + "Add to bag</button>") + "</div>";
+      '<a class="pyn-sp__name" href="' + esc(p.url) + '">' + name + '</a><span class="pyn-sp__foot"><span class="pyn-price">' + Store.cost(p) + "</span>" + size + "</span>" +
+      (p.soldOut ? '<a class="pyn-btn pyn-btn--ivory pyn-sp__make" ' + (/^(bags|gifts)$/.test(p.kind) ? 'href="' + esc(U.waUrl("Hi Divi, the " + p.name + " is sold. Will there be another?\n" + U.pieceLink(p))) + '" target="_blank" rel="noopener">Ask Divi' : 'href="' + "made-for-you.html?piece=" + esc(p.id) + '">Want one made for you?') + "</a>" : '<button class="pyn-btn pyn-btn--crimson pyn-bagbtn pyn-sp__add" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + name + ' to bag">' + ico("bag") + "Add to bag</button>") + "</div>";
   }
   function perRow() { var w = sec.clientWidth; return w < 900 ? 2 : w < 1100 ? 3 : w < 1500 ? 4 : 5; }
   /* six pieces hang four and two, never five and one alone */
@@ -49,6 +49,7 @@
   /* three to begin with: one row on a laptop; on a phone two and one, each on its own ribbon, like the saved ones */
   var first = sec.querySelector("[data-sp-first]"), second = null;
   function starters() {
+    if (!first) return; /* the shop has none of the three */
     var line = first.querySelector(".pyn-sp__line"), all = Array.prototype.slice.call(first.parentNode.querySelectorAll(".pyn-sp__card")), n = perRow();
     if (n < all.length && !second) {
       second = document.createElement("div"); second.className = "pyn-sp__row"; second.setAttribute("data-sp-row", "");
@@ -57,7 +58,7 @@
     } else if (n >= all.length && second) { all.forEach(function (c) { line.appendChild(c); }); second.remove(); second = null; }
   }
   function render() {
-    var list = Store.saved().map(Store.get).filter(Boolean), here = list.filter(function (p) { return !p.soldOut; }), all = here.reduce(function (s, p) { return s + p.price; }, 0);
+    var list = Store.saved().map(Store.get).filter(Boolean), here = list.filter(function (p) { return !p.soldOut; }), all = Store.together(here.map(function (p) { return p.id; }));
     sec.setAttribute("data-state", list.length ? "full" : "empty");
     cols = share(list.length); starters();
     var html = "";
@@ -66,9 +67,9 @@
     rows.innerHTML = html;
     known = list.map(function (p) { return p.id; });
     var many = WORDS[list.length] || list.length + " pieces";
-    sum.textContent = here.length === list.length ? many + ", " + Store.price(all) + (list.length > 1 ? " together" : "")
-      : !here.length ? many + ", sold out" : many + ", " + Store.price(all) + " without the " + (FEW[list.length - here.length] || list.length - here.length) + " sold out";
-    send.href = "https://wa.me/?text=" + encodeURIComponent("My list at Pynora:\n" + list.map(function (p) { return p.name + " · " + (p.soldOut ? "sold out" : Store.price(p.price)) + "\n" + U.pieceLink(p); }).join("\n"));
+    sum.textContent = here.length === list.length ? many + ", " + all.replace("From", "from") + (list.length > 1 ? " together" : "")
+      : !here.length ? many + ", sold" : many + ", " + all.replace("From", "from") + " without the " + (FEW[list.length - here.length] || list.length - here.length) + " sold";
+    send.href = "https://wa.me/?text=" + encodeURIComponent("My list at Pynora:\n" + list.map(function (p) { return p.name + " · " + (p.soldOut ? "sold" : Store.said(p)) + "\n" + U.pieceLink(p); }).join("\n"));
     goneBox.hidden = !gone;
     if (gone) goneBox.querySelector("span").textContent = sec.getAttribute("data-gone").replace("{name}", Store.get(gone).name);
     ribbons();

@@ -33,7 +33,7 @@
 .pyn-hje__words::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -90px -220px; background: radial-gradient(closest-side, rgb(250 246 238 / .78), rgb(250 246 238 / .5) 55%, rgb(250 246 238 / 0)); }
 .pyn-hje__words .pyn-eyebrow { margin-bottom: 10px; }
 /* the name in polished light: ink with one band of gold that crosses it slowly while the entry is on screen */
-.pyn-hje__h1 { margin: 6px 0 0 -.1em; padding-left: .06em; font: 400 clamp(96px, min(10.2vw, 19.5svh), 186px)/.88 var(--f-display); letter-spacing: -.022em; color: var(--ink);
+.pyn-hje__h1 { margin: calc(6px - .08em) 0 0 -.1em; padding: .08em 0 0 .06em; font: 400 clamp(96px, min(10.2vw, 19.5svh), 186px)/.88 var(--f-display); letter-spacing: -.022em; color: var(--ink);
   background: linear-gradient(105deg, #2A1C1F 0 40%, #7E5B2B 46%, #E9CF97 50%, #7E5B2B 54%, #2A1C1F 60% 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .pyn-hje__h1 span { display: block; padding: .04em .04em .08em 0; }
 .pyn-hje__h1 span + span { margin-top: -.08em; }
@@ -75,7 +75,7 @@ html.hje-wait .pyn-hje__words > :nth-child(n+4) { animation-delay: 80ms; } html.
 
 @media (max-width: 899px) {
   .pyn-hje { height: auto; min-height: 0; max-height: none; display: block; background: #EDE5D9; }
-  .pyn-hje__media { position: relative; z-index: 0; aspect-ratio: 4 / 4.35; width: 100%; -webkit-mask-image: none; mask-image: none; }
+  .pyn-hje__media { position: relative; z-index: 0; aspect-ratio: 4 / 4.35; width: 100%; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 98%); mask-image: linear-gradient(180deg, #000 80%, transparent 98%); }
   .pyn-hje__img { object-position: 50% 0; }
   .pyn-hje__media::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(180deg, rgb(237 229 217 / 0), rgb(237 229 217 / .82) 62%, #EDE5D9); }
   .pyn-hje__stone { z-index: 0; bottom: auto; -webkit-mask-image: linear-gradient(180deg, #000 55%, rgb(0 0 0 / .18) 83%, transparent); mask-image: linear-gradient(180deg, #000 55%, rgb(0 0 0 / .18) 83%, transparent); }
@@ -85,7 +85,7 @@ html.hje-wait .pyn-hje__words > :nth-child(n+4) { animation-delay: 80ms; } html.
   .pyn-hje__words > .pyn-eyebrow { margin-bottom: 2px; }
   .pyn-hje__h1 { font-size: clamp(66px, 20.5vw, 84px); line-height: .95; margin-top: 6px; }
   .pyn-hje__h1 span { display: inline; }
-  .pyn-hje__h1 { white-space: nowrap; font-size: clamp(52px, 16.4vw, 72px); }
+  .pyn-hje__h1 { white-space: nowrap; font-size: clamp(52px, 16.4vw, 72px); padding-block: .08em .2em; margin-block: calc(6px - .08em) -.2em; }   /* the gold paints only inside the box: room for the dot and the tails */
   .pyn-hje__line { font-size: 18px; margin-top: 4px; }
   .pyn-hje__acts { margin-top: 14px; gap: 8px 22px; }
   .pyn-hje__wears { position: static; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(180 142 82 / .5); }

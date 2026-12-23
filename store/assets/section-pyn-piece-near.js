@@ -26,7 +26,7 @@
     var z = num(it, "data-z", w > 600 ? 1.7 : 2);
     var tx = Math.max(1 - z, Math.min(0, .5 - x * z)), ty = Math.max(1 - z, Math.min(0, .5 - y * z));
     cam.style.setProperty("--z", z); cam.style.setProperty("--tx", (tx * 100).toFixed(2) + "%"); cam.style.setProperty("--ty", (ty * 100).toFixed(2) + "%");
-    win.style.setProperty("--lx", ((tx + x * z) * 100).toFixed(2) + "%"); win.style.setProperty("--ly", ((ty + y * z) * 100).toFixed(2) + "%");
+    win.style.setProperty("--nlx", ((tx + x * z) * 100).toFixed(2) + "%"); win.style.setProperty("--nly", ((ty + y * z) * 100).toFixed(2) + "%");
     sec.classList.add("is-near");
   }
   function stop() { clearTimeout(timer); timer = 0; round = items.length; sec.classList.remove("is-showing"); }

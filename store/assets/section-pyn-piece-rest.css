@@ -223,15 +223,11 @@ html.js .pyn-ppc.is-waiting:not(.is-in) .pyn-ppc__shadow { opacity: 0; }
 .pyn-ppk__inbag svg { width: 16px; height: 16px; stroke-width: 2; }
 .pyn-ppk__comp.is-inbag :is(.pyn-ppk__tick, .pyn-ppk__box) { display: none; }
 .pyn-ppk__comp.is-inbag .pyn-ppk__pic { opacity: 1; filter: none; }
-/* sold out: unticked, cannot be ticked, Ask Divi instead */
+/* sold: unticked, cannot be ticked, the way to one made for her instead */
 .pyn-ppk__comp.is-sold .pyn-ppk__pic { opacity: .5; filter: grayscale(.35); }
 .pyn-ppk__comp.is-sold .pyn-ppk__box { background: rgb(255 253 248 / .5); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .45); }
 .pyn-ppk__comp.is-sold .pyn-ppk__name { color: var(--ink-2); }
-.pyn-ppk__sold { display: inline-block; margin: 8px 0 0; font: 600 14px/1.3 var(--f-text); color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(158 27 50 / .35); }
-/* made to order: said under the price and, in rupees, by the button */
-.pyn-ppk__made { font: 600 14px/1.35 var(--f-text); color: var(--gold-text); }
-.pyn-ppk__note { margin: 18px 4px -6px; font: 500 16px/1.5 var(--f-text); }
-.pyn-ppk__note[hidden] { display: none; }
+.pyn-ppk__sold { display: inline-block; margin: 8px 0 0; font: 600 15px/1.3 var(--f-text); color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(158 27 50 / .35); }
 .pyn-ppk__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 22px; padding-inline: 4px; }
 .pyn-ppk__add { min-height: 52px; font-variant-numeric: lining-nums tabular-nums; }
 .pyn-ppk__add:disabled { opacity: .5; cursor: default; }
@@ -376,7 +372,7 @@ html.js .pyn-ppk.is-waiting:not(.is-in) .pyn-ppk__pic { opacity: 0; }
   .pyn-ppb__seller dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pyn-ppb .pyn-ppb__fact dt { font-size: 15px; letter-spacing: .02em; text-transform: none; }
   .pyn-ppb__num { font-size: 15px; } .pyn-ppb__mark { font-size: 15px !important; }
-  .pyn-ppk__inbag, .pyn-ppk__sold, .pyn-ppk__made { font-size: 15px; }
+  .pyn-ppk__inbag, .pyn-ppk__sold { font-size: 15px; }
   .pyn-ppk__comp:last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); box-sizing: border-box; }
   .pyn-ppk__sold { padding-block: 11px; }
 }

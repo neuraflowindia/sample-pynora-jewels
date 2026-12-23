@@ -29,16 +29,18 @@
     var u = p.url || "";
     try { return new URL(u, location.href).href; } catch (e) { return u.charAt(0) === "#" ? pageUrl() + u : u; }
   }
-  function thumb(p, size) {
-    return '<span class="pyn-thumb"><img src="assets/pyn-' + esc(p.img) + '-120.webp" width="' + size + '" height="' + Math.round(size * 1.25) +
+  /* the piece's first picture, or that of the colour she chose where it has one (l: the bag's line) */
+  function face(p, l) { var c = l && Store.combo(p, l.size); return c && c.pic ? p.id + "@" + c.id : p.img; }
+  function thumb(p, size, l) {
+    return '<span class="pyn-thumb"><img src="assets/pyn-' + esc(face(p, l)) + '-120.webp" width="' + size + '" height="' + Math.round(size * 1.25) +
       '" alt="" loading="lazy" decoding="async"></span>';
   }
   /* a bag line's choice in words (chunk 28): "Size 2.6", "₹5,000", the first words of its note */
   function choice(l) {
     var note = (l.note || "").replace(/\s+/g, " ").trim(), cut = note.length > 34 ? note.slice(0, 34).replace(/\s+\S*$/, "") + "…" : note;
-    return [l.size ? "Size " + l.size : "", l.amount ? Store.price(l.amount) : "", note ? "“" + cut + "”" : ""].filter(Boolean).join(" · ");
+    return [l.size ? Store.says(Store.get(l.id), l.size) : "", l.amount ? Store.price(l.amount) : "", note ? "“" + cut + "”" : ""].filter(Boolean).join(" · ");
   }
-  window.PynUtil = { esc: esc, waUrl: waUrl, pieceLink: pieceLink, thumb: thumb, choice: choice };
+  window.PynUtil = { esc: esc, waUrl: waUrl, pieceLink: pieceLink, thumb: thumb, face: face, choice: choice };
 
   /* ---------- Header: scrolled look, the first screen's height for the morning light ---------- */
   var hdr = $(".pyn-hdr"), ticking = false;
@@ -183,7 +185,7 @@
   var PAGES = [
     ["bridal.html", "Five wedding days", "What to wear, from haldi to reception", "bride", "bridal bride brides wedding haldi mehndi mehendi sangeet reception shaadi shadi dulhan functions set दुल्हन शादी"],
     ["match.html", "Match my outfit", "Pick your lehenga’s colour, see what suits it", "red", "match matching outfit lehenga lehnga saree sari dupatta blouse suit gown colour color neckline wear लहंगा साड़ी"],
-    ["made-for-you.html", "Choose your stones", "Your colour, set by hand in 3 to 4 weeks", "mend", "custom customise customize customised customized made for you own colour color stones design order bespoke change"],
+    ["made-for-you.html", "Made for you", "Choose your stones, and tell Divi what you want", "mend", "custom customise customize customised customized customisation customization bespoke made order own choose colour color stones design change banwana banwani banwane apne apna अपने अपना बनवाना बनवानी बनवाने ऑर्डर पर"],
     ["help-size-guide.html", "Size guide", "Ring and bangle sizes, measured at home", "size", "size sizes sizing ring rings bangle bangles kada kangan chudi measure measurement fit chart chooda length naap साइज साइज़ नाप"],
     ["help-delivery.html", "Delivery", "When it reaches you, in India and abroad", "delivery", "delivery deliver shipping ship ships shipped courier post parcel time days arrive international abroad charges charge usa canada uk dubai australia डिलीवरी"],
     ["help-returns.html", "Returns and exchange", "What can come back, and how", "returns", "return returns exchange refund cancel cancellation damaged wrong वापसी रिटर्न"],
@@ -205,6 +207,8 @@
     ["help-privacy.html", "Privacy", "What we keep, and why", "", "privacy data cookies policy"],
     ["help-terms.html", "Terms", "The rules of the shop", "", "terms conditions policy legal"]
   ];
+  /* one of her own: Made for you answers first, whatever piece or colour she names with it ("custom made choker") */
+  var OWN = /\b(custom(?!s\b)\w*|bespoke|made (to order|for (me|you))|can (you|u|divi|she) make|my colou?rs?|own (colou?r|design)|banwa\w*|apne rang|order pe)\b|मेड ट[ूु] ऑर्डर|कस्टम|अपने रंग|बनवा|ऑर्डर पर/;
   /* The telling words of the search (PynCards.terms), each beginning a word of the page's name or list. narrow: pieces
      were found too, so a page must hold every word; otherwise the pages holding the most of them */
   function findPages(q, narrow) {
@@ -213,14 +217,15 @@
     var r = Cards.search(q, []), no = r.none ? Cards.terms(r.none).map(Cards.fold) : [];
     if (r.none && !r.info) return [];
     var ws = Cards.terms(q).filter(function (w) { return w.length > 1; }).map(Cards.fold).filter(function (w) { return no.indexOf(w) === -1; });
-    if (!ws.length || ws.join("").length < 3) return [];
+    var flat = Cards.flat(q), own = OWN.test(flat) && !/\bmatch/.test(flat) ? PAGES.filter(function (p) { return p[0] === "made-for-you.html"; }) : [];
+    if (!own.length && (!ws.length || ws.join("").length < 3)) return [];
     var hits = PAGES.map(function (p, i) {
       var hay = Cards.flat(p[1] + " " + p[4]).split(/[^a-z0-9\u0900-\u097f]+/).map(Cards.fold), n = 0;
       ws.forEach(function (w) { if (hay.some(function (h) { return h === w || (w.length > 2 && h.indexOf(w) === 0); })) n++; });
       return { n: n, i: i, p: p };
     }).filter(function (h) { return (narrow ? h.n === ws.length : h.n * 2 >= ws.length && h.n > 0) && !(r.none && /size-guide/.test(h.p[0])); });
     var most = Math.max.apply(null, [0].concat(hits.map(function (h) { return h.n; })));
-    return hits.filter(function (h) { return h.n === most; }).map(function (h) { return { href: h.p[0], name: h.p[1], line: h.p[2], img: h.p[3] }; });
+    return own.concat(hits.filter(function (h) { return h.n === most && h.p !== own[0]; }).map(function (h) { return h.p; })).map(function (p) { return { href: p[0], name: p[1], line: p[2], img: p[3] }; });
   }
   function pageCard(p) {
     return '<li><a class="pyn-read' + (p.img ? "" : " is-plain") + '" href="' + p.href + '">' + (p.img ? '<span class="pyn-read__pic"><img src="assets/pyn-mn-' + p.img + '-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async"></span>' : "") +
@@ -239,7 +244,7 @@
        to three fit, or the page only answers, two more of the kind she named follow under its name */
     var row = function (p) {
       return '<li><a class="pyn-prow" href="' + esc(p.url) + '">' + thumb(p, 56) +
-        '<span class="pyn-prow__info"><span class="pyn-prow__name">' + esc(p.name) + '</span><span class="pyn-price">' + Store.price(p.price) + Store.was(p) + "</span></span></a></li>";
+        '<span class="pyn-prow__info"><span class="pyn-prow__name">' + esc(p.name) + '</span><span class="pyn-price">' + Store.cost(p) + "</span></span></a></li>";
     }, more = r.more || (hits.length ? null : r.about);
     var also = more ? '<li class="pyn-search__more">' + esc(more.label) + "</li>" + more.pieces.slice(0, 2).map(row).join("") : "";
     var rows = hits.slice(0, 4).map(row).join("") + (hits.length > 4 ? '<li class="pyn-search__allrow"><a class="pyn-link pyn-prow__all" href="' + searchHref(q) + '">See all ' + hits.length +
@@ -263,15 +268,15 @@
   var savedList = $("[data-saved-list]"), savedEmpty = $("[data-saved-empty]"), savedFoot = $("[data-saved-foot]");
   var savedWa = $("[data-saved-wa]"), copyBtn = $("[data-saved-copy]"), copyLabel = $("[data-copy-label]");
   function savedLines() {
-    return Store.saved().map(Store.get).filter(Boolean).map(function (p) { return p.name + " · " + Store.price(p.price) + " · " + pieceLink(p); });
+    return Store.saved().map(Store.get).filter(Boolean).map(function (p) { return p.name + " · " + (p.from ? "from " : "") + Store.price(p.price) + " · " + pieceLink(p); });
   }
   function renderSaved() {
     if (!Store || !savedList) return;
     var pieces = Store.saved().map(Store.get).filter(Boolean);
     savedList.innerHTML = pieces.map(function (p) {
-      var her = p.sizes && Store.size(p.sizeOf), size = p.soldOut ? '<span class="pyn-prow__choice">Sold out</span>' : p.madeToOrder ? '<span class="pyn-prow__choice">Made to order</span>' : her && p.sizes.indexOf(her) !== -1 ? '<span class="pyn-prow__choice">Size ' + esc(her) + "</span>" : "";
+      var her = Store.hers(p), size = p.soldOut ? '<span class="pyn-prow__choice">Sold</span>' : her ? '<span class="pyn-prow__choice">Size ' + esc(her) + "</span>" : "";
       return '<li class="pyn-prow" data-id="' + esc(p.id) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64) + '</a>' +
-        '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" + size + '<span class="pyn-price">' + Store.price(p.price) + Store.was(p) + "</span></span>" +
+        '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" + size + '<span class="pyn-price">' + Store.cost(p) + "</span></span>" +
         '<button class="pyn-iconbtn" type="button" data-unsave="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
     }).join("");
     savedEmpty.hidden = pieces.length > 0;
@@ -309,42 +314,58 @@
   });
 
   /* ---------- Bag ---------- */
-  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), bagOffers = $("[data-bag-offers]"), bagFar = $("[data-bag-far]"), bagHome = $("[data-bag-home]"), gift = $("[data-giftnote]");
+  var bagList = $("[data-bag-list]"), bagEmpty = $("[data-bag-empty]"), bagFoot = $("[data-bag-foot]"), bagSub = $("[data-bag-subtotal]"), bagOffers = $("[data-bag-offers]"), bagFar = $("[data-bag-far]"), bagHome = $("[data-bag-home]"), bagLate = $("[data-bag-late]"), gift = $("[data-giftnote]"), out = null;
   var ICON_MINUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-minus"/></svg>', ICON_PLUS = '<svg class="pyn-ico" aria-hidden="true"><use href="#i-plus"/></svg>';
   function bagRow(l) {
     /* the price stands under the name, so a gift card's amount is not said twice */
-    var p = Store.get(l.id), to = p.amounts || /gift-card$/.test(p.id) ? Store.gift(l.note) : {}, words = to.mail ? "To " + (to.who || to.mail) : choice({ note: l.note }), name = esc(p.name + (l.size ? ", size " + l.size : ""));
-    return '<li class="pyn-prow" data-id="' + esc(p.id) + '" data-key="' + esc(l.key) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64) + '</a>' +
+    var p = Store.get(l.id), to = p.amounts || /gift-card$/.test(p.id) ? Store.gift(l.note) : {}, words = to.mail ? "To " + (to.who || to.mail) : choice({ note: l.note }), name = esc(p.name + (!l.size ? "" : p.options ? ", " + Store.says(p, l.size) : ", size " + l.size)), said = esc(l.size ? Store.says(p, l.size) : Store.asks(p));
+    if (Store.sold(l)) return soldRow(l, p, name);
+    return '<li class="pyn-prow" data-id="' + esc(p.id) + '" data-key="' + esc(l.key) + '"><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64, l) + '</a>' +
       '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" +
-      (p.sizes ? '<button class="pyn-prow__choice" type="button" data-pick-size aria-label="' + (l.size ? "Size " + esc(l.size) + ", change it" : "Pick your size") + '">' + (l.size ? "Size " + esc(l.size) + '<svg class="pyn-ico" aria-hidden="true"><use href="#i-down"/></svg>' : "Pick your size") + "</button>" : words ? '<span class="pyn-prow__choice">' + esc(words) + "</span>" : "") +
-      (p.madeToOrder ? '<span class="pyn-prow__choice">Made for you in 3 to 4 weeks. Free to cancel for 48 hours. No exchange unless faulty.</span>' : "") +
+      (p.sizes ? '<button class="pyn-prow__choice" type="button" data-pick-size aria-label="' + said + (l.size ? ", change it" : "") + '">' + (l.size ? said + '<svg class="pyn-ico" aria-hidden="true"><use href="#i-down"/></svg>' : said) + "</button>" : words ? '<span class="pyn-prow__choice">' + esc(words) + "</span>" : "") +
       '<span class="pyn-price" data-line-price></span>'+
       '<span class="pyn-qty"><button type="button" data-qty="-1" aria-label="One less ' + name + '">' + ICON_MINUS + '</button><output data-qty-n aria-live="polite"></output>' +
       '<button type="button" data-qty="1" aria-label="One more ' + name + '">' + ICON_PLUS + "</button></span></span>" +
       '<button class="pyn-iconbtn" type="button" data-bag-remove="' + esc(l.key) + '" aria-label="Remove ' + name + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
   }
+  /* a piece that has sold while it lay in the bag: it says so, costs nothing, and comes out with one tap. Where only its
+     size has sold, another size can be picked in the same place */
+  function soldRow(l, p, name) {
+    var other = !p.soldOut && p.sizes && p.sizes.length;
+    return '<li class="pyn-prow is-sold" data-id="' + esc(p.id) + '" data-key="' + esc(l.key) + '" data-sold><a href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p, 64, l) + '</a>' +
+      '<span class="pyn-prow__info"><a class="pyn-prow__name" href="' + esc(p.url) + '">' + esc(p.name) + "</a>" +
+      '<span class="pyn-prow__sold"><b>' + (!other ? "Sold" : p.options ? "Sold: " + esc(Store.says(p, l.size)) : "Sold in size " + esc(l.size)) + '.</b> <a href="' + esc(Store.askSold(l)) + '" target="_blank" rel="noopener">Ask Divi</a></span>' +
+      (other ? '<button class="pyn-prow__choice" type="button" data-pick-size>' + (p.options ? "Choose another" : "Pick another size") + '<svg class="pyn-ico" aria-hidden="true"><use href="#i-down"/></svg></button>' : "") + "</span>" +
+      '<button class="pyn-iconbtn" type="button" data-bag-remove="' + esc(l.key) + '" aria-label="Remove ' + name + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>';
+  }
   function renderBag() {
     if (!Store || !bagList) return;
-    var lines = Store.bag(), ids = lines.map(function (l) { return l.key; }).join(" ");
-    if (bagList.getAttribute("data-ids") !== ids) { bagList.innerHTML = lines.map(bagRow).join(""); bagList.setAttribute("data-ids", ids); }
+    var lines = Store.bag(), ids = lines.map(function (l) { return l.key; }).join(" ") + (out ? " -" + out.at : "");
+    if (bagList.getAttribute("data-ids") !== ids) {
+      var rows = lines.map(bagRow);
+      if (out) rows.splice(Math.min(out.at, rows.length), 0, '<li class="pyn-prow is-out"><span role="status">' + esc(Store.get(out.line.id).name) + ' is out of your bag.</span><button type="button" data-bag-back>Put it back</button></li>');
+      bagList.innerHTML = rows.join(""); bagList.setAttribute("data-ids", ids);
+    }
     lines.forEach(function (l) {
-      var row = bagList.querySelector('[data-key="' + l.key + '"]'); if (!row) return;
-      row.querySelector("[data-line-price]").innerHTML = Store.price(l.price * l.qty) + Store.was(Store.get(l.id), l.qty);
+      var row = bagList.querySelector('[data-key="' + l.key + '"]'); if (!row || row.hasAttribute("data-sold")) return;
+      row.querySelector("[data-line-price]").innerHTML = Store.price(l.price * l.qty) + Store.was(Store.get(l.id), l.qty, l.size);
       row.querySelector("[data-qty-n]").textContent = l.qty;
       var minus = row.querySelector('[data-qty="-1"]'), plus = row.querySelector('[data-qty="1"]');
       minus.setAttribute("aria-disabled", l.qty <= 1 ? "true" : "false");
       plus.setAttribute("aria-disabled", l.qty >= 9 ? "true" : "false");
     });
     var empty = lines.length === 0;
-    bagEmpty.hidden = !empty; bagFoot.hidden = empty; if (gift) gift.hidden = empty || (Store.cards() && !Store.note()); /* a gift card carries its own words */
+    bagEmpty.hidden = !empty; bagFoot.hidden = empty; if (gift) gift.hidden = empty || Store.cards(); /* a gift card carries its own words, and has no box for a note */
     var far = Store.far();
     if (bagSub) bagSub.textContent = Store.price(Store.total());
     if (bagOffers) bagOffers.innerHTML = Store.offerRows("pyn-bag__off");
     [bagFar, bagHome].forEach(function (p) { if (p) $("[data-far]", p).textContent = Store.price(Store.farPrice); });
     if (bagFar) bagFar.hidden = !far;
     if (bagHome) bagHome.hidden = !!far || Store.cards(); /* a gift card goes by email */
+    var late = window.PynArrives ? window.PynArrives.late("bag") : ""; /* her day is known, and this bag will miss it */
+    if (bagLate) { bagLate.textContent = late; bagLate.hidden = !late || Store.cards(); }
   }
-  function rowsAt(row) { return Array.prototype.indexOf.call(bagList.children, row); }
+  function rowsAt(row) { return $$("[data-key]", bagList).indexOf(row); }
   doc.addEventListener("pyn:arrives", renderBag);
   if (bagList) bagList.addEventListener("click", function (e) {
     var q = e.target.closest("[data-qty]");
@@ -358,19 +379,24 @@
     if (s && window.PynSize) {
       var row = s.closest("[data-key]"), was = row.getAttribute("data-key"), at = rowsAt(row);
       /* the row is drawn again with its new size: the keyboard stays on it */
-      window.PynSize.ask(row.getAttribute("data-id"), s, was.split("|")[1]).then(function (size) {
+      window.PynSize.ask(row.getAttribute("data-id"), s, (Store.bag()[at] || {}).size).then(function (size) {
         if (!size || !Store.change(was, { size: size })) return;
-        var b = $$("[data-bag-list] > li")[at]; b = b && $("[data-pick-size]", b); if (b) b.focus({ preventScroll: true });
+        var b = $$("[data-key]", bagList)[at]; b = b && $("[data-pick-size]", b); if (b) b.focus({ preventScroll: true });
       });
       return;
     }
     var r = e.target.closest("[data-bag-remove]");
     if (r) {
-      var rows = $$("[data-bag-remove]", bagList), i = rows.indexOf(r);
+      /* the last one she took out can go back in its place, until the bag is opened again */
+      var i = rowsAt(r.closest("[data-key]"));
+      out = { line: Store.bag()[i], at: i };
       Store.remove(r.getAttribute("data-bag-remove"));
-      var left = $$("[data-bag-remove]", bagList);
-      var next = left[Math.min(i, left.length - 1)] || $("[data-close-sheet]", sheets.bag);
-      if (next) next.focus({ preventScroll: true });
+      $("[data-bag-back]", bagList).focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest("[data-bag-back]") && out) {
+      var back = out; out = null; Store.put(back.line, back.at);
+      var again = $$("[data-key]", bagList)[back.at], x = again && $("[data-bag-remove]", again); if (x) x.focus({ preventScroll: true });
     }
   });
 
@@ -477,6 +503,6 @@
     if (!e.detail.open) return;
     if (e.detail.name === "search" && sInput) { sInput.value = ""; search(); }
     if (e.detail.name === "saved") renderSaved();
-    if (e.detail.name === "bag") renderBag();
+    if (e.detail.name === "bag") { out = null; renderBag(); }
   });
 })();

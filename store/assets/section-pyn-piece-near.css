@@ -1,6 +1,6 @@
 /* Pynora store · the product page, "In the light" (chunk 28 J; tools/piece-decode-more.mjs, near()): earrings and rings on
    crimson velvet. The picture stands whole with its numbers until it comes into view; then it moves close and a warm
-   light goes from point to point (section-pyn-piece-near.js sets --z, --tx, --ty, --lx, --ly and .is-near). */
+   light goes from point to point (section-pyn-piece-near.js sets --z, --tx, --ty, --nlx, --nly and .is-near). */
 .pyn-ppn { --pw: 640px; --ph: 800px; --gap: 120px; --col: 520px; background: var(--crimson); color: #FFF6EA; padding-block: 68px; overflow: clip; }
 .pyn-ppn--round { --pw: 740px; --ph: 740px; --gap: 104px; }
 @media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) {
@@ -23,11 +23,11 @@
 .pyn-ppn.is-moving .pyn-ppn__cam { transition: transform 1.5s var(--ease-travel); will-change: transform; }
 /* the room darkens a little and the light stands on the point */
 .pyn-ppn__dim, .pyn-ppn__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--ease); pointer-events: none; }
-.pyn-ppn__dim { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), transparent 0 24%, rgb(150 92 48 / .42) 72%); mix-blend-mode: multiply; }
-.pyn-ppn__glow { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 246 214 / .5) 0, rgb(255 236 190 / .16) 17%, transparent 32%); mix-blend-mode: soft-light; }
-@property --lx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-@property --ly { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-.pyn-ppn.is-moving .pyn-ppn__window { transition: --lx 1.5s var(--ease-travel), --ly 1.5s var(--ease-travel); }
+.pyn-ppn__dim { background: radial-gradient(circle at var(--nlx, 50%) var(--nly, 50%), transparent 0 24%, rgb(150 92 48 / .42) 72%); mix-blend-mode: multiply; }
+.pyn-ppn__glow { background: radial-gradient(circle at var(--nlx, 50%) var(--nly, 50%), rgb(255 246 214 / .5) 0, rgb(255 236 190 / .16) 17%, transparent 32%); mix-blend-mode: soft-light; }
+@property --nlx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --nly { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.pyn-ppn.is-moving .pyn-ppn__window { transition: --nlx 1.5s var(--ease-travel), --nly 1.5s var(--ease-travel); }
 .pyn-ppn.is-near :is(.pyn-ppn__dim, .pyn-ppn__glow) { opacity: 1; }
 .pyn-ppn.is-near.is-living .pyn-ppn__glow { animation: ppn-breathe 5.5s ease-in-out infinite; }
 @keyframes ppn-breathe { 50% { opacity: .45; } }

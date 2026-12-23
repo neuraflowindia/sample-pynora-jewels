@@ -53,7 +53,7 @@
   .pyn-section.pyn-gift1 { padding: 34px 20px 44px; min-height: 0; background: linear-gradient(180deg, #EFE3CF 0, #EFE3CF 120px, #EBDCC4 420px, #E6D3B4); }
   .pyn-gift1__scene { top: 0; right: auto; left: 74px; width: 400px; height: 222px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(180deg, #000 70%, transparent 100%); } .pyn-gift1__pic { object-position: 0 34%; }
   .pyn-gift1__in { gap: 18px; } .pyn-gift1__tool { width: 100%; } .pyn-gift1__tool .pyn-h1 { max-width: 7ch; font-size: 34px; line-height: 1.08; }
-  .pyn-gift1__tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 26px; } .pyn-gift1__tag { padding: 0 4px 0 31px; font-size: 15.5px; line-height: 1.14; }
+  .pyn-gift1__tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; } .pyn-gift1__tag { padding: 0 4px 0 31px; font-size: 15.5px; line-height: 1.14; }
   .pyn-gift1__tag { background: radial-gradient(circle at 17px 50%, transparent 0 4px, #B48E52 4.3px 5.6px, var(--pearl) 6px); } .pyn-gift1__tag[aria-pressed="true"] { background: radial-gradient(circle at 17px 50%, transparent 0 4px, var(--gold-hi) 4.3px 5.6px, var(--crimson) 6px); }
   .pyn-gift1__how { font-size: 20px; margin: 14px 0 7px; } .pyn-gift1__chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .pyn-gift1__chips .pyn-chip { padding-inline: 4px; min-width: 0; justify-content: center; }
   .pyn-gift1__many .pyn-btn { width: 100%; } .pyn-gift1__guests { width: 100%; justify-content: space-between; }
@@ -62,3 +62,5 @@
   .pyn-gift3__list { grid-template-columns: minmax(0, 1fr); } .pyn-gift3__card, .pyn-gift3__card:first-child, .pyn-gift3__card:last-child { grid-template-columns: 112px minmax(0, 1fr); padding: 14px 0; border: 0; border-top: 1px solid rgb(180 142 82 / .45); } .pyn-gift3__card:first-child { border-top: 0; padding-top: 0; }
   .pyn-gift3__rings span { white-space: normal; display: block; }
 }
+/* a tablet and a phone on its side: the photograph runs to the edge of the screen */
+@media (min-width: 600px) and (max-width: 899px) { .pyn-gift1__scene { left: auto; right: 0; width: 66%; height: 250px; } }

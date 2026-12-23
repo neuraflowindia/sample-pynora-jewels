@@ -120,7 +120,6 @@
       box.className = "pyn-dc__carry"; box.setAttribute("aria-hidden", "true"); dot.className = "pyn-dc__cpt";
       arc.setAttribute("pathLength", "1"); arc.style.strokeDasharray = "1 1";
       svg.appendChild(arc); box.appendChild(svg); box.appendChild(dot); document.body.appendChild(box);
-      sec.classList.add("is-carry");
       var want = 0, shown = -1, raf = 0;
       function target() {
         var vh = window.innerHeight, top = sec.getBoundingClientRect().top;
@@ -148,7 +147,13 @@
         draw(shown);
         if (shown !== want) raf = requestAnimationFrame(frame);
       }
-      function update() { want = target(); if (!raf) raf = requestAnimationFrame(frame); }
+      /* on a phone the day's words stand between the picture and the bench: the line would run through them, so it stays away */
+      var narrow = window.matchMedia("(max-width: 899px)");
+      function update() {
+        box.hidden = narrow.matches;
+        if (narrow.matches) { if (raf) { cancelAnimationFrame(raf); raf = 0; } shown = -1; sec.classList.remove("is-carry"); return; }
+        want = target(); if (!raf) raf = requestAnimationFrame(frame);
+      }
       window.addEventListener("scroll", update, { passive: true });
       window.addEventListener("resize", update);
       update();

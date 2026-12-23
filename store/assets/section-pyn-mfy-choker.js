@@ -1,28 +1,53 @@
-/* Pynora store · Made for you, the tool (chunk 28 E).
+/* Pynora store · Made for you, the tool (chunk 28 E; her note to Divi, chunk 29).
    - A tap on a stone: its colour enters the choker at the choker's stone nearest to the one she touched and travels both
-     ways, stone by stone (a mask of seven growing circles over the new photograph), with a glint as each stone turns.
-     The page opens on the real pink choker and the ruby travels across it once.
-   - "My lehenga is": the cloth takes that colour, two of the six stones come forward with a reason, the first is shown.
-   - The slip, the messages and the address (?stone=emerald&lehenga=red) always hold the present choice.
-   - PynArrives gives the days (made to order; pink is the piece itself, in stock); her PIN and day are the ones the rest
-     of the store keeps ("pyn.arrives.v1").
-   Tells the page's other sections with the document event "pyn:mfy" (detail: the stone). */
+     ways, stone by stone (a mask of seven growing circles over the new photograph), with a glint as each stone turns; the
+     stone itself flies to the note and pins it. The page opens on the real pink choker and the ruby travels across it once.
+   - "My lehenga is": the cloth takes that colour and a corner of it shows behind the note, two of the six stones come
+     forward with a reason, and the first is shown while she has not tapped a stone herself.
+   - The note is the message: what WhatsApp opens with is read from the note's own words, so what she sees is what Divi
+     gets, with a link to what she looked at. The floating Ask Divi carries the same message. On a phone the note lies below
+     the stones, so a line at the foot of the screen carries it (what she asks for, her stone, Call and the same button) until the
+     note itself is on the screen; the stone she taps flies there.
+   - ?piece=<id> (from a piece's own page, or the row below): that piece stands in the choker's place and in the note, with
+     no colour until she taps one. ?stone=emerald&lehenga=red&kind=2 bring her choice back.
+   - A stone she tapped herself stays, whatever she says next (her lehenga's colour, another kind, a piece). One the page
+     suggested is in the message only while she asks for the choker, whose picture shows it.
+   Tells the page's other sections with the document event "pyn:mfy" (detail: the stone, or nothing; data-hers names
+   the one she tapped); hears "pyn:mfy-piece" (detail: id). */
 (function () {
   "use strict";
   var sec = document.querySelector("[data-mfy]");
   if (!sec) return;
-  var W = JSON.parse(sec.querySelector("[data-mfy-words]").textContent), U = window.PynUtil, A = window.PynArrives, M = window.PynMotion || { reduce: true };
+  var W = JSON.parse(sec.querySelector("[data-mfy-words]").textContent), U = window.PynUtil, Store = window.PynStore, M = window.PynMotion || { reduce: true };
   function $(s) { return sec.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(sec.querySelectorAll(s)); }
   function fill(t, o) { return t.replace(/\{(\w+)\}/g, function (m, k) { return k in o ? o[k] : m; }); }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function by(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
-  function again(el) { el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); }
-  var pic = $("[data-pic]"), base = $("[data-img]"), glints = $("[data-glints]"), slip = $("[data-slip]"), stones = $("[data-stones]");
-  var stone = W.stones[0], cloth = null, raf = 0, top = null;
+  function again(el, cls) { el.classList.remove(cls || "is-new"); void el.offsetWidth; el.classList.add(cls || "is-new"); }
+  function words(sel) { return $$(sel + " li").map(function (li) { return li.textContent.trim(); }); }
+  var pic = $("[data-pic]"), base = $("[data-img]"), glints = $("[data-glints]"), stones = $("[data-stones]"), seal = $("[data-seal]"), msg = $("[data-msg]"), pick = $("[data-kinds]");
+  var KINDS = words("[data-kind-list]"), LIKE = KINDS.shift(), WHYS = words("[data-whys]");
+  var stone = W.stones[0], cloth = null, piece = null, kind = "0", raf = 0, top = null;   // kind: a place in KINDS, or "piece"
+  var hers = false;   // true once she has tapped a stone herself: then nothing but her own tap changes it
   /* the choker's seven stones, in % of the photograph */
   var SEVEN = [[10.4, 37.5], [20.7, 42.8], [34.3, 45.8], [50.4, 46.7], [66.9, 45.8], [80, 42.7], [89.7, 37.5]];
   glints.innerHTML = SEVEN.map(function (s) { return '<i style="left:' + s[0] + "%;top:" + s[1] + '%"></i>'; }).join("");
+
+  /* ---------- the phone's line: made from the note, so that it needs no words of its own ---------- */
+  var bar = document.createElement("div"), go = $("[data-send]").cloneNode(true), ring = $('#tell a[href^="tel:"]').cloneNode(true);
+  bar.className = "pyn-mfy__bar"; bar.inert = true;
+  bar.innerHTML = '<a class="pyn-mfy__said" href="#tell"><span class="pyn-mfy__seal" aria-hidden="true"><i></i></span><span class="pyn-mfy__short"><b></b><span></span></span></a>';
+  ring.className = "pyn-mfy__ring"; ring.setAttribute("aria-label", ring.querySelector("b").textContent); ring.innerHTML = ring.querySelector("svg").outerHTML; bar.appendChild(ring);
+  go.className = "pyn-btn pyn-btn--crimson pyn-mfy__go"; bar.appendChild(go); sec.appendChild(bar);
+  if ("IntersectionObserver" in window) (function () {
+    var seen = [false, true], at = [$(".pyn-mfy__stage"), msg];
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[at.indexOf(e.target)] = e.isIntersecting; });
+      var on = seen[0] && !seen[1]; bar.classList.toggle("is-on", on); bar.inert = !on;
+    }, { rootMargin: "0px 0px -80px" });
+    at.forEach(function (x) { io.observe(x); });
+  })();
+  var seals = [seal, bar.querySelector(".pyn-mfy__seal")];
 
   /* ---------- the colour travels ---------- */
   var ready = {};
@@ -43,7 +68,7 @@
   function sweep(s, from) {
     load(s).then(function () {
       if (s !== stone) return;
-      if (M.reduce) { settle(s); return; }
+      if (M.reduce || kind === "piece") { settle(s); return; }
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       if (top) { top.style.webkitMaskImage = top.style.maskImage = "none"; var gone = top; setTimeout(function () { gone.remove(); }, 1200); }
       var im = document.createElement("img"); im.className = "pyn-mfy__img"; im.alt = ""; im.sizes = base.sizes; im.srcset = s.set; im.src = s.src;
@@ -56,7 +81,7 @@
         var t = now - t0, g = [];
         SEVEN.forEach(function (c, i) {
           var k = Math.min(1, Math.max(0, (t - Math.abs(i - from) * STEP) / GROW));
-          if (k > 0 && !lit[i]) { lit[i] = 1; marks[i].classList.remove("is-lit"); void marks[i].offsetWidth; marks[i].classList.add("is-lit"); }
+          if (k > 0 && !lit[i]) { lit[i] = 1; again(marks[i], "is-lit"); }
           var r = w * (.1 * Math.min(1, k * 2.2) + .62 * k * k * k), soft = w * .035;
           if (k > 0) g.push("radial-gradient(circle at " + c[0] + "% " + c[1] + "%, #000 " + Math.max(0, r - soft).toFixed(1) + "px, transparent " + r.toFixed(1) + "px)");
         });
@@ -69,94 +94,124 @@
   }
   /* the choker's stone nearest to the button she touched */
   function nearest(btn) {
-    var b = btn.getBoundingClientRect(), p = pic.getBoundingClientRect(), x = (b.left + b.width / 2 - p.left) / p.width * 100, best = 0;
+    var b = btn.getBoundingClientRect(), p = pic.getBoundingClientRect(), x = (b.left + b.width / 2 - p.left) / (p.width || 1) * 100, best = 0;
     SEVEN.forEach(function (s, i) { if (Math.abs(s[0] - x) < Math.abs(SEVEN[best][0] - x)) best = i; });
     return best;
   }
-
-  /* ---------- the slip ---------- */
-  var KEY = "pyn.arrives.v1", dayIn = $("[data-day]"), ans = $("[data-ans]");
-  function kept() { try { return JSON.parse(window.localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function keep(date) { try { var k = kept(); window.localStorage.setItem(KEY, JSON.stringify({ pin: String(k.pin || ""), date: date })); } catch (e) { /* private mode */ } }
-  function today() { return window.PynHours ? window.PynHours.now().key : new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); }
-  function plus(iso, n) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + n * 864e5).toISOString().slice(0, 10); }
-  function short(iso, week) { var p = iso.split("-"), o = { timeZone: "UTC", day: "numeric", month: "short" }; if (week) o.weekday = "short"; return new Intl.DateTimeFormat("en-GB", o).format(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]))).replace(",", "").replace("Sept", "Sep"); }
-  function span(a, b) { var x = short(a), y = short(b); return { from: x.split(" ")[1] === y.split(" ")[1] ? x.split(" ")[0] : x, to: y }; } /* "12 to 19 Jan" */
-  function made() { return stone.id !== "pink"; }
-  function date() { return /^20\d\d-\d\d-\d\d$/.test(dayIn.value) ? dayIn.value : ""; }
-  function say() {
-    if (!A) return;
-    var S = W.slip, k = kept(), pin = /^[1-8]\d{5}$/.test(k.pin || "") ? k.pin : "400001", d = date(), text, tone = "";
-    var a = A.by({ id: W.piece, name: "", madeToOrder: made() }, pin, d);
-    var two = span(a.from, a.to), o = { from: two.from, to: two.to, spare: a.spare === 1 ? "1 day" : a.spare + " days" };
-    if (d && d < today()) { text = S.dayPast; tone = "no"; }
-    else if (!a.status) text = fill(made() ? S.dayRest : S.pinkRest, o);
-    else if (a.status === "yes") { text = fill(S.dayYes, o); tone = "yes"; }
-    else if (a.status === "close") { text = fill(S.dayClose, o); tone = "close"; }
-    else { text = made() ? S.dayNo : S.pinkNo; tone = "no"; }
-    if (ans.textContent !== text) ans.textContent = text;
-    ans.setAttribute("data-tone", tone);
+  /* the stone she tapped flies to the note and pins it, or to the phone's line (whichever is on the screen) */
+  function pin(btn) {
+    function set() { seals.forEach(function (x) { x.classList.toggle("is-empty", !stone); if (stone) { x.firstElementChild.style.backgroundImage = "url(" + stone.gem + ")"; again(x, "is-set"); } }); }
+    seals[1].classList.toggle("is-empty", !stone);   /* in the phone's line a pearl would only take the name's room */
+    var gem = btn && btn.querySelector(".pyn-mfy__gem"), a = gem && gem.getBoundingClientRect(), b = seals.map(function (x) { return x.getBoundingClientRect(); }).filter(function (r) { return r.width && r.top <= window.innerHeight - 40 && r.bottom >= 0; })[0];
+    if (!stone || !gem || M.reduce || !gem.animate || !b) { set(); return; }
+    var fly = gem.cloneNode(true), x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+    fly.classList.add("pyn-mfy__flying");
+    fly.style.cssText += ";left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px;height:" + a.height + "px;translate:none;--lc:" + stone.light;
+    sec.appendChild(fly);
+    fly.animate([{ transform: "none" }, { transform: "translate(" + x * .45 + "px," + (y * .45 - 90) + "px) scale(1.2)", offset: .5 }, { transform: "translate(" + x + "px," + y + "px) scale(" + b.width / a.width + ")" }], { duration: 620, easing: "cubic-bezier(.45,.05,.3,1)" }).onfinish = function () { fly.remove(); set(); };
   }
-  function link() { return new URL(W.url + "?stone=" + stone.id + (cloth ? "&lehenga=" + cloth.id : ""), location.href).href; }
-  function messages() {
-    var t = [fill(W.wa.hello, stone)], d = date();
-    if (cloth) t.push(fill(W.wa.cloth, { cloth: cloth.name }));
-    if (d && d >= today()) t.push(fill(W.wa.day, { day: short(d, true) }));
-    t.push(W.wa.end, link());
-    $("[data-send]").href = U.waUrl(t.join("\n"));
-    $("[data-mummy]").href = "https://wa.me/?text=" + encodeURIComponent(fill(W.wa.mummy, { name: stone.name.toLowerCase(), drops: stone.drops }) + "\n" + link());
-  }
-  function address() { try { history.replaceState(history.state, "", "?stone=" + stone.id + (cloth ? "&lehenga=" + cloth.id : "") + location.hash); } catch (e) { /* opened as a file */ } }
 
-  function show(s, from, quiet) {
+  /* ---------- the note, which is the message ---------- */
+  function here() { return [stone && "stone=" + stone.id, cloth && "lehenga=" + cloth.id].filter(Boolean).join("&"); }
+  function note(fresh) {
+    var say = $("[data-kind]"), what = kind === "piece" ? fill(LIKE, { name: piece.name }) : KINDS[+kind], hue = $("[data-colour]"), was = hue.textContent;
+    say.textContent = what; pick.value = kind;
+    $("[data-with]").hidden = !stone;
+    if (stone) hue.textContent = fill(kind === "0" ? W.drops : W.adj, stone);
+    if (fresh && stone && was !== hue.textContent) again(hue);
+    $("[data-lehenga]").hidden = !cloth;
+    if (cloth) $("[data-cloth-name]").textContent = cloth.name;
+    var own = Store && Store.get(W.piece);   // the choker in the photograph is a real one
+    $("[data-now]").hidden = !(kind === "0" && stone && stone.id === "pink" && own && !own.soldOut);
+    var copy = msg.cloneNode(true);
+    Array.prototype.forEach.call(copy.querySelectorAll("select, [hidden]"), function (x) { x.remove(); });
+    var link = new URL(kind === "piece" ? U.pieceLink(piece) : W.url + (here() ? "?" + here() : ""), location.href).href;
+    var url = U.waUrl(copy.textContent.replace(/\s+/g, " ").trim() + "\n" + link), ask = document.querySelector("[data-askdivi]");
+    $$("[data-send]").forEach(function (x) { x.href = url; }); if (ask) ask.href = url;
+    bar.querySelector("b").textContent = kind === "piece" ? piece.name : what; bar.querySelector("b + span").textContent = stone ? stone.name : "";
+  }
+  function address() {
+    var q = [piece && kind === "piece" && "piece=" + encodeURIComponent(piece.id), +kind > 0 && "kind=" + kind, here()].filter(Boolean).join("&");
+    try { history.replaceState(history.state, "", location.pathname + (q ? "?" + q : "") + location.hash); } catch (e) { /* opened as a file */ }
+  }
+
+  function show(s, btn, quiet) {
     var same = s === stone; stone = s;
-    $$("[data-pick]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === s.id)); });
-    sec.setAttribute("data-stone", s.id);
-    sec.style.setProperty("--mfy-c", s.light); sec.style.setProperty("--mfy-s", s.spark);
-    slip.setAttribute("data-kind", made() ? "made" : "now");
-    if (!same || quiet) {
-      $("[data-name]").textContent = s.name; $("[data-drops]").textContent = cap(fill(W.slip.glass, s));
-      if (!quiet) again($(".pyn-mfy__name"));
-    }
-    say(); messages();
-    if (!same) sweep(s, from == null ? 3 : from);
+    $$("[data-pick]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!s && b.getAttribute("data-pick") === s.id)); });
+    if (s) {
+      sec.setAttribute("data-stone", s.id); sec.style.setProperty("--mfy-c", s.light); sec.style.setProperty("--mfy-s", s.spark);
+      if (!same) sweep(s, btn ? nearest(btn) : 3);
+    } else sec.removeAttribute("data-stone");
+    if (!same || quiet) pin(quiet ? null : btn);
+    note(!quiet);
+    if (hers) sec.setAttribute("data-hers", s.id); else sec.removeAttribute("data-hers");
     document.dispatchEvent(new CustomEvent("pyn:mfy", { detail: s }));
   }
-  function match(c, from) {
+  function match(c) {
     cloth = c;
-    $$("[data-cloth]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!c && b.getAttribute("data-cloth") === c.id)); });
+    $$("[data-cloth]").forEach(function (b) {
+      var on = !!c && b.getAttribute("data-cloth") === c.id; b.setAttribute("aria-pressed", String(on));
+      if (on && b.parentNode.scrollWidth > b.parentNode.clientWidth + 2) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + 23, behavior: M.reduce ? "auto" : "smooth" });
+    });
     stones.classList.toggle("has-two", !!c);
     $$("[data-pick]").forEach(function (b) { b.classList.toggle("is-two", !!c && c.two.indexOf(b.getAttribute("data-pick")) >= 0); });
     var why = $("[data-why]");
-    if (!c) { sec.style.removeProperty("--mfy-cloth"); sec.removeAttribute("data-ink"); why.textContent = ""; return; }
-    sec.style.setProperty("--mfy-cloth", c.c); sec.setAttribute("data-ink", c.ink);
-    var one = by(W.stones, c.two[0]), two = by(W.stones, c.two[1]);
-    why.innerHTML = fill(U.esc(W.forCloth), { a: (/^[aeiou]/.test(c.name) ? "an " : "a ") + U.esc(c.name), one: "<b>" + U.esc(one.name.toLowerCase()) + "</b>", why1: U.esc(c.why[0]), two: "<b>" + U.esc(two.name.toLowerCase()) + "</b>", why2: U.esc(c.why[1]) });
+    why.textContent = WHYS[c ? W.cloths.indexOf(c) + 1 : 0];
+    if (!c) { sec.style.removeProperty("--mfy-cloth"); sec.removeAttribute("data-ink"); sec.removeAttribute("data-lehenga"); return; }
+    sec.style.setProperty("--mfy-cloth", c.c); sec.setAttribute("data-ink", c.ink); sec.setAttribute("data-lehenga", c.id);
     again(why);
+  }
+
+  /* what she wants made: the phone's own list lies over the words */
+  function list() { pick.innerHTML = (piece ? '<option value="piece">' + U.esc(fill(LIKE, { name: piece.name })) + "</option>" : "") + KINDS.map(function (k, i) { return '<option value="' + i + '">' + U.esc(k) + "</option>"; }).join(""); }
+  function want(k) {
+    kind = k; sec.classList.toggle("is-piece", k === "piece");
+    if (k === "0" && !stone) { show(cloth ? by(W.stones, cloth.two[0]) : W.stones[0], null, true); settle(stone); return; }
+    if (k !== "0" && stone && !hers) { show(null, null, true); return; }   /* the ruby was only the picture's: it is not asked for */
+    if (k !== "piece" && stone) settle(stone);
+    note(true);
+  }
+  function start(id) {
+    var p = Store && Store.get(id);
+    if (!p) { sec.classList.remove("is-piece"); return false; }
+    piece = p;
+    var own = $("[data-own]"); own.innerHTML = '<img src="assets/pyn-' + p.img + '-800.webp" alt="' + U.esc(p.name) + '" width="800" height="1000" decoding="async">'; again(own);
+    list(); return true;
   }
 
   sec.addEventListener("click", function (e) {
     var b = e.target.closest("[data-pick]"), c = e.target.closest("[data-cloth]");
-    if (b) { clearTimeout(intro); show(by(W.stones, b.getAttribute("data-pick")), nearest(b)); address(); }
+    if (!b && !c) return;
+    clearTimeout(intro);
+    if (b) { var s = by(W.stones, b.getAttribute("data-pick")); if (s === stone && kind !== "0") s = null; hers = !!s; show(s, b); } /* tapped again: no colour asked for (the choker always has one) */
     if (c) {
-      clearTimeout(intro);
       var k = by(W.cloths, c.getAttribute("data-cloth"));
-      if (cloth === k) { match(null); messages(); address(); return; } /* tapped again: the cloth goes back to silk */
-      match(k);
-      show(by(W.stones, k.two[0]), nearest($('[data-pick="' + k.two[0] + '"]'))); address();
+      if (cloth === k) { match(null); note(); } /* tapped again: the cloth goes back to silk */
+      else { match(k); if (kind === "0" && !hers) show(by(W.stones, k.two[0]), $('[data-pick="' + k.two[0] + '"]')); else note(true); }   /* her own stone stays; the two still come forward */
     }
+    address();
   });
-  dayIn.min = today();
-  dayIn.addEventListener("input", function () { if (date() || !dayIn.value) keep(date()); say(); messages(); });
+  pick.addEventListener("change", function () { clearTimeout(intro); want(pick.value); address(); });
+  document.addEventListener("pyn:mfy-piece", function (e) {
+    clearTimeout(intro);
+    if (!start(e.detail)) return;
+    want("piece"); address();
+    sec.scrollIntoView({ behavior: M.reduce ? "auto" : "smooth", block: "start" }); pick.focus({ preventScroll: true });
+  });
 
-  /* ---------- the start: the address, else the real pink choker turning ruby once ---------- */
+  /* ---------- the shop: open now or not, and the way there ---------- */
+  var dir = $("[data-dir]");
+  if (window.PynHours) window.PynHours.tell(sec);
+  if (dir && Store && Store.shop.maps) dir.href = Store.shop.maps;
+
+  /* ---------- the start: a piece or a choice in the address, else the real pink choker turning ruby once ---------- */
   var intro = 0, q = new URLSearchParams(location.search), qs = by(W.stones, q.get("stone")), qc = by(W.cloths, q.get("lehenga")), first = W.stones[0], pink = by(W.stones, "pink");
-  var k0 = kept(); if (k0.date && k0.date >= today()) { dayIn.value = k0.date; $("[data-more-day]").open = true; } /* her day is known already: the answer shows */
-  $("[data-ready]").textContent = fill(W.slip.readyBy, span(plus(today(), 21), plus(today(), 28))).replace(/(\S) (?!about)/g, "$1\u00a0").replace(/^,\u00a0/, ", ");   // the dates stay on one line
-  if (qc) match(qc);
-  if (qs || qc) { stone = qs || by(W.stones, qc.two[0]); settle(stone); show(stone, 3, true); }
+  hers = !!qs; list(); match(qc || null);
+  if (q.get("piece") && start(q.get("piece"))) { show(qs || null, null, true); want("piece"); }
+  else if (KINDS[+q.get("kind")] && +q.get("kind")) { if (qs) { show(qs, null, true); settle(stone); } want(q.get("kind")); }
+  else if (qs || qc) { show(qs || by(W.stones, qc.two[0]), null, true); settle(stone); }
   else {
-    show(first, 3, true);
+    show(first, null, true);
     if (!M.reduce) {
       base.srcset = pink.set; base.src = pink.src; load(first);
       intro = setTimeout(function () { if (stone === first) sweep(first, nearest($('[data-pick="ruby"]'))); }, 1100);

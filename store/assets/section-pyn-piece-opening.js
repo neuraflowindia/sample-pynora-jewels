@@ -207,6 +207,8 @@
     if (!laptop.matches && strip && opts.scroll) strip.scrollTo({ left: i * strip.clientWidth, behavior: reduce ? "auto" : "smooth" });
     hideLoupe();
   }
+  /* a colour she picks may have a picture of its own (section-pyn-piece-part.js) */
+  sec.addEventListener("pyn-show", function (e) { if (slides[e.detail]) show(e.detail, { scroll: true }); });
   thumbs.forEach(function (b) { b.addEventListener("click", function () { show(+b.getAttribute("data-thumb"), { announce: true }); }); });
   if (gallery) gallery.addEventListener("keydown", function (e) {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -515,7 +517,7 @@
     $$("[data-pp-ask], [data-pp-make], [data-pp-share]", doc).forEach(function (a) {
       try {
         var u = new URL(a.href), t = u.searchParams.get("text");
-        if (t && t.indexOf(file) !== -1 && t.indexOf(full) === -1) { u.searchParams.set("text", t.replace(file, full)); a.href = u.toString(); }
+        if (t && t.indexOf(file) !== -1 && !/https?:\/\/\S/.test(t)) { /* the theme writes the full address itself */ u.searchParams.set("text", t.replace(file, full)); a.href = u.toString(); }
       } catch (e) { /* keeps the build's message */ }
     });
   }

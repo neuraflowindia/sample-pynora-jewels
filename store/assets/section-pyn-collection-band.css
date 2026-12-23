@@ -86,7 +86,7 @@ html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-rise
 /* Search: the title says what was found, the field stands under it, and before she types, the ways in (src/search-ways.html) */
 .pyn-cband--search { padding-bottom: 34px; }
 .pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr); gap: 34px; min-height: 0; }
-.pyn-cband--search .pyn-cband__title { font-size: 40px; text-wrap: balance; max-width: calc(min(50vw - var(--side), var(--content) / 2) - 36px); } /* a long search wraps before the medallion */
+.pyn-cband--search .pyn-cband__title { font-size: 40px; text-wrap: balance; overflow-wrap: anywhere; max-width: calc(min(50vw - var(--side), var(--content) / 2) - 36px); } /* a long search wraps before the medallion */
 /* the band's shimmer melts into the shelf below */
 .pyn-cband--search .pyn-cband__ground { -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
 html.has-query .pyn-cband__ways { display: none; }
@@ -107,7 +107,7 @@ html.has-query .pyn-cband__ways { display: none; }
   .pyn-cband__in { grid-template-columns: minmax(0, 1fr) 104px; gap: 16px; min-height: 0; align-items: start; }
   .pyn-cband__title { font-size: 34px; }
   .pyn-cband__from { margin-top: 14px; font-size: 15px; }
-  .pyn-cband[data-art] .pyn-cband__stage { position: static; width: 104px; height: auto; }
+  .pyn-cband .pyn-cband__stage { position: static; width: 104px; height: auto; }
   /* the drawing rests behind the picture and fades out before it reaches the words */
   .pyn-band__art { inset: auto calc(var(--side) * -1) auto auto; top: 6px; width: 380px; height: 190px; opacity: .34; z-index: 0;
     -webkit-mask: linear-gradient(90deg, rgb(0 0 0 / 0) 18%, #000 62%); mask: linear-gradient(90deg, rgb(0 0 0 / 0) 18%, #000 62%); }

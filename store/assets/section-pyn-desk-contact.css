@@ -5,7 +5,8 @@
 .dkk-pic { position: relative; margin: 0; padding: 8px; border-radius: 340px 340px 24px 24px; background: var(--pearl); box-shadow: 0 0 0 1.5px var(--gold), 0 40px 46px -36px rgb(var(--oxblood) / .65); }
 .dkk-pic picture, .dkk-img { display: block; } .dkk-img { width: 100%; height: auto; aspect-ratio: 1 / 1.03; object-fit: cover; object-position: 66% 50%; border-radius: 332px 332px 17px 17px; box-shadow: 0 0 0 1px rgb(180 142 82 / .7); }
 .dkk-about { margin-top: 26px; } .dkk-about .pyn-chip { text-decoration: none; display: inline-flex; align-items: center; }
-.dkk-ways { margin: 24px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dkk-own { margin-top: 16px; }
+.dkk-ways { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .dkk-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; height: 100%; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: var(--ink); background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .5), 0 14px 18px -16px rgb(var(--oxblood) / .5); transition: translate .25s var(--ease-out), box-shadow .25s var(--ease-out); }
 .dkk-row:hover { translate: 0 -3px; box-shadow: 0 0 0 1.5px var(--gold), 0 22px 24px -18px rgb(var(--oxblood) / .55); }
 .dkk-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #FFF8EE; background: radial-gradient(circle at 35% 25%, #B5304A, var(--crimson) 60%, var(--crimson-deep)); box-shadow: 0 0 0 1.5px var(--gold-hi); } .dkk-ico .pyn-ico { width: 24px; height: 24px; }

@@ -15,11 +15,11 @@
     function $$(s) { return Array.prototype.slice.call(sec.querySelectorAll(s)); }
     var T = JSON.parse($("[data-rz-words]").textContent), stick = $("[data-rz-stick]"), range = $("[data-rz-range]"), box = $("[data-rz-mm]"), says = $("[data-rz-says]"), see = $("[data-rz-see]"), ask = $("[data-rz-ask]");
     var size = 14, told = false, use = $("[data-rz-use]"), takeB = $("[data-rz-take]"), TAKE = takeB.textContent;
-    var rings = Store.pieces.filter(function (p) { return p.kind === "rings" && !p.soldOut; }), sized = rings.filter(function (p) { return p.sizes; }).length;
+    var rings = Store.pieces.filter(function (p) { return p.kind === "rings" && !p.soldOut && (Store.sizesOf(p) || p.spec && p.spec.fit); }), sized = rings.filter(Store.sizesOf).length;
     function word(n, big) { var w = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); return big ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
 
     function made(n) { var m = n % 2 ? n + 1 : n; return m >= 8 && m <= 18 && n >= 8 ? m : null; }
-    function verdict(n) { var k = n < 8 ? "small" : n > 18 ? "large" : n === 8 ? "eight" : n % 2 ? "odd" : "even"; if (F && made(n)) return ("You are a " + n + ". " + (n % 2 ? "In ours, take a " + (n + 1) + ". " : "") + F.say(made(n))).trim().replace(/\ba (8|11|18)\b/g, "an $1");
+    function verdict(n) { var k = n < 8 ? "small" : n > 18 ? "large" : n === 8 ? "eight" : n % 2 ? "odd" : "even"; if (F && made(n)) return ("Your size is " + n + ". " + (n % 2 ? "In ours, take a " + (n + 1) + ". " : "") + F.say(made(n))).trim().replace(/\ba (8|11|18)\b/g, "an $1");
       return T[k].replace(/\{n\}/g, n).replace("{m}", n + 1).replace("{All}", word(rings.length, true)).replace("{Sized}", word(sized, true)).replace("{sized}", word(sized)).replace("{open}", word(rings.length - sized)).replace(/\ba (8|11|18)\b/g, "an $1"); }
     function draw(keepBox) {
       stick.style.setProperty("--k", ((size - 6) / 20).toFixed(3)); range.value = size;
@@ -51,7 +51,7 @@
     });
     /* what she typed stays: a width no ring has is told, never changed; the box fills again only when she leaves it empty */
     function wide() { var v = parseFloat(box.value); return v >= 14.2 && v <= 21.4 ? v : 0; }
-    function wrong() { box.setAttribute("aria-invalid", "true"); says.textContent = says.getAttribute("data-bad"); use.disabled = true; }
+    function wrong() { box.setAttribute("aria-invalid", "true"); says.textContent = says.getAttribute("data-bad"); use.disabled = true; use.hidden = true; }   /* no button offers the size of the number before */
     function leave() { if (!box.value) draw(); else if (!wide()) wrong(); }
     box.addEventListener("blur", leave);
     box.addEventListener("keydown", function (e) { if (e.key === "Enter") leave(); });
@@ -81,7 +81,7 @@
     });
 
     /* what fits her, on the cards */
-    function fit(p, n) { if (p.sizes) return p.sizes.indexOf(n) !== -1 ? "Comes in " + n : null; return +n >= 10 && +n <= 18 ? "Opens to " + n : null; }
+    function fit(p, n) { var all = Store.sizesOf(p); if (all) return all.indexOf(n) !== -1 ? "Comes in " + n : null; return p.spec && p.spec.fit && +n >= 10 && +n <= 18 ? "Opens to " + n : null; } /* a ring that says neither is left alone */
     function mark() {
       var n = told && !made(size) ? null : Store.size("ring");
       Array.prototype.forEach.call(document.querySelectorAll("[data-grid] [data-id]"), function (c) {

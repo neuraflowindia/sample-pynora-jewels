@@ -61,7 +61,6 @@
 .pyn-vtg__cname { text-decoration: none; font-size: 20px; line-height: 1.22; }
 .pyn-vtg__made { font: 400 15.5px/1.36 var(--f-text); color: var(--ink-2); margin-top: 4px; text-wrap: pretty; }
 .pyn-vtg__pay { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 6px; }
-.pyn-vtg__mto { font: 500 15px/1.3 var(--f-text); color: var(--sage-deep); }
 .pyn-vt-add.pyn-bagbtn { width: auto; height: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; display: inline-flex; color: #FFF8EE; background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); font: 600 15.5px/1 var(--f-text);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 1px 1px rgb(var(--oxblood) / .2), 0 8px 16px -10px rgb(158 27 50 / .9); }
 .pyn-vt-add.pyn-bagbtn::after { display: none; }
@@ -72,8 +71,8 @@
 /* two or three pieces: the button becomes the round bag button beside the price, so all of them fit beside the painting */
 @media (max-width: 1360px) {
   .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__cw { grid-template-columns: minmax(0, 1fr) 44px; align-items: center; }
-  .pyn-vtg__list:not([data-n="1"]) :is(.pyn-vtg__cname, .pyn-vtg__made, .pyn-vtg__mto) { grid-column: 1 / -1; }
-  .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__pay { display: contents; } .pyn-vtg__list:not([data-n="1"]) .pyn-price { grid-column: 1; grid-row: 4; } .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__mto { grid-row: 3; margin-top: 2px; }
+  .pyn-vtg__list:not([data-n="1"]) :is(.pyn-vtg__cname, .pyn-vtg__made) { grid-column: 1 / -1; }
+  .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__pay { display: contents; } .pyn-vtg__list:not([data-n="1"]) .pyn-price { grid-column: 1; grid-row: 4; }
   .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__add.pyn-bagbtn { grid-column: 2; grid-row: 4; width: 44px; min-height: 44px; padding: 0; margin: 0; } .pyn-vtg__list:not([data-n="1"]) .pyn-vtg__add span { display: none; }
 }
 /* one piece alone: its picture large above its words */
@@ -143,7 +142,7 @@
   .pyn-vtg__frame { order: 1; padding: 5px; border-radius: 18px; }
   .pyn-vtg__pan { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 13px; -webkit-overflow-scrolling: touch; }
   .pyn-vtg__pan::-webkit-scrollbar { display: none; }
-  .pyn-vtg__paint { width: 522px; height: 348px; }
+  .pyn-vtg__paint { width: max(522px, 100%); height: auto; }   /* wider than the frame on a phone (it pans), and never narrower than it on a tablet */
   .pyn-vtg__chips { order: 2; margin-top: 13px; justify-content: space-between; gap: 0; }
   .pyn-vtg__chip { min-width: 44px; padding: 0; gap: 5px; font-size: 15px; } .pyn-vtg__chip img { width: 46px; height: 46px; }
   .pyn-vtg__tray { order: 3; margin-top: 12px; scroll-margin-top: 72px; }
@@ -152,8 +151,8 @@
   .pyn-vtg__list[data-n="1"] .pyn-vtg__cpic { aspect-ratio: 4 / 5; height: auto; min-height: 0; }
   .pyn-vtg__list[data-n="1"] .pyn-vtg__cw { padding: 0; } .pyn-vtg__list[data-n="1"] .pyn-vtg__cname, .pyn-vtg__cname { font-size: 19px; }
   .pyn-vtg__list[data-n="1"] .pyn-vtg__made, .pyn-vtg__made { font-size: 15.5px; }  
-  .pyn-vtg__list[data-n="1"] .pyn-vtg__cw { grid-template-columns: minmax(0, 1fr) 44px; align-items: center; } .pyn-vtg__list[data-n="1"] :is(.pyn-vtg__cname, .pyn-vtg__made, .pyn-vtg__mto) { grid-column: 1 / -1; }
-  .pyn-vtg__list[data-n="1"] .pyn-vtg__pay { display: contents; } .pyn-vtg__list[data-n="1"] .pyn-price { grid-column: 1; grid-row: 4; } .pyn-vtg__list[data-n="1"] .pyn-vtg__mto { grid-row: 3; margin-top: 2px; }
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__cw { grid-template-columns: minmax(0, 1fr) 44px; align-items: center; } .pyn-vtg__list[data-n="1"] :is(.pyn-vtg__cname, .pyn-vtg__made) { grid-column: 1 / -1; }
+  .pyn-vtg__list[data-n="1"] .pyn-vtg__pay { display: contents; } .pyn-vtg__list[data-n="1"] .pyn-price { grid-column: 1; grid-row: 4; }
   .pyn-vtg__list[data-n="1"] .pyn-vtg__add.pyn-bagbtn { grid-column: 2; grid-row: 4; width: 44px; min-height: 44px; padding: 0; margin: 0; } .pyn-vtg__list[data-n="1"] .pyn-vtg__add span { display: none; }
   .pyn-vtg__pip { width: 27px; height: 27px; } .pyn-vtg__sprig { display: none; }
   .pyn-vtg__tag { padding: 5px 12px 6px; } .pyn-vtg__tag b { font-size: 20px; }

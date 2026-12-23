@@ -16,6 +16,7 @@
   var stops = $$("[data-nk-stop]"), sets = $$("[data-nk-set]"), necks = $$("[data-nk-neck]"), why = $("[data-nk-why]");
   var tag = { box: $("[data-nk-tag]"), name: $("[data-nk-name]"), price: $("[data-nk-price]"), see: $("[data-nk-see]"), bag: $("[data-nk-bag]") };
   var worn = sets.map(function (u) { return u.querySelector("[data-nk-wear]"); });      // what she last wore at each length
+  if (!worn.every(Boolean)) { sec.remove(); return; }                                      // a length without a single necklace: no tool with a gap in it
   var gleam = document.createElement("i"); gleam.className = "pyn-nk__gleam"; gleam.setAttribute("aria-hidden", "true"); layer.appendChild(gleam);
   var t = 0, at = 0, z = 1, y = 0, slip = 0, moving = false, drag = null, raf = 0, run = null, wear = 0;
 
@@ -87,7 +88,7 @@
   function name(b) {                                                                         // its name and price beside her neck
     var href = b.getAttribute("data-href"), add = b.parentNode.querySelector("[data-add]");
     if (tag.name.textContent === b.getAttribute("data-name")) return;
-    tag.name.textContent = b.getAttribute("data-name"); tag.price.textContent = b.getAttribute("data-price");
+    tag.name.textContent = b.getAttribute("data-name"); tag.price.innerHTML = b.querySelector(".pyn-price").innerHTML; /* a lowered price comes with the one before it */
     tag.name.href = tag.see.href = href;
     tag.bag.hidden = !add;
     if (add) { tag.bag.setAttribute("data-add", add.getAttribute("data-add")); tag.bag.setAttribute("aria-label", add.getAttribute("aria-label")); }
@@ -185,6 +186,7 @@
   });
 
   /* ---------- arriving ---------- */
+  if (worn[0].getAttribute("aria-pressed") !== "true") { layer.querySelector("img").src = worn[0].getAttribute("data-src"); layer.querySelector("img").style.cssText = worn[0].getAttribute("data-lay"); choose(worn[0], 0); } /* the first one is not in the shop today */
   sec.classList.add("is-live"); fit(low(worn[0])); put(rest(worn[0])); draw(0); show(layer.querySelector("img"), worn[0]);
   var wide = window.innerWidth;
   window.addEventListener("resize", function () { if (window.innerWidth === wide) return; wide = window.innerWidth; z = 0; fit(low(worn[at])); if (!moving) put(rest(worn[at])); });

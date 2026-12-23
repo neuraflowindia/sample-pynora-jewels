@@ -10,15 +10,16 @@
   if (!sec || !Store || !id) return;
   var p = Store.get(id), kind = sec.getAttribute("data-sf-kind"), ring = kind === "ring";
   if (!p || p.kind !== kind + "s" || p.soldOut) return;
+  var made = Store.sizesOf(p); if (!made && !(p.spec && p.spec.fit)) return;
   var NUM = { "2.2": 2.2, "2.4": 2.4, "2.6": 2.6, "2.8": 2.8, "2.10": 2.95 }, span = ring ? ["", "10", "18"] : ((p.spec && p.spec.fit) || "").match(/fits (2\.\d+) to (2\.\d+)/);
   function num(n) { return ring ? +n : NUM[n]; }
-  function can(n) { return !!n && (p.sizes ? p.sizes.indexOf(String(n)) !== -1 : !span || num(n) >= num(span[1]) && num(n) <= num(span[2])); }
+  function can(n) { return !!n && (made ? made.indexOf(String(n)) !== -1 : !span || num(n) >= num(span[1]) && num(n) <= num(span[2])); }
   window.PynSizeFor = {
     piece: p, can: can,
-    label: function (n) { return p.sizes ? (ring ? "Use size " : "Use ") + n + " for the " + p.name : "Back to the " + p.name; },
+    label: function (n) { return made ? (ring ? "Use size " : "Use ") + n + " for the " + p.name : "Back to the " + p.name; },
     say: function (n) {
-      if (can(n)) return p.sizes ? "" : !span ? "It adjusts to your wrist." : ring ? "It opens to your " + n + "." : "It fits a " + n + ".";
-      return p.sizes ? "It is made in " + p.sizes[0] + " to " + p.sizes[p.sizes.length - 1] + "." : (ring ? "It opens from " : "It fits ") + span[1] + " to " + span[2] + ".";
+      if (can(n)) return made ? "" : !span ? "It adjusts to your wrist." : ring ? "It opens to your " + n + "." : "It fits a " + n + ".";
+      return made ? "It is made in " + made[0] + (made.length > 1 ? " to " + made[made.length - 1] : "") + "." : (ring ? "It opens from " : "It fits ") + span[1] + " to " + span[2] + ".";
     },
     use: function (n) { Store.setSize(kind, String(n)); window.location.href = U.pieceLink(p); },
     ask: function (n) { return U.waUrl("Hi Divi, can I have the " + p.name + " in " + (ring ? "size " : "") + n + "?\n" + U.pieceLink(p)); }

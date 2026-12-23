@@ -1,17 +1,21 @@
-/* Pynora store · Made for you, other pieces: the heading, the stones and the messages follow the colour chosen above. */
+/* Pynora store · Made for you, pieces to start from (chunk 29): the settings under the pieces hold the stone she tapped above
+   (a pearl until she has), as the note will; a
+   tap on a piece puts it in the note on this page (the link itself opens the page with that piece, for a new tab). */
 (function () {
   "use strict";
-  var sec = document.querySelector('[data-section="pyn-mfy-ask"]'), U = window.PynUtil;
-  if (!sec || !U) return;
-  function paint(s) {
-    sec.querySelector("[data-adj]").textContent = s.name.toLowerCase();
-    sec.style.setProperty("--mfa-c", s.light);
-    sec.querySelectorAll(".pyn-mfa__gem").forEach(function (g) { g.style.backgroundImage = "url(" + s.gem + ")"; });
-    sec.querySelectorAll("[data-ask]").forEach(function (a) { a.href = U.waUrl(sec.getAttribute("data-text").replace("{name}", a.getAttribute("data-ask")).replace("{adj}", s.adj)); });
-    sec.querySelectorAll("[data-change]").forEach(function (a) { a.href = U.waUrl(a.getAttribute("data-change").replace("{adj}", s.adj)); });
+  var sec = document.querySelector('[data-section="pyn-mfy-ask"]'), tool = document.querySelector("[data-mfy]"), words = document.querySelector("[data-mfy-words]");
+  if (!sec || !tool) return;
+  var stones = words ? JSON.parse(words.textContent).stones : [];
+  function paint() {
+    var s = stones.filter(function (x) { return x.id === tool.getAttribute("data-hers"); })[0];
+    if (s) sec.style.setProperty("--mfa-c", s.light); else sec.style.removeProperty("--mfa-c");
+    sec.querySelectorAll(".pyn-mfa__gem").forEach(function (g) { g.classList.toggle("is-set", !!s); g.style.backgroundImage = s ? "url(" + s.gem + ")" : ""; });
   }
-  document.addEventListener("pyn:mfy", function (e) { paint(e.detail); });
-  /* the tool above speaks once as it starts, maybe before this script: ask the page for the present stone */
-  var tool = document.querySelector("[data-mfy]"), words = document.querySelector("[data-mfy-words]");
-  if (tool && words) JSON.parse(words.textContent).stones.forEach(function (s) { if (s.id === tool.getAttribute("data-stone")) paint(s); });
+  document.addEventListener("pyn:mfy", paint);
+  sec.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-piece]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !window.PynStore || !window.PynStore.get(a.getAttribute("data-piece"))) return;
+    e.preventDefault(); document.dispatchEvent(new CustomEvent("pyn:mfy-piece", { detail: a.getAttribute("data-piece") }));
+  });
+  paint();   /* the tool above speaks once as it starts, maybe before this script */
 })();

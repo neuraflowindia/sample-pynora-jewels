@@ -24,6 +24,8 @@
 
 /* sizes and amounts */
 .pyn-ppf--sizes, .pyn-ppf--card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.pyn-ppf--pick { grid-template-columns: minmax(0, 1fr); gap: 12px; } .pyn-ppf--pick .pyn-choice__t { font-size: 17px; }
+.pyn-ppf--pick + .pyn-ppf { border-top: 0; padding-top: 4px; }
 .pyn-ppf__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pyn-ppf__find { font-size: 15.5px; }
 .pyn-ppf__chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -36,13 +38,16 @@
 .pyn-ppf__field { display: grid; grid-template-columns: var(--lab, 94px) minmax(0, 1fr); align-items: center; gap: 10px; font: 600 15.5px/1.3 var(--f-text); color: var(--ink); }
 .pyn-ppf__field .req { color: var(--crimson); }
 /* what a field says back, under its box; "Did you mean" is one tap */
-.pyn-ppf__says { grid-column: 2; margin: -5px 0 0; font: 600 15px/1.35 var(--f-text); color: var(--crimson); } .pyn-ppf__says:empty { display: none; }
+.pyn-ppf__says { grid-column: 2; margin: -5px 0 0; font: 600 15px/1.35 var(--f-text); color: var(--crimson); } .pyn-ppf__says:empty { display: none; } .pyn-ppf__says.is-count { font-weight: 400; color: var(--ink-2); font-variant-numeric: lining-nums; }
 .pyn-ppf__fix { appearance: none; position: relative; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: start; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 4px; }
 .pyn-ppf__fix::after { content: ""; position: absolute; inset: -12px -8px; } .pyn-ppf__fix:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 4px; }
 .pyn-ppf__field .pyn-input { width: 100%; min-height: 44px; padding: 9px 14px; font-size: 16px; line-height: 1.4; box-sizing: border-box; border-radius: 12px; resize: none; }
 
 /* the buy box of one piece: price, tax and what is in the box close together, one row of quiet links under the buttons */
-.pyn-pp[data-one] .pyn-pp__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+/* what it is made of and the taxes: two short lines beside the price; under it on a phone */
+.pyn-pp[data-one] .pyn-pp__price { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; }
+@media (min-width: 900px) { .pyn-pp__tax { display: grid; flex: 1 1 0; min-width: 0; padding-left: 16px; border-left: 1px solid rgb(140 106 53 / .42); } .pyn-pp__tax:not(:has(> span + span)) { padding-left: 0; border-left: 0; } }
+.pyn-pp__tax > span { display: inline-block; text-wrap: balance; }
 .pyn-pp__inset { margin: 4px 0 0; font: 600 16px/1.4 var(--f-text); color: var(--ink); }
 .pyn-pp[data-one] .pyn-pp__line { margin-top: 8px; }
 .pyn-pp[data-one] .pyn-pp__line { font-size: calc(var(--line) - .5px); line-height: 1.5; }
@@ -64,9 +69,8 @@ html:not(.js) .pyn-pp__arrives { display: none; }
   .pyn-pp__gap { min-height: 10px; }
 }
 @media (min-width: 900px) and (max-width: 1499px), (min-width: 900px) and (max-height: 979px) { .pyn-pp[data-one] { --h1: 38px; --price: 25px; --line: 17px; }
-  /* a made-to-order or sold-out piece carries its strip as well: the name a size smaller, on one line, and all of it in one view */
-  .pyn-pp:is([data-status="made"], [data-status="sold"]) { --h1: 34px; }
-  [data-status="made"] .pyn-ppf { padding-block: 10px; } }
+  /* a sold piece carries its strip as well: the name a size smaller, on one line, and all of it in one view */
+  .pyn-pp[data-status="sold"] { --h1: 34px; } }
 @media (min-width: 1600px) {
   .pyn-ppf { --draw: 156px; gap: 26px; padding: 18px 0; }
   .pyn-ppf__draw svg { max-height: 158px; }
@@ -80,8 +84,11 @@ html:not(.js) .pyn-pp__arrives { display: none; }
   .pyn-ppf { --draw: 118px; gap: 18px; }
   .pyn-pp[data-one] .pyn-pp__line { font-size: 17px; }
   .pyn-pp__delivery { font-size: 15.5px; }
-  .pyn-pp__tax { font-size: 15px; }
+  .pyn-pp__tax { flex: 0 0 100%; font-size: 15px; line-height: 1.4; }
   .pyn-crumbs.pyn-pp__crumbs { font-size: 15px; }
 }
 @media (max-width: 359px) { .pyn-ppf { --draw: 92px; } }
 @media (prefers-reduced-motion: reduce) { .pyn-pp__arrives { transition: none; } }
+
+/* no line of its own for one last word, on any part of the page */
+.pyn-ppn__note, .pyn-ppd__s, .pyn-ppb__item, .pyn-ppb__seller dd, .pyn-ppw__head p { text-wrap: balance; }

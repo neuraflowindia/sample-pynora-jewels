@@ -34,5 +34,5 @@
     a.href = U.waUrl(t);
   }, true);
 
-  if (window.PynHours) each("[data-dk-hours]", function (s) { window.PynHours.watch(function (st) { s.textContent = st.text; }); });
+  if (window.PynHours) each("[data-dk-hours]", function (s) { window.PynHours.watch(function (st) { s.textContent = st.text + (window.PynHours.abroad() ? ", India time" : ""); }); });
 })();

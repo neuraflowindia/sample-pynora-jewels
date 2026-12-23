@@ -1,7 +1,6 @@
 /* Pynora store · "In your bag · See your bag" (chunk 28, fix round). Whatever page a piece went into the bag from, a small
-   card comes down from under the header, below the bag, with its picture, its name, the size it went in with, how long a
-   made-to-order piece takes, and the way to the bag. It listens to
-   PynStore's "added" event, so no page has to do anything. It stays 5 s, or as long as she points at it or has the keyboard
+   card comes down from under the header, below the bag, with its picture, its name, the size it went in with, and the way
+   to the bag. It listens to PynStore's "added" event, so no page has to do anything. It stays 5 s, or as long as she points at it or has the keyboard
    in it, takes no focus, and is read out (aria-live). It keeps still when the page itself answers: the bag sheet opens, the
    bag page packs it on the tray, or the same part of the page shows its own way to the bag (data-open-sheet="bag"). */
 (function () {
@@ -19,12 +18,11 @@
     var part = opener && opener.closest && opener.closest("section");
     return !!part && Array.prototype.some.call(part.querySelectorAll('[data-open-sheet="bag"]'), function (b) { return b.getClientRects().length && getComputedStyle(b).visibility !== "hidden"; });
   }
-  /* "Size 14" · "Made for you in 3 to 4 weeks" · of several: "One is made for you in 3 to 4 weeks" */
+  /* "Size 14" of a single piece */
   function more(ids, lines) {
-    var made = ids.filter(function (id) { var p = Store.get(id); return p && p.madeToOrder; }).length, n = ids.length, same = Store.bag().filter(function (l) { return l.id === ids[0]; });
-    var l = lines[0] || (same.length === 1 && same[0]), size = n === 1 && l && l.size;
-    var weeks = !made ? "" : (made === n ? "Made" : made === 1 ? "One is made" : made + " are made") + " for you in 3 to 4 weeks";
-    return [size ? "Size " + size : "", weeks].filter(Boolean).map(function (t) { return '<span class="pyn-added__more">' + U.esc(t) + "</span>"; }).join("");
+    var same = Store.bag().filter(function (l) { return l.id === ids[0]; });
+    var l = lines[0] || (same.length === 1 && same[0]), size = ids.length === 1 && l && l.size;
+    return size ? '<span class="pyn-added__more">' + U.esc(Store.says(Store.get(ids[0]), size)) + "</span>" : "";
   }
   function show(ids, lines) {
     var p = Store.get(ids[0]), bar = doc.querySelector(".pyn-hdr__bar"); if (!p) return;

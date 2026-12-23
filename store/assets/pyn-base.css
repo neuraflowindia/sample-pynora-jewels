@@ -4,7 +4,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 72px; }
-body { margin: 0; background: var(--ivory); color: var(--ink); font: 400 18px/1.6 var(--f-text); text-rendering: optimizeLegibility;
+body { margin: 0; background: var(--ivory); color: var(--ink); font: 400 18px/1.6 var(--f-text); text-wrap: pretty /* no last word left alone on a line */; text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -50,9 +50,10 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .pyn-price { font: 600 19px/1.3 var(--f-text); color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; }
 /* the price before, when a piece's price came down */
 .pyn-was { font-weight: 400; font-size: .84em; letter-spacing: 0; color: var(--ink-2); white-space: nowrap; }
+/* on a dark ground it takes the light colour of the price beside it */
+:is([data-tone="dark"], .pyn-vantara, .pyn-nl, .pyn-bn__buy, .lk-piece) .pyn-was { color: inherit; opacity: .82; }
 .pyn-caps { font: 600 13.5px/1.3 var(--f-text); letter-spacing: .08em; text-transform: uppercase; }
 .pyn-small { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
-.pyn-mto { color: var(--navy); }
 [data-ground="crimson"] .pyn-h2, [data-ground="crimson"] .pyn-name { color: var(--gold-light); }
 @media (max-width: 899px) {
   .pyn-h1 { font-size: 34px; } .pyn-h2 { font-size: 31px; } .pyn-name { font-size: 18px; } .pyn-name--feature { font-size: 21px; }
@@ -202,6 +203,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   .pyn-link { box-shadow: inset 0 -1px 0 rgb(158 27 50 / .25); }
 }
 .pyn-link--on-dark { color: var(--gold-light); }
+/* phones: from a kind page's title straight to its list, past the tool that opens the page */
+.pyn-tolist { display: none; }
+@media (max-width: 899px) {
+  .pyn-tolist { padding: 12px 8px; margin: -12px -8px; display: inline-flex; align-items: center; gap: 4px; width: max-content; color: var(--crimson); font: 600 16px/1.3 var(--f-text); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .pyn-tolist .pyn-ico { width: 17px; height: 17px; stroke-width: 2; }
+}
 
 /* ---------- Fields and chips ---------- */
 .pyn-field { display: grid; gap: 8px; text-align: start; }
@@ -218,6 +225,15 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   font: 400 15.5px/1 var(--f-text); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(176 144 90 / .75); transition: background-color .18s, color .18s, box-shadow .18s; }
 .pyn-chip:hover { box-shadow: inset 0 0 0 1px var(--gold-text); }
 .pyn-chip[aria-pressed="true"] { background: var(--ivory); color: var(--crimson); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--crimson); }
+/* a choice that has sold is struck through; one that does not go with the rest she picked is faint and dashed, and still works */
+.pyn-chip:disabled { cursor: default; color: #7A6B66; background: linear-gradient(to top right, transparent calc(50% - .6px), rgb(122 107 102 / .75) calc(50% - .6px) calc(50% + .6px), transparent calc(50% + .6px)), transparent; box-shadow: inset 0 0 0 1px rgb(122 107 102 / .45); }
+.pyn-chip.is-off { color: var(--ink-2); background: transparent; box-shadow: none; outline: 1px dashed rgb(122 107 102 / .75); outline-offset: -1px; } .pyn-chip.is-off:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+/* the choices of a piece, a row of chips for each (its own page and the small sheet) */
+.pyn-choice { display: grid; gap: 7px; min-width: 0; }
+.pyn-choice__t { margin: 0; font: 600 16px/1.35 var(--f-text); color: var(--ink); overflow-wrap: anywhere; }
+.pyn-choice__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pyn-choice__chips .pyn-chip { min-width: 48px; max-width: 100%; padding-block: 6px; justify-content: center; text-align: center; overflow-wrap: anywhere; font-variant-numeric: lining-nums; }
+.pyn-choice__chips small { margin-left: 6px; font-size: 14.5px; font-weight: 400; color: var(--ink-2); }
 
 /* ---------- Sheets (menu, search, saved, bag, try-on) ---------- */
 .pyn-veil { position: fixed; inset: 0; z-index: 60; background: rgb(42 28 31 / .3); opacity: 0; pointer-events: none; transition: opacity .28s var(--ease-travel); }
@@ -250,3 +266,4 @@ html.is-locked { overflow: hidden; }
 /* Chunk 23c §5.4: a collection's kind, in a script, gold (session 29: Parisienne, easier to read than Pinyon Script) */
 .pyn-kind { font: 400 30px/1.1 var(--f-script); color: var(--gold-hi); letter-spacing: 0; }
 .pyn-kind--on-light { color: var(--gold-text); }
+.pyn-bagbtn[hidden], .pyn-btn[hidden] { display: none !important; } /* a button a script puts away stays away, whatever a part says of its shape */

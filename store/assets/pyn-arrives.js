@@ -1,14 +1,16 @@
 /* Pynora store · "Will it reach me in time?" (chunk 28).
    window.PynArrives:
      by(piece, pin, date) → { from, to, inTime, spare, place, status, near } or null when the PIN is not an Indian one.
-       piece: an id, a piece, a list of them, or "bag" (everything in the bag: the slowest decides); date: "YYYY-MM-DD" or
-       nothing. from and to are the first and last day it can arrive ("YYYY-MM-DD"); inTime: it is there by her day at the
+       piece: an id, a piece, a list of them, or "bag" (it only names them to Divi: every piece takes the same days); date:
+       "YYYY-MM-DD" or nothing. from and to are the first and last day it can arrive ("YYYY-MM-DD"); inTime: it is there by her day at the
        latest; spare: days between the last arrival day and her day; place: the town her PIN belongs to, only where sure;
        near: Karnal's counter is close enough to come to instead (Haryana, Delhi, Chandigarh, Punjab);
        status: "yes", "close" (it may come only a day before, on or just after her day) or "no".
        pin may also be a country's code from COUNTRIES ("GB", "US" …): the days are then the usual ones abroad.
      day("YYYY-MM-DD") → "Tue 29 Dec" · mount(scope) wires the forms inside content a script added later
-     line(piece) → "Should reach Panchkula side by Wed 30 Dec" once she has said where she lives, else ""
+     line(piece) → "Should reach Panchkula side by Wed 30 Dec" once she has said where she lives, else ""; when her day is
+       kept too and will be missed, what late() says
+     late(piece) → "Not by 10 Jan, but by Thu 28 Jan" ("May miss 10 Jan: by Tue 12 Jan" where it could still make it), else ""
      place() → { abroad, country, name, pin, date }: what she has told the card so far. abroad: she lives outside India;
        country: its code, name: "the UK" ("" until she picks one, or for another country); pin: a whole PIN code or ""
    A "pyn:arrives" event on document says that any of it changed (the bag follows it).
@@ -17,13 +19,13 @@
    itself in one line whose room is kept from the start, so nothing on the page moves.
    "I live outside India" puts a short list of countries in the PIN code's place (remembered too): a piece usually takes 7
    to 14 days once it has left Karnal; for any other country Divi says it on WhatsApp.
-   The rules: a piece in stock leaves Karnal within 48 hours, every day of the week, then
-   takes 3 to 6 days in India, by PIN; a made-to-order piece is made first, in 3 to 4 weeks. All days are Karnal's. */
+   The rules: a piece leaves Karnal within 48 hours, every day of the week, then takes 3 to 6 days in India, by PIN.
+   All days are Karnal's. */
 (function () {
   "use strict";
   var Store = window.PynStore, U = window.PynUtil;
   if (!Store || !U) return;
-  var KEY = "pyn.arrives.v1", MAKE = [21, 28], LEAVES = [1, 2], ABROAD = [7, 14];
+  var KEY = "pyn.arrives.v1", LEAVES = [1, 2], ABROAD = [7, 14];
   var COUNTRIES = [["GB", "UK", "the UK"], ["US", "USA", "the USA"], ["CA", "Canada", "Canada"], ["AU", "Australia", "Australia"], ["NZ", "New Zealand", "New Zealand"],
     ["AE", "UAE", "the UAE"], ["SG", "Singapore", "Singapore"], ["DE", "Germany", "Germany"], ["other", "Another country", ""]];
   /* the longest beginning that matches wins (Ambala city and Panipat share their first three digits with a neighbour) */
@@ -31,7 +33,7 @@
     "141": "Ludhiana", "122": "Gurugram", "2013": "Noida", "400": "Mumbai", "560": "Bengaluru", "500": "Hyderabad", "700": "Kolkata", "600": "Chennai", "411": "Pune" };
   var NEAR = /^1[12346]/; /* close enough to come to the counter in Karnal instead */
   var FAR = "Delivery is " + Store.price(Store.farPrice) + " an order. Your country may add duty.";
-  var ROOMY = /^(12|13|14)/; /* a district round Karnal reads "Ambala side"; a city by its name */
+  var ROOMY = /^(12|13|14)/; /* a district round Karnal reads "Ambala side"; a city by its name; Karnal's own reads "you" */
 
   function countryOf(code) { for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i][0] === code) return COUNTRIES[i]; return null; }
   function validPin(pin) { return /^[1-8]\d{5}$/.test(pin); }
@@ -52,17 +54,15 @@
   function validDate(iso) { return /^\d{4}-\d\d-\d\d$/.test(iso || "") && !isNaN(utc(iso)); }
   function day(iso) { return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(new Date(utc(iso))).replace(",", "").replace("Sept", "Sep"); }
   function piecesOf(what) {
-    if (what === "bag") return Store.bag().map(function (l) { return Store.get(l.id); });
+    if (what === "bag") return Store.bag().filter(function (l) { return !Store.sold(l); }).map(function (l) { return Store.get(l.id); });
     return [].concat(what).map(function (x) { return typeof x === "string" ? Store.get(x) : x; }).filter(Boolean);
   }
-  // made for her first: made to order, or sold out (Divi makes another)
-  function slow(what) { return piecesOf(what).some(function (p) { return p.madeToOrder || (what !== "bag" && p.soldOut); }); }
   function by(what, pin, date) {
     pin = String(pin || "");
     var land = countryOf(pin); if (land && !land[2]) land = null;
     if (!land && !validPin(pin)) return null;
-    var made = slow(what), r = land ? ABROAD : road(pin), now = today();
-    var out = { from: plus(now, (made ? MAKE[0] : 0) + LEAVES[0] + r[0]), to: plus(now, (made ? MAKE[1] : 0) + LEAVES[1] + r[1]), inTime: null, spare: null, place: land ? land[2] : placeOf(pin), status: null, made: made, abroad: !!land, near: !land && NEAR.test(pin) };
+    var r = land ? ABROAD : road(pin), now = today();
+    var out = { from: plus(now, LEAVES[0] + r[0]), to: plus(now, LEAVES[1] + r[1]), inTime: null, spare: null, place: land ? land[2] : placeOf(pin), status: null, abroad: !!land, near: !land && NEAR.test(pin) };
     if (validDate(date)) {
       out.spare = gap(out.to, date); out.inTime = out.spare >= 0;
       out.status = out.spare >= (land ? 4 : 2) ? "yes" : date >= out.from ? "close" : "no";
@@ -87,7 +87,7 @@
 
   /* where she lives, as by() takes it: her country's code, else her PIN ("?": abroad, not yet chosen) */
   function spot() { return kept.land || kept.pin; }
-  function where(a, pin) { return a.abroad ? a.place : a.place ? a.place + (ROOMY.test(pin) ? " side" : "") : "you"; }
+  function where(a, pin) { return a.abroad ? a.place : a.place && pin !== "132001" ? a.place + (ROOMY.test(pin) ? " side" : "") : "you"; }
   function days(k) { return k === 1 ? "1 day" : k + " days"; }
   function waLink(what, pin, date, words) {
     var list = piecesOf(what), lines = ["Hi Divi, I need " + (list.length === 1 ? "this piece" : "these pieces") + (date ? " by " + day(date) : "") + (countryOf(pin) ? countryOf(pin)[2] ? " in " + countryOf(pin)[2] : " outside India" : (pin.charAt(0) === "9" ? ", army post" : "") + (pin.length === 6 ? ", PIN code " + pin : "")) +
@@ -95,25 +95,22 @@
     list.forEach(function (p) { lines.push(p.name + " · " + U.pieceLink(p)); });
     return '<a href="' + U.esc(U.waUrl(lines.join("\n"))) + '" target="_blank" rel="noopener">' + words + "</a>";
   }
-  function rest(what) {
-    if (kept.land) return slow(what) ? "Made for you in 3 to 4 weeks, then posted from Karnal." : "Leaves Karnal within 48 hours. Which country is it for?";
-    return slow(what) ? "Made for you in 3 to 4 weeks, then posted free in India." : "Leaves Karnal within 48 hours, free in India.";
-  }
+  function rest() { return kept.land ? "Leaves Karnal within 48 hours. Which country is it for?" : "Leaves Karnal within 48 hours, free in India."; }
   /* → { html, tone, bad: "pin" | "date" }. left: she has left the PIN box with too few digits in it */
   function answer(what, pin, date, left) {
     if (date && date < today()) return { html: "Pick a day that is still to come.", tone: "bad", bad: "date" };
-    if (pin === "other") return { html: (slow(what) ? "Made in 3 to 4 weeks, then usually" : "Usually") + " 7 to 14 days once it leaves Karnal. " + waLink(what, pin, date, "Ask Divi for the days") + ".", tone: "rest" };
+    if (pin === "other") return { html: "Usually 7 to 14 days once it leaves Karnal. " + waLink(what, pin, date, "Ask Divi for the days") + ".", tone: "rest" };
     if (/^0/.test(pin)) return { html: "An Indian PIN code starts with 1 to 9.", tone: "bad", bad: "pin" };
     if (left && /^\d{1,5}$/.test(pin)) return { html: "Type all six digits of the PIN code.", tone: "bad", bad: "pin" };
     if (/^9/.test(pin)) return { html: "Army post takes a little longer. " + waLink(what, pin, date, "Ask Divi for the days") + ".", tone: "rest" };
     var a = by(what, pin, date);
     if (!a && date && pin !== "?") return { html: "Add your PIN code for the days.", tone: "rest" };
-    if (!a) return { html: rest(what), tone: "rest" };
-    var to = where(a, pin);
-    if (!a.status) return { html: "It should reach " + to + " between <b>" + day(a.from) + "</b> and <b>" + day(a.to) + "</b>.", tone: "yes" };
-    if (a.status === "yes") return { html: "<strong>Yes.</strong> It should reach " + to + " by <b>" + day(a.to) + "</b>, " + days(a.spare) + " before your day.", tone: "yes" };
+    if (!a) return { html: rest(), tone: "rest" };
+    var to = where(a, pin), shop = a.place === "Karnal" ? "ollect it at the shop, ready in 24 hours." : ""; /* she lives round the corner: the checkout offers it */
+    if (!a.status) return { html: "It should reach " + to + " between <b>" + day(a.from) + "</b> and <b>" + day(a.to) + "</b>." + (shop && " Or c" + shop), tone: "yes" };
+    if (shop && a.status !== "yes" && date > today()) return { html: "<strong>" + (a.status === "no" ? "Not by post." : "The post may miss it.") + "</strong> C" + shop, tone: "close" };
+    if (a.status === "yes") return { html: "<strong>Yes.</strong> It should reach " + to + " by <b>" + day(a.to) + "</b>, " + (a.spare > 60 ? "well" : days(a.spare)) + " before your day." + (shop && " Or c" + shop), tone: "yes" };
     if (a.status === "close") return { html: "<strong>Cutting it fine:</strong> it should reach " + to + " between " + day(a.from) + " and " + day(a.to) + ". " + waLink(what, pin, date, "Ask Divi to hurry it") + ".", tone: "close" };
-    if (a.made) return { html: "<strong>Not by then.</strong> It takes 3 to 4 weeks to make. " + waLink(what, pin, date, "Ask Divi what is possible") + ".", tone: "no" };
     if (a.abroad) return { html: "<strong>Not by post.</strong> " + waLink(what, pin, date, "Ask Divi what is possible") + ".", tone: "no" };
     if (!NEAR.test(pin)) return { html: "<strong>Not by post.</strong> " + waLink(what, pin, date, "Ask Divi what is possible") + ".", tone: "no" };
     return { html: "<strong>Not by post.</strong> Divi can keep it for you at the counter in Karnal, or " + waLink(what, pin, date, "ask her what is possible") + ".", tone: "no" };
@@ -174,6 +171,11 @@
   Store.on("bag", showAll);
   window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) { load(); showAll(); document.dispatchEvent(new CustomEvent("pyn:arrives")); } });
   mount();
-  function line(what) { var a = by(what, spot(), kept.date); return a ? "Should reach " + where(a, spot()) + " by " + day(a.to) : ""; }
-  window.PynArrives = { by: by, day: day, mount: mount, line: line, place: place };
+  function late(what) {
+    var a = by(what, spot(), kept.date), hers; if (!a || !a.status || a.inTime) return "";
+    hers = day(kept.date).replace(/^\S+ /, "");
+    return a.status === "close" ? "May miss " + hers + ": by " + day(a.to) : "Not by " + hers + ", but by " + day(a.to);
+  }
+  function line(what) { var a = by(what, spot(), kept.date); return a ? late(what) || "Should reach " + where(a, spot()) + " by " + day(a.to) : ""; }
+  window.PynArrives = { by: by, day: day, mount: mount, line: line, late: late, place: place };
 })();

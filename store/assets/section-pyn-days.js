@@ -1,8 +1,8 @@
 /* Five days (chunk 28, D), the shared part: her plan, the pouches and the sash.
    window.PynDays: { get() → { date, on: [days], picks: { day: [ids] } }, toggleDay(d), put(day, id, on), setDate(iso), fill(),
-   ids() → every piece once, total(), days, words, on(fn), orderBy(iso, made), count(text, one) → "My four days",
+   ids() → every piece once, total(), days, words, on(fn), orderBy(iso), count(text, one) → "My four days",
      share() → the link to this plan, message(top, link) → the plan as a WhatsApp text, ask(top) → a WhatsApp address to Divi
-     with her date and her pieces, need(made) → the most days a piece takes to reach her (null: only Divi can say) }.
+     with her date and her pieces, need() → the most days a piece takes to reach her (null: only Divi can say) }.
    Kept on the device under "pyn.fivedays.v1" (match.html writes the same). The page can also be opened with ?plan=haldi:id,id;…
    (the link that goes to Mummy): it fills an empty plan and never replaces one. */
 (function () {
@@ -51,22 +51,22 @@
     S.on = DAYS.filter(function (x) { return x === d ? !has : S.on.indexOf(x) !== -1; }); save(); return true;
   }
   /* how long a piece takes to her: by the PIN code or the country she has given the store (pyn-arrives.js), else as most of
-     India: it leaves within 2 days and is at most 6 on the road; made to order adds 4 weeks. An army post PIN, or a country
+     India: it leaves within 2 days and is at most 6 on the road. An army post PIN, or a country
      that is not on the list: null, Divi says. */
-  function need(made) {
+  function need() {
     var A = win.PynArrives, at = A && A.place ? A.place() : null, spot = at ? (at.abroad ? at.country || "?" : at.pin) : "", a;
-    if (!A || !spot) return 8 + (made ? 28 : 0);
-    a = A.by({ madeToOrder: made }, spot, ""); return a ? Math.round((new Date(a.to) - new Date(today())) / 864e5) : null;
+    if (!A || !spot) return 8;
+    a = A.by([], spot, ""); return a ? Math.round((new Date(a.to) - new Date(today())) / 864e5) : null;
   }
   /* counted back from a week before her wedding */
-  function orderBy(date, made) { var n = need(made); return n === null ? null : plus(date, -7 - n); }
+  function orderBy(date) { var n = need(); return n === null ? null : plus(date, -7 - n); }
   function count(t, one) { return S.on.length === 1 && one ? word(one, S.on[0]) : t.replace("{n}", W.plan.count[S.on.length - 1]).replace(/one days/, "one day"); }
   function share() { return location.origin + location.pathname + "?plan=" + S.on.map(function (d) { return d + ":" + S.picks[d].join(","); }).join(";") + (S.date ? "&date=" + S.date : "") + "#plan"; }
   function message(top, link) {
     var seen = {}, out = [count(top)], P = W.plan;
     if (S.date) out.push(P.on.replace("{date}", fmt(S.date) + " " + S.date.slice(0, 4)));
-    S.on.forEach(function (d) { var a = S.picks[d]; if (!a.length) return; out.push("", dayOf(d).name); a.forEach(function (id) { var p = Store.get(id); out.push(p.name + ", " + (seen[id] ? P.once.toLowerCase() : Store.price(p.price) + (p.madeToOrder ? " (made to order)" : ""))); seen[id] = 1; }); });
-    if (ids().length) { out.push("", P.total + " " + Store.price(total())); if (link) out.push("", share()); }
+    S.on.forEach(function (d) { var a = S.picks[d]; if (!a.length) return; out.push("", dayOf(d).name); a.forEach(function (id) { var p = Store.get(id); out.push(p.name + ", " + (seen[id] ? P.once.toLowerCase() : Store.said(p))); seen[id] = 1; }); });
+    if (ids().length) { out.push("", P.total + " " + Store.together(ids()).replace("From", "from")); if (link) out.push("", share()); }
     return out.join("\n");
   }
   function ask(top) { return U.waUrl(message(top, true)); }
@@ -76,19 +76,23 @@
 
   /* ---------- The page follows it ---------- */
   var dj = $("[data-dj]"), tray = $("[data-tray]"), say = $("[data-tray-say]"), first = $("[data-first]"), when = $("[data-when]"), h1 = $("[data-h1]");
-  $$("[data-date]").forEach(function (i) { i.min = today(); i.addEventListener("change", function () { win.PynDays.setDate(i.value); }); });
+  $$("[data-date]").forEach(function (i) { i.min = today(); i.addEventListener("change", function () {
+    var no = i.value && i.value.slice(0, 4) > "1900" && i.value < today(); /* a day that has gone: say so, keep nothing (a year half typed is not a day yet) */
+    $$("[data-date]").forEach(function (x) { x.removeAttribute("aria-invalid"); }); $$("[data-date-no]").forEach(function (x) { x.hidden = true; });
+    if (no) { i.setAttribute("aria-invalid", "true"); i.parentNode.querySelector("[data-date-no]").hidden = false; }
+    win.PynDays.setDate(i.value); }); });
   function fmt(iso) { return win.PynArrives ? win.PynArrives.day(iso) : iso; }
   function askDays() { return U.esc(W.plan.askDays).replace("{ask}", '<a href="' + U.esc(ask(W.open.soonSay)) + '" target="_blank" rel="noopener" data-soon>' + U.esc(W.plan.lateAsk) + "</a>"); }
   function show() {
     $$("[data-day]", dj).forEach(function (s) { s.hidden = S.on.indexOf(s.getAttribute("data-day")) === -1; });
     $$("[data-day-on]").forEach(function (b) { b.setAttribute("aria-pressed", String(S.on.indexOf(b.getAttribute("data-day-on")) !== -1)); });
-    $$("[data-date]").forEach(function (i) { if (i.value !== S.date && document.activeElement !== i) i.value = S.date; });
+    $$("[data-date]").forEach(function (i) { if (i.value !== S.date && document.activeElement !== i && !i.hasAttribute("aria-invalid")) i.value = S.date; });
     first.href = "#" + S.on[0]; $("span", first).textContent = word(W.open.go, S.on[0]);
     if (h1) h1.textContent = count(W.open.h1, W.open.h1one);
     if (!S.date) when.textContent = ""; else {
-      var a = orderBy(S.date, false), b = orderBy(S.date, true), t = today();
-      if (a === null) when.innerHTML = askDays(); else if (a < t) when.innerHTML = U.esc(W.open.bySoon) + ' <a href="' + U.esc(ask(W.open.soonSay)) + '" target="_blank" rel="noopener" data-soon>' + U.esc(W.open.soonAsk) + "</a>";
-      else when.textContent = (b < t ? W.open.byOnly : W.open.by).replace("{stock}", fmt(a)).replace("{made}", fmt(b));
+      var a = orderBy(S.date);
+      if (a === null) when.innerHTML = askDays(); else if (a < today()) when.innerHTML = U.esc(W.open.bySoon) + ' <a href="' + U.esc(ask(W.open.soonSay)) + '" target="_blank" rel="noopener" data-soon>' + U.esc(W.open.soonAsk) + "</a>";
+      else when.textContent = W.open.by.replace("{by}", fmt(a));
     }
     $$("[data-put]", dj).forEach(function (b) {
       var id = b.getAttribute("data-put"), d = b.getAttribute("data-for"), on = S.picks[d].indexOf(id) !== -1, again = b.hasAttribute("data-again"), t = $("span", b);
@@ -105,7 +109,7 @@
       a.parentNode.hidden = S.on.indexOf(d) === -1; a.classList.toggle("is-full", n > 0); b.hidden = !n; b.textContent = n;
       a.setAttribute("aria-label", dayOf(d).name + ", " + (n ? (n === 1 ? W.plan.piece : W.plan.pieces.replace("{n}", n)) : W.tray.none));
     });
-    var sum = total(); $("[data-tray-sum]").textContent = sum ? Store.price(sum) : "";
+    var sum = total(); $("[data-tray-sum]").textContent = sum ? Store.together(ids()) : "";
     sashSoon(); if (bar) aside();
   }
   subs.push(show); document.addEventListener("pyn:arrives", function () { subs.forEach(function (f) { f(S); }); });
@@ -115,7 +119,7 @@
     var id = b.getAttribute("data-put"), d = b.getAttribute("data-for"), on = b.getAttribute("aria-pressed") !== "true";
     if (on) fly(b.closest("[data-piece]"), d, b);
     put(d, id, on);
-    if (on) say.textContent = Store.get(id).name + ": " + word(W.piece["in"], d) + ". " + Store.price(total());
+    if (on) say.textContent = Store.get(id).name + ": " + word(W.piece["in"], d) + ". " + Store.together(ids());
   });
   function fly(card, d, btn) { /* into the tray when it is there, else into the little pouch on the button */
     var pic = card && $(".dz-p__pic img", card), own = $(".dz-pouch", btn), there = !tray.hidden && !tray.classList.contains("is-aside");

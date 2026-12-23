@@ -174,10 +174,10 @@ html.js .pyn-vp1__art:not(.is-in):not(.is-done) .pyn-vp1__glow { opacity: 0; }
   .pyn-vp1__btns .pyn-btn { flex: 1 1 0; min-width: 0; padding: 0 10px; }
   .pyn-vp1__wa { order: 4; justify-self: start; margin-top: 6px; }
   .pyn-vp1__art { order: 5; margin-top: 50px; width: auto; margin-inline: 13px; }
-  .pyn-vp1 .pyn-vp1__line { order: 6; font-size: 16.5px; margin-top: 104px; max-width: none; text-align: center; }
+  .pyn-vp1 .pyn-vp1__line { order: 6; font-size: 16.5px; margin-top: calc(38px + 18.5%); max-width: none; text-align: center; }
   .pyn-vp1 .pn-rule { display: none; }
   .pyn-vp1 .pyn-eyebrow--hi { font-size: 20px; margin-bottom: 2px; }
-  .pyn-vp1 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 13px; margin-bottom: 8px; }
+  .pyn-vp1 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .1em; margin-bottom: 8px; }
   .pyn-vp1 .pyn-h1 { font-size: 32px; margin: 0; }
   .pyn-vp1__now { font-size: 15px; }
   .pyn-vp1__pic { aspect-ratio: 3 / 2; --m1x: var(--l1x); --m2x: var(--l2x); --m3x: var(--l3x); --m4x: var(--l4x); --m5x: var(--l5x); }
@@ -228,7 +228,7 @@ html.js .pyn-vp1__art:not(.is-in):not(.is-done) .pyn-vp1__glow { opacity: 0; }
 .vp2__art .pn-line { stroke-dasharray: 100 100; stroke-dashoffset: 0; transition: stroke-dashoffset 480ms var(--ease-travel) var(--pd, 0ms); }
 html.js .pyn-vp2__step:not(.is-traced) .vp2__art .pn-line { stroke-dashoffset: 100; transition-duration: 240ms; transition-delay: 0ms; }
 .pyn-vp2__words { display: grid; justify-items: center; margin-top: 18px; }
-.pyn-vp2__n { font: 700 13px/1 var(--f-text); letter-spacing: .16em; color: var(--gold-text); margin-bottom: 8px; }
+.pyn-vp2__n { font: 700 15px/1 var(--f-text); letter-spacing: .16em; color: var(--gold-text); margin-bottom: 8px; }
 .pyn-vp2__title { font: 400 23px/1.25 var(--f-display); color: var(--ink); text-wrap: balance; }
 .pyn-vp2__text { font: 400 17px/1.5 var(--f-text); color: var(--ink-2); margin-top: 6px; max-width: 30ch; text-wrap: pretty; }
 .pyn-vp2__saved { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: 600 15px/1.4 var(--f-text); color: var(--crimson); }
@@ -260,7 +260,7 @@ html.js .pyn-vp2__step:not(.is-traced) .vp2__art .pn-line { stroke-dashoffset: 1
 @media (max-width: 899px) {
   .pyn-section.pyn-vp2 { padding-block: 64px 56px; }
   .pyn-vp2 .pyn-eyebrow--hi { font-size: 20px; }
-  .pyn-vp2 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 13px; margin-bottom: 10px; }
+  .pyn-vp2 .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; letter-spacing: .1em; margin-bottom: 10px; }
   .pyn-vp2 .pyn-h2 { font-size: 30px; }
   .pyn-vp2 .pyn-head .pyn-line { font-size: 16.5px; }
   .pyn-vp2__path { --mk: 52px; --tx: calc(8px + var(--mk) / 2 - .75px); }
@@ -277,7 +277,7 @@ html.js .pyn-vp2__step:not(.is-traced) .vp2__art .pn-line { stroke-dashoffset: 1
   .pyn-vp2__title { font-size: 19px; }
   .pyn-vp2__text { font-size: 16px; margin-top: 4px; }
   .pyn-vp2__days { justify-content: flex-start; min-height: 0; margin-top: 12px; gap: 6px; }
-  .pyn-vp2__days .pyn-chip { padding: 0 11px; font-size: 14.5px; }
+  .pyn-vp2__days .pyn-chip { padding: 0 10px; font-size: 15px; }
   .pyn-vp2__wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "pic" "path"; }
   .pyn-vp2__pic { width: 100%; justify-self: stretch; margin-top: 28px; }
   .pyn-vp2__path { margin-top: 34px; }

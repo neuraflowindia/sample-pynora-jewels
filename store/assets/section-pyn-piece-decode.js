@@ -79,6 +79,11 @@
       if (!best || score < best.s) best = { x: x, y: y, s: score };
     });
     var cx = best.x, cy = best.y;
+    // a number whose middle lies under the glass steps aside, so the glass shows the stone (its line beside the picture stays)
+    Object.keys(pts).forEach(function (k) {
+      var b = pts[k].pin, dx = parseFloat(b.style.left) / 100 * W - cx, dy = parseFloat(b.style.top) / 100 * H - cy;
+      b.classList.toggle("is-under", +k !== cur && pts[k].face === face && Math.sqrt(dx * dx + dy * dy) < R + 8);
+    });
     lens.style.setProperty("--lx", (cx - R).toFixed(1) + "px"); lens.style.setProperty("--ly", (cy - R).toFixed(1) + "px");
     lens.style.setProperty("--liw", (W * ZOOM).toFixed(1) + "px");
     // the spot shown: the pin's, kept far enough inside the picture that the lens never shows past its edge

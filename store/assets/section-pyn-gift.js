@@ -1,6 +1,6 @@
 /* Section · "Who is it for?" (Gifts, chunk 28 B8). Two taps (who, how much) and three answers, each with its reason.
    pick() and card() also run in the build (tools/pages.d/gifts.mjs), so the page opens with an answer already on it.
-   The words and the choices: data-gift on the section (src/words/gifts.json). Rings and sized bangles are never offered.
+   The words and the choices: data-gift on the section (src/words/gifts.json). Nothing that needs her size is offered: the rings are the ones that open at the back.
    The gift note is offered once something is in the bag; it opens the bag's own envelope (PynGiftNote). */
 (function (root) {
   "use strict";
@@ -17,7 +17,7 @@
     var gift = p.id === "pynora-gift-card", amount = gift ? W.cardAmount[budget] : 0;
     return '<li class="pyn-gift3__card" style="--i:' + i + '"><a class="pyn-gift3__pic" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true"><img src="assets/pyn-' + esc(p.img) + '-400.webp" width="400" height="500" alt="" decoding="async"></a>' +
       '<div class="pyn-gift3__say"><h3 class="pyn-gift3__name"><a href="' + esc(p.url) + '">' + esc(p.name) + '</a></h3><p class="pyn-gift3__why">' + esc(W.picks[who][p.id]) + '</p>' +
-      '<p class="pyn-gift3__line"><span class="pyn-price">' + money(amount || p.price) + '</span><button class="pyn-btn pyn-btn--line-dark pyn-gift3__add" type="button" data-gift-add="' + esc(p.id) + '"' + (amount ? ' data-amount="' + amount + '"' : "") + ' aria-label="' + esc(W.add + " " + p.name) + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg>' + esc(W.add) + '</button></p></div></li>';
+      '<p class="pyn-gift3__line"><span class="pyn-price">' + money(amount || p.price) + (!amount && root.PynStore ? root.PynStore.was(p) : "") + '</span><button class="pyn-btn pyn-btn--line-dark pyn-gift3__add" type="button" data-gift-add="' + esc(p.id) + '"' + (amount ? ' data-amount="' + amount + '"' : "") + ' aria-label="' + esc(W.add + " " + p.name) + '"><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg>' + esc(W.add) + '</button></p></div></li>';
   }
   root.PynGiftPick = { pick: pick, card: card };
   if (typeof document === "undefined") return;

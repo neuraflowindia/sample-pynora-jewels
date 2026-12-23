@@ -1,0 +1,59 @@
+/* Pynora store · Made for you, come to the shop (chunk 29). The painting's own wall runs on across the page: on it hang the
+   words and, on a gold cord, the shop's painted map (the home page's drawing, src/section-pyn-visit.html; its strokes:
+   section-pyn-visit.css); on the right the bride at the mirror in her lehenga. Arrival: the map swings to rest on its nail,
+   the gold route draws from the GT Road to the door, the pin drops. Then the pin breathes and a glint runs along the route. */
+.pyn-section.pyn-mfd { --wall: #F7D5AB; padding: 0; min-height: calc(100svh - 64px); align-content: stretch; overflow: clip;
+  background: linear-gradient(180deg, #F2CEA7, #F7D5AB 9%, #F8D6AB 60%, #F5D1A7 89.6%, #E0B589 90.2%, #E8BE94 92%, #F3D0A9 95%, #F8DBB7); }
+.pyn-mfd__pic { position: absolute; right: 0; top: 0; bottom: 0; width: min(74%, calc(100svh * 1.24)); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+.pyn-mfd__pic img { position: absolute; left: 0; bottom: 0; height: 100%; width: 100%; max-width: none; object-fit: cover; object-position: 0 100%; }
+/* the morning light on the wall, behind the words */
+.pyn-mfd::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(42% 60% at 22% 34%, rgb(255 247 232 / .82), rgb(255 247 232 / 0) 72%); }
+.pyn-mfd__in { position: relative; z-index: 1; display: grid; align-content: center; justify-items: start; gap: clamp(18px, 3svh, 36px); padding: clamp(26px, 4svh, 64px) var(--side); max-width: none; box-sizing: border-box; }
+@media (min-width: 1920px) { .pyn-mfd__in { padding-inline: max(var(--side), calc((100% - var(--content)) / 2)); } }
+.pyn-mfd__words { width: min(480px, 40vw); }
+.pyn-mfd__head { margin-bottom: 12px; } .pyn-mfd__head .pyn-line { margin-top: 8px; color: var(--ink); text-wrap: balance; }
+.pyn-mfd__at { font: 500 17.5px/1.4 var(--f-text); font-variant-numeric: lining-nums; }
+.pyn-mfd__live.pyn-mfy__live { justify-content: flex-start; margin: 6px 0 0 3px; }
+.pyn-mfd__acts { display: flex; gap: 12px; margin-top: 16px; } .pyn-mfd__acts .pyn-btn { gap: 8px; } .pyn-mfd__acts .pyn-ico { width: 21px; height: 21px; }
+/* the map, hung */
+.pyn-mfd__hung { position: relative; display: block; width: min(456px, 37.6vw, calc((100svh - 480px) * 760 / 520)); min-width: 360px; padding-top: 34px; color: inherit; transform-origin: 50% 0; }
+.pyn-mfd__cord { position: absolute; left: 0; right: 0; top: 0; height: 36px; pointer-events: none; background: linear-gradient(to bottom right, transparent calc(50% - 1px), #9A7540 calc(50% - 1px) calc(50% + .6px), transparent calc(50% + 1px)) 0 0 / 50% 100% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 1px), #9A7540 calc(50% - 1px) calc(50% + .6px), transparent calc(50% + 1px)) 100% 0 / 50% 100% no-repeat; }
+.pyn-mfd__cord::after { content: ""; position: absolute; left: 50%; top: -6px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #FFF6DC, #D9BA7C 40%, #8C6A35); box-shadow: 0 3px 4px rgb(var(--oxblood) / .4); }
+.pyn-mfd__frame { display: block; border-radius: 5px; padding: 7px; background: linear-gradient(135deg, #E9CF95, #B48E52 22%, #F0DBA6 46%, #A67C3F 70%, #E2C78E); box-shadow: 0 1px 1px rgb(var(--oxblood) / .3), 0 22px 26px -14px rgb(var(--oxblood) / .5), 14px 26px 40px -20px rgb(var(--oxblood) / .4); }
+.pyn-mfd .pyn-visit__svg { width: 100%; height: auto; filter: none; overflow: hidden; border-radius: 2px; background: #F8F0E1; }
+.pyn-mfd .pyn-visit__svg .vm-lbl--n { display: none; }
+.pyn-mfd .pyn-visit__svg .vm-lbl:is(.vm-lbl--road, .vm-lbl--end) { font-size: 20px; letter-spacing: .06em; } .pyn-mfd .pyn-visit__svg .vm-lbl--gate { font-size: 21px; } .pyn-mfd .pyn-visit__svg .vm-lbl--shop { font-size: 27px; }
+@media (hover: hover) and (pointer: fine) { .pyn-mfd__hung:hover { rotate: -.6deg; transition: rotate .5s var(--ease-out); } }
+
+html.js .pyn-mfd__hung:not(.is-in, .is-done) :is(.vm-route__under, .vm-route__line) { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+html.js .pyn-mfd__hung:not(.is-in, .is-done) :is(.vm-route__start, .vm-pin) { opacity: 0; }
+html.js .pyn-mfd__hung:not(.is-in, .is-done) { rotate: -5deg; }
+.pyn-mfd__hung.is-in { animation: mfd-swing 2s cubic-bezier(.3, 0, .3, 1) both; }
+.pyn-mfd__hung.is-in :is(.vm-route__under, .vm-route__line) { stroke-dasharray: 100 100; animation: mfd-draw 1100ms var(--ease) 380ms both; }
+.pyn-mfd__hung.is-in .vm-route__start { animation: mfd-fade 200ms 340ms both; }
+.pyn-mfd__hung.is-in .vm-pin { animation: mfd-fade 120ms linear 1420ms both; } .pyn-mfd__hung.is-in .vm-pin__body { animation: mfd-drop 380ms cubic-bezier(.3, .7, .4, 1.25) 1420ms both; }
+@keyframes mfd-swing { 0% { rotate: -5deg; } 24% { rotate: 3.2deg; } 46% { rotate: -1.9deg; } 66% { rotate: 1deg; } 84% { rotate: -.4deg; } 100% { rotate: 0deg; } }
+@keyframes mfd-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes mfd-fade { from { opacity: 0; } }
+@keyframes mfd-drop { from { translate: 0 -30px; } }
+.pyn-mfd.is-living .pyn-mfd__hung.is-done .vm-pin__body { animation: vm-breathe 3.4s ease-in-out infinite alternate; }
+.pyn-mfd.is-living .pyn-mfd__hung.is-done .vm-pin__halo { animation: vm-halo-breathe 3.4s ease-in-out infinite alternate; }
+.pyn-mfd.is-living .pyn-mfd__hung.is-done .vm-route__glint { animation: vm-glint 10s var(--ease-travel) 1.2s infinite; }
+
+@media (min-width: 1280px) and (min-height: 961px) {
+  .pyn-mfd__words { width: 560px; } .pyn-mfd__hung { width: min(620px, calc((100svh - 560px) * 760 / 520)); }
+  .pyn-mfd .pyn-visit__svg .vm-lbl:is(.vm-lbl--road, .vm-lbl--end) { font-size: 17px; } .pyn-mfd .pyn-visit__svg .vm-lbl--gate { font-size: 18px; } .pyn-mfd .pyn-visit__svg .vm-lbl--shop { font-size: 23px; }
+}
+@media (max-width: 899px) {
+  .pyn-section.pyn-mfd { min-height: 0; padding-bottom: 56px; background: linear-gradient(180deg, #F7D5AB, #F8DDBB 40%, #F6E6CF 62%, #F4E8D6); }
+  .pyn-mfd::before { display: none; }
+  .pyn-mfd__pic { position: relative; width: auto; height: 86vw; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+  .pyn-mfd__pic img { width: 118vw; height: auto; left: -14vw; bottom: auto; top: 0; }
+  .pyn-mfd__in { display: block; padding: 0 var(--side); margin-top: -10px; } .pyn-mfd__words { width: auto; }
+  .pyn-mfd__acts .pyn-btn { flex: 1; padding-inline: 14px; }
+  .pyn-mfd__hung { width: auto; min-width: 0; margin: 34px 2px 0; }
+  .pyn-mfd .pyn-visit__svg :is(.vm-lbl--end, .vm-compass) { display: none; }
+  .pyn-mfd .pyn-visit__svg .vm-lbl { stroke-width: 3.5px; }
+  .pyn-mfd .pyn-visit__svg .vm-lbl--road { translate: none; stroke: #EBDDC3; font-size: 13.5px; letter-spacing: .1em; transform-box: fill-box; transform-origin: 50% 50%; transform: translate(-88px, 4.5px); }
+  .pyn-mfd .pyn-visit__svg .vm-lbl--gate { font-size: 13.5px; transform: translate(6px, 0); } .pyn-mfd .pyn-visit__svg .vm-lbl--shop { font-size: 18px; stroke-width: 4px; }
+}

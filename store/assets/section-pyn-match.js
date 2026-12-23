@@ -1,8 +1,8 @@
 /* Pynora store · "Match my outfit" (chunk 28, D; the advice rewritten in the fix round): one screen that changes.
    1. The rules (window.PynMatch, no page needed: tools/pages.d/match.mjs and tools/check-match.mjs run the same code):
-        PynMatch.look(table, pieces, { colour, day, neck, style, late, have }, n) → the n-th look (0, 1, 2) or null:
+        PynMatch.look(table, pieces, { colour, day, neck, style, have }, n) → the n-th look (0, 1, 2) or null:
           { slots: [{ slot, id, others: [ids she can swap to] }], lead, tone, sit, why: [colour, neckline], note, total }
-          late: made to order is left out · have: { id: day } what her other days' pouches hold (it leads only if nothing else fits)
+          have: { id: day } what her other days' pouches hold (it leads only if nothing else fits)
         PynMatch.plan(table, pieces) → which piece leads each of the 720 answers, shared out so that no colour, day or neckline
           keeps getting the same one, and so that for one outfit, day and neckline every Light idea costs less than every Grand
           one, its main piece and its total alike; made at build time into table.plan. A sold piece falls back to the next best.
@@ -46,7 +46,7 @@
   }
   function pool(t, pieces, a) {
     var day = by(t.days, a.day);
-    return pieces.filter(function (p) { return !p.soldOut && p.spec && t.shows[p.id] && !has(t.rules.leaveOut, p.id) && !(a.late && p.madeToOrder) && allowed(day, p) && (!t.rules.only[p.id] || has(t.rules.only[p.id], a.day)); });
+    return pieces.filter(function (p) { return !p.soldOut && p.spec && t.shows[p.id] && !has(t.rules.leaveOut, p.id) && allowed(day, p) && (!t.rules.only[p.id] || has(t.rules.only[p.id], a.day)); });
   }
   /* what may lead this answer, best first */
   function leads(t, pieces, a) {
@@ -55,7 +55,7 @@
       if (!w[p.id]) return;
       var k = kindOf(p), eye = eyeOf(t, col, p), sit = k === "neck" ? sitOf(t, neck, p) : { sit: "ears", rank: 0 };
       if (!eye || !sit || t.shows[p.id].slice(0, 2).some(function (x) { return has(col.not, x); })) return; /* its two loudest colours must not quarrel with the cloth */
-      var s = 3 * w[p.id] + 5 - .6 * eye.rank - (p.madeToOrder ? 2 : 0) + (k === "neck" ? [1.2, .9, -.6][sit.rank] : neck.id === "high" ? 1 : a.style === "grand" && !has(["haldi"], a.day) ? -1.6 : 0);
+      var s = 3 * w[p.id] + 5 - .6 * eye.rank + (k === "neck" ? [1.2, .9, -.6][sit.rank] : neck.id === "high" ? 1 : a.style === "grand" && !has(["haldi"], a.day) ? -1.6 : 0);
       out.push({ p: p, sit: sit.sit, s: s });
     });
     return out.sort(function (x, y) { return y.s - x.s || (x.p.id < y.p.id ? -1 : 1); });
@@ -69,6 +69,9 @@
     if (!a.have) return out;
     return out.filter(function (x) { return !a.have[x.p.id]; }).concat(out.filter(function (x) { return a.have[x.p.id]; }));
   }
+  /* how close in points two pieces beside the lead must be to take turns: wider for the hair and the wrist, where few pieces
+     go with everything and one of them would otherwise be in every other look */
+  var NEAR = { head: 4.5, wrist: 3.6 };
   /* the pieces beside the lead: they go with the outfit and with the lead, and no colour is said more than twice */
   function partners(t, pieces, a, lead, kinds, chosen, left, turn) {
     var col = by(t.colours, a.colour), day = by(t.days, a.day), mine = t.shows[lead.id], multi = has(mine, "multi"), plainLead = !mine.some(function (x) { return !has(NEUTRAL, x); }), list = [];
@@ -86,7 +89,6 @@
       if (col.why[tone]) s += 1;
       if (has(p.functions, a.day)) s += kindOf(p) === "head" ? 0 : 2; else if (kindOf(p) === "bag" && !day.bag) s -= 3; /* a potli by day, a clutch in the evening; on the days her sister holds it either potli will do */
       if (!agree(t, p, lead)) s -= 7;
-      if (p.madeToOrder) s -= lead.madeToOrder ? 0 : 6;
       if (kindOf(p) === (a.style === "light" ? "finger" : "bag")) s += 1.5;
       s += a.style === "light" || a.day === "haldi" ? -p.price / 3000 : p.price / 9000;
       if (s > 0 && a.have && a.have[p.id]) s += 3; /* she has it for another day: worn twice, paid once */
@@ -95,7 +97,7 @@
     list.sort(function (x, y) { return y.s - x.s || (x.p.id < y.p.id ? -1 : 1); });
     if (!list.length) return [];
     /* near equals take turns, so that five outfits do not end in the same bangles */
-    var near = list.filter(function (x) { return x.s > list[0].s - 2.2; }).length, first = list.splice(turn % near, 1);
+    var near = list.filter(function (x) { return x.s > list[0].s - (NEAR[kindOf(x.p)] || 2.2); }).length, first = list.splice(turn % near, 1);
     return first.concat(list).map(function (x) { return x.p.id; });
   }
   var KINDS = { ears: ["ear"], wrist: ["wrist"], hand: ["finger", "bag"], head: ["head"] };
@@ -131,9 +133,9 @@
     return { slots: slots, lead: p.id, tone: m ? m.tone : null, sit: kindOf(p) === "neck" ? (s ? s.sit : p.spec.sit) : "ears", why: [m ? col.why[m.tone] : "", neckWhy(t, neck, p)], note: day.note || "",
       total: slots.reduce(function (n, x) { return n + (x.off ? 0 : by(pieces, x.id).price); }, 0) };
   }
-  /* the plan keeps Light below Grand; when her other days or a near date change either look, the ideas still below Grand come first */
+  /* the plan keeps Light below Grand; when her other days change either look, the ideas still below Grand come first */
   function light(t, pieces, a, all) {
-    if (a.style !== "light" || !t.plan || !(a.have || a.late)) return all;
+    if (a.style !== "light" || !t.plan || !a.have) return all;
     var g = {}, k, top, G; for (k in a) g[k] = a[k]; g.style = "grand"; top = order(t, pieces, g); if (!top.length) return all;
     G = build(t, pieces, g, top[0], top, 0);
     function under(x, i) { return x.p.price < top[0].p.price && build(t, pieces, a, x, all, i).total < G.total; }
@@ -227,14 +229,6 @@
     T.days.forEach(function (d) { if (d.id !== S.day && (!p.on || p.on.indexOf(d.id) !== -1)) ((p.picks || {})[d.id] || []).forEach(function (id) { if (!out[id]) out[id] = d.id; }); });
     return out;
   }
-  function late() { /* made to order is left out when it could not reach her in time */
-    var d = fiveDays().date, k = {};
-    try { k = JSON.parse(win.localStorage.getItem("pyn.arrives.v1")) || {}; } catch (e) { /* nothing kept */ }
-    d = d || k.date;
-    if (!d || !win.PynArrives) return false;
-    var a = win.PynArrives.by({ madeToOrder: true }, /^[1-8]\d{5}$/.test(k.pin || "") ? k.pin : "600001", d);
-    return !!(a && a.inTime === false);
-  }
 
   /* ---------- The address holds her answers ---------- */
   function read(search) {
@@ -295,9 +289,9 @@
     $$('[data-pick="style"]').forEach(function (b) {
       var id = b.getAttribute("data-value"), a = answers(), day = by(T.days, S.day), st = by(T.styles, id), l; a.style = id; l = look(T, pieces, a, 0); if (!l) return;
       $("[data-mt-stline]", b).textContent = (day[id] && day[id].line) || st.line;
-      $("[data-mt-stsum]", b).textContent = count(l.slots.length) + ", " + Store.price(l.total);
+      $("[data-mt-stsum]", b).textContent = count(l.slots.length) + ", " + Store.together(l.slots.map(function (x) { return x.id; })).replace("From", "from");
       $("[data-mt-stlay]", b).innerHTML = l.slots.map(function (x, i) { var p = by(pieces, x.id); return '<img class="mt-st__img' + (i ? "" : " is-lead") + '" src="' + img(p, i ? 300 : 600) + '" alt="" decoding="async">'; }).join("");
-      $("[data-mt-stlay]", b).setAttribute("data-lead", l.sit !== "ears" ? "neck" : by(pieces, l.lead).spec.drop <= 3 ? "studs" : "ears"); /* studs are small, and look it */
+      $("[data-mt-stlay]", b).setAttribute("data-lead", l.sit !== "ears" ? "neck" : by(pieces, l.lead).spec.drop <= T.rules.smallEar.drop ? "studs" : "ears"); /* studs are small, and look it */
     });
   }
   function count(n) { return n === 1 ? R.one : R.pieces.replace("{n}", n); }
@@ -335,7 +329,7 @@
 
   /* ---------- The look ---------- */
   var SLOT = { neck: "neck", ear: "ears", head: "head", wrist: "wrist", finger: "hand", bag: "hand" };
-  function answers() { return { colour: S.colour, day: S.day, neck: S.neck, style: S.style, late: late(), have: have() }; }
+  function answers() { return { colour: S.colour, day: S.day, neck: S.neck, style: S.style, have: have() }; }
   function current() {
     var a = answers(), base = look(T, pieces, a, S.idea);
     if (!base) { S.idea = 0; base = look(T, pieces, a, 0); }
@@ -405,22 +399,22 @@
       (L.note ? '<p class="mt-say__day"><i class="mt-dot mt-dot--day"></i>' + esc(L.note) + "</p>" : "");
     el.rows.innerHTML = L.slots.map(function (x) {
       var p = by(pieces, x.id), k = p.spec, notes = [];
-      if (p.madeToOrder) notes.push(R.made);
       if (x.lead && T.rules.withEarrings.indexOf(p.id) !== -1) notes.push(R.setears);
       if (k.kind === "ear" && k.weight >= T.rules.chainFrom) notes.push((k.chain ? R.chain : R.chainAsk).replace("{g}", k.weight));
       if (k.kind === "bag" && day.bag) notes.push(day.bag);
       if (mine[p.id]) notes.push(fill(R.have, mine[p.id]));
-      return '<li class="mt-row' + (x.off ? " is-off" : "") + '" data-slot="' + x.slot + '"><span class="mt-row__t"><img src="' + img(p, 300) + '" alt="" decoding="async"></span><span class="mt-row__w"><a href="' + esc(p.url) + '">' + esc(p.name) + '</a><span class="mt-row__p">' + Store.price(p.price) + notes.map(function (n) { return "<em>" + esc(n) + "</em>"; }).join("") + "</span></span>" +
+      return '<li class="mt-row' + (x.off ? " is-off" : "") + '" data-slot="' + x.slot + '"><span class="mt-row__t"><img src="' + img(p, 300) + '" alt="" decoding="async"></span><span class="mt-row__w"><a href="' + esc(p.url) + '">' + esc(p.name) + '</a><span class="mt-row__p">' + Store.cost(p) + notes.map(function (n) { return "<em>" + esc(n) + "</em>"; }).join("") + "</span></span>" +
         (x.off || x.others.length < 2 ? "" : '<button class="mt-row__b" type="button" data-swap="' + x.slot + '" aria-label="' + esc(R.swap + " " + p.name) + '"><svg class="pyn-ico" aria-hidden="true"><use href="#mt-swap"/></svg></button>') +
         '<button class="mt-row__b" type="button" data-off="' + x.slot + '" aria-label="' + esc((x.off ? R.putback : R.remove) + " " + p.name) + '">' + '<svg class="pyn-ico" aria-hidden="true"><use href="#i-' + (x.off ? "plus" : "x") + '"/></svg></button></li>';
     }).join("");
     shownLook = sig;
     el.peek.hidden = !on.length;
-    el.peek.innerHTML = '<a href="#mt-h-look" data-mt-down>' + esc(count(on.length)) + ', <b class="pyn-price">' + Store.price(L.total) + '</b></a><button type="button" data-do="idea" data-peek>' + swapIco() + "<span>" + esc(ideaWord()) + "</span></button>";
+    el.peek.innerHTML = '<a href="#mt-h-look" data-mt-down>' + esc(count(on.length)) + ', <b class="pyn-price">' + costs() + '</b></a><button type="button" data-do="idea" data-peek>' + swapIco() + "<span>" + esc(ideaWord()) + "</span></button>";
     acts(on);
   }
-  function lines(on) { return on.map(function (x) { var p = by(pieces, x.id); return p.name + ", " + Store.price(p.price) + (p.madeToOrder ? " (made to order)" : ""); }).join("\n"); }
-  function message(which, on) { return fill(T.say[which]) + "\n\n" + lines(on) + "\nTotal " + Store.price(L.total) + "\n\n" + location.origin + address({ colour: S.colour, day: S.day, neck: S.neck, style: S.style, idea: S.idea, look: spell(on) }); } /* the pieces are named in the address, so Mummy sees this very look */
+  function costs() { return Store.together(L.slots.filter(function (x) { return !x.off; }).map(function (x) { return x.id; })); }
+  function lines(on) { return on.map(function (x) { var p = by(pieces, x.id); return p.name + ", " + Store.said(p); }).join("\n"); }
+  function message(which, on) { return fill(T.say[which]) + "\n\n" + lines(on) + "\nTotal " + costs().replace("From", "from") + "\n\n" + location.origin + address({ colour: S.colour, day: S.day, neck: S.neck, style: S.style, idea: S.idea, look: spell(on) }); } /* the pieces are named in the address, so Mummy sees this very look */
   function swapIco() { return '<svg class="pyn-ico" aria-hidden="true"><use href="#mt-swap"/></svg>'; }
   function inPouch(on) { var k = (fiveDays().picks || {})[S.day] || []; return on.length > 0 && on.every(function (x) { return k.indexOf(x.id) !== -1; }); }
   /* one button all along: it puts the look in the bag, and once every piece is there it opens the bag */
@@ -438,7 +432,7 @@
       el.acts.innerHTML = '<p class="mt-none">' + esc(R.none) + '</p><button class="pyn-btn pyn-btn--crimson mt-add" type="button" data-do="fresh"><span>' + esc(R.fresh) + '</span></button><div class="mt-more mt-more--one"><button class="mt-a" type="button" data-do="idea">' + swapIco() + esc(ideaWord()) + "</button></div>";
       return;
     }
-    el.acts.innerHTML = '<p class="mt-total"><span>' + esc(R.total) + '</span><b class="pyn-price">' + Store.price(L.total) + "</b></p>" +
+    el.acts.innerHTML = '<p class="mt-total"><span>' + esc(R.total) + '</span><b class="pyn-price">' + costs() + "</b></p>" +
       '<button class="pyn-btn pyn-btn--crimson mt-add" type="button" data-do="add"><svg class="pyn-ico" aria-hidden="true"><use href="#i-bag"/></svg><span>' + esc(R.add) + "</span></button>" +
       '<div class="mt-more">' +
         '<button class="mt-a" type="button" data-do="idea">' + swapIco() + esc(ideaWord()) + "</button>" +

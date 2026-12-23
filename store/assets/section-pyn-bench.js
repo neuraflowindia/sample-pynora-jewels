@@ -36,17 +36,16 @@
     }
     function run(x, y0, c, y1, r, s) { to(x, y0); d += bend(x, y0, c, -s) + coil(x, c, r, s) + bend(x, c, y1, s); py = y1; }
     function pair(i) {
-      var a = it[i], b = it[i + 1];
+      var a = it[i], b = it[i + 1]; if (!a || !b) return; /* one of them is not in the shop today: the wire goes on past */
       if (phone) [a, b].forEach(function (p, k) { run(k ? p.pl / 2 : (p.pr + W) / 2, p.pt + 10, p.pt + (p.pb - p.pt) * .5, p.b - 30, 11, k ? 1 : -1); });
       else run((a.r + b.l) / 2, Math.min(a.t, b.t) + 60, (Math.max(a.t, b.t) + Math.min(a.b, b.b)) / 2, Math.max(a.b, b.b) - 50, Math.min(26, (b.l - a.r) / 5), i % 4 ? 1 : -1);
     }
     pair(0); pair(2);
     // over the crimson cloth: down to the first jhumka, up a little, down to the second, and off the bench on the right
-    var h = hangs.map(hold), wide = h[1].x - h[0].x, mx = (h[0].x + h[1].x) / 2, my = Math.min(h[0].y, h[1].y) - (phone ? 7 : 16), end = box(bands[2]);
-    d += "C" + px + " " + (py + (h[0].y - py) * .62) + " " + (h[0].x - wide * (phone ? .45 : .62)) + " " + h[0].y + " " + h[0].x + " " + h[0].y;
+    var h = hangs.map(hold), two = h.length > 1, wide = two ? h[1].x - h[0].x : 0, mx = two ? (h[0].x + h[1].x) / 2 : 0, my = two ? Math.min(h[0].y, h[1].y) - (phone ? 7 : 16) : 0, end = box(bands[2]);
+    if (two) { d += "C" + px + " " + (py + (h[0].y - py) * .62) + " " + (h[0].x - wide * (phone ? .45 : .62)) + " " + h[0].y + " " + h[0].x + " " + h[0].y;
     d += "C" + (h[0].x + wide * .2) + " " + h[0].y + " " + (mx - wide * .2) + " " + my + " " + mx + " " + my + "S" + (h[1].x - wide * .22) + " " + h[1].y + " " + h[1].x + " " + h[1].y;
-    px = W + 40; py = end.t + (phone ? 26 : 34);
-    d += "C" + (h[1].x + wide * .4) + " " + h[1].y + " " + (px - 60) + " " + (h[1].y - 30) + " " + px + " " + (h[1].y + 30) + "L" + px + " " + py;          // and back on the next cloth, above the first words
+    px = W + 40; py = end.t + (phone ? 26 : 34); d += "C" + (h[1].x + wide * .4) + " " + h[1].y + " " + (px - 60) + " " + (h[1].y - 30) + " " + px + " " + (h[1].y + 30) + "L" + px + " " + py; } else to(W + 40, end.t + (phone ? 26 : 34));          // and back on the next cloth, above the first words
     edge = true; pair(4);
     var n = box(next), ex = phone ? W / 2 - 24 : n.l + 30, r = phone ? 20 : 25, ey = n.t - r - (phone ? 26 : 34), last = box(bands[3]);
     if (phone) pair(6);
@@ -84,7 +83,7 @@
 
   /* the studs' label */
   var pin = bench.querySelector("[data-bn-pin]");
-  if (pin) {
+  if (pin && pin.querySelector("a")) {
     var dot = pin.querySelector("button"), label = pin.querySelector("a");
     var open = function (on) { pin.classList.toggle("is-open", on); dot.setAttribute("aria-expanded", on || window.innerWidth >= 900 ? "true" : "false"); };
     open(false);
@@ -95,9 +94,9 @@
   if (reduce) return;
 
   items.forEach(function (li) { M.onArrive(li, function (o) { if (!o.instant) li.classList.add("is-rubbed"); }); });
-  var hung = hangs[0].parentNode;
-  hung.classList.add("is-waiting");
-  M.onArrive(hung, function (o) {
+  var hung = hangs[0] && hangs[0].parentNode; /* the jhumkas are not always in the shop */
+  if (hung) hung.classList.add("is-waiting");
+  if (hung) M.onArrive(hung, function (o) {
     hung.classList.remove("is-waiting");
     if (o.instant) hung.classList.add("is-still"); else { hung.classList.add("is-in"); setTimeout(function () { hung.classList.remove("is-in"); hung.classList.add("is-still"); }, 3700); }
   });
@@ -118,7 +117,7 @@
     return WIDE.map(function (p) { return { x: (ph ? (p[0] / 100 * 1536 - 716) / 819 : p[0] / 100) * w, y: p[1] / 100 * h }; });
   }, 11);
   var GEMS = [[50, 40], [26, 31], [73, 31], [38, 27], [61, 27], [24, 47], [74, 47], [40, 53], [62, 53], [50, 21], [49, 60], [50, 82], [29, 82], [72, 82], [38, 94], [61, 94]];  // % of one jhumka
-  twinkle(hung.querySelector("canvas"), word, function () {
+  if (hung) twinkle(hung.querySelector("canvas"), word, function () {
     return hangs.reduce(function (l, im) { return l.concat(GEMS.map(function (g) { return { x: im.offsetLeft + g[0] / 100 * im.offsetWidth, y: im.offsetTop + g[1] / 100 * im.offsetHeight }; })); }, []);
   }, 9);
 })();

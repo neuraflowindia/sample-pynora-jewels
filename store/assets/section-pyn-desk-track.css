@@ -7,13 +7,10 @@
 @media (min-width: 900px) { .dkt .dk-scene__img { object-position: 60% 62%; } .dkt .dk-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(250 240 224 / .66), rgb(250 240 224 / 0) 52%); } }
 
 /* ---------- Her dates ---------- */
-.dkd-kinds { display: flex; width: max-content; max-width: 100%; padding: 4px; border-radius: 999px; background: rgb(255 253 248 / .75); box-shadow: inset 0 0 0 1px rgb(180 142 82 / .6); }
-.dkd-kinds button { appearance: none; border: 0; background: none; cursor: pointer; min-height: 44px; padding: 0 22px; border-radius: 999px; font: 600 16.5px/1 var(--f-text); color: var(--ink-2); transition: background-color .2s, color .2s; }
-.dkd-kinds button[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; }
 .dkt-set { display: flex; justify-content: center; align-items: end; gap: 16px 24px; flex-wrap: wrap; }
 .dkt-f { display: grid; gap: 7px; font: 600 16px/1.3 var(--f-text); } .dkt-f .pyn-input { width: 208px; min-height: 52px; font-size: 18px; font-variant-numeric: lining-nums; } .dkt-f.is-pin .pyn-input { width: 168px; } .dkt-f[hidden] { display: none; }
+.dkt-m { flex-basis: 100%; margin-top: -4px; font: 600 16px/1.4 var(--f-text); color: var(--crimson); text-align: center; } .dkt-m:empty { display: none; }
 .dkt-thread { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 58px 0 0; padding: 0; list-style: none; text-align: center; }
-html.js .dkt-thread[data-off] { display: none; }
 .dkt-thread li { position: relative; padding: 58px 12px 0; }
 /* the string between two steps: small pearls, close together */
 .dkt-thread li:not(:last-child)::before { content: ""; position: absolute; left: calc(50% + 26px); right: calc(-50% + 26px); top: 12px; height: 16px; background: radial-gradient(circle at 42% 34%, #FFF 0 1.4px, #F6EAD2 3px, #D9C394 6px, #A88950 7px, transparent 7.6px) 0 50% / 17px 16px round; filter: drop-shadow(0 3px 2px rgb(var(--oxblood) / .22)); }
@@ -33,7 +30,7 @@ html.js .dkt-thread[data-off] { display: none; }
 @media (max-width: 899px) {
   .dk-open.dkt { padding-top: 0; } .dkt .dk-scene { position: relative; inset: auto; height: 224px; margin: 0 calc(-1 * var(--side)) 14px; -webkit-mask: linear-gradient(#000 76%, transparent); mask: linear-gradient(#000 76%, transparent); } .dkt .dk-scene__img { width: 124%; max-width: none; margin-left: -24%; object-position: 50% 50%; }
   .dkt .dk-order { margin-top: 18px; }
-  .dkt-set { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 12px; } .dkd-kinds { grid-column: 1 / -1; width: 100%; } .dkd-kinds button { flex: 1; padding: 0 8px; } .dkt-f .pyn-input, .dkt-f.is-pin .pyn-input { width: 100%; font-size: 17px; }
+  .dkt-set { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 12px; } .dkt-f .pyn-input, .dkt-f.is-pin .pyn-input { width: 100%; font-size: 17px; } .dkt-m { grid-column: 1 / -1; text-align: right; } .dkt-m.is-day { text-align: left; }
   .dkt-thread { grid-template-columns: minmax(0, 1fr); margin: 34px 0 0; text-align: left; } .dkt-thread li { padding: 0 0 30px 62px; min-height: 74px; } .dkt-thread li:last-child { padding-bottom: 0; min-height: 0; }
   .dkt-thread i { left: 6px; margin: 0; width: 32px; height: 32px; } .dkt-thread li:not(:last-child)::before { left: 15px; right: auto; top: 42px; bottom: 6px; width: 14px; height: auto; background-size: 14px 15px; background-position: 50% 0; }
   .dkt-s { font-size: 21px; } .dkt-w { margin: 2px 0 0; max-width: none; min-height: 0; font-size: 17px; } .dkt-w.is-date { font-size: 18.5px; }

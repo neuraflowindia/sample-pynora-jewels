@@ -106,3 +106,5 @@ html.js .pyn-cd__arch[data-arrive="doors"]:not(.is-in):not(.is-done) .pyn-cd__fl
 @media (prefers-reduced-motion: reduce) {
   .pyn-cd *, .pyn-cd *::after { animation: none !important; transition: none !important; }
 }
+/* a very narrow window (a laptop zoomed to 400 %) */
+@media (max-width: 350px) { .pyn-cd__item, .pyn-cd__item:nth-child(2) { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .pyn-cd__item:nth-child(2) .pyn-cd__arch { order: 0; } .pyn-cd__words { justify-items: center; } }

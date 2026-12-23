@@ -126,7 +126,8 @@ html.js .pyn-nk__set[data-later] { display: none; }
   .pyn-nk { --h: 0px; --S: 348px; --top: 30px; --W: 400px; min-height: 0; padding: 0 0 34px; background: linear-gradient(180deg, #EDE1D6 0, #EADBD0 60px, #EADBD0 330px, var(--silk) 470px); }
   .pyn-nk__in { height: auto; display: flex; flex-direction: column; align-items: stretch; }
   .pyn-nk__words { position: absolute; left: var(--side); top: 24px; width: 112px; }
-  .pyn-nk__words .pyn-eyebrow--hi { font-size: 15px; margin-bottom: 3px; white-space: nowrap; } .pyn-nk__words .pyn-eyebrow { font-size: 13px; letter-spacing: .1em; margin-bottom: 5px; } .pyn-nk__words .pyn-h1 { font-size: 29px; line-height: 1.1; } .pyn-nk__words .pyn-line { display: none; }
+  .pyn-nk__words .pyn-eyebrow { font-size: 15px; letter-spacing: .05em; margin-bottom: 3px; } .pyn-nk__words .pyn-eyebrow--hi { font-size: 18px; letter-spacing: 0; white-space: nowrap; } .pyn-nk__words .pyn-h1 { font-size: 29px; line-height: 1.1; } .pyn-nk__words .pyn-line { display: none; }
+  .pyn-nk__words .pyn-tolist { display: block; width: 108px; margin: -4px -8px -12px; } .pyn-nk__words .pyn-tolist .pyn-ico { display: inline-block; vertical-align: -4px; }
   .pyn-nk__stage { position: relative; left: 0; right: 0; top: 0; height: var(--S); margin: 0; overflow: clip; mask-image: linear-gradient(180deg, #000 calc(100% - 15px), transparent); }
   .pyn-nk__cam { scale: var(--z, 1); transition: scale .5s var(--ease); }
   /* when she steps right back for the longest necklace, the photograph's own lower edge melts into the silk */
@@ -153,3 +154,5 @@ html.js .pyn-nk__set[data-later] { display: none; }
   .pyn-nk-head { padding: 34px 0 8px; } .pyn-nk-head .pyn-h2 { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .pyn-nk :is(.pyn-nk__cam, .pyn-nk__wear img, .pyn-nk__strand, .pyn-nk__thread) { transition: none; } }
+/* a very narrow window (a laptop zoomed to 400 %) */
+@media (max-width: 350px) { .pyn-nk__ask { grid-template-columns: minmax(0, 1fr); } .pyn-nk__necks { flex-wrap: wrap; } .pyn-nk__neck { flex: 1 0 30%; } }

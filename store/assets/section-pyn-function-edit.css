@@ -3,7 +3,7 @@
    the right. ONE ground for the whole section (warm ivory, the day's motifs drifting in the side space); the words never
    change colour. The day's colour lives inside the stage: a tinted mount behind the picture crossfades (800 ms; the
    Wedding mount is her crimson with the gold lattice, contained in the mount), and the giant day word takes the day's
-   colour and swaps letter by letter. The picture crossfades with a 40 px slide (520 ms). The frame is 15 % smaller than
+   colour and swaps letter by letter. The new picture is drawn across the old one (520 ms). The frame is 15 % smaller than
    round 2: height min(62svh, 630px). Only transform and opacity move. */
 .pyn-fe { --fh: min(62svh, 630px); --pic-w: calc((var(--fh) - 10px) * .8 + 10px); --gs: 140px; --gh: calc(var(--gs) - 46px); --mb: 36px;
   background:
@@ -78,9 +78,9 @@
 .pyn-fe__giant { position: absolute; left: 50%; top: 0; translate: -50% 0; margin: 0; white-space: nowrap; line-height: 1; font-size: var(--gs);
   color: var(--day-c, #C0841F); user-select: none; display: grid; }
 .pyn-fe__w { grid-area: 1 / 1; justify-self: center; }
-.pyn-fe__w.is-leaving { opacity: 0; transition: opacity .2s var(--ease); }
+.pyn-fe__w.is-leaving { opacity: 0; transition: opacity .16s var(--ease); }
 .pyn-fe__w > span { display: inline-block; }
-.pyn-fe__w.is-new > span { animation: fe-letter 420ms var(--ease) calc(var(--i, 0) * 24ms) both; }
+.pyn-fe__w.is-new > span { animation: fe-letter 420ms var(--ease) calc(160ms + var(--i, 0) * 24ms) both; }
 @keyframes fe-letter { from { opacity: 0; translate: 0 12px; } }
 .pyn-fe__grid[data-day="haldi"] { --day-c: #BE8220; }
 .pyn-fe__grid[data-day="mehndi"] { --day-c: #6B7838; }
@@ -109,21 +109,25 @@
 .pyn-fe__chip.is-l .pyn-fe__pill { left: 8px; }
 .pyn-fe__chiplink { display: inline-flex; align-items: center; min-height: 44px; padding-right: 8px; text-decoration: none; color: var(--ink);
   font: 600 15px/1.2 var(--f-text); border-radius: 999px; }
-.pyn-fe__cp { color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; white-space: pre; }
+.pyn-fe__cdot { color: var(--crimson); white-space: pre; }
+.pyn-fe__cp { color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; }
 .pyn-fe__chiplink:hover .pyn-fe__cn { text-decoration: underline; text-decoration-color: rgb(158 27 50 / .4); text-underline-offset: 4px; }
 .pyn-fe__pill .pn-heart, .pyn-fe__pill .pyn-bagbtn { width: 36px; height: 36px; position: relative; box-shadow: 0 0 0 1px rgb(176 144 90 / .5); }
 .pyn-fe__pill .pn-heart::after, .pyn-fe__pill .pyn-bagbtn::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
 
-/* ---------- Day change: the picture crossfades with a 40 px slide (520 ms); the chips fade out and in ---------- */
-.pyn-fe__pic { transition: transform .52s var(--ease-travel), opacity .52s var(--ease-travel); }
-.pyn-fe__say { transition: transform .45s var(--ease), opacity .4s var(--ease); }
+/* ---------- Day change: the new picture is drawn across the old one like a curtain (520 ms), so there is never one face
+   showing through another; the old words leave before the new ones come; the chips fade out and in ---------- */
+.pyn-fe__pic { clip-path: inset(-80px); transition: clip-path 0s linear .54s, opacity 0s linear .54s; }
+.pyn-fe__day.is-on .pyn-fe__pic { z-index: 2; transition: clip-path .52s var(--ease-travel), opacity 0s; }
+.pyn-fe__say { transition: transform .15s var(--ease), opacity .15s var(--ease); }
+.pyn-fe__day.is-on .pyn-fe__say { transition: transform .4s var(--ease), opacity .3s var(--ease); }
 .pyn-fe__dot, .pyn-fe__stem, .pyn-fe__pill { transition: opacity .2s var(--ease); }
-.pyn-fe__day.is-next .pyn-fe__pic { transform: translateX(40px); opacity: 0; }
-.pyn-fe__day.is-past .pyn-fe__pic { transform: translateX(-40px); opacity: 0; }
+.pyn-fe__day.is-next .pyn-fe__pic { clip-path: inset(-80px -80px -80px 100%); opacity: 0; }
+.pyn-fe__day.is-past .pyn-fe__pic { clip-path: inset(-80px 100% -80px -80px); opacity: 0; }
 .pyn-fe__day.is-next .pyn-fe__say { transform: translateY(10px); opacity: 0; }
 .pyn-fe__day.is-past .pyn-fe__say { transform: translateY(-10px); opacity: 0; }
 .pyn-fe__day:not(.is-on) :is(.pyn-fe__dot, .pyn-fe__stem, .pyn-fe__pill) { opacity: 0; }
-.pyn-fe__day.is-on .pyn-fe__say { transition-delay: .12s; }
+.pyn-fe__day.is-on .pyn-fe__say { transition-delay: .16s; }
 .pyn-fe__day.is-on :is(.pyn-fe__dot, .pyn-fe__stem, .pyn-fe__pill) { transition: opacity .3s var(--ease); transition-delay: calc(.34s + var(--k) * .1s); }
 .pyn-fe__day.no-t, .pyn-fe__day.no-t * { transition: none !important; }
 /* The first chips wait for the section's own arrival */
@@ -148,24 +152,25 @@ html.js .pyn-fe:not(.is-arrived) .pyn-fe__mounts { opacity: 0; translate: 0 18px
   .pyn-fe__nav { grid-row: 3; margin: 22px calc(-1 * var(--side)) 0; padding: 0 12px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .pyn-fe__nav::-webkit-scrollbar { display: none; }
   .pyn-fe__tabs { width: 100%; min-width: 340px; }
-  .pyn-fe__tab { font-size: 14px; min-height: 56px; gap: 12px; }
+  .pyn-fe__tab { font-size: 15px; min-height: 56px; gap: 12px; }
   .pyn-fe__say { grid-row: 4; margin-top: 16px; gap: 8px; justify-items: center; text-align: center; }
   .pyn-fe .pyn-dayline { font-size: 17px; }
   .pyn-fe__look { touch-action: pan-y; }
   .pyn-fe__mounts { left: -22px; right: -22px; top: calc(var(--gh) + 44px); border-radius: 20px; }
-  .pyn-fe__pill { height: 44px; padding: 0 3px 0 12px; gap: 2px; }
+  .pyn-fe__pill { height: 46px; padding: 0 4px 0 16px; gap: 2px; }
   .pyn-fe__chip.is-r .pyn-fe__pill { right: -14px; }
   .pyn-fe__chip.is-l .pyn-fe__pill { left: -14px; }
-  .pyn-fe__chiplink { font-size: 13px; min-height: 44px; padding-right: 4px; }
+  /* two short lines, the name and its price, so they can be read without filling the picture's whole width */
+  .pyn-fe__chiplink { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 15px; line-height: 1.15; min-height: 44px; padding-right: 6px; }
+  .pyn-fe__cdot { display: none; }
   .pyn-fe__pill .pn-heart, .pyn-fe__pill .pyn-bagbtn { width: 34px; height: 34px; }
   .pyn-fe__pill .pn-heart svg, .pyn-fe__pill .pyn-bagbtn svg { width: 17px; height: 17px; }
   .pyn-fe__pill .pn-heart::after, .pyn-fe__pill .pyn-bagbtn::after { inset: -5px; }
-  .pyn-fe__day.is-next .pyn-fe__pic { transform: translateX(28px); }
-  .pyn-fe__day.is-past .pyn-fe__pic { transform: translateX(-28px); }
 }
 
 /* Under the device's reduced-motion setting a chosen day simply crossfades (no slide) */
 @media (prefers-reduced-motion: reduce) {
-  .pyn-fe__day.is-next .pyn-fe__pic, .pyn-fe__day.is-past .pyn-fe__pic, .pyn-fe__day.is-next .pyn-fe__say, .pyn-fe__day.is-past .pyn-fe__say { transform: none; }
+  .pyn-fe__day.is-next .pyn-fe__pic, .pyn-fe__day.is-past .pyn-fe__pic { clip-path: none; transition: opacity .3s linear; }
+  .pyn-fe__day.is-next .pyn-fe__say, .pyn-fe__day.is-past .pyn-fe__say { transform: none; }
   .pyn-fe__bead { transition: none; }
 }

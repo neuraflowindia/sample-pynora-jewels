@@ -36,7 +36,10 @@
     li.classList.remove("is-swinging"); void li.offsetWidth; li.classList.add("is-swinging");
     clearTimeout(li._t); li._t = setTimeout(function () { li.classList.remove("is-swinging"); }, 2650);
   }
-  function mummy(p) { $("[data-ear-mummy]").href = "https://wa.me/?text=" + encodeURIComponent(W.mummy.replace("{name}", p.name) + "\n" + Store.price(p.price) + "\n" + window.PynUtil.pieceLink(p)); }
+  function mummy(p) { $("[data-ear-mummy]").href = "https://wa.me/?text=" + encodeURIComponent(W.mummy.replace("{name}", p.name) + "\n" + Store.said(p) + "\n" + window.PynUtil.pieceLink(p)); }
+  // a pair that has sold, or that the shop no longer shows, leaves the stand
+  taps = taps.filter(function (b) { var p = Store.get(b.getAttribute("data-ear")); if (p && p.spec && !p.soldOut) return true; b.closest("li").remove(); return false; });
+  if (!taps.length) { sec.remove(); return; }
   // on a phone the two arrows beside the name go to the lighter and the heavier pair (the stand hangs lightest first)
   var steps = $$("[data-ear-step]"), order = taps.map(function (b) { return b.getAttribute("data-ear"); });
   function ends(id) { var i = order.indexOf(id); steps.forEach(function (s) { var n = i + Number(s.getAttribute("data-ear-step")); s.setAttribute("aria-disabled", String(n < 0 || n >= order.length)); }); }
@@ -51,7 +54,7 @@
     taps.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ear") === id ? "true" : "false"); });
     set("[data-ear-name]", p.name); set("[data-ear-g]", s.weight); set("[data-ear-v]", v.t); set("[data-ear-l]", v.l);
     set("[data-ear-drop]", s.drop + " cm"); set("[data-ear-back]", W.studs.indexOf(id) > -1 ? W.backs.stud : W.backs.long);
-    set("[data-ear-chain]", s.chain ? W.chain.yes : W.chain.no); set("[data-ear-price]", Store.price(p.price)); set("[data-ear-coins]", W.coins[coinWords(s.weight)]);
+    set("[data-ear-chain]", s.chain ? W.chain.yes : W.chain.no); $("[data-ear-price]").innerHTML = Store.cost(p); set("[data-ear-coins]", W.coins[coinWords(s.weight)]);
     ["[data-ear-name]", "[data-ear-see]", "[data-ear-worn]"].forEach(function (q) { $(q).setAttribute("href", p.url); });
     $("[data-ear-add]").setAttribute("data-add", id);
     mummy(p); ends(id);
@@ -67,12 +70,13 @@
       if (need > 0) window.scrollTo({ top: window.scrollY + need, behavior: reduce ? "auto" : "smooth" });
     }
   });
-  // a heavier earring hangs lower in the balance: each picture keeps its own height there (13.3 units a cm)
+  // a heavier earring hangs lower in the balance: each picture keeps its own height there (11.8 units a cm)
   var hang = $("[data-ear-hang]");
-  function sizeHang() { var p = Store.get((taps.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || taps[0]).getAttribute("data-ear")); hang.setAttribute("height", Math.max(34, p.spec.drop * 15.6).toFixed(0)); }
+  function sizeHang() { var p = Store.get((taps.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || taps[0]).getAttribute("data-ear")); hang.setAttribute("height", Math.max(34, p.spec.drop * 11.8).toFixed(0)); }
   new MutationObserver(sizeHang).observe(hang, { attributes: true, attributeFilter: ["href"] });
 
   var first = taps.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || taps[0], fp = Store.get(first.getAttribute("data-ear"));
+  if (first.getAttribute("aria-pressed") !== "true") show(fp.id);
   mark(first.closest("li")); sizeHang(); mummy(fp); ends(fp.id);
   // the balance weighs the pair that is chosen when it comes into view (on a phone she may have picked another one by then)
   if (M.onArrive) M.onArrive(scale, function (o) {

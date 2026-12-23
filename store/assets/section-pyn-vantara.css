@@ -1,6 +1,6 @@
 /* Section 5 · Vantara (chunk 23c §5.5 with §17 rows 5, 13, 15): a jewelled garden in daylight, the page's deep green band.
    Layout (data-layout="stage", words left): the words in the left column (eyebrow "Our signature line", Vantara with
-   "everyday luxury" beneath in the collections' script, the line, Made to order and Explore Vantara), the two gold vine
+   "everyday luxury" beneath in the collections' script, the line, Explore Vantara and the way to Made for you), the two gold vine
    drawings rising behind and beside them at low strength; the collar centre-right, min(48svh, 470px) tall; Find the frog
    on the right. No blur behind the words and no blurred leaves (round 3, his notes W12–W14).
    Ground: deep sage (#45553F), lifting to #5A6950 only in a pool behind the collar; Pattern A in gold (quieter, never gone,
@@ -118,8 +118,6 @@ html.js .pyn-vantara__vines:not(.is-in):not(.is-done) :is(.dt, .ey) { opacity: 0
 .pyn-vantara__dot, .pyn-frog__dot { color: var(--gold-light); }
 @media (hover: hover) and (pointer: fine) { :is(.pyn-vantara__name, .pyn-frog__name):hover .pyn-name { text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 5px; text-decoration-thickness: 1px; } }
 .pyn-vantara__acts { display: flex; align-items: center; justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
-.pyn-vantara__chip { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; color: #FBF2E6; font-size: 12.5px; letter-spacing: .12em;
-  box-shadow: inset 0 0 0 1px rgb(230 211 166 / .8); background: rgb(30 40 26 / .18); }
 .pyn-vantara :focus-visible { outline-color: var(--gold-light); }
 
 

@@ -190,6 +190,7 @@ html.js .pyn-kw__stage.is-waiting .pyn-note { transform: translateX(-50%) transl
   .pyn-note__pic { width: 68px; top: -14px; right: 12px; }
   .pyn-note__who { margin-top: 10px; padding-top: 8px; }
   .pyn-note__piece-name { font-size: 15.5px; }
+  .pyn-kw__lbl, .pyn-note__more, .pyn-note__town, .pyn-note__occ { font-size: 15px; } .pyn-kw__lbl { letter-spacing: .1em; } .pyn-note__more, .pyn-note__occ { letter-spacing: .02em; text-transform: none; }
   .pyn-note[data-slot="-1"] { --x: -20px; --y: 10px; } .pyn-note[data-slot="1"] { --x: 20px; --y: 10px; }
   .pyn-note[data-slot="-2"] { --x: -36px; --y: 20px; } .pyn-note[data-slot="2"] { --x: 36px; --y: 20px; }
 }

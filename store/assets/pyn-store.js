@@ -16,16 +16,25 @@
      gift(note) → { who, mail, say, whole }: what a gift card's line, "For Simran, simran@mail.com: Happy birthday", says;
        whole: the address has the right shape · giftLine({ who, mail, say }) → that line · isMail(text)
      openCard({ key } | { amount, note }) → the gift card's own page, showing that line of the bag or starting a new card
+     A piece with choices of its own (colour, finish …, up to Shopify's three; piece.options) works the same: "size" is then
+       Shopify's name for the whole choice, "2.4 / Red", and piece.combos holds each one's price, picture and whether it is there.
+     combo(piece, size) → that one of them, or null · sizesOf(piece) → the ring or bangle sizes it is there in, or null · hers(piece) →
+       her size among them, or "" · says(piece, size) → "Size 12", "Size 2.4 · Red" · asks(piece) → the
+       words that ask for it · cost(piece) → its price as HTML: "From " when its choices differ, and the price before it
+     said(piece) → the same price in a sentence or a message: "from ₹1,500" · together(ids) → what several cost: "₹8,900", or "From ₹8,900"
+       while one of them still has a choice to make that changes its price (addAll asks for that choice before it goes in)
      size("ring" | "bangle") → her size or null · setSize(kind, value) (remembered on the device; empty forgets it)
      note() → the order's gift note · setNote(text) (an empty note removes it)
      farPrice → what one order abroad costs to send (PYN_FAR) · far() → what of it this bag adds: farPrice once she has said
        that she lives outside India, else 0
      cards() → true when the bag holds nothing but gift cards
+     sold(line) → true when that piece, or that size of it (piece.gone), has sold since it went in: the line stays, says so,
+       is in no sum, and Checkout waits until it is off or has another size (askSold(line) → Divi's WhatsApp, with the piece)
      on("saved" | "bag" | "note" | "size" | "added", fn) → a function that stops listening. "added" comes after every
        add() or addAll() that went in, from any page: fn(store, { ids, opener, lines }), lines: the bag's lines that
        grew, with the size each went in with. pyn-added.js answers it in words
-   Checkout: every <button data-checkout> opens the shop's own checkout, for every bag: ready pieces, made to order, gift
-   cards, India and abroad. In Shopify the theme's pyn-cart.js does it; where the checkout cannot be reached, one line says so.
+   Checkout: every <button data-checkout> opens the shop's own checkout, for every bag: pieces, gift cards, India
+   and abroad. In Shopify the theme's pyn-cart.js does it; where the checkout cannot be reached, one line says so.
    Every button.pn-heart[data-save] and button.pyn-bagbtn[data-add] (with data-add-size="2.6" where the button already
    says the size) on the page is wired here by delegation, so copies added later (the strip's copies, later sections)
    work too; hearts with the same id are kept in step.
@@ -65,14 +74,33 @@
   function giftLine(g) { var who = [g.who, g.mail].filter(Boolean).join(", "); return (who ? "For " + who + (g.say ? ": " : "") : "") + (g.say || ""); }
   function goes(note) { return gift(note).whole; } /* the card has somewhere to go */
   function makes(p, size) { return !!(p && p.sizes && size != null && p.sizes.indexOf(String(size)) !== -1); }
+  function went(p, size) { return !!(p && p.gone && size != null && p.gone.indexOf(String(size)) !== -1); } /* a size that has sold */
   function clampQty(n) { return Math.max(1, Math.min(MAX_QTY, parseInt(n, 10) || 1)); }
   function makeLine(id, o) {
     var p = byId[id], amount = isCard(p) ? Math.round(Number(o.amount)) || 0 : 0;
-    var l = { id: id, qty: clampQty(o.qty), size: makes(p, o.size) ? String(o.size) : null, amount: amount > 0 ? amount : null, note: tidy(o.note) };
-    l.key = id + (l.size ? "|" + l.size : "") + (l.amount ? "|" + l.amount : "") + (l.note ? "|" + hash(l.note) : "");
+    var l = { id: id, qty: clampQty(o.qty), size: makes(p, o.size) || went(p, o.size) ? String(o.size) : null, amount: amount > 0 ? amount : null, note: tidy(o.note) };
+    l.key = id + (l.size ? "|" + (/^[\w.]+$/.test(l.size) ? l.size : hash(l.size)) : "") + (l.amount ? "|" + l.amount : "") + (l.note ? "|" + hash(l.note) : "");
     return l;
   }
-  function unit(l) { return l.amount || (byId[l.id] ? byId[l.id].price : 0); }
+  function combo(p, size) { return p && p.combos && size != null && p.combos.filter(function (c) { return c.name === String(size); })[0] || null; }
+  function unit(l) { var p = byId[l.id], c = combo(p, l.size); return l.amount || (c ? c.price : p ? p.price : 0); }
+  function says(p, size) {
+    var c = p && p.options && combo(p, size), named = function (v) { return /size/i.test(v) ? v : "Size " + v; };
+    if (!size) return "";
+    return c ? c.values.map(function (v, i) { return p.options[i] && p.options[i].size ? named(v) : v; }).join(" · ") : named(size);
+  }
+  /* the ring or bangle sizes a piece can be bought in now, whatever else she chooses with them; null when it has none */
+  function sizesOf(p) {
+    if (!p || !p.sizes) return null; if (!p.options) return p.sizes;
+    var at = -1, out = []; p.options.forEach(function (o, i) { if (o.of) at = i; }); if (at < 0) return null;
+    p.combos.forEach(function (c) { if (c.on && out.indexOf(c.values[at]) === -1) out.push(c.values[at]); }); return out;
+  }
+  function hers(p) { /* her own size, where this piece comes in it */
+    var all = sizesOf(p), z = all && api.size(p.sizeOf || p.options.filter(function (o) { return o.of; })[0].of); return z && all.indexOf(z) !== -1 ? z : "";
+  }
+  function asks(p) { return p && p.options && !p.options.every(function (o) { return o.size; }) ? "Choose yours" : "Pick your size"; }
+  function sold(l) { var p = byId[l.id]; return !!p && (!!p.soldOut || went(p, l.size)); }
+  function live() { return state.bag.filter(function (l) { return !sold(l); }); }
   function copy(l) { return { key: l.key, id: l.id, qty: l.qty, size: l.size, amount: l.amount, note: l.note, price: unit(l) }; }
   /* puts a line in: an equal line already there takes its quantity, else it goes in at its place (the end by default) */
   function place(list, l, at) {
@@ -110,8 +138,11 @@
 
   var fmt = (window.Intl && Intl.NumberFormat) ? new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }) : null;
   function price(n) { n = Math.round(Number(n) || 0); return "₹" + (fmt ? fmt.format(n) : String(n)); }
-  /* a price that came down: the one before it, struck through (piece.was; n pieces). "" when there is none */
-  function was(p, n) { return p && p.was > p.price ? ' <s class="pyn-was"><span class="pyn-vh">before </span>' + price(p.was * (n || 1)) + "</s>" : ""; }
+  /* a price that came down: the one before it, struck through (piece.was; n pieces, in the size or colour chosen). "" when there is none */
+  function was(p, n, size) { var c = combo(p, size) || p; return c && c.was > c.price ? ' <s class="pyn-was"><span class="pyn-vh">before </span>' + price(c.was * (n || 1)) + "</s>" : ""; }
+  function cost(p) { return (p.from ? "From " : "") + price(p.price) + was(p); }
+  function said(p) { return (p.from ? "from " : "") + price(p.price); }
+  function together(ids) { var ps = ids.map(function (id) { return byId[id]; }).filter(Boolean); return (ps.some(function (p) { return p.from; }) ? "From " : "") + price(ps.reduce(function (n, p) { return n + p.price; }, 0)); }
 
   /* by key; a plain id while only one line has it */
   function line(key) {
@@ -120,12 +151,16 @@
     return hits.length === 1 ? hits[0] : null;
   }
   function cancelled() { var e = new Error("not chosen yet"); e.cancelled = true; return e; }
+  /* the size that needs no asking: the one given, her own, or the only one the piece was ever made in */
+  function knows(p, given) {
+    var hers = p.sizeOf && api.size(p.sizeOf);
+    return makes(p, given) ? String(given) : makes(p, hers) ? hers : p.options && p.combos.length === 1 && p.sizes[0] || "";
+  }
   /* the size a piece goes in with: the one given, her own, or the one she picks in the size sheet */
   function sizeFor(id, given, opener) {
     var p = byId[id];
     if (!p || !p.sizes) return Promise.resolve(null);
-    if (makes(p, given)) return Promise.resolve(String(given));
-    if (makes(p, api.size(p.sizeOf))) return Promise.resolve(api.size(p.sizeOf));
+    var known = knows(p, given); if (known) return Promise.resolve(known);
     if (!window.PynSize) return Promise.reject(new Error("no size sheet"));
     return window.PynSize.ask(id, opener).then(function (size) { if (!size) throw cancelled(); return size; });
   }
@@ -138,6 +173,15 @@
     get: function (id) { return byId[id] || null; },
     price: price,
     was: was,
+    cost: cost,
+    said: said,
+    together: together,
+    combo: combo,
+    says: says,
+    asks: asks,
+    knows: knows,
+    sizesOf: sizesOf,
+    hers: hers,
     isSaved: function (id) { return state.saved.indexOf(id) !== -1; },
     toggleSave: function (id) {
       if (!byId[id]) return false;
@@ -149,7 +193,7 @@
     bag: function () { return state.bag.map(copy); },
     count: function () { return state.bag.reduce(function (s, l) { return s + l.qty; }, 0); },
     /* what the shop takes off the whole bag by itself, as Shopify answers it: [{ title, amount }] (pyn-cart.js) */
-    offers: function () { return state.bag.length ? state.offers.slice() : []; },
+    offers: function () { return state.bag.length && !state.bag.some(sold) ? state.offers.slice() : []; }, /* with a sold piece still in it, Shopify reckons that one too */
     setOffers: function (list) {
       list = (list || []).filter(function (o) { return o.amount > 0; });
       if (JSON.stringify(list) === JSON.stringify(state.offers)) return;
@@ -160,11 +204,16 @@
     },
     /* what she pays: the pieces, less the offers, with delivery abroad */
     total: function () { return Math.max(0, api.subtotal() - api.offers().reduce(function (s, o) { return s + o.amount; }, 0)) + api.far(); },
-    subtotal: function () { return state.bag.reduce(function (s, l) { return s + unit(l) * l.qty; }, 0); },
+    subtotal: function () { return live().reduce(function (s, l) { return s + unit(l) * l.qty; }, 0); },
+    sold: sold,
+    askSold: function (l) {
+      var p = byId[l.id], U = window.PynUtil;
+      return U.waUrl("Hi Divi, the " + p.name + (!p.soldOut && l.size ? p.options ? " (" + says(p, l.size) + ")" : " in size " + l.size : "") + " has sold. What do you have that is close to it?\n" + U.pieceLink(p));
+    },
     farPrice: PYN_FAR,
     far: function () {
       var A = window.PynArrives;
-      return state.bag.length && !api.cards() && A && A.place().abroad ? PYN_FAR : 0;
+      return live().some(function (l) { return !isCard(byId[l.id]); }) && A && A.place().abroad ? PYN_FAR : 0;
     },
     gift: gift,
     giftLine: giftLine,
@@ -182,8 +231,7 @@
       var p = byId[id];
       if (isCard(p) && !goes(o.note)) { api.openCard({ amount: o.amount, note: o.note }); return Promise.reject(cancelled()); }
       if (!p.sizes) return Promise.resolve(go(null)); /* in the bag at once, as before */
-      if (makes(p, o.size)) return Promise.resolve(go(o.size));
-      if (makes(p, api.size(p.sizeOf))) return Promise.resolve(go(api.size(p.sizeOf)));
+      if (knows(p, o.size)) return Promise.resolve(go(knows(p, o.size)));
       return sizeFor(id, null, o.opener).then(go);
     },
     addAll: function (ids, opener) {
@@ -240,6 +288,13 @@
   window.PynStore = api;
 
   /* ---------- Checkout ---------- */
+  /* a piece that has sold comes out first, by her own hand: the button says so and her place goes to that line */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-checkout]"), l = b && state.bag.filter(sold)[0]; if (!l) return;
+    e.preventDefault(); e.stopPropagation(); tell(b.parentElement, "Remove the sold piece first.");
+    var row = Array.prototype.filter.call(document.querySelectorAll("[data-sold]"), function (r) { return r.getClientRects().length; })[0];
+    if (row) { row.scrollIntoView({ block: "center", behavior: reduce.matches ? "auto" : "smooth" }); var off = row.querySelector("[data-off], [data-bag-remove]"); if (off) off.focus({ preventScroll: true }); }
+  }, true);
   /* a gift card with nowhere to go asks for its address first, on its own page */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-checkout]"), l = b && state.bag.filter(function (x) { return isCard(byId[x.id]) && !goes(x.note); })[0]; if (!l) return;
@@ -267,11 +322,12 @@
 
   /* Another tab changed the list or the bag: follow it. The browser's Back may also show a page as she left it, with the
      bag as it was then: read it again */
-  function again() { load(); emit("saved"); emit("bag"); emit("note"); emit("size"); }
+  function again(names) { load(); names.forEach(function (n) { emit(n); }); }
   window.addEventListener("storage", function (e) {
-    if (e.key === KEYS.saved || e.key === KEYS.bag || e.key === KEYS.note || e.key === KEYS.sizes || e.key === null) again();
+    var k = e.key, all = ["saved", "bag", "note", "size"];
+    if (k === null) again(all); else if (k === KEYS.bag) again(["bag", "note"]); else if (k === KEYS.saved) again(["saved"]); else if (k === KEYS.note) again(["note"]); else if (k === KEYS.sizes) again(["size"]);
   });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) again(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) again(["saved", "bag", "note", "size"]); });
 
   /* ---------- Hearts (I2): every heart with the same id in step ---------- */
   function syncHearts(scope) {
@@ -320,11 +376,11 @@
     clearTimeout(note._pynHide);
     note._pynHide = setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 3000);
   }
-  function failed(btn) {
+  function failed(btn, err) {
     btn.classList.remove("is-shake"); void btn.offsetWidth;
     if (!reduce.matches) btn.classList.add("is-shake");
     setTimeout(function () { btn.classList.remove("is-shake"); }, 260);
-    tell(btn.closest(".pyn-card") || btn.parentElement, "Couldn't add. Try again.");
+    tell(btn.closest(".pyn-card") || btn.parentElement, err && err.sold ? "Just sold" : "Couldn't add. Try again.");
   }
 
   /* Bubble phase, so a section that cancels a click (the strip after a drag) can stop it first */
@@ -344,7 +400,7 @@
       bagBtn._pynBusy = true;
       var p;
       try { p = Promise.resolve(api.add(bagBtn.getAttribute("data-add"), { size: bagBtn.getAttribute("data-add-size"), opener: bagBtn })); } catch (err) { p = Promise.reject(err); }
-      p.then(function () { added(bagBtn); }, function (err) { if (!(err && err.cancelled)) failed(bagBtn); })
+      p.then(function () { added(bagBtn); }, function (err) { if (!(err && err.cancelled)) failed(bagBtn, err); })
         .then(function () { bagBtn._pynBusy = false; });
     }
   });

@@ -8,7 +8,7 @@
   function lit(a, way) { all(".pyn-jrs__arch").forEach(function (g) { g.classList.toggle("is-lit", a !== null && +g.getAttribute("data-arch") === a); }); all('[data-steps="' + way + '"] li').forEach(function (l) { l.classList.toggle("is-lit", a !== null && +l.getAttribute("data-arch") === a); }); }
   function walk(way) {
     timers.forEach(clearTimeout); timers = [];
-    var path = way === "in" ? [0, 1, 2, 3, 4] : [4, 3, 1, 0];
+    var path = way === "in" ? [0, 1, 2, 3, 4] : [4, 3, 0];
     if (M && M.reduce) { lit(way === "in" ? 4 : 4, way); return; }
     path.forEach(function (a, i) { timers.push(setTimeout(function () { lit(a, way); }, 150 + i * 620)); });
     timers.push(setTimeout(function () { lit(4, way); }, 150 + path.length * 620 + 500));

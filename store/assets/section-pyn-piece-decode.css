@@ -74,7 +74,7 @@ html.js .pyn-ppd__pt:not(.is-on) .pyn-ppd__s { opacity: .82; }
 html.js .pyn-ppd__pt.is-on .pyn-ppd__s { transition: opacity .4s var(--ease-out) .08s; }
 
 /* the leader: a thin gold line from the chosen line's number to its pin (laptops) */
-.pyn-ppd__leader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none;
+.pyn-ppd__leader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; /* under the glass */
   opacity: var(--h2-ui, 1); transition: opacity .25s var(--ease); }
 /* gold reads on both the sage and the cream picture; a faint dark halo keeps it clear over the piece */
 .pyn-ppd__leader path { fill: none; stroke: #C9A266; stroke-width: 1.25; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1px rgb(30 22 10 / .35)); }
@@ -107,7 +107,7 @@ html:not(.js) :is(.pyn-ppd__img--back, .pyn-ppd__pin[data-face="back"], .pyn-ppd
 .pyn-ppd__pin { position: absolute; z-index: 3; width: 32px; height: 32px; translate: -50% -50%; border-radius: 50%; border: 0; padding: 0; cursor: pointer; pointer-events: auto;
   background: rgb(255 253 248 / .96); color: var(--ink); font: 600 14.5px/1 var(--f-text); font-variant-numeric: lining-nums; display: grid; place-items: center;
   box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 4px rgb(255 253 248 / .45), 0 3px 8px -1px rgb(40 20 10 / .45);
-  transition: background-color .22s var(--ease-out), color .22s var(--ease-out), scale .22s var(--ease-out), box-shadow .22s var(--ease-out); }
+  transition: background-color .22s var(--ease-out), color .22s var(--ease-out), scale .22s var(--ease-out), box-shadow .22s var(--ease-out), opacity .3s var(--ease-out); }
 .pyn-ppd__pin::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
 .pyn-ppd__pin::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--gold-hi); opacity: 0; pointer-events: none; }
 .pyn-ppd__pin:hover { scale: 1.08; }
@@ -115,6 +115,7 @@ html:not(.js) :is(.pyn-ppd__img--back, .pyn-ppd__pin[data-face="back"], .pyn-ppd
 .pyn-ppd__pin[aria-pressed="true"] { z-index: 4; background: linear-gradient(160deg, var(--gold-hi), var(--gold) 60%, #A07C43); color: var(--ink);
   box-shadow: 0 0 0 1.5px #FFF8EE, 0 0 0 5px rgb(226 199 142 / .45), 0 4px 10px -1px rgb(40 20 10 / .5); }
 html.js .pyn-ppd__pin:not(.is-shown) { display: none; }
+.pyn-ppd.has-lens.is-arrived .pyn-ppd__pin.is-under:not(:focus-visible) { opacity: 0; pointer-events: none; }
 
 /* ---------- The guided lens: 180 px, 1.6×, a gold rim, beside the chosen pin ---------- */
 .pyn-ppd__lens { position: absolute; left: 0; top: 0; z-index: 2; width: var(--lens); height: var(--lens); border-radius: 50%; pointer-events: none;
@@ -182,7 +183,7 @@ html.js .pyn-ppd:not(.is-arriving):not(.is-arrived) .pyn-ppd__pic .pn-fsvg :is(.
 @media (max-width: 899px) {
   .pyn-ppd { --lens: 120px; --fm-mount: 5px; padding: 56px var(--side) 64px; min-height: 0; }
   .pyn-ppd__head { margin-bottom: 24px; }
-  .pyn-ppd .pyn-eyebrow { font-size: 13px; }
+  .pyn-ppd .pyn-eyebrow { font-size: 15px; }
   .pyn-ppd .pyn-eyebrow--hi { font-size: 20px; }
   .pyn-ppd .pyn-h2 { font-size: 30px; }
   .pyn-ppd .pyn-line { font-size: 16.5px; }

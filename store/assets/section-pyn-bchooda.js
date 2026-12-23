@@ -7,7 +7,7 @@
   function names() { try { return ((JSON.parse(window.sessionStorage.getItem("pyn.stack.v1") || "null") || {}).on || []).map(Store.get).filter(Boolean); } catch (e) { return []; } }
   function write() {
     var on = names();
-    ask.href = on.length ? U.waUrl(ask.getAttribute("data-stack") + "\n" + on.map(function (p) { return p.name + " · " + Store.price(p.price); }).join("\n")) : plain;
+    ask.href = on.length ? U.waUrl(ask.getAttribute("data-stack") + "\n" + on.map(function (p) { return p.name + " · " + Store.said(p); }).join("\n")) : plain;
   }
   ["pointerdown", "focus", "click"].forEach(function (e) { ask.addEventListener(e, write); });
   write();

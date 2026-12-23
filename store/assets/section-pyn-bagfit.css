@@ -39,6 +39,8 @@
 .pyn-bagfit__thing { z-index: 3; pointer-events: none; rotate: calc(var(--ar) * 1deg); filter: drop-shadow(0 1px 1px rgb(82 46 12 / .45)) drop-shadow(3px 6px 6px rgb(82 46 12 / .32)); }
 .pyn-bagfit__thing svg { width: 100%; height: 100%; overflow: visible; }
 .pyn-bagfit__thing.is-in { translate: calc(var(--dx) * var(--cm)) calc(var(--dy) * var(--cm)); rotate: calc(var(--dr) * 1deg); filter: drop-shadow(0 1px 1px rgb(82 46 12 / .5)); }
+/* the bag is whole again: nothing of what lies in it shows past its corners */
+.pyn-bagfit__thing { transition: opacity .3s; } .pyn-bagfit__table.is-whole .pyn-bagfit__thing.is-in { opacity: 0; transition-delay: .35s; }
 
 /* the answer */
 .pyn-bagfit__bar { order: 4; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; min-height: 104px; padding: 12px 18px 12px 30px; border-radius: 22px; background: rgb(255 253 248 / .93); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), var(--sh-card); }
@@ -61,7 +63,7 @@
 html:not(.js) .pyn-bagfit__pick { display: none; }
 
 @media (max-width: 899px) {
-  .pyn-bagfit { --cm: min(calc((100vw - 32px) / 33.4), 11.6px, max(8.8px, calc((100svh - 247px) / 46.3))); --stage-w: 33; --stage-h: 46.3; --bag-x: 16.5; --bag-y: 24; padding: 36px 16px 0; overflow: visible; } .pyn-bagfit .pyn-tb { margin-inline: -16px; }
+  .pyn-bagfit { --cm: min(calc((100vw - 32px) / 33.4), 11.6px, max(8.8px, calc((100svh - 272px) / 46.3))); --stage-w: 33; --stage-h: 46.3; --bag-x: 16.5; --bag-y: 24; padding: 36px 16px 0; overflow: visible; } .pyn-bagfit .pyn-tb { margin-inline: -16px; }
   .pyn-bagfit__silk { background: radial-gradient(90% 40% at 50% 38%, rgb(255 250 238 / .8), rgb(255 250 238 / 0) 78%), url("pyn-champagne-silk-960.webp") 60% 50% / cover; }
   .pyn-bagfit__head { order: 0; justify-self: center; text-align: center; margin: 0; } .pyn-bagfit__pick { order: 1; grid-template-columns: repeat(6, auto); justify-content: stretch; gap: 2px; scroll-margin-top: 70px; }
   .pyn-bagfit__bag { grid-template-rows: 44px auto; min-width: 46px; padding: 5px 0 6px; font-size: 15px; letter-spacing: -.02em; border-radius: 12px; } .pyn-bagfit__bag img { height: calc(var(--ph) * 44px); }
@@ -77,3 +79,4 @@ html:not(.js) .pyn-bagfit__pick { display: none; }
   .pyn-bagfit__bar { min-height: 0; padding: 0; margin: 4px 0 8px; background: none; box-shadow: none; justify-content: center; } .pyn-bagfit__say { display: flex; } .pyn-bagfit__name, .pyn-bagfit__answer, .pyn-bagfit__size, .pyn-bagfit__buy { display: none; } .pyn-bagfit__mummy { min-height: 44px; }
   .pyn-bagfit__yours { margin-top: 2px; font-size: 17px; }
 }
+@media (max-width: 350px) { .pyn-bagfit__pick { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pyn-bagfit__bag { min-width: 0; font-size: 13.5px; } }

@@ -24,8 +24,6 @@
 .pyn-vtp__w { padding: 18px 6px 0; }
 .pyn-vtp__name { display: inline-block; text-decoration: none; font-size: 25px; line-height: 1.2; } .is-small .pyn-vtp__name { font-size: 22px; }
 .pyn-vtp__facts { margin-top: 5px; font: 400 16.5px/1.45 var(--f-text); color: var(--ink-2); font-variant-numeric: lining-nums; }
-.pyn-vtp__when { font: 500 15.5px/1.45 var(--f-text); color: var(--gold-text); } .pyn-vtp__when.is-made { color: var(--sage-deep); font-weight: 600; }
-.pyn-vtp__when.is-made::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 0 100% 0 100%; background: var(--sage-deep); vertical-align: 0; }
 .pyn-vtp__buy { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; } .pyn-vtp__buy .pyn-price { font-size: 21px; }
 @media (hover: hover) and (pointer: fine) { .pyn-vtp__card:hover .pn-img { scale: 1.035; } .pyn-vtp__card:hover .pyn-vtp__pic { box-shadow: var(--sh-hover); } .pyn-vtp__name:hover { color: var(--crimson); } }
 html.js [data-arrive="step"]:not(.is-in):not(.is-done) { opacity: 0; translate: 0 34px; }
@@ -41,7 +39,7 @@ html.js [data-arrive="step"]:not(.is-in):not(.is-done) { opacity: 0; translate: 
   .pyn-vtp__card.is-big { max-width: none; } .pyn-vtp__col .pyn-vtp__card.is-small { width: 100%; display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 16px; align-items: center; }
   .pyn-vtp__card.is-small .pyn-vtp__w { padding: 0; } .pyn-vtp__card.is-small .pyn-vtp__heart { top: 12px; right: auto; left: 104px; width: 40px; height: 40px; }
   .pyn-vtp__col.is-right .pyn-vtp__card.is-small { grid-template-columns: minmax(0, 1fr) 158px; } .pyn-vtp__col.is-right .pyn-vtp__card.is-small .pyn-vtp__link { order: 2; } .pyn-vtp__col.is-right .pyn-vtp__card.is-small .pyn-vtp__heart { left: auto; right: 12px; }
-  .pyn-vtp__name { font-size: 23px; } .is-small .pyn-vtp__name { font-size: 20px; } .pyn-vtp__facts { font-size: 16px; line-height: 1.38; } .pyn-vtp__when { font-size: 15px; line-height: 1.35; margin-top: 3px; } .is-small .pyn-vtp__buy { gap: 8px 14px; margin-top: 8px; }
+  .pyn-vtp__name { font-size: 23px; } .is-small .pyn-vtp__name { font-size: 20px; } .pyn-vtp__facts { font-size: 16px; line-height: 1.38; } .is-small .pyn-vtp__buy { gap: 8px 14px; margin-top: 8px; }
   .is-big .pyn-vtp__buy { justify-content: space-between; } .pyn-vtp__buy .pyn-price { font-size: 19px; }
 }
 @media (max-width: 899px) { .pyn-vtp .pyn-vtp__name { padding-block: 10px; margin-block: -10px; } }

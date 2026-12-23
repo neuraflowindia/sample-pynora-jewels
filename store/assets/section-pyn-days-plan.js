@@ -16,15 +16,14 @@
     if (!on) return '<li class="dz-row is-off"><img class="dz-pouch" src="assets/pyn-pouch-' + d.id + '.webp" alt=""><div class="dz-row__w"><h3>' + esc(d.name) + '</h3><button class="dz-row__day" type="button" data-day-on="' + d.id + '" aria-pressed="false">' + ico("plus") + esc(P.add.replace("{day}", d.low)) + "</button></div></li>";
     return '<li class="dz-row' + (a.length ? "" : " is-empty") + '" data-row="' + d.id + '"><img class="dz-pouch" src="assets/pyn-pouch-' + d.id + '.webp" alt=""><div class="dz-row__w"><h3>' + esc(d.name) + "</h3>" +
       (a.length ? '<ul role="list">' + a.map(function (id) { var p = Store.get(id), once = D.first(id) !== d.id;
-        return '<li class="dz-it"><a class="dz-it__t" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p) + '</a><span><a href="' + esc(p.url) + '">' + esc(p.name) + "</a><em>" + (once ? esc(P.once) : Store.price(p.price) + (p.madeToOrder ? " · " + esc(P.made) : "")) + '</em></span><button class="dz-x" type="button" data-out="' + id + '" data-from="' + d.id + '" aria-label="' + esc(P.remove + " " + p.name + ", " + d.name) + '">' + ico("x") + "</button></li>"; }).join("") + "</ul>"
+        return '<li class="dz-it"><a class="dz-it__t" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + thumb(p) + '</a><span><a href="' + esc(p.url) + '">' + esc(p.name) + "</a><em>" + (once ? esc(P.once) : Store.cost(p)) + '</em></span><button class="dz-x" type="button" data-out="' + id + '" data-from="' + d.id + '" aria-label="' + esc(P.remove + " " + p.name + ", " + d.name) + '">' + ico("x") + "</button></li>"; }).join("") + "</ul>"
         : '<p class="dz-row__none"><span>' + esc(P.none) + '</span> <a class="pyn-link" href="#' + d.id + '">' + esc(P.choose) + '<span class="pyn-vh"> ' + esc(d.low) + "</span>" + ico("arrow") + "</a></p>") +
       "</div></li>";
   }
-  function line(made, S) {
-    var n = D.need(made), by = D.orderBy(S.date, made); if (n === null) return P.askDays; if (by >= D.today()) return P.by.replace("{by}", fmt(by));
+  function line(S) {
+    var n = D.need(), by = D.orderBy(S.date); if (n === null) return P.askDays; if (by >= D.today()) return P.by.replace("{by}", fmt(by));
     var to = D.plus(D.today(), n), at = win.PynArrives && win.PynArrives.place ? win.PynArrives.place() : null;
     if (to <= S.date) return P.now.replace("{to}", fmt(to));
-    if (made && D.plus(D.today(), 28) > S.date) return P.lateMade; /* no time left to make it, so collecting it would not help */
     return at && at.abroad ? P.lateFar : P.late;
   }
   function late(t) { return esc(t).replace("{ask}", '<a href="' + esc(D.ask(W.open.soonSay)) + '" target="_blank" rel="noopener" data-soon>' + esc(P.lateAsk) + "</a>"); }
@@ -40,10 +39,9 @@
     var S = D.get(), ids = D.ids(), f = document.activeElement, keep = f && box.contains(f) ? f.getAttribute("data-from") || f.getAttribute("data-day-on") : null;
     box.innerHTML = D.days.map(row).join("");
     if (keep) { var n = box.querySelector('[data-row="' + keep + '"] button, [data-row="' + keep + '"] .pyn-link, [data-day-on="' + keep + '"]'); if (n) n.focus({ preventScroll: true }); }
-    var made = ids.filter(function (id) { return Store.get(id).madeToOrder; }), stock = ids.length - made.length;
-    ready.innerHTML = S.date && ids.length ? "<h3>" + esc(P.ready) + "</h3>" + (made.length ? "<p><b>" + esc(P.made) + "</b>" + late(line(true, S)) + "</p>" : "") + (stock ? "<p><b>" + esc(P.stock) + "</b>" + late(line(false, S)) + "</p>" : "") : "";
+    ready.innerHTML = S.date && ids.length ? "<h3>" + esc(P.ready) + "</h3><p>" + late(line(S)) + "</p>" : "";
     acts.innerHTML = ids.length ?
-      '<p class="dz-total"><span>' + esc(P.total) + "<em>" + esc(ids.length === 1 ? P.piece : P.pieces.replace("{n}", ids.length)) + '</em></span><b class="pyn-price">' + Store.price(D.total()) + "</b></p>" +
+      '<p class="dz-total"><span>' + esc(P.total) + "<em>" + esc(ids.length === 1 ? P.piece : P.pieces.replace("{n}", ids.length)) + '</em></span><b class="pyn-price">' + Store.together(D.ids()) + "</b></p>" +
       '<button class="pyn-btn pyn-btn--crimson" type="button" data-all>' + ico("bag") + "<span>" + esc(P.bag) + "</span></button>" + '<div class="dz-send"><a class="pyn-btn pyn-btn--line-dark" target="_blank" rel="noopener" data-to="mummy" href="https://wa.me/?text=' + encodeURIComponent(D.message(P.toMummy, true)) + '">' + wa() + esc(P.mummy) + '</a><a class="pyn-btn pyn-btn--line-dark" target="_blank" rel="noopener" data-to="divi" href="' + esc(U.waUrl(D.message(P.toDivi, true))) + '">' + wa() + esc(P.divi) + "</a></div>" :
       '<button class="pyn-btn pyn-btn--crimson" type="button" data-fill>' + esc(P.fill) + "</button>";
     bagged();

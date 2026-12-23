@@ -9,6 +9,8 @@
   var form = document.querySelector("[data-dkq-form]"), box = document.querySelector("[data-dkq]"), U = window.PynUtil; if (!form || !box) return;
   var input = form.querySelector("input"), n = document.querySelector("[data-dkq-n]"), none = box.querySelector("[data-dkq-none]"), wa = box.querySelector("[data-dkq-wa]"), jump = document.querySelector(".dkq-jump");
   var skip = /^(a|an|the|is|are|am|was|do|does|did|i|im|me|my|we|our|us|it|its|this|that|these|you|your|she|her|can|could|will|would|shall|should|to|of|for|in|on|at|by|with|from|and|or|but|so|what|how|when|if|be|been|there|here|have|has|had|get|got|any|some|want|need|know|tell|please|pls|hi|hello|divi|kya|hai|hain|ho|ka|ki|ke|ko|se|main|mein|mai|mujhe|aap|ap|yeh|ye|toh|to|bhi|na)$/;
+  /* what she calls the same thing: "shipping" is asked and answered as "delivery" */
+  var SAME = { shipping: "delivery", delivry: "delivery", delivary: "delivery" };
   function words(t) { return t.toLowerCase().replace(/[’']/g, "").split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean); }
   var qs = Array.prototype.map.call(box.querySelectorAll(".dkq-q"), function (d, i) { return { el: d, home: d.parentNode, i: i, ask: words(d.querySelector("summary").textContent), names: words(d.getAttribute("data-words")), far: words(d.querySelector(".dkq-a").textContent) }; });
   var groups = Array.prototype.slice.call(box.querySelectorAll(".dkq-g")), raw = wa ? wa.getAttribute("data-wa") : "", found = box.querySelector("[data-dkq-found]");
@@ -34,7 +36,7 @@
     return out;
   }
   function find() {
-    var typed = input.value.trim(), keys = words(typed).filter(function (w) { return !skip.test(w); }), on = keys.length > 0, got = on ? search(keys, words(typed)) : { list: [] }, hits = got.list;
+    var typed = input.value.trim(), keys = words(typed).filter(function (w) { return !skip.test(w); }).map(function (w) { return SAME[w] || w; }), on = keys.length > 0, got = on ? search(keys, words(typed)) : { list: [] }, hits = got.list;
     qs.forEach(function (q) { q.home.appendChild(q.el); q.el.open = on && q === hits[0]; });
     hits.forEach(function (q) { found.appendChild(q.el); });
     groups.forEach(function (g) { g.hidden = on; }); found.hidden = !hits.length;

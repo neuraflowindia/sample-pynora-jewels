@@ -14,7 +14,10 @@
     function write(s, t) { all(s, function (x) { x.textContent = t; }); }
     var DATA = JSON.parse($("[data-rt-data]").textContent), reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var face = $("[data-rt-face]"), band = $("[data-rt-band]"), hand = $("[data-rt-hand]"), on = (window.PynSizeFor && DATA[window.PynSizeFor.piece.id] ? window.PynSizeFor.piece.id : sec.getAttribute("data-first")), run = null;
-    var slots = Array.prototype.slice.call(sec.querySelectorAll("[data-rt-put]"));
+    /* a ring the shop no longer shows leaves the tray; with none left there is nothing to try */
+    var slots = Array.prototype.slice.call(sec.querySelectorAll("[data-rt-put]")).filter(function (b) { if (Store.get(b.getAttribute("data-rt-put"))) return true; b.parentNode.remove(); return false; });
+    if (!slots.length) { sec.remove(); return; }
+    if (!Store.get(on)) on = slots[0].getAttribute("data-rt-put");
 
     function scale() {
       var real = S.get(), ppm = S.px(1), line = $("[data-rt-scale]"), b = $("[data-rt-open]"), k = real ? "data-on" : "data-off";
@@ -27,14 +30,14 @@
       sec.style.setProperty("--in", S.RING[at]); c.textContent = c.getAttribute(n ? "data-yours" : "data-any").replace("{n}", at); fit();
     }
     function fit() {
-      var p = Store.get(on), n = Store.size("ring"), f = $("[data-rt-fit]"), k = p.sizes ? "sizes" : "opens";
+      var p = Store.get(on), n = Store.size("ring"), f = $("[data-rt-fit]"), all = Store.sizesOf(p), k = all ? "sizes" : "opens";
       if (!n) { write("[data-rt-fit]", f.getAttribute("data-" + k)); return; }
-      var ok = p.sizes ? p.sizes.indexOf(n) !== -1 : +n >= 10 && +n <= 18;
+      var ok = all ? all.indexOf(n) !== -1 : !!(p.spec && p.spec.fit) && +n >= 10 && +n <= 18;
       write("[data-rt-fit]", f.getAttribute(ok ? "data-yes-" + k : "data-no").replace("{n}", n));
     }
     function words() {
       var p = Store.get(on), d = DATA[on];
-      write("[data-rt-name]", p.name); write("[data-rt-price]", Store.price(p.price));
+      write("[data-rt-name]", p.name); all("[data-rt-price]", function (x) { x.innerHTML = Store.cost(p); });
       write("[data-rt-mm]", $("[data-rt-mm]").getAttribute("data-t").replace("{n}", d.mm)); write("[data-rt-g]", d.g + " g");
       all("[data-rt-add]", function (b) { b.disabled = !!p.soldOut; }); write("[data-rt-addt]", $("[data-rt-addt]").getAttribute(p.soldOut ? "data-sold" : "data-add")); look(p); fit();
       slots.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-rt-put") === on ? "true" : "false"); });

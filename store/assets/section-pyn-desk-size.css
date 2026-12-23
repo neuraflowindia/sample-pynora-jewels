@@ -72,3 +72,4 @@
   .dks-sheet h1 { font: 400 20pt/1.2 var(--f-display); } .dks-sheet h2 { font: 400 14pt/1.2 var(--f-display); margin: 3mm 0 1mm; } .dks-sheet p { margin: 1.5mm 0; }
   .dks-sheet svg text { font-family: var(--f-text); }
 }
+@media (max-width: 370px) { .dks-tbl td { white-space: normal; } .dks-tbl, .dks-tbl--neck, .dks-three .dks-tbl { font-size: 15.5px; } .dks-tbl :is(th, td) { padding-right: 6px; } .dks-tbl--neck td:nth-child(3) { font-size: 15px; } }
