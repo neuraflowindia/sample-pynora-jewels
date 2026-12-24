@@ -1,6 +1,7 @@
 /* Pynora store · the shop's hours (chunk 26 §16): one helper for the home page's Karnal band, the try-on sheet and the
    Visit us page. Reads shop.hours from the page's data (assets/pyn-pieces.json → <script id="pyn-data">):
-     { "open": "11:00", "close": "20:00", "tz": "Asia/Kolkata", "closed": ["2027-01-14", …] }  (closed: whole days off)
+     { "open": "11:00", "close": "20:00", "tz": "Asia/Kolkata", "closed": ["2027-01-14", …], "weekly": "Mo" }
+     (closed: whole days off; weekly: the day of the week it never opens, "Su" … "Sa", or nothing)
    Everything is worked out in Karnal's time (the shop's zone), whatever the visitor's own clock zone.
    window.PynHours:
      now()      → { y, m, d, h, min, t (hours as a decimal), key "YYYY-MM-DD" } in the shop's zone
@@ -13,7 +14,8 @@
      watch(fn)  → calls fn(status) now, every minute and when the tab comes back; returns a function that stops it
      tell(root) → keeps every [data-live] line in root true: its words ([data-live-text]), its dot (.is-open) and, for her
                   who is abroad, the words that say whose clock it is ([data-zone])
-     label(t)   → "8 pm", "11 am", "11:30 am" */
+     label(t)   → "8 pm", "11 am", "11:30 am"
+     everyday   → "every day", or "every day but Monday" where the shop has a weekly day off */
 (function () {
   "use strict";
   var shop = {};
@@ -21,7 +23,11 @@
   var H = shop.hours || {};
   function hm(s, fallback) { var m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? +m[1] + +m[2] / 60 : fallback; }
   var TZ = H.tz || "Asia/Kolkata", OPEN = hm(H.open, 11), CLOSE = hm(H.close, 20);
-  var CLOSED = Array.isArray(H.closed) ? H.closed : [];
+  var CLOSED = (Array.isArray(H.closed) ? H.closed : []).map(function (s) { // 4-3-2027 and 04/03/2027 are the 4th of March
+    var m = /^(\d{1,4})[-\/.](\d{1,2})[-\/.](\d{1,4})$/.exec(s), y = m && m[1].length === 4 ? 1 : 3;
+    return m ? m[y] + "-" + pad(+m[2]) + "-" + pad(+m[4 - y]) : s;
+  });
+  var WEEKLY = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].indexOf(H.weekly);
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function now() {
@@ -42,7 +48,7 @@
   }
   function dateAt(n, i) { return new Date(Date.UTC(n.y, n.m - 1, n.d + i)); }
   function keyOf(date) { return date.toISOString().slice(0, 10); }
-  function isClosedDay(key) { return CLOSED.indexOf(key) !== -1; }
+  function isClosedDay(key) { return CLOSED.indexOf(key) !== -1 || new Date(key + "T00:00:00Z").getUTCDay() === WEEKLY; }
   function isOpen() { var n = now(); return !isClosedDay(n.key) && n.t >= OPEN && n.t < CLOSE; }
   function abroad() { var n = now(), her = new Date(); return n.h !== her.getHours() || n.min !== her.getMinutes(); }
   function fmt(date, opts) { return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, opts)).format(date); }
@@ -86,5 +92,7 @@
     });
   }
 
-  window.PynHours = { now: now, isOpen: isOpen, status: status, days: days, abroad: abroad, watch: watch, tell: tell, label: label, open: OPEN, close: CLOSE, tz: TZ };
+  var everyday = "every day" + (WEEKLY < 0 ? "" : " but " + fmt(new Date(Date.UTC(2023, 0, 1 + WEEKLY)), { weekday: "long" })); // 1 January 2023 was a Sunday
+
+  window.PynHours = { now: now, isOpen: isOpen, status: status, days: days, abroad: abroad, watch: watch, tell: tell, label: label, everyday: everyday, open: OPEN, close: CLOSE, tz: TZ };
 })();

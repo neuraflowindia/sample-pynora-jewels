@@ -24,7 +24,7 @@
 /* the words, stamped in gold on the velvet */
 .pyn-tr__words { align-self: center; padding: 0 clamp(14px, 2vw, 34px); color: #FBF2E6; text-shadow: 0 1px 2px rgb(50 6 18 / .6); }
 .pyn-tr__words :is(.pyn-eyebrow, .pyn-h1) { color: var(--gold-light); }
-.pyn-tr__words .pyn-eyebrow { margin-bottom: 8px; }
+.pyn-tr__words .pyn-eyebrow { margin-bottom: 8px; color: #FFF6EA; }   /* ivory: the small line reads at 4.5 to 1 on the green */
 .pyn-tr__words .pyn-h1 { font-size: clamp(50px, 4vw, 72px); line-height: 1.04; }
 .pyn-tr__words .pyn-line { color: #F8ECDC; margin-top: 12px; }
 
@@ -121,3 +121,4 @@ html.js .pyn-tr__tray:not(.is-in):not(.is-done) .pyn-tr__piece { opacity: 0; }
   .pyn-tr-m--bridal .pyn-tr-m__words { padding: 18px 20px 28px; } .pyn-tr-m__days { gap: 8px; margin: 16px 0 20px; } .pyn-tr-m__days a { padding: 0 15px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .pyn-tr__sun { animation: none; } }
+.pyn-tr-m__days a:focus-visible { outline-color: var(--gold-light); }

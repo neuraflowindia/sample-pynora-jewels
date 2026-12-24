@@ -58,7 +58,7 @@
 .pyn-vtg__cpic { display: block; aspect-ratio: 4 / 5; position: relative; border-radius: 12px; overflow: hidden; background: var(--parchment); }
 .pyn-vtg__cimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
 .pyn-vtg__cw { display: grid; justify-items: start; min-width: 0; padding-right: 4px; }
-.pyn-vtg__cname { text-decoration: none; font-size: 20px; line-height: 1.22; }
+.pyn-vtg__cname { text-decoration: none; font-size: 20px; line-height: 1.22; padding-block: 9px; margin-block: -9px; }
 .pyn-vtg__made { font: 400 15.5px/1.36 var(--f-text); color: var(--ink-2); margin-top: 4px; text-wrap: pretty; }
 .pyn-vtg__pay { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 6px; }
 .pyn-vt-add.pyn-bagbtn { width: auto; height: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; display: inline-flex; color: #FFF8EE; background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); font: 600 15.5px/1 var(--f-text);

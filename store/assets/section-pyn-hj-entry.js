@@ -1,6 +1,7 @@
 /* High Jewels · the entry's cut stone (chunk 28, A1). A canvas over the picture draws the same scene once per facet of a
    large emerald cut centred on her necklace; each facet starts shifted, tilted in brightness, and slides home in 1.5 s
-   (once a visit). As the entry leaves the screen the facets part again into light, tied to the scroll. When nothing is
+   (once a visit). As the entry leaves the screen the facets part again, tied to the scroll: the light only glances across
+   each one, ivory and champagne, so the photograph stays in every facet to the end. When nothing is
    shifted the canvas is off and the picture itself shows. Under reduced motion there is no stone. */
 (function () {
   "use strict";
@@ -41,7 +42,16 @@
     return true;
   }
   var TINT = ["255,255,255", "255,240,206", "255,226,220", "255,250,238"];
-  /* k(f): how far facet f stands off (0 home, 1 away); light: how much of the whole turns to light */
+  var GLANCE = ["255,253,246", "250,238,212", "255,249,236", "244,228,196"];
+  /* leaving: light that glances across a facet from its upper edge, never a flat colour over the picture */
+  function glance(f, n, v) {
+    var xs = f.p.map(function (q) { return q[0]; }), ys = f.p.map(function (q) { return q[1]; }), flip = n % 2;
+    var x0 = Math.max(0, Math.min.apply(0, xs)), x1 = Math.min(W, Math.max.apply(0, xs)), y0 = Math.max(0, Math.min.apply(0, ys)), y1 = Math.min(H, Math.max.apply(0, ys));
+    var l = g.createLinearGradient(flip ? x1 : x0, y0, flip ? x0 : x1, y1), top = Math.min(.5, v * (.2 + .34 * Math.abs(Math.sin(n * 2.4))));
+    l.addColorStop(0, "rgba(" + GLANCE[n % 4] + "," + top.toFixed(3) + ")"); l.addColorStop(.55, "rgba(" + GLANCE[n % 4] + "," + (top * .34).toFixed(3) + ")"); l.addColorStop(1, "rgba(" + GLANCE[n % 4] + "," + (top * .1).toFixed(3) + ")");
+    return l;
+  }
+  /* k(f): how far facet f stands off (0 home, 1 away); light: how much of the whole turns to light (arrival), or null as it leaves */
   function draw(k, light) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
     facets.forEach(function (f, n) {
@@ -51,10 +61,11 @@
       g.closePath(); g.clip();
       g.translate(facets.cx - f.d[0] * off, facets.cy - f.d[1] * off); g.scale(s, s); g.translate(-facets.cx, -facets.cy);
       g.drawImage(scene, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
-      var bright = v * (.16 + .5 * Math.abs(Math.sin(n * 2.4 + v * 2.2))) + light;
-      g.fillStyle = "rgba(" + TINT[n % 4] + "," + Math.min(1, bright).toFixed(3) + ")"; g.fillRect(0, 0, W, H);
+      if (light === null) g.fillStyle = glance(f, n, v);
+      else g.fillStyle = "rgba(" + TINT[n % 4] + "," + Math.min(1, v * (.16 + .5 * Math.abs(Math.sin(n * 2.4 + v * 2.2))) + light).toFixed(3) + ")";
+      g.fillRect(0, 0, W, H);
       g.restore();
-      if (v > .004) { g.strokeStyle = "rgba(255,253,246," + Math.min(.95, v * 1.6).toFixed(3) + ")"; g.lineWidth = 1.25; g.stroke(); }
+      if (v > .004) { g.strokeStyle = "rgba(255,253,246," + Math.min(light === null ? .8 : .95, v * 1.6).toFixed(3) + ")"; g.lineWidth = 1.25; g.stroke(); }
     });
   }
   function on(yes) { cv.classList.toggle("is-on", yes); }
@@ -73,7 +84,7 @@
   function paint() {
     if (arriving || !ready) return;
     var v = M.clamp((leave - .06) / .8); on(v > .004);
-    if (v > .004) draw(function (f, n) { return Math.min(1, v * (1 + .35 * ((n * 5) % 3))); }, v * v * .62);
+    if (v > .004) draw(function (f, n) { return Math.min(1, v * (1 + .35 * ((n * 5) % 3))); }, null);
   }
   function start() { if (ready) return; ready = build(); if (!ready) { show(); return; } if (wait && window.scrollY < 80) arrive(); else show(); M.scrub(sec, function (o) { leave = o.leave; paint(); }); }
   if (img.complete && img.naturalWidth) start(); else { img.addEventListener("load", start); img.addEventListener("error", show); }

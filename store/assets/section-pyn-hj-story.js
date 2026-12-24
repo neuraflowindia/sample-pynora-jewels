@@ -12,7 +12,10 @@
     spots.forEach(function (s, n) {
       var p = s.parentNode.getBoundingClientRect(), x = p.left - b.left + p.width * parseFloat(s.style.left) / 100, y = p.top - b.top + p.height * parseFloat(s.style.top) / 100;
       if (!n) { var under = head.bottom - b.top + 12, hx = p.left - b.left; pts.push([x0, y - (y - under) * (x - x0) / (x - hx)]); }
-      else if (phone) pts.push([n === 1 ? x1 : x0, spots[n - 1].parentNode.getBoundingClientRect().bottom - b.top + 62]);
+      else if (phone) {
+        var edge = n === 1 ? x1 : x0, out = spots[n - 1].parentNode.getBoundingClientRect().bottom - b.top + 62; pts.push([edge, out]);
+        if (n > 1) pts.push([edge, Math.max(out, y + p.height * .14)]);   /* she is in this one: down the side of the screen, then in from below her chin, never across her face */
+      }
       marks.push(pts.length); pts.push([x, y]);
     });
     pts.push([x1, pts[pts.length - 1][1] + (phone ? 70 : b.height * .22)]);

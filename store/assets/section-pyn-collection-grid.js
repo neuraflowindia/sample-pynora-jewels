@@ -53,6 +53,7 @@
   var base, found = null;
   if (isSearch) {
     found = C.search(state.q, Store.pieces);
+    if (!found.q) { state.q = ""; document.documentElement.classList.remove("has-query"); }   /* one letter is not a search yet: the ways in stay */
     base = C.lead(found.pieces, found.pieces.map(function (p) { return p.id; }));   /* the most fitting first */
   } else {
     base = C.lead(C.inList({ type: type, handle: handle }, Store.pieces), (sec.getAttribute("data-lead") || "").split(",").filter(Boolean));
@@ -378,16 +379,24 @@
     var pagesFound = window.PynPages && state.q ? window.PynPages.find(state.q, base.length > 0).slice(0, 4) : [];
     var title = document.querySelector("[data-found]"), qInput = document.querySelector("[data-q]"), ways = document.querySelector("[data-ways]");
     var readEl = $("[data-read]"), restEl = $("[data-rest]"), nohit = $("[data-nohit]");
-    if (qInput) qInput.value = state.q;
+    if (qInput && state.q) qInput.value = state.q;
     if (state.q) {
       title.textContent = C.heading(found, pagesFound.length);
       document.title = title.textContent + " \u00b7 Pynora Jewels & Decor";
       if (ways) ways.hidden = true;
+      /* she asks for a diamond, for gold, for the real thing: what it is made of, before the first card */
+      var made = document.querySelector("[data-true]"), madeOf = window.PynPages ? window.PynPages.truth(found, pagesFound) : "";
+      if (made && madeOf) { made.innerHTML = madeOf; made.hidden = false; }
+    }
+    /* a page that is the very answer ("red lehenga") stands above the cards as one short row; the rest is read after them */
+    var leads = $("[data-lead-page]");
+    if (leads && base.length && !found.info && pagesFound.length && pagesFound[0].lead && !(madeOf && /^help-questions/.test(pagesFound[0].href))) {
+      leads.innerHTML = window.PynPages.card(pagesFound.shift()); leads.hidden = false;
     }
     if (pagesFound.length) {
       readEl.hidden = false;
       $("[data-read-list]").innerHTML = pagesFound.map(window.PynPages.card).join("") + (base.length ? "" :
-        '<li><a class="pyn-read pyn-read--ask" href="' + C.esc(WA("Hi Divi, a question about \u201c" + state.q + "\u201d: ")) + '" target="_blank" rel="noopener"><span class="pyn-read__seal" aria-hidden="true"><svg class="pyn-ico pyn-ico--fill"><use href="#i-wa"/></svg></span>' +
+        '<li><a class="pyn-read pyn-read--ask" href="' + C.esc(WA(found.none && !found.info ? "Hi Divi, I'm looking for \u201c" + state.q + "\u201d." : "Hi Divi, a question about \u201c" + state.q + "\u201d: ")) + '" target="_blank" rel="noopener"><span class="pyn-read__seal" aria-hidden="true"><svg class="pyn-ico pyn-ico--fill"><use href="#i-wa"/></svg></span>' +
         '<span class="pyn-read__words"><span class="pyn-read__name">Ask Divi</span><span class="pyn-read__line">On WhatsApp</span></span><svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>');
       if (found.info || !base.length) { readEl.classList.add("is-first"); sec.insertBefore(readEl, $(".pyn-tools")); }
     }

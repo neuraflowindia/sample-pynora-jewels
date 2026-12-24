@@ -66,16 +66,16 @@
       setTimeout(function () { ready = true; place(); sec.classList.add("has-lens"); }, 1600);
       setTimeout(rest, 2000);
     }
-    /* It plays once the bench is well in view (40 % of it), so the stages are seen; a page opened or flicked past it
-       finishes at once */
+    /* It plays once the bench is well in view (40 % of it, or half the screen where the bench is taller than the screen: a
+       phone on its side), so the stages are seen; a page opened or flicked past it finishes at once */
     if (!reduce && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
+          if (!e.isIntersecting || (e.intersectionRatio < .4 && e.intersectionRect.height < window.innerHeight * .5)) return;
           io.disconnect();
           start((window.PynMotion && window.PynMotion.fast && window.PynMotion.fast()) || e.boundingClientRect.bottom < 0);
         });
-      }, { threshold: .4 });
+      }, { threshold: [0, .1, .2, .3, .4] });
       io.observe(bench);
       if (window.PynMotion && window.PynMotion.onArrive) window.PynMotion.onArrive(bench, function (o) { if (o && o.instant && bench.getBoundingClientRect().bottom < 0) { io.disconnect(); start(true); } });
       window.addEventListener("scroll", function onS() {

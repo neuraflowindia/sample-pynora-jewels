@@ -140,6 +140,7 @@
 .mt-say p { position: relative; padding-left: 28px; font: 500 16.5px/1.4 var(--f-text); color: var(--ink); text-wrap: balance; } .mt-say p + p { margin-top: 5px; }
 .mt-say__day { color: var(--crimson) !important; } .mt-say .mt-dot--day { background: radial-gradient(circle, var(--crimson) 0 2.5px, transparent 3px), conic-gradient(from 22.5deg, var(--gold) 0 12.5%, #E9D09A 0 25%, var(--gold) 0 37.5%, #E9D09A 0 50%, var(--gold) 0 62.5%, #E9D09A 0 75%, var(--gold) 0 87.5%, #E9D09A 0); box-shadow: none; }
 .mt-say .mt-dot { position: absolute; left: 2px; top: 5px; width: 13px; height: 13px; } .mt-say .mt-dot--neck { background: none; box-shadow: none; border: 2px solid var(--gold); border-top-color: transparent; border-radius: 50%; }
+.mt-said:empty, .mt-rows:empty { display: none; }
 .mt-rows { margin: 12px 0 0; border-top: 1px solid rgb(176 144 90 / .4); }
 .mt-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; align-items: center; gap: 0 10px; padding: 5px 0; border-bottom: 1px solid rgb(176 144 90 / .28); }
 .mt-row__t { width: 46px; height: 46px; padding: 4px; border-radius: 10px; background: url("pyn-mt-folds-760.webp") 40% 0 / 300px, var(--c); background-blend-mode: multiply; box-shadow: 0 0 0 1px rgb(176 144 90 / .5); } .mt-row__t img { width: 100%; height: 100%; object-fit: contain; }

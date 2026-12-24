@@ -13,7 +13,7 @@
 .dkm-item:hover .dkm-img { scale: 1.07; }
 .dkm-item[aria-pressed="true"] { color: var(--crimson); box-shadow: 0 0 0 3.5px var(--crimson), 0 6px 14px rgb(63 10 22 / .5); }
 .dkm-item[aria-pressed="true"] .dkm-img { scale: 1.1; } .dkm-item[aria-pressed="true"] .dkm-name::before { background: var(--crimson); box-shadow: inset 0 0 0 1.5px var(--crimson), 0 0 0 3px var(--pearl), 0 0 0 4px var(--crimson); }
-.dkm-item:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 5px; }
+.dkm-item:focus-visible { outline: 3px solid var(--navy); outline-offset: 5px; }
 .dkm-says { margin-top: 30px; padding-top: 24px; background: linear-gradient(90deg, rgb(230 211 166 / .7), rgb(230 211 166 / 0)) 0 0 / 100% 1.5px no-repeat; }
 .dkm-say__t { font: 400 26px/1.25 var(--f-display); color: var(--gold-light); }
 .dkm-say__f { margin-top: 10px; display: inline-block; padding: 4px 14px 5px; border-radius: 999px; font: 600 17px/1.35 var(--f-text); color: var(--crimson-deep); background: var(--gold-light); }

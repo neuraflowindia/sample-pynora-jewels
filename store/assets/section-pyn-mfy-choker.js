@@ -36,7 +36,7 @@
   /* ---------- the phone's line: made from the note, so that it needs no words of its own ---------- */
   var bar = document.createElement("div"), go = $("[data-send]").cloneNode(true), ring = $('#tell a[href^="tel:"]').cloneNode(true);
   bar.className = "pyn-mfy__bar"; bar.inert = true;
-  bar.innerHTML = '<a class="pyn-mfy__said" href="#tell"><span class="pyn-mfy__seal" aria-hidden="true"><i></i></span><span class="pyn-mfy__short"><b></b><span></span></span></a>';
+  bar.innerHTML = '<a class="pyn-mfy__said" href="#tell"><span class="pyn-mfy__seal" aria-hidden="true"><i></i></span><b class="pyn-mfy__short"></b></a>';
   ring.className = "pyn-mfy__ring"; ring.setAttribute("aria-label", ring.querySelector("b").textContent); ring.innerHTML = ring.querySelector("svg").outerHTML; bar.appendChild(ring);
   go.className = "pyn-btn pyn-btn--crimson pyn-mfy__go"; bar.appendChild(go); sec.appendChild(bar);
   if ("IntersectionObserver" in window) (function () {
@@ -100,7 +100,7 @@
   }
   /* the stone she tapped flies to the note and pins it, or to the phone's line (whichever is on the screen) */
   function pin(btn) {
-    function set() { seals.forEach(function (x) { x.classList.toggle("is-empty", !stone); if (stone) { x.firstElementChild.style.backgroundImage = "url(" + stone.gem + ")"; again(x, "is-set"); } }); }
+    function set() { seals.forEach(function (x) { x.classList.toggle("is-empty", !stone); if (stone) { x.firstElementChild.style.backgroundColor = stone.own; x.firstElementChild.style.backgroundImage = "url(" + stone.gem + ")"; again(x, "is-set"); } }); }
     seals[1].classList.toggle("is-empty", !stone);   /* in the phone's line a pearl would only take the name's room */
     var gem = btn && btn.querySelector(".pyn-mfy__gem"), a = gem && gem.getBoundingClientRect(), b = seals.map(function (x) { return x.getBoundingClientRect(); }).filter(function (r) { return r.width && r.top <= window.innerHeight - 40 && r.bottom >= 0; })[0];
     if (!stone || !gem || M.reduce || !gem.animate || !b) { set(); return; }
@@ -128,7 +128,8 @@
     var link = new URL(kind === "piece" ? U.pieceLink(piece) : W.url + (here() ? "?" + here() : ""), location.href).href;
     var url = U.waUrl(copy.textContent.replace(/\s+/g, " ").trim() + "\n" + link), ask = document.querySelector("[data-askdivi]");
     $$("[data-send]").forEach(function (x) { x.href = url; }); if (ask) ask.href = url;
-    bar.querySelector("b").textContent = kind === "piece" ? piece.name : what; bar.querySelector("b + span").textContent = stone ? stone.name : "";
+    /* the phone's line in two words, "Choker, emerald", or the piece's own name (its stone stands beside it) */
+    bar.querySelector("b").textContent = kind === "piece" ? piece.name : what.replace(/^an? /, "").replace(/ (like this|I have in mind)$/, "") + (stone ? ", " + stone.name.split(" ")[0].toLowerCase() : "");
   }
   function address() {
     var q = [piece && kind === "piece" && "piece=" + encodeURIComponent(piece.id), +kind > 0 && "kind=" + kind, here()].filter(Boolean).join("&");

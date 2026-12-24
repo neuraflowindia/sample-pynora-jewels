@@ -1,14 +1,17 @@
 /* Pynora store · "In your bag · See your bag" (chunk 28, fix round). Whatever page a piece went into the bag from, a small
    card comes down from under the header, below the bag, with its picture, its name, the size it went in with, and the way
    to the bag. It listens to PynStore's "added" event, so no page has to do anything. It stays 5 s, or as long as she points at it or has the keyboard
-   in it, takes no focus, and is read out (aria-live). It keeps still when the page itself answers: the bag sheet opens, the
+   in it, takes no focus, and is read out (PynStore.speak). It keeps still when the page itself answers: the bag sheet opens, the
    bag page packs it on the tray, or the same part of the page shows its own way to the bag (data-open-sheet="bag"). */
 (function () {
   "use strict";
   var doc = document, Store = window.PynStore, U = window.PynUtil, Sheets = window.PynSheets;
-  if (!Store || !U || !Sheets || doc.querySelector("[data-bp]")) return;
+  if (!Store || !U || !Sheets) return;
+  /* read out wherever the page does not move her into the bag sheet, which reads itself */
+  Store.on("added", function (s, what) { setTimeout(function () { var p = Store.get(what.ids[0]); if (p && !Sheets.current()) Store.speak("In your bag: " + (what.ids.length > 1 ? what.ids.length + " pieces" : p.name)); }, 60); });
+  if (doc.querySelector("[data-bp]")) return;
   var box = doc.createElement("div"), timer = 0, held = false;
-  box.className = "pyn-added"; box.setAttribute("aria-live", "polite"); box.setAttribute("data-page-part", "");
+  box.className = "pyn-added"; box.setAttribute("data-page-part", "");
   doc.body.appendChild(box);
 
   function hide() { clearTimeout(timer); box.classList.remove("is-on"); }

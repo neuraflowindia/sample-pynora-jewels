@@ -20,7 +20,7 @@
 
 .pyn-vte__words { position: absolute; left: var(--vt-l); left: max(var(--side), calc((100vw - var(--content)) / 2)); top: 50%; translate: 0 -50%; width: min(440px, calc(100% - var(--side) - 8px)); z-index: 2; }
 .pyn-vte__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 clamp(20px, 3.4svh, 40px); font: 500 14.5px/1.3 var(--f-text); color: #F6EBDA; }
-.pyn-vte__crumbs a { color: inherit; text-decoration: none; padding: 4px 0; }
+.pyn-vte__crumbs a { color: inherit; text-decoration: none; padding: 12px 0; margin: -8px 0; }
 .pyn-vte__crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pyn-vte__crumbs [aria-current] { color: var(--gold-light); font-weight: 600; padding: 4px 0; }
 .pyn-vte .pyn-vte__eb { margin-bottom: 10px; }
@@ -72,29 +72,34 @@ html.vt-play .pyn-vte:not(.is-open) .pyn-vte__bough { animation: vte-bough 1500m
   .pyn-vte__acts .pyn-btn { padding-inline: 22px; }
 }
 
-/* ---------- Phone: the picture, then the hedge with its leaves pointing up ---------- */
+/* ---------- Phone: the picture, then the hedge with its leaves pointing up. The first screen shows the piece it sells: her face,
+   both elephants of the collar and the ring stand clear of the leaves, which grow tall only at the sides ---------- */
 @media (max-width: 899px) {
-  .pyn-vte__stage { height: auto; }
-  .pyn-vte__pic { position: relative; left: auto; right: auto; display: block; height: clamp(268px, 45svh, 420px); }
-  .pyn-vte__img { object-position: 50% 34%; }
+  .pyn-vte__stage { height: auto; --pic-h: clamp(286px, 45.8svh, 440px); }
+  .pyn-vte__pic { position: relative; left: auto; right: auto; display: block; height: var(--pic-h); }
+  .pyn-vte__img { object-position: 50% 40%; }
   .pyn-vte__bough { width: 128px; }
   .pyn-vte__edge { display: none; }
-  .pyn-vte__edge-p { display: block; position: absolute; left: 0; top: calc(clamp(268px, 45svh, 420px) - 84px); width: 100%; height: 88px; pointer-events: none; }
+  .pyn-vte__edge-p { display: block; position: absolute; left: 0; top: calc(var(--pic-h) - 94px); width: 100%; height: 104px; z-index: 1; pointer-events: none; }   /* over the hedge, so a leaf's foot is never cut off straight */
   .pyn-vte__hedge { position: relative; width: auto; padding: 0 var(--side) 30px; }
+  .pyn-vte__pattern { -webkit-mask-image: linear-gradient(180deg, transparent 6px, rgb(0 0 0 / .45) 70px); mask-image: linear-gradient(180deg, transparent 6px, rgb(0 0 0 / .45) 70px); }   /* no motif cut through under the leaves */
   .pyn-vte__words { position: relative; left: auto; top: auto; translate: none; width: auto; display: grid; }
   .pyn-vte__crumbs { order: 9; margin: 18px 0 0; font-size: 15px; }
-  .pyn-vte .pyn-eyebrow--hi { margin-bottom: 0; }
+  .pyn-vte .pyn-eyebrow--hi { margin-bottom: 0; padding-top: 3px; }
   .pyn-vte .pyn-vte__eb { display: none; }
   .pyn-vte .pyn-vte__h { font-size: 46px; }
   .pyn-vte__script { font-size: 29px; position: absolute; right: 0; top: 41px; }
-  .pyn-vte .pyn-vte__line { margin-top: 8px; font-size: 17px; line-height: 1.42; }
-  .pyn-vte__acts { margin-top: 16px; flex-wrap: nowrap; gap: 10px; }
+  .pyn-vte .pyn-vte__line { margin-top: 5px; font-size: 17px; line-height: 1.4; }
+  .pyn-vte__acts { margin-top: 12px; flex-wrap: nowrap; gap: 10px; }
   .pyn-vte__acts .pyn-btn { flex: 1; padding-inline: 10px; font-size: 16px; }
-  .pyn-vte__facts { margin-top: 16px; font-size: 15px; letter-spacing: .02em; }
+  .pyn-vte__facts { margin-top: 11px; font-size: 15px; letter-spacing: .02em; }
   .pyn-vte__wears { display: none; }
-  .pyn-vte__curtain { bottom: auto; height: clamp(268px, 45svh, 420px); overflow: hidden; }
+  .pyn-vte__curtain { bottom: auto; height: var(--pic-h); overflow: hidden; }
   .pyn-vte__curtain .is-l { left: 0; }
 }
+/* the narrowest phones: the name and the words after it keep their distance */
+@media (max-width: 374px) { .pyn-vte .pyn-vte__h { font-size: 43px; } .pyn-vte__script { font-size: 26px; top: 40px; } }
+@media (min-width: 600px) and (max-width: 899px) { .pyn-vte__stage { --pic-h: clamp(286px, 58svh, 640px); } }
 @media (prefers-reduced-motion: reduce) { .pyn-vte__curtain { display: none !important; } }
 /* at the smaller laptop the facts end before the hedge's gold stem */
 @media (min-width: 900px) and (max-width: 1360px) { .pyn-vte__facts { letter-spacing: 0; font-size: 14px; } }

@@ -160,15 +160,17 @@
 </div>
 <main id="main" tabindex="-1">
 <section class="pyn-cband pyn-cband--search" data-section="pyn-collection-band" data-ground="ivory" aria-labelledby="cband-h">
-  <script>if (/[?&]q=[^&]/.test(location.search)) document.documentElement.classList.add("has-query");</script>
+  <script>if (/[?&]q=[^&]{2}/.test(location.search)) document.documentElement.classList.add("has-query");</script>
   <div class="pyn-cband__ground" aria-hidden="true"></div>
   <div class="pyn-wrap pyn-cband__in">
     <div class="pyn-cband__head" data-arrive="a3">
       <h1 class="pyn-h1 pyn-cband__title" id="cband-h" data-found>What are you looking for?</h1>
+      <p class="pyn-cband__true" data-true hidden></p>
       <form class="pyn-sform" action="search.html" method="get" role="search">
         <label class="pyn-sform__field"><span class="pyn-vh">Search</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-search"/></svg>
           <input class="pyn-sform__input" type="search" name="q" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-q></label>
         <button class="pyn-sform__go" type="submit"><span class="pyn-vh">Search</span><svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="pyn-sform__panel" data-q-panel hidden><p class="pyn-search__said" role="status" data-q-said></p><ul class="pyn-search__results pyn-plist" role="list" data-q-results></ul></div>
       </form>
     </div>
     <nav class="pyn-cband__ways" aria-label="Ways in" data-ways>
@@ -193,11 +195,13 @@
   <li><a href="search.html?q=ring%20size">Ring size</a></li>
 </ul>
     </nav>
+    <script>if (!document.documentElement.classList.contains("has-query")) document.querySelectorAll(".pyn-cband__ways img").forEach(function (i) { i.loading = "eager"; });</script>
   </div>
 </section>
 <section class="pyn-cgrid" id="pieces" data-section="pyn-collection-grid" data-list="search" data-type="search" data-band="ivory" aria-label="Pieces">
   
   
+  <ul class="pyn-leadpage" role="list" data-lead-page hidden></ul>
   <div class="pyn-tools" data-tools>
     <div class="pyn-tools__in">
       <div class="pyn-tools__filters" role="group" aria-label="Filter" data-filters></div>

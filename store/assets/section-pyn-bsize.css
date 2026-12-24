@@ -43,3 +43,5 @@
   .pyn-bz__head .pyn-eyebrow:not(.pyn-eyebrow--hi) { font-size: 15px; } /* the tray runs from edge to edge: a 2.8 is as wide as the phone itself */
   .pyn-bz__panel { margin-inline: -20px; padding: 16px 20px 10px; border-radius: 0; box-shadow: 0 -1px 0 rgb(226 199 142 / .9), 0 1px 0 rgb(226 199 142 / .9), 0 0 0 6px rgb(255 253 246 / .1); } .pyn-bz__tab { font-size: 16px; } .pyn-bz__dish { height: calc(100vw + 14px); margin-inline: -20px; width: calc(100% + 40px); } .pyn-bz__p { min-height: 0; } .pyn-bz__strip { grid-template-columns: 130px 1fr; }
 }
+/* small lines on the green: ivory, so they read at 4.5 to 1 */
+.pyn-bz .pyn-bz__head .pyn-eyebrow { color: #FFF6EA; } .pyn-bz__o:not([aria-checked="true"]) span { color: #FFF6EA; }

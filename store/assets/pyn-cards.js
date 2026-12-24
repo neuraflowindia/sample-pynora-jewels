@@ -9,7 +9,8 @@
      active(state)         → how many filter values are chosen
      read(query) · write(state) → the address's query, so a filtered page can be shared on WhatsApp
      search(q, pieces)     → what she means by the words she typed (English, Hinglish, Devanagari, prices), the most
-                             fitting pieces first; heading(result) says it in one line; terms(q) its telling words
+                             fitting pieces first; heading(result) says it in one line; truth(result) what it is made of, where she asks for the
+                             real thing; terms(q) its telling words
      card(p, o)            → one Card A <li> (o.deal: the card is dealt in as it arrives; o.i: its place). The category
                              template's rich card (o.rich): one tag (New, else Divi's pick), a short descriptor, Add to
                              bag on the picture (hover), Ask Divi under the price (o.wa makes its WhatsApp link), two dots
@@ -29,7 +30,7 @@
     place: { head: "Head", ears: "Ears", neck: "Neck", wrists: "Wrists", hands: "Hands", carry: "To carry" },
     fn: { haldi: "Haldi", mehndi: "Mehndi", sangeet: "Sangeet", wedding: "Wedding", reception: "Reception" },
     coll: { rangmahal: "Rangmahal", "high-jewels": "High Jewels", vantara: "Vantara" },
-    kind: { necklaces: "Necklaces", earrings: "Earrings", bangles: "Bangles", rings: "Rings", bags: "Bags", gifts: "Gifts" }
+    kind: { necklaces: "Necklaces", earrings: "Earrings", bangles: "Bangles", rings: "Rings", bags: "Bags", gifts: "Gifts", other: "Other jewellery", decor: "Decor" }
   };
   /* Each stone's own small dot (gem colours, read as the stone at a glance) */
   var GEMS = { polki: "#E9E1CF", kundan: "#D8B66E", pearl: "#F4EEE2", emerald: "#2E7A55", ruby: "#A51F3B", amethyst: "#7A4E9C",
@@ -216,7 +217,10 @@
     ["colour", "blue|neela|nila|neeli|nili|neele|navy|navy blue|royal blue|sapphire|neelam|dark blue|नीला|नीली|नीले|नीलम|ब्लू", tint("blue"), "blue"],
     ["colour", "aqua|turquoise|firozi|feroza|firoza|firoji|teal|sky blue|light blue|peacock blue|aasmani|asmani|फिरोजी|फ़िरोज़ी|आसमानी|फिरोजा", tint("aqua"), "aqua"],
     ["colour", "purple|jamuni|jamani|baingani|baigani|lavender|lavendar|lilac|violet|plum|wine|amethyst|जामुनी|बैंगनी|पर्पल", tint("purple"), "purple"],
-    ["colour", "white|safed|safaid|clear|transparent|diamond|american diamond|ad|cz|zircon|heera|hira|solitaire|crystal|सफेद|सफ़ेद|हीरा|डायमंड|क्रिस्टल", tint("white"), "white"],
+    ["colour", "white|safed|safaid|clear|transparent|सफेद|सफ़ेद", tint("white"), "white"],
+    ["stone", "crystal|क्रिस्टल", stone("crystal")],
+    ["stone", "diamond|american diamond|ad|cz|zircon|heera|heere|hira|हीरा|हीरे|डायमंड|अमेरिकन डायमंड", function (p) { return told(p, "american") ? 4 : !has(p.stones, "crystal") ? 0 : p.kind === "bags" ? 1 : 3; }],
+    ["stone", "solitaire|solitare|सॉलिटेयर", function (p) { return /solitaire/.test(p.id) ? 5 : told(p, "american") ? 3 : has(p.stones, "crystal") && p.kind !== "bags" ? 2 : 0; }],
     ["colour", "off white|offwhite|ivory|cream|beige|ऑफ व्हाइट|क्रीम", stone("pearl"), "white"],
     ["colour", "yellow|peela|pila|peeli|pili|mustard|haldi colour|haldi color|marigold|पीला|पीली|पीले", tint("yellow"), "yellow"],
     ["colour", "orange|narangi|peach|coral|kesari|kesariya|rust|नारंगी|संतरी|केसरिया|पीच", tint("orange"), "orange"],
@@ -257,11 +261,13 @@
     ["cheap", "cheap|cheapest|sasta|sasti|saste|affordable|budget|low price|kam daam|sale|discount|offer|sabse sasta|सस्ता|सस्ती|सस्ते", null],
     ["dear", "expensive|costly|mehnga|mehngi|mahanga|premium|luxury|महंगा|महंगी", null],
     ["outfit", "lehenga|lehnga|lehnega|lehanga|lahenga|lehngha|ghagra|saree|sari|saari|dupatta|chunni|suit|salwar|anarkali|gown|blouse|outfit|dress|kurta|sharara|लहंगा|लहंगे|साड़ी|दुपट्टा|सूट|गाउन|ब्लाउज", null],
-    ["info", "size|sizes|size guide|size chart|measure|measurement|ring size|bangle size|fit|return|returns|exchange|refund|cancel|cancellation|made to order|made for you|made for me|can you make|can u make|can divi make|can she make|my colour|my color|own colour|own color|own design|custom|custom made|customise|customize|customised|customized|customisation|customization|bespoke|order pe|banwana|banwani|banwane|apne rang|apne rang mein|apna rang|अपने रंग|अपने रंग में|अपना रंग|बनवाना|बनवानी|बनवाने|ऑर्डर पर|मेड टू ऑर्डर|मेड टु ऑर्डर|कस्टम|delivery|shipping|ship|courier|parcel|track|tracking|order status|my order|mera order|where is my order|cod|cash on delivery|payment|upi|emi|bill|gst|guarantee|guaranty|gaurantee|garantee|warranty|waranty|care|clean|cleaning|polish|tarnish|repair|repairs|broken|broke|toot gaya|fix|address|location|directions|timing|timings|contact|phone|number|whatsapp|call|allergy|nickel|real|asli|nakli|fake|original|hallmark|carat|karat|22k|18k|24k|22kt|18kt|925|kaala|privacy|terms|how|difference|साइज|साइज़|नाप|वापसी|रिटर्न|एक्सचेंज|डिलीवरी|डिलिवरी|गारंटी|गारन्टी|वारंटी|पता|असली|नकली|ऑर्डर", null],
+    ["info", "size|sizes|size guide|size chart|measure|measurement|ring size|bangle size|fit|return|returns|exchange|refund|cancel|cancellation|made to order|made for you|made for me|can you make|can u make|can divi make|can she make|my colour|my color|own colour|own color|own design|custom|custom made|customise|customize|customised|customized|customisation|customization|bespoke|order pe|banwana|banwani|banwane|apne rang|apne rang mein|apna rang|अपने रंग|अपने रंग में|अपना रंग|बनवाना|बनवानी|बनवाने|ऑर्डर पर|मेड टू ऑर्डर|मेड टु ऑर्डर|कस्टम|delivery|shipping|ship|courier|parcel|track|tracking|order status|my order|mera order|where is my order|cod|cash on delivery|payment|upi|emi|bill|gst|guarantee|guaranty|gaurantee|garantee|warranty|waranty|care|clean|cleaning|polish|tarnish|repair|repairs|broken|broke|toot gaya|fix|address|location|directions|timing|timings|contact|phone|number|whatsapp|call|allergy|nickel|real|asli|nakli|fake|original|pure|genuine|hallmark|carat|karat|22k|18k|24k|22kt|18kt|24kt|14kt|20kt|23kt|925|kaala|privacy|terms|how|difference|साइज|साइज़|नाप|वापसी|रिटर्न|एक्सचेंज|डिलीवरी|डिलिवरी|गारंटी|गारन्टी|वारंटी|पता|असली|नकली|ऑर्डर", null],
     ["none", "ear cuff|ear cuffs|earcuff|nath|nathni|nathini|nose ring|nose pin|nosering|nosepin|payal|paayal|pajeb|anklet|anklets|bichiya|bichhiya|toe ring|mangalsutra|mangalsutr|mangal sutra|kamarbandh|kamar bandh|kamarband|waist belt|waist chain|bajuband|baju band|armlet|brooch|watch|mens|men|gents|groom|dulha|rent|rental|on rent|kiraya|नथ|नथनी|पायल|पाजेब|बिछिया|मंगलसूत्र|कमरबंद|बाजूबंद|दूल्हा", null]
   ];
-  var SKIP = "hello hi hey saath sath sang goes suits matching match under wear pahne pehne pehnne for with my a an the and in of on to me i am is it its im need want show buy get have find looking look please pls price prices rate rates cost best beautiful nice good pretty design designs new jewellery jewelry jewellary jwellery jewelery jewels jewel accessories artificial imitation fashion wala wali wale vala vali ka ki ke ko mein main me se hai hain chahiye chaiye dikhao dikhaiye dikha do de aur ya or piece pieces item items collection collections online stone stones nag color colour colours colors rang matching match go goes that which what wear wearing woman women ladies girl girls indian ethnic traditional pynora divi kya kaise kare karna hota liye lie or by at from all some any type style wear combination year under le lena under " +
-    "के की का को में मे से और या है हैं लिए वाला वाली वाले चाहिए दिखाओ ज्वेलरी ज्वैलरी गहने गहना जेवर आभूषण रंग कलर डिजाइन पीस साथ यह मेरी मेरा मेरे एक अच्छा अच्छी";
+  /* of the words above, pieces the shop may have one day: then the piece with such a name is found, and "Nothing for" is not said */
+  var RARE = [/nath|nose ?(ring|pin|stud)|नथ/i, /pa+yal|pajeb|anklet|पायल|पाजेब/i, /bich+iya|toe ?ring|बिछिया/i, /mangal ?sutra?|मंगलसूत्र/i, /kamar ?band|waist ?(belt|chain|band)|hip chain|कमरबंद/i, /baju ?band|armlet|बाजूबंद/i, /brooch|sar(ee|i) pin/i, /ear ?cuff/i];
+  var SKIP = "hello hi hey saath sath sang goes suits matching match under wear pahne pehne pehnne for with my a an the and in of on to me i am is it its im need want show buy get have find looking look please pls price prices rate rates cost best beautiful nice good pretty design designs new jewellery jewelry jewellary jwellery jewelery jewels jewel accessories artificial imitation artificially fashion wala wali wale vala vali ka ki ke ko mein main me se hai hain chahiye chaiye dikhao dikhaiye dikha do de aur ya or piece pieces item items collection collections online stone stones nag color colour colours colors rang matching match go goes that which what wear wearing woman women ladies girl girls indian ethnic traditional pynora divi kya kaise kare karna hota liye lie or by at from all some any type style wear combination year under le lena under " +
+    "के की का को में मे से और या है हैं लिए वाला वाली वाले चाहिए दिखाओ ज्वेलरी ज्वैलरी आर्टिफिशियल इमिटेशन गहने गहना जेवर आभूषण रंग कलर डिजाइन पीस साथ यह मेरी मेरा मेरे एक अच्छा अच्छी";
 
   function flat(s) {
     return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u093c\u200b-\u200d]/g, "")
@@ -297,6 +303,7 @@
   /* prices: a limit ("under 5000", "5k tak", "5000 ke andar", "5000"), a floor ("above 10000"), or both ("5000 to 10000") */
   function prices(q) {
     var s = " " + split(q).map(function (w) { return w.replace(/^(rs|inr)\.?(?=\d)/, ""); }).filter(function (w) { return w !== "rs" && w !== "inr" && w !== "rupees" && w !== "rupaye" && w !== "rupay" && w !== "रुपये" && w !== "रुपए"; }).join(" ") + " ", out = {};
+    s = s.replace(/ (14|18|20|22|23|24) ?k (?=(gold|sona|sone|सोना|सोने|गोल्ड) )/, " $1kt ").replace(/( (?:gold|sona|सोना|गोल्ड) )(14|18|20|22|23|24) ?k (?!tak|ke|se|में|mein)/, "$1$2kt ");   /* 22k gold is a purity, not a price */
     s = s.replace(/ (\d+(?:\.\d+)?) ?(k|hazar|hazaar|hajar|thousand|हजार) /g, function (m, n) { return " " + Math.round(n * 1000) + " "; })
       .replace(/ (\d+(?:\.\d+)?) ?(lakh|lac|लाख) /g, function (m, n) { return " " + Math.round(n * 100000) + " "; });
     var m = s.match(/ (?:between |from )?(\d+) (?:to|se|and|aur|से) (\d{4,}) (?:ke beech |ke bich |के बीच |tak |तक |ke andar )?/);
@@ -311,8 +318,8 @@
 
   function search(q, pieces) {
     lex();
-    var r = { q: String(q || "").trim(), pieces: [], near: false, more: null, info: false, price: null, order: "featured", said: [] }, pr = prices(r.q);
-    if (!r.q) return r;
+    var r = { q: String(q || "").trim(), pieces: [], near: false, more: null, info: false, price: null, order: "featured", said: [], groups: [] }, pr = prices(r.q);
+    if (r.q.length < 2) { r.q = ""; return r; }   /* one letter is not a search yet */
     if (pr.max || pr.min) r.price = { min: pr.min || 0, max: pr.max || 0 };
     var toks = split(pr.rest), rules = [], lost = [], i = 0, names = {};
     pieces.forEach(function (p) { names[p.id] = split(p.name + " " + (p.desc || "") + " " + (p.collections || []).join(" ").replace(/-/g, " ") + " " + (MORE[p.id] || "")); });
@@ -338,7 +345,11 @@
       for (n = Math.min(LONGEST, toks.length - i); n > 0 && !hit; n--) {
         var part = toks.slice(i, i + n), key = part.map(fold).join(" ");
         hit = LEX[key] || (n === 1 && part[0].length > 3 && /s$/.test(part[0]) && (LEX[fold(part[0].slice(0, -1))] || LEX[fold(part[0].replace(/es$/, ""))])) || (n > 1 && LEX[key.replace(/s$/, "")]) || null;
-        if (hit) { add(hit.k, part.join(" ")); i += n; }
+        if (hit) {
+          var said = part.join(" "), rare = hit.k[0] === "none" ? RARE.filter(function (x) { return x.test(said) && pieces.some(function (p) { return x.test(p.name); }); })[0] : null;
+          if (rare) rules.push({ g: "word", w: said, fit: (function (x) { return function (p) { return x.test(p.name) ? 4 : 0; }; })(rare) }); else add(hit.k, said);
+          i += n;
+        }
       }
       if (hit) continue;
       var w = toks[i++];
@@ -366,6 +377,7 @@
 
     function of(g) { return rules.filter(function (x) { return x.g === g; }); }
     var outfit = of("outfit").length > 0, light = of("light").length > 0, heavy = of("heavy").length > 0;
+    var bride = of("outfit").some(function (x) { return /^(le|la|gha|sha|लह)/.test(x.w); });   /* a lehenga is for a wedding: the wedding's pieces lead, the everyday ones come last */
     r.info = of("info").length > 0;
     /* "ring size", "bangle repair": the answer first, then some of what she named */
     if (r.info) toks.concat(split(r.q)).some(function (w) {
@@ -374,6 +386,7 @@
       return !!r.about;
     });
     r.said = rules.map(function (x) { return x.w; });
+    r.groups = rules.map(function (x) { return x.g; });
     if (of("none").length) { r.none = of("none")[0].w; delete r.about; return r; }   /* "nose ring size" is not about rings */
     if (of("cheap").length) r.order = "price-asc"; else if (of("dear").length) r.order = "price-desc";
     var real = rules.filter(function (x) { return x.fit; });
@@ -387,7 +400,7 @@
     if (real.some(function (x) { return x.g !== "who"; })) real = real.filter(function (x) { return x.g !== "who"; });  /* "necklace for mother": the necklaces */
     if (!real.length && !r.price && !light && !heavy && r.order === "featured") {
       if (outfit) r.beside = true, real = [{ g: "place", w: "", fit: function (p) { return has(["neck", "ears", "head", "wrists"], p.place) ? 1 : 0; } }];
-      else if (r.info || lost.length || !toks.length || !/jew|jwel|ज्व|गहन|जेवर|आभूषण|piece|collection|\ball\b|shop|everything/.test(flat(r.q))) return r;
+      else if (r.info || lost.length || !toks.length || !/jew|jwel|ज्व|गहन|जेवर|आभूषण|piece|collection|\ball\b|shop|everything/.test(flat(r.q)) && !trade(toks)) return r;
     }
     if (r.info && lost.length && !of("kind").length) return r;
 
@@ -408,6 +421,7 @@
           s += sum;
         }
         rules.forEach(function (x) { if (x.w && x.w.length > 2 && !(outfit && x.c) && fold(flat(p.name)).indexOf(fold(x.w)) !== -1) s += 3; });
+        if (bride) s += has(p.functions, "wedding") ? 2 : has(p.collections, "rangmahal") ? 1 : has(p.collections, "vantara") ? -4 : 0;
         if (skip === "price") s -= Math.abs(p.price - (r.price.max || r.price.min)) / 1000;
         out.push({ p: p, s: s, all: all });
       });
@@ -435,12 +449,25 @@
     /* few fit: the rest of their kind stands below, under its own name */
     if (found.length && found.length < 4) {
       var k = found[0].kind;
-      if (LABELS.kind[k] && found.every(function (p) { return p.kind === k; })) {
+      if (LABELS.kind[k] && k !== "other" && found.every(function (p) { return p.kind === k; })) {
         var rest = pieces.filter(function (p) { return p.kind === k && found.indexOf(p) === -1 && !p.soldOut; }).sort(function (a, b) { return a.rank - b.rank; });
         if (rest.length) r.more = { kind: k, label: "More " + LABELS.kind[k].toLowerCase(), pieces: rest.slice(0, 4) };
       }
     }
     return r;
+  }
+  /* the trade's own name, alone, means all of it: "artificial", "imitation", "artifical" */
+  function trade(toks) { return toks.some(function (w) { var f = fold(w); return ["artificial", "imitation", "आर्टिफिशियल", "इमिटेशन"].some(function (x) { return close1(f, fold(flat(x))); }); }); }
+  /* She asks for a diamond, for gold, silver or the real thing: what it is made of, in one line (the words of the Questions page).
+     Not where she names the look herself (American diamond, gold tone, golden, gold plated), nor for a gold bag. */
+  var REAL = /^(real|asli|original|pure|genuine|hallmark|carat|karat|\d\dkt?|925|असली)$/, GEM = /^(diamond|heera|heere|hira|solitaire|हीरा|हीरे|डायमंड)s?$/, LOOK = /^(tone|toned|plated|plating|plate|polish|colour|color|look|rang|antique|rose|oxidised|oxidized)$/;
+  function truth(r) {
+    if (r.none) return "";
+    var ws = split(r.q), said = (r.said || []).concat(ws), any = function (re) { return said.some(function (w) { return re.test(w); }); };
+    var bag = /bag|clutch|purse|potli|batua|minaud|box|पर्स|बैग|क्लच|पोटली/.test(flat(r.q)), look = ws.some(function (w) { return LOOK.test(w); });
+    var real = said.some(function (w) { return REAL.test(w) && !(r.price && /^\d/.test(w)); }), gem = any(GEM) && !/\b(american|ad|cz)\b/.test(flat(r.q)), gold = !bag && !look && any(/^(gold|sona|sone|सोना|सोने|गोल्ड)$/), silver = !bag && !look && any(/^(silver|chandi|chaandi|925|चांदी|चाँदी|सिल्वर)$/);
+    if (gold + silver + gem === 1) return gem ? "Our stones are glass and crystal, not diamonds." : "Our " + (gold ? "gold" : "silver") + " is plating on brass, not solid " + (gold ? "gold." : "silver.");
+    return real || gold || silver || gem ? "Ours is imitation jewellery: plated brass, with glass, crystals and shell pearls." : "";
   }
   /* what was found, in one line: 15 pieces for “necklace” · Nearest to “purple jhumka” · Nothing for “anklet” */
   function heading(r, pages) {
@@ -449,7 +476,7 @@
     if (n && r.near) return "Nearest to " + q;
     if (n && r.beside) return "To wear with " + q;   /* "dress": the shop sells what goes with it */
     if (n && !(r.info && pages)) return n + (n === 1 ? " piece" : " pieces") + " for " + q;
-    return (pages ? "About " : "Nothing for ") + q;
+    return (pages && !(r.none && !r.info) ? "About " : "Nothing for ") + q;
   }
   /* the words that carry meaning, for finding a page (small words and prices left out) */
   function terms(q) { lex(); var ws = split(prices(String(q || "")).rest), told = ws.filter(function (w) { return !SKIPS[fold(w)]; }); return told.length ? told : ws.filter(function (w) { return w === "divi" || w === "pynora"; }); }
@@ -517,7 +544,7 @@
 
   var api = { PAGE: PAGE, LABELS: LABELS, GROUP_NAMES: GROUP_NAMES, SORTS: SORTS, KEYS: KEYS, esc: esc, price: price,
     inList: inList, lead: lead, groups: groups, options: options, blank: blank, active: active, apply: apply, read: read, write: write,
-    search: search, heading: heading, terms: terms, starters: starters, fold: fold, flat: flat, card: card, link: link, remember: remember, band: band, valuesOf: valuesOf, passes: passes };
+    search: search, heading: heading, truth: truth, terms: terms, starters: starters, fold: fold, flat: flat, card: card, link: link, remember: remember, band: band, valuesOf: valuesOf, passes: passes };
   root.PynCards = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);

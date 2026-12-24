@@ -16,7 +16,7 @@
 .pyn-ppd {
   --ph: clamp(400px, calc(100svh - 408px), 700px); --pw: min(calc(var(--ph) * .8), 36vw);
   --lens: 180px; --fm-mount: 6px; --mount-bg: #FBF4E6;
-  --t-ink: #F6EBDA; --t-soft: #E7DCC6;
+  --t-ink: #F6EBDA; --t-soft: #FFF6EA;
   padding-block: 24px; overflow: clip;
 }
 @media (min-width: 900px) { .pyn-ppd { min-height: calc(100svh - 128px); } }

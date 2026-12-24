@@ -44,3 +44,5 @@
 .pyn-jrt__read { margin-top: clamp(48px, 7svh, 76px); padding-top: clamp(40px, 5svh, 56px); border-top: 1px solid rgb(176 144 90 / .4); }
 @media (min-width: 900px) { .pyn-jrt__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 56px); } }
 @media (max-width: 899px) { .pyn-jrt__h { font-size: 29px; margin-bottom: 20px; } .pyn-jrt__i { display: grid; grid-template-columns: 136px 1fr; gap: 18px; align-items: center; } .pyn-jrt__tray { border-radius: 20px; } .pyn-jrt__tray::after { inset: 6px; border-radius: 15px; } .pyn-jrt__i h3 { margin-top: 0; } }
+/* small lines on the green: ivory, so they read at 4.5 to 1 */
+.pyn-jrh[data-tone="dark"] .pyn-eyebrow { color: #FFF6EA; }

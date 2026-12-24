@@ -9,7 +9,7 @@
   function paint() {
     var s = stones.filter(function (x) { return x.id === tool.getAttribute("data-hers"); })[0];
     if (s) sec.style.setProperty("--mfa-c", s.light); else sec.style.removeProperty("--mfa-c");
-    sec.querySelectorAll(".pyn-mfa__gem").forEach(function (g) { g.classList.toggle("is-set", !!s); g.style.backgroundImage = s ? "url(" + s.gem + ")" : ""; });
+    sec.querySelectorAll(".pyn-mfa__gem").forEach(function (g) { g.classList.toggle("is-set", !!s); g.style.backgroundImage = s ? "url(" + s.gem + ")" : ""; g.style.backgroundColor = s ? s.own : ""; });
   }
   document.addEventListener("pyn:mfy", paint);
   sec.addEventListener("click", function (e) {

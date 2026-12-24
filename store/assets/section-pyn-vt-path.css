@@ -1,14 +1,12 @@
-/* Vantara · the eight pieces (chunk 28): two loose columns, large and small in turn, with a path of sandstone stepping stones
-   winding between them. The stones are laid as she walks down the page (the script draws them between the cards). */
+/* Vantara · the eight pieces (chunk 28): two loose columns, large and small in turn, with a path of stepping stones and
+   small flowers, cut from the garden painting, winding between them. The stones are laid as she walks down the page (the script draws them between the cards). */
 .pyn-section.pyn-vtp { align-content: start; padding-block: clamp(72px, 9svh, 110px) clamp(90px, 12svh, 140px);
   background: radial-gradient(50% 24% at 20% 8%, rgb(255 251 238 / .8), rgb(255 251 238 / 0) 70%), radial-gradient(46% 26% at 84% 60%, rgb(255 251 238 / .7), rgb(255 251 238 / 0) 70%), var(--champagne); }
 .pyn-vtp__walk { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(72px, 9vw, 168px); }
 .pyn-vtp__stones { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.pyn-vtp__stones .st { fill: #E3CFA9; stroke: #C9AD7A; stroke-width: 1; transform-box: fill-box; transform-origin: 50% 50%; transition: opacity .45s var(--ease-out), scale .5s var(--ease-out); }
-.pyn-vtp__stones .st:nth-of-type(3n) { fill: #EAD9B8; } .pyn-vtp__stones .st:nth-of-type(4n+1) { fill: #DCC598; }
+.pyn-vtp__stones .st { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity .45s var(--ease-out), scale .5s var(--ease-out); }
 .pyn-vtp__stones .st.is-off, .pyn-vtp__stones .fl.is-off { opacity: 0; scale: .4; }
-.pyn-vtp__stones .fl { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity .5s var(--ease-out) .1s, scale .6s var(--ease-out) .1s; }
-.pyn-vtp__stones { filter: drop-shadow(0 2.5px 0 #C6A972); }
+.pyn-vtp__stones .fl { transform-box: fill-box; transform-origin: 50% 90%; transition: opacity .5s var(--ease-out) .1s, scale .6s var(--ease-out) .1s; }
 .pyn-vtp__col { position: relative; margin: 0; display: grid; align-content: start; justify-items: start; gap: clamp(64px, 9svh, 104px); }
 .pyn-vtp__col.is-right { margin-top: clamp(-150px, -13svh, -90px); justify-items: end; }
 .pyn-vtp__card { position: relative; width: 100%; }
@@ -42,4 +40,4 @@ html.js [data-arrive="step"]:not(.is-in):not(.is-done) { opacity: 0; translate: 
   .pyn-vtp__name { font-size: 23px; } .is-small .pyn-vtp__name { font-size: 20px; } .pyn-vtp__facts { font-size: 16px; line-height: 1.38; } .is-small .pyn-vtp__buy { gap: 8px 14px; margin-top: 8px; }
   .is-big .pyn-vtp__buy { justify-content: space-between; } .pyn-vtp__buy .pyn-price { font-size: 19px; }
 }
-@media (max-width: 899px) { .pyn-vtp .pyn-vtp__name { padding-block: 10px; margin-block: -10px; } }
+@media (max-width: 899px), (pointer: coarse) { .pyn-vtp .pyn-vtp__name { padding-block: 10px; margin-block: -10px; } }

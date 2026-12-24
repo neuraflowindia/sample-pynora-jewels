@@ -104,7 +104,7 @@
 .pyn-search__input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--navy), 0 0 0 4px rgb(30 42 68 / .1); }
 .pyn-search__said { margin: 18px 4px 0; font: 400 19px/1.3 var(--f-display); color: var(--ink); }
 .pyn-search__results { margin-top: 6px; }
-.pyn-search__results:empty { margin-top: 0; }
+.pyn-search__results:empty { display: none; }
 .pyn-search__results .pyn-prow { grid-template-columns: 56px 1fr; padding: 8px 4px; border-radius: 12px; border-bottom: 0; text-decoration: none; color: inherit; }
 .pyn-search__results .pyn-thumb { width: 56px; border-radius: 8px; padding: 2px; box-shadow: 0 0 0 1px rgb(176 144 90 / .7); }
 .pyn-search__results .pyn-thumb img { border-radius: 6px; }
@@ -112,6 +112,9 @@
 .pyn-search__results .pyn-prow:active { background: var(--ivory); }
 .pyn-search__allrow { padding-left: 4px; }
 .pyn-search__page, .pyn-search__allrow, .pyn-search__more { grid-column: 1 / -1; }
+.pyn-search__true { grid-column: 1 / -1; margin: 2px 4px 8px; font: 400 16px/1.45 var(--f-text); color: var(--ink-2); }   /* what it is made of */
+.pyn-search__true .pyn-link, .pyn-cband__true .pyn-link { position: relative; display: inline; min-height: 0; padding: 0 0 2px; font-size: inherit; white-space: nowrap; }
+.pyn-search__true .pyn-link::after, .pyn-cband__true .pyn-link::after { content: ""; position: absolute; inset: -11px 0; }   /* 44 px to tap */
 .pyn-search__more { margin: 10px 4px 0; padding-top: 14px; border-top: 1px solid rgb(176 144 90 / .3); font: 400 19px/1.3 var(--f-display); color: var(--ink); }
 .pyn-search__results > :not(.pyn-search__page) + .pyn-search__page, .pyn-search__page + :not(.pyn-search__page) { margin-top: 10px; }
 .pyn-search__none { padding: 14px 0 6px; }
@@ -160,6 +163,12 @@
 .pyn-bag__late { font: 600 16px/1.4 var(--f-text); color: var(--crimson); }
 .pyn-prow.is-sold .pyn-thumb { opacity: .55; } .pyn-prow__sold { font: 400 16.5px/1.4 var(--f-text); color: var(--ink); } .pyn-prow__sold b { font-weight: 600; color: var(--crimson); }
 .pyn-prow__sold a { color: var(--crimson); font-weight: 600; text-underline-offset: 3px; padding-block: 10px; }
+/* a phone on its side, or a laptop zoomed in: the total and Checkout share one line, so the pieces keep their room */
+@media (max-width: 899px) and (max-height: 430px) {
+  .pyn-bag__foot { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 0; padding-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+  .pyn-bag__foot > * { grid-column: 1; } .pyn-bag__offers { grid-column: 1 / -1; } .pyn-bag__sub { justify-content: flex-start; gap: 10px; }
+  .pyn-bag__foot .pyn-btn--wide { grid-column: 2; grid-row: 2 / span 4; align-self: center; width: auto; padding-inline: 26px; }
+}
 .pyn-sheet__foot { transition: translate .24s var(--ease-out), opacity .2s var(--ease-out); }
 /* phone, while the gift note is being typed (keyboard up): Subtotal and Checkout stay on screen, in one slimmer row */
 @media (max-width: 899px) {

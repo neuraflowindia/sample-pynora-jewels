@@ -30,6 +30,7 @@
      cards() → true when the bag holds nothing but gift cards
      sold(line) → true when that piece, or that size of it (piece.gone), has sold since it went in: the line stays, says so,
        is in no sum, and Checkout waits until it is off or has another size (askSold(line) → Divi's WhatsApp, with the piece)
+     speak(words) → read out by a screen reader, seen by nobody
      on("saved" | "bag" | "note" | "size" | "added", fn) → a function that stops listening. "added" comes after every
        add() or addAll() that went in, from any page: fn(store, { ids, opener, lines }), lines: the bag's lines that
        grew, with the size each went in with. pyn-added.js answers it in words
@@ -165,7 +166,14 @@
     return window.PynSize.ask(id, opener).then(function (size) { if (!size) throw cancelled(); return size; });
   }
 
+  /* what the page says aloud for whoever hears it instead of seeing it: one line that is always in the page, because words that
+     come together with their own box are often not read out */
+  var voice = document.createElement("p"), voiceTimer = 0;
+  voice.className = "pyn-vh"; voice.setAttribute("role", "status"); document.body.appendChild(voice);
+  function speak(words) { clearTimeout(voiceTimer); voice.textContent = ""; voiceTimer = setTimeout(function () { voice.textContent = words; }, 80); }
+
   var api = {
+    speak: speak,
     whatsapp: data.whatsapp || "",
     shop: data.shop || {},
     pieces: data.pieces || [],
@@ -355,11 +363,17 @@
     if (!btn._pynIcon) btn._pynIcon = use.getAttribute("href") || "#i-bag";
     use.setAttribute("href", href || btn._pynIcon);
   }
+  /* a button that also has words says so in them: <span data-added="Added">Add to bag</span> (its width stays, so nothing beside it moves) */
+  function setWords(btn, yes) {
+    var s = btn.querySelector("[data-added]"); if (!s || yes === (btn._pynWords != null)) return;
+    if (yes) { btn.style.width = btn.offsetWidth + "px"; btn._pynWords = s.textContent; s.textContent = s.getAttribute("data-added"); }
+    else { s.textContent = btn._pynWords; btn._pynWords = null; btn.style.width = ""; }
+  }
   function added(btn) {
     clearTimeout(btn._pynTick);
     btn.classList.remove("is-added"); void btn.offsetWidth;
-    setIcon(btn, "#i-check"); btn.classList.add("is-added");
-    btn._pynTick = setTimeout(function () { setIcon(btn, null); btn.classList.remove("is-added"); }, 1800);
+    setIcon(btn, "#i-check"); setWords(btn, true); btn.classList.add("is-added");
+    btn._pynTick = setTimeout(function () { setIcon(btn, null); setWords(btn, false); btn.classList.remove("is-added"); }, 1800);
   }
   /* one short line beside a button, for three seconds */
   function tell(host, words) {
@@ -368,11 +382,10 @@
     if (!note) {
       note = document.createElement("span");
       note.className = card ? "pyn-card__fail" : "pyn-fail";
-      note.setAttribute("role", "status");
       if (!card && getComputedStyle(host).position === "static") host.style.position = "relative";
       host.appendChild(note);
     }
-    note.textContent = words;
+    note.textContent = words; speak(words);
     clearTimeout(note._pynHide);
     note._pynHide = setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 3000);
   }

@@ -26,7 +26,7 @@
 .pyn-hje__stone.is-on { display: block; }
 .pyn-hje__in { position: relative; align-self: stretch; padding-inline: 0; margin-inline: auto; width: min(var(--content), 100% - 2 * var(--side)); display: flex; flex-direction: column; justify-content: center; }
 .pyn-hje__crumbs { position: absolute; top: 34px; left: 0; margin: 0; display: flex; gap: 10px; font: 500 15px/1.3 var(--f-text); color: var(--ink-2); }
-.pyn-hje__crumbs a { color: inherit; text-decoration: none; }
+.pyn-hje__crumbs a { color: inherit; text-decoration: none; padding: 11px 0; margin: -11px 0; }
 .pyn-hje__crumbs a:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
 .pyn-hje__crumbs [aria-current] { color: var(--gold-text); font-weight: 600; }
 .pyn-hje__words { position: relative; max-width: 660px; margin-top: 10px; }

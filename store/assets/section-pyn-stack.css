@@ -93,3 +93,5 @@ html:not(.js) .pyn-bs__cam { transform: scale(.6); left: 50%; } html:not(.js) .p
   .pyn-bs__bag { grid-column: 1 / -1; justify-self: end; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .is-kalira img { animation: none !important; } .is-on .pyn-bs__cam, .is-on .pyn-bs__arm, .pyn-bs__band, .pyn-bs__back { transition: none; } }
+/* a control reached by keyboard is never left behind the bar held at the foot of the screen */
+@media (max-width: 899px) { html:has(.pyn-bs__sum) { scroll-padding-bottom: 84px; } }

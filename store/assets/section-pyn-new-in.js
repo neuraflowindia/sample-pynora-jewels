@@ -38,7 +38,7 @@
     }
 
     var setW = 0, x = 0, speed = 0, glide = 0, last = 0, raf = 0, visible = false, startAt = Infinity;
-    var causes = {}, resumeAt = 0, drag = null, suppressClick = false;
+    var causes = {}, resumeAt = 0, drag = null, suppressClick = false, kept = false;
     function base() { return window.innerWidth < 900 ? 56 : 80; }
     function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
     function measure() { var g = gap(); setW = 0; originals.forEach(function (el) { setW += el.offsetWidth + g; }); }
@@ -64,7 +64,8 @@
       x = view.offsetWidth / 2 - (mid.offsetLeft + mid.offsetWidth / 2);
       norm(); paint();
     }
-    function norm() { if (!setW) return; while (x <= -setW) x += setW; while (x > 0) x -= setW; }
+    /* the piece the keyboard is on stays where it was brought (kept): a jump to its copy would put it off the screen */
+    function norm() { if (!setW || kept) return; while (x <= -setW) x += setW; while (x > 0) x -= setW; }
     function paint() { track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)"; }
 
     function paused(now) {
@@ -111,13 +112,14 @@
       var card = e.target.closest(".pyn-ni"); if (!card) return;
       var left = card.offsetLeft + x, right = left + card.offsetWidth, w = view.offsetWidth, m = 24;
       if (left < m) x += m - left; else if (right > w - m) x -= right - (w - m);
-      norm(); paint(); view.scrollLeft = 0;
+      kept = !drag; norm(); paint(); view.scrollLeft = 0;
     });
-    strip.addEventListener("focusout", function (e) { if (!strip.contains(e.relatedTarget)) cause("focus", false); });
+    strip.addEventListener("focusout", function (e) { if (!strip.contains(e.relatedTarget)) { kept = false; cause("focus", false); } });
 
     /* Dragging (finger or mouse), with a direction lock */
     view.addEventListener("pointerdown", function (e) {
       if (e.button !== 0) return;
+      kept = false; norm();
       drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, sx: x, lock: null, moved: 0, t: performance.now(), lx: e.clientX, v: 0, type: e.pointerType };
       if (e.pointerType !== "mouse") cause("touch", true);
     });

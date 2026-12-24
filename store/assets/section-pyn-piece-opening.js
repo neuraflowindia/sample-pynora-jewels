@@ -200,6 +200,8 @@
       var b = s.querySelector("[data-open-viewer]"); if (b) b.tabIndex = k === i ? 0 : -1;
     });
     thumbs.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    var row = thumbs[i] && thumbs[i].closest("ul"); // many photographs: the small one follows in its column
+    if (row && row.scrollHeight > row.clientHeight + 1) row.scrollBy({ top: thumbs[i].getBoundingClientRect().top - row.getBoundingClientRect().top - (row.clientHeight - thumbs[i].offsetHeight) / 2, behavior: reduce ? "auto" : "smooth" });
     dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); });
     var img = slides[i].querySelector("img"); if (img && img.loading === "lazy") img.loading = "eager";
     film(i, true);

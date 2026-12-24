@@ -84,7 +84,7 @@ html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-rise
   background: linear-gradient(90deg, rgb(230 211 166 / 0), rgb(230 211 166 / .8) 20%, rgb(230 211 166 / .8) 80%, rgb(230 211 166 / 0)); }
 
 /* Search: the title says what was found, the field stands under it, and before she types, the ways in (src/search-ways.html) */
-.pyn-cband--search { padding-bottom: 34px; }
+.pyn-cband--search { padding-block: 52px 34px; }   /* clear of the header's garland */
 .pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr); gap: 34px; min-height: 0; }
 .pyn-cband--search .pyn-cband__title { font-size: 40px; text-wrap: balance; overflow-wrap: anywhere; max-width: calc(min(50vw - var(--side), var(--content) / 2) - 36px); } /* a long search wraps before the medallion */
 /* the band's shimmer melts into the shelf below */
@@ -100,6 +100,29 @@ html.has-query .pyn-cband__ways { display: none; }
   background: linear-gradient(180deg, #A8233A, var(--crimson) 55%); }
 .pyn-sform__go .pyn-ico { width: 20px; height: 20px; }
 .pyn-sform__go:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+/* what the stones and the gold are, in one line, where she asks for the real thing */
+.pyn-cband__true { margin: 10px 0 0; font: 400 17px/1.5 var(--f-text); color: var(--ink-2); max-width: 46ch; text-wrap: pretty; }
+.pyn-cband__true[hidden] { display: none; }
+/* the field answers as she types: the header's own short list, in a panel hung under it */
+.pyn-sform__panel { position: absolute; z-index: 2; left: 0; right: 0; top: calc(100% + 8px); max-height: min(62svh, 520px); overflow: auto; overscroll-behavior: contain; padding: 16px 16px 14px; border-radius: 20px;
+  background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), 0 24px 40px -22px rgb(var(--oxblood) / .55); }
+.pyn-sform__panel[hidden] { display: none; }
+.pyn-sform__panel .pyn-search__said { margin-top: 0; }
+/* a page that is the very answer: one short row above the cards */
+ul.pyn-leadpage[role] { box-sizing: border-box; width: 100%; max-width: var(--content); margin: 0 auto; padding: 0 0 16px; list-style: none; }
+ul.pyn-leadpage[hidden] { display: none; }
+.pyn-leadpage .pyn-read { width: min(560px, 100%); min-height: 54px; box-sizing: border-box; grid-template-columns: 44px 1fr auto; gap: 12px; padding: 5px 18px 5px 5px; border-radius: 16px; background: var(--pearl); }
+.pyn-leadpage .pyn-read.is-plain { grid-template-columns: 1fr auto; padding-left: 18px; }
+.pyn-leadpage .pyn-read__name { font-size: 18px; line-height: 1.2; }
+.pyn-leadpage .pyn-read__line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* one to three pieces beside the rest of their kind (section-pyn-collection-grid.css): hers begin at the heading's own height
+   and are that much taller, so no empty space stands over them */
+@media (min-width: 1200px) {
+  .pyn-cgrid[data-type="search"].has-rest .pyn-cgrid__in > [data-grid] { grid-row: 1 / span 2; }
+  .pyn-cgrid[data-type="search"].has-rest [data-grid] > .pyn-ccard, .pyn-cgrid[data-type="search"].has-rest [data-grid] .pyn-card__link { display: flex; flex-direction: column; }
+  .pyn-cgrid[data-type="search"].has-rest [data-grid] .pyn-card__link, .pyn-cgrid[data-type="search"].has-rest [data-grid] .pn-pic { flex: 1 1 auto; }
+  .pyn-cgrid[data-type="search"].has-rest [data-grid] .pn-pic img { height: 100%; object-fit: cover; }
+}
 
 @media (max-width: 1199px) and (min-width: 900px) { .pyn-cband { --band-h: 236px; } .pyn-cband__title { font-size: 42px; } }
 @media (max-width: 899px) {
@@ -114,7 +137,11 @@ html.has-query .pyn-cband__ways { display: none; }
   .pyn-cband__tilt, .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { position: relative; left: auto; right: auto; bottom: auto; translate: none; width: 104px; margin-top: 26px; }
   html.js .pyn-cband[data-art="mehrab"] .pyn-cband__tilt { animation-name: cb-tilt; }
   .pyn-cband__glints { display: none; }
-  .pyn-cband--search { padding-block: 26px 24px; }
+  .pyn-cband--search { padding-block: 44px 24px; }
+  .pyn-cband__true { font-size: 16px; }
+  .pyn-sform__panel { max-height: min(58svh, 460px); padding: 14px 12px 10px; }
+  .pyn-leadpage .pyn-read { width: 100%; }
+  .pyn-leadpage .pyn-read__name { font-size: 17px; }
   .pyn-cband--search .pyn-cband__in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .pyn-cband--search .pyn-cband__title { font-size: 29px; max-width: none; }
 }

@@ -1,4 +1,4 @@
-/* High Jewels · three things to check in the hand (chunk 28, A1): three emerald-cut pictures rising like the steps of the
+/* High Jewels · three things to look for (chunk 28, A1): three emerald-cut pictures rising like the steps of the
    cut, their words on one line below, and one ray of light that enters the first stone and runs through all three. */
 .pyn-hjs { --c: 34px; --gap: 11px; background: radial-gradient(60% 70% at 12% 0, #FFF8E8, rgb(255 248 232 / 0)), linear-gradient(115deg, #F3E9D5, var(--champagne) 60%, #E8D8BA); }
 .pyn-hjs__in { --p3: min(700px, calc(100svh - 64px - max(80px, 12svh) - 206px)); }

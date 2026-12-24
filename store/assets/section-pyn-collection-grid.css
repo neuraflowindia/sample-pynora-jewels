@@ -74,6 +74,10 @@ html.is-tools-stuck .pyn-hdr__trim { opacity: 0; }
 .pyn-cgrid__list > li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); min-width: 0; }
 .pyn-ccard { display: flex; flex-direction: column; }
 .pyn-ccard .pyn-card__line { margin-top: auto; padding-top: 4px; }
+/* while the line rises it is a layer of its own: it lies above the card's link from the start, so an early tap on the bag lands on the bag;
+   between its buttons the taps go through to the card */
+.pyn-ccard .pyn-card__line { position: relative; z-index: 4; pointer-events: none; }
+.pyn-ccard .pyn-card__line > :is(a, button) { pointer-events: auto; }
 .pyn-ccard .pyn-card__name { min-height: 0; margin-bottom: 6px; }
 .pyn-ccard__tags { position: absolute; top: 26px; left: 26px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
 .pyn-ccard__new, .pyn-ccard__pick { padding: 6px 11px 5px; border-radius: 999px; background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .6); font: 600 14px/1 var(--f-text); }
@@ -452,3 +456,8 @@ html.js .pyn-cmoment--tryon:not(.is-in):not(.is-done) .pyn-ctry__art path { stro
 @media (min-width: 900px) and (max-width: 1439px) { html:not(.is-tools-stuck) .pyn-cgrid--tpl .pyn-fgroup--place { display: none; } }
 @keyframes cg-places-in { from { opacity: 0; translate: -8px 0; } }
 @media (prefers-reduced-motion: reduce) { .pyn-cplace { translate: none; opacity: 1; } html.is-tools-stuck .pyn-cgrid--tpl .pyn-fplaces { animation: none; } }
+
+/* a phone on its side: three across, so a picture, its name and its price are seen together */
+@media (min-width: 700px) and (max-width: 899px) and (max-height: 500px) { .pyn-cgrid .pyn-cgrid__list { --cols: 3; } }
+/* four pieces to start with, where three stand in a row: the row of three */
+@media (min-width: 900px) and (max-width: 1199px), (min-width: 700px) and (max-width: 899px) and (max-height: 500px) { [data-loved] > li:nth-child(4):last-child { display: none; } }

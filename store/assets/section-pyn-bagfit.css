@@ -7,7 +7,7 @@
 .pyn-bagfit__silk { position: absolute; inset: 0; z-index: -1; background: radial-gradient(52% 58% at 50% 50%, rgb(255 250 238 / .74), rgb(255 250 238 / 0) 74%), url("pyn-champagne-silk-1920.webp") 50% 50% / cover; opacity: .92; }
 .pyn-bagfit__defs { position: absolute; }
 .pyn-bagfit__in { display: grid; justify-items: center; gap: 12px; }
-.pyn-bagfit__head { position: relative; z-index: 7; justify-self: end; text-align: end; margin-bottom: -142px; pointer-events: none; } .pyn-bagfit__head .pyn-eyebrow--hi { margin-bottom: 2px; }
+.pyn-bagfit__head { position: relative; z-index: 7; justify-self: end; text-align: end; margin-bottom: -142px; pointer-events: none; } .pyn-bagfit__head a { pointer-events: auto; } .pyn-bagfit__head .pyn-eyebrow--hi { margin-bottom: 2px; }
 .pyn-bagfit__table { position: relative; isolation: isolate; width: calc(var(--stage-w) * var(--cm)); height: calc(var(--stage-h) * var(--cm)); order: 2; }
 .pyn-bagfit__hold, .pyn-bagfit__front { position: absolute; left: calc((var(--bag-x) - var(--mid)) * var(--cm)); top: calc((var(--bag-y) - var(--foot)) * var(--cm)); width: calc(var(--iw) * var(--cm)); height: calc(var(--ih) * var(--cm)); }
 .pyn-bagfit__front { z-index: 6; pointer-events: none; transition: --open .8s var(--ease-travel); --open: 1;

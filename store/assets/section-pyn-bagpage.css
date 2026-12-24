@@ -148,3 +148,5 @@
 @media (max-width: 399px) { .pyn-bp__go .pyn-ico { display: none; } }
 @media (max-width: 379px) { .pyn-bp__bar { column-gap: 9px; } .pyn-bp__go { padding-inline: 6px; font-size: 15px; } }
 @media (max-width: 349px) { .pyn-bp__bar { grid-template-columns: 1fr; gap: 8px; } }
+/* a control reached by keyboard is never left behind the bar held at the foot of the screen */
+@media (max-width: 899px) { html:has(.pyn-bp__bar) { scroll-padding-bottom: 84px; } }

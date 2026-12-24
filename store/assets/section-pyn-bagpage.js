@@ -56,11 +56,12 @@
   }
   function render() {
     var lines = Store.bag();
+    var from = box.getAttribute("data-state") === "empty" && lines.length ? document.activeElement : null; /* the button she pressed goes away with the empty tray */
     var look = lines.map(function (l) { return l.key; }).join(" ") + (gone ? " -" + gone.at : "");
     box.setAttribute("data-state", lines.length ? "full" : "empty");
     if (look !== drawn) {
       var html = lines.map(well);
-      if (gone) html.splice(Math.min(gone.at, html.length), 0, '<li class="pyn-bp__gone"><span role="status">' + esc(sec.getAttribute("data-gone").replace("{name}", Store.get(gone.line.id).name)) + '</span><button type="button" data-back>' + esc(sec.getAttribute("data-back")) + "</button></li>");
+      if (gone) html.splice(Math.min(gone.at, html.length), 0, '<li class="pyn-bp__gone"><span id="bp-gone">' + esc(sec.getAttribute("data-gone").replace("{name}", Store.get(gone.line.id).name)) + '</span><button type="button" aria-describedby="bp-gone" data-back>' + esc(sec.getAttribute("data-back")) + "</button></li>");
       /* the free well stands beside the last piece where the tray has two to a row and that place is empty (CSS) */
       list.setAttribute("data-odd", String((gone ? lines.length - gone.at : lines.length) % 2 === 1));
       list.innerHTML = html.join("") + (lines.length ? room(lines) : ""); drawn = look; known = lines.map(function (l) { return l.key; });
@@ -73,6 +74,7 @@
       row.querySelector('[data-step="-1"]').setAttribute("aria-disabled", String(l.qty <= 1));
       row.querySelector('[data-step="1"]').setAttribute("aria-disabled", String(l.qty >= 9));
     });
+    if (from && box.contains(from) && !from.getClientRects().length) focus(".pyn-bp__name");
     says(lines);
   }
   function put(sel, words) { Array.prototype.forEach.call(sec.querySelectorAll(sel), function (el) { el.textContent = words; }); }
@@ -80,7 +82,7 @@
     if (!lines.length) return; /* the last words stay while the tray empties */
     var ready = lines.filter(function (l) { return !Store.sold(l); }); if (ready.length) lines = ready; /* what has sold decides nothing */
     var far = Store.far(), cards = Store.cards();
-    var big = lines.every(function (l) { return /^(bags|gifts)$/.test(Store.get(l.id).kind); });
+    var big = lines.every(function (l) { return /^(bags|gifts|decor|thing)$/.test(Store.get(l.id).kind); });
     var is = { cards: cards, pieces: !cards, big: big && !cards, jewel: !big, far: far > 0, home: !far };
     ifs.forEach(function (el) { el.hidden = !el.getAttribute("data-if").split(" ").every(function (k) { return is[k]; }); });
     put("[data-bp-far]", Store.price(far)); put("[data-bp-total]", Store.price(Store.total()));

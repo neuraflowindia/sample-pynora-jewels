@@ -52,3 +52,5 @@
 .pyn-nl__one.is-2 { --nd: .75s; }
 .pyn-nl.is-in .pyn-nl__hand { animation: nl-hand 1.1s 1.7s var(--ease) both; }
 @keyframes nl-run { from { scale: 0 1; } } @keyframes nl-dot { from { scale: 0; opacity: 0; } } @keyframes nl-hand { from { clip-path: inset(50% -140px); opacity: 0; } to { clip-path: inset(-20px -140px); opacity: 1; } }
+/* room for a thumb around the name, which moves nothing */
+.pyn-nl__one .pyn-name { padding-block: 8px; margin-block: -8px; }

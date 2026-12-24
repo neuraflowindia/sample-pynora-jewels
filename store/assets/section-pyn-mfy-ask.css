@@ -9,7 +9,7 @@
 .pyn-mfa__name { margin: 16px 0 6px; font: 400 18px/1.28 var(--f-display); text-wrap: balance; }
 .pyn-mfa__act { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--crimson); font: 600 16.5px/1.2 var(--f-text); }
 .pyn-mfa__gem { flex: none; width: 25px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #fff 0 9%, #FFFBF1 26%, #F3E7D3 62%, #D8C5A6); box-shadow: 0 0 0 2px var(--gold-hi), 0 0 0 3px var(--gold-lo), 0 5px 8px -2px color-mix(in srgb, var(--mfa-c) 70%, transparent); transition: scale .25s var(--ease-out); }
-.pyn-mfa__gem.is-set { background: no-repeat 31.8% 45.1% / 931% auto; }
+.pyn-mfa__gem.is-set { background: no-repeat 50% 50% / cover; }
 @media (hover: hover) and (pointer: fine) { .pyn-mfa__one:hover .pyn-mfa__img { translate: 0 -3px; box-shadow: 0 0 0 4px var(--pearl), 0 0 0 5px var(--gold), var(--sh-hover); } .pyn-mfa__one:hover .pyn-mfa__gem { scale: 1.14; } .pyn-mfa__one:hover .pyn-mfa__act { text-decoration: underline; text-underline-offset: 4px; } }
 @media (max-width: 899px) {   /* a row she pushes along with her thumb; the third piece looks in from the edge */
   .pyn-mfa .pyn-mfa__row { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: calc(var(--side) * -1); padding: 6px var(--side) 4px; scroll-padding-inline: var(--side); }

@@ -42,7 +42,7 @@
   /* only the band of cloth the screen shows is sent (rows 19 to 75%); the slide stops at the picture's own edge */
   .pyn-jrl__cloth { inset: auto; left: 0; top: 19%; height: 56%; }
   .pyn-jrl[data-neck="green"] .pyn-jrl__photo { translate: calc(-450px + min(291px, var(--end))) -46%; } .pyn-jrl[data-neck="pearl"] .pyn-jrl__photo { translate: calc(-450px + 9px) -46%; } .pyn-jrl[data-neck="pink"] .pyn-jrl__photo { translate: calc(-450px - min(290px, var(--end))) -47%; }
-  .pyn-jrl__neck span { display: none; } .pyn-jrl > .pyn-jrl__foot { margin-top: -22px; } .pyn-jrl__picks { position: relative; z-index: 7; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; } .pyn-jrl__picks .pyn-chip { font-size: 17px; }
+  .pyn-jrl__neck span { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); box-shadow: none; } .pyn-jrl > .pyn-jrl__foot { margin-top: -22px; } .pyn-jrl__picks { position: relative; z-index: 7; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; } .pyn-jrl__picks .pyn-chip { font-size: 17px; }
   .pyn-jrl__picks .pyn-chip[aria-pressed="true"] { background: var(--crimson); color: #FFF8EE; }
   .pyn-jrl__card { padding: 18px 16px 14px; display: grid; gap: 16px; } .pyn-jrl__says { min-height: 122px; } .pyn-jrl__line { margin-top: 12px; font-size: 20px; } .pyn-jrl__pieces { border-top: 1px solid rgb(176 144 90 / .4); padding-top: 14px; }
 }

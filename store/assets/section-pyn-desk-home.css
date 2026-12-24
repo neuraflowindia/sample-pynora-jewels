@@ -82,6 +82,6 @@
 .dkh-drawer i::before { left: -8px; } .dkh-drawer i::after { right: -8px; }
 .dkh-drawer:active { translate: 0 2px; }
 @media (hover: hover) and (pointer: fine) { .dkh-drawer:hover { translate: 0 7px; z-index: 1; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -2px 0 rgb(63 10 22 / .4), 0 16px 18px -6px rgb(63 10 22 / .75); } .dkh-drawer:hover b { color: var(--crimson); } }
-.dkh-drawer:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; z-index: 1; }
+.dkh-drawer:focus-visible { outline: 3px solid var(--gold-light); outline-offset: -1px; z-index: 1; }
 @media (min-width: 900px) and (max-width: 1500px) { .dkh-label b { font-size: 18.5px; } .dkh-label { padding: 10px 8px; } .dkh-label span { font-size: 15px; } }
 @media (max-width: 899px) { .dkh2 { padding-block: 56px 60px; } .dkh-top { margin-top: 4px; padding: 0 14px; } .dkh-on.is-box { width: 118px; } .dkh-on.is-bangles { width: 62px; margin-right: 18px; } .dkh-on.is-potli { width: 80px; } .dkh-on__img { margin-bottom: -4px; } .dkh2 .dkh-chest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; } .dkh-drawer { min-height: 160px; padding: 14px 10px 14px; } .dkh-label { padding: 10px 6px; } .dkh-label b { font-size: 18.5px; } .dkh-label span { font-size: 15px; } }

@@ -193,13 +193,13 @@
     ["help-repairs.html", "Repairs", "A loose stone, a clasp, a tired dori", "mend", "repair repairs fix fixing stone fell loose broke broken clasp hook dori toot tut"],
     ["help-track.html", "Where is my order?", "Follow it with your order number", "delivery", "track tracking order orders where status parcel mera ऑर्डर"],
     ["help-questions.html#guarantee", "Is there a guarantee?", "What Divi puts right, and how", "mend", "guarantee guaranty garantee gaurantee warranty waranty lifetime गारंटी वारंटी"],
-    ["help-questions.html", "Questions", "Is it real gold? Can I pay in cash?", "counter", "questions question faq gold real imitation artificial hallmark 22k 24k 18k 925 carat original nickel allergy skin cod cash payment pay upi emi bill gst"],
+    ["help-questions.html", "Questions", "Is it real gold? Can I pay in cash?", "counter", "questions question faq gold diamond sona asli pure genuine heera चांदी सोना असली हीरा real imitation artificial hallmark 22k 24k 18k 925 carat original nickel allergy skin cod cash payment pay upi emi bill gst"],
     ["help-contact.html", "Contact", "Call or WhatsApp Divi", "counter", "contact phone number call email whatsapp message complaint grievance divi"],
     ["visit.html", "Visit us", "Kalandri Gate, Karnal, every day", "shop", "visit shop store address location karnal kalandri gate map directions hours timing timings open near try on appointment dukan दुकान पता"],
     ["our-story.html", "Our story", "Divi, her counter, and how a ring is made", "notebook", "story about divi founder owner brand who pynora handmade how made making"],
     ["journal.html", "Journal", "Short reads on wearing and keeping jewellery", "notebook", "journal blog read articles tips guide"],
     ["journal-kundan-polki-jadau.html", "Kundan, polki, jadau: what is the difference?", "Told with two rings on Divi’s counter", "kundan", "kundan polki jadau difference meaning farak"],
-    ["journal-red-lehenga.html", "What jewellery goes with a red lehenga?", "Three reds, three answers", "red", "red lal laal lehenga lehnga maroon rani goes"],
+    ["journal-red-lehenga.html", "What jewellery goes with a red lehenga?", "Three reds, three answers", "red", "red lal laal lehenga lehnga maroon rani goes लाल लहंगा लहंगे"],
     ["journal-necklines.html", "Which necklace suits my blouse?", "Six necklines, and what sits in each", "necklines", "neckline necklines blouse necklace choker long haar suits"],
     ["journal-heavy-earrings.html", "How do I wear heavy earrings all day?", "Small tricks that take the weight", "ears", "heavy earrings earring jhumka jhumki jhumke pain ear support chain sahara bhari"],
     ["journal-storing.html", "How do I keep artificial jewellery from turning black?", "Two minutes, the night you wear it", "storing", "black tarnish storing keep artificial imitation kala"],
@@ -209,13 +209,17 @@
   ];
   /* one of her own: Made for you answers first, whatever piece or colour she names with it ("custom made choker") */
   var OWN = /\b(custom(?!s\b)\w*|bespoke|made (to order|for (me|you))|can (you|u|divi|she) make|my colou?rs?|own (colou?r|design)|banwa\w*|apne rang|order pe)\b|मेड ट[ूु] ऑर्डर|कस्टम|अपने रंग|बनवा|ऑर्डर पर/;
+  /* no jewel at all, or not hers to make: only WhatsApp then */
+  var ELSE = /\b(watch|mens?|gents|groom|dulha|rent|rental|kiraya)\b|दूल्हा/;
+  function asPage(p) { return { href: p[0], name: p[1], line: p[2], img: p[3] }; }
   /* The telling words of the search (PynCards.terms), each beginning a word of the page's name or list. narrow: pieces
-     were found too, so a page must hold every word; otherwise the pages holding the most of them */
+     were found too, so a page must hold every word; otherwise the pages holding the most of them. A page is marked lead where it is
+     the very answer: its name holds what she typed ("red", "wedding"), or it holds two words or more of hers ("lal lehenga") */
   function findPages(q, narrow) {
     if (!Cards) return [];
     /* a thing the shop does not make ("nose ring", "nath") leads to Divi, not to the ring sizes; "nath return" still has its answer */
     var r = Cards.search(q, []), no = r.none ? Cards.terms(r.none).map(Cards.fold) : [];
-    if (r.none && !r.info) return [];
+    if (r.none && !r.info) return ELSE.test(Cards.flat(q)) ? [] : PAGES.filter(function (p) { return p[0] === "made-for-you.html"; }).map(asPage);
     var ws = Cards.terms(q).filter(function (w) { return w.length > 1; }).map(Cards.fold).filter(function (w) { return no.indexOf(w) === -1; });
     var flat = Cards.flat(q), own = OWN.test(flat) && !/\bmatch/.test(flat) ? PAGES.filter(function (p) { return p[0] === "made-for-you.html"; }) : [];
     if (!own.length && (!ws.length || ws.join("").length < 3)) return [];
@@ -224,22 +228,29 @@
       ws.forEach(function (w) { if (hay.some(function (h) { return h === w || (w.length > 2 && h.indexOf(w) === 0); })) n++; });
       return { n: n, i: i, p: p };
     }).filter(function (h) { return (narrow ? h.n === ws.length : h.n * 2 >= ws.length && h.n > 0) && !(r.none && /size-guide/.test(h.p[0])); });
+    var kinds = r.groups.length > 0 && r.groups.every(function (g) { return g === "kind"; });   /* "earrings" asks for earrings */
+    hits.forEach(function (h) { h.lead = !kinds && h.n === ws.length && (ws.length > 1 || Cards.flat(h.p[1]).split(/[^a-z0-9\u0900-\u097f]+/).map(Cards.fold).indexOf(ws[0]) !== -1); });
     var most = Math.max.apply(null, [0].concat(hits.map(function (h) { return h.n; })));
-    return own.concat(hits.filter(function (h) { return h.n === most && h.p !== own[0]; }).map(function (h) { return h.p; })).map(function (p) { return { href: p[0], name: p[1], line: p[2], img: p[3] }; });
+    return own.map(asPage).concat(hits.filter(function (h) { return h.n === most && h.p !== own[0]; }).sort(function (a, b) { return (b.lead - a.lead) || (a.i - b.i); })
+      .map(function (h) { var x = asPage(h.p); x.lead = h.lead; return x; }));
   }
   function pageCard(p) {
     return '<li><a class="pyn-read' + (p.img ? "" : " is-plain") + '" href="' + p.href + '">' + (p.img ? '<span class="pyn-read__pic"><img src="assets/pyn-mn-' + p.img + '-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async"></span>' : "") +
       '<span class="pyn-read__words"><span class="pyn-read__name">' + esc(p.name) + '</span><span class="pyn-read__line">' + esc(p.line) + '</span></span><svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>';
   }
-  window.PynPages = { find: findPages, card: pageCard };
+  /* what it is made of, where she asks for a diamond, for gold, for the real thing (PynCards.truth), with the page that says more */
+  function truthLine(r, pages, short) {
+    var t = Cards.truth(r); if (!t) return "";
+    /* that page leads already, or stands a few rows down in a short list */
+    var there = pages.some(function (p, i) { return /^help-questions/.test(p.href) && (short || !i && (r.info || !r.pieces.length)); });
+    return esc(t) + (there ? "" : ' <a class="pyn-link" href="help-questions.html#q-1">What our pieces are made of</a>');
+  }
   function searchHref(q) { return "search.html?q=" + encodeURIComponent(String(q).trim()); }
-  function search() {
-    if (!Store || !sInput || !Cards) return;
-    var q = sInput.value.trim(), said = q.length > 1;
-    sWays.hidden = said; sSaid.hidden = !said; sNone.hidden = true;
-    if (!said) { sList.innerHTML = ""; sSaid.textContent = ""; return; }
-    var r = Cards.search(q, Store.pieces), hits = r.pieces, pages = findPages(q, hits.length > 0).slice(0, 3), lead = r.info || !hits.length;
-    sSaid.textContent = Cards.heading(r, pages.length);
+  /* her words answered in a short list, for the header's sheet and for the search page's own field:
+     { said, html, none }, or null before there is a word */
+  function answer(q) {
+    var r = Cards.search(q, Store.pieces); if (!r.q) return null;
+    var hits = r.pieces, pages = findPages(q, hits.length > 0).slice(0, 3), lead = r.info || !hits.length;
     /* four pieces here, then a row that opens the search page with every result; the page she asked for comes first; where one
        to three fit, or the page only answers, two more of the kind she named follow under its name */
     var row = function (p) {
@@ -249,9 +260,16 @@
     var also = more ? '<li class="pyn-search__more">' + esc(more.label) + "</li>" + more.pieces.slice(0, 2).map(row).join("") : "";
     var rows = hits.slice(0, 4).map(row).join("") + (hits.length > 4 ? '<li class="pyn-search__allrow"><a class="pyn-link pyn-prow__all" href="' + searchHref(q) + '">See all ' + hits.length +
       ' pieces<svg class="pyn-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>' : "");
-    var reads = pages.map(function (p) { return pageCard(p).replace("<li>", '<li class="pyn-search__page">'); }).join("");
-    sList.innerHTML = lead ? reads + rows + also : rows + also + reads;
-    if (!hits.length && !pages.length) {
+    var reads = pages.map(function (p) { return pageCard(p).replace("<li>", '<li class="pyn-search__page">'); }).join(""), true1 = truthLine(r, pages, true);
+    return { said: Cards.heading(r, pages.length), html: (true1 ? '<li class="pyn-search__true">' + true1 + "</li>" : "") + (lead ? reads + rows + also : rows + also + reads), none: !hits.length && (!pages.length || !!r.none) };
+  }
+  window.PynPages = { find: findPages, card: pageCard, truth: truthLine, answer: answer };
+  function search() {
+    if (!Store || !sInput || !Cards) return;
+    var q = sInput.value.trim(), a = answer(q);
+    sWays.hidden = !!a; sSaid.hidden = !a; sNone.hidden = true;
+    sList.innerHTML = a ? a.html : ""; sSaid.textContent = a ? a.said : "";
+    if (a && a.none) {
       sNone.hidden = false;
       $("[data-search-wa]", sNone).href = waUrl("Hi Divi, I'm looking for \u201c" + q + "\u201d.");
       sWays.hidden = false;
@@ -262,6 +280,25 @@
     sInput.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && sInput.value.trim()) { e.preventDefault(); window.location.href = searchHref(sInput.value); }
     });
+  }
+
+  /* The search page's own field answers as she types, as the header's does: the same short list, in a panel under it. The page
+     below keeps her last search until she presses Enter; Escape, a tap elsewhere or leaving the field closes the panel */
+  var fIn = $("[data-q]"), fPanel = $("[data-q-panel]");
+  if (fIn && fPanel && Store && Cards) {
+    var fForm = fIn.form, asked = "";
+    try { asked = (new URLSearchParams(location.search).get("q") || "").trim(); } catch (e) {}
+    var panel = function (on) { fPanel.hidden = !on; };
+    var typed = function () {
+      var q = fIn.value.trim(), a = q !== asked ? answer(q) : null;
+      if (a) { $("[data-q-said]", fPanel).textContent = a.said; $("[data-q-results]", fPanel).innerHTML = a.html; fPanel.scrollTop = 0; }
+      panel(!!a);
+    };
+    fIn.addEventListener("input", typed);
+    fIn.addEventListener("focus", typed);
+    fForm.addEventListener("keydown", function (e) { if (e.key === "Escape" && !fPanel.hidden) { e.preventDefault(); fIn.focus(); panel(false); } });
+    fForm.addEventListener("focusout", function (e) { if (e.relatedTarget && !fForm.contains(e.relatedTarget)) panel(false); });
+    doc.addEventListener("pointerdown", function (e) { if (!fPanel.hidden && !fForm.contains(e.target)) panel(false); });
   }
 
   /* ---------- Saved ---------- */
@@ -343,7 +380,7 @@
     var lines = Store.bag(), ids = lines.map(function (l) { return l.key; }).join(" ") + (out ? " -" + out.at : "");
     if (bagList.getAttribute("data-ids") !== ids) {
       var rows = lines.map(bagRow);
-      if (out) rows.splice(Math.min(out.at, rows.length), 0, '<li class="pyn-prow is-out"><span role="status">' + esc(Store.get(out.line.id).name) + ' is out of your bag.</span><button type="button" data-bag-back>Put it back</button></li>');
+      if (out) rows.splice(Math.min(out.at, rows.length), 0, '<li class="pyn-prow is-out"><span id="bag-gone">' + esc(Store.get(out.line.id).name) + ' is out of your bag.</span><button type="button" aria-describedby="bag-gone" data-bag-back>Put it back</button></li>');
       bagList.innerHTML = rows.join(""); bagList.setAttribute("data-ids", ids);
     }
     lines.forEach(function (l) {

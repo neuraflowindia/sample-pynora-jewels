@@ -115,7 +115,9 @@ html.js .pyn-nk__set[data-later] { display: none; }
   .pyn-nk__in { grid-template-columns: 218px minmax(0, 1fr) 272px; column-gap: 10px; }
   .pyn-nk__words .pyn-h1 { font-size: 42px; } .pyn-nk__words .pyn-line { font-size: 17px; }
   .pyn-nk__ask { margin-top: 24px; } .pyn-nk__q { font-size: 20px; } .pyn-nk__necks { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; } .pyn-nk__neck { padding: 6px 2px; gap: 3px; } .pyn-nk__neck svg { width: 50px; height: 42px; } .pyn-nk__why { font-size: 16px; line-height: 1.4; margin-top: 10px; }
-  .pyn-nk__stop { padding: 5px 10px; min-height: 45px; } .pyn-nk__stop b { font-size: 17px; }
+  .pyn-nk__stop { padding: 2px 10px 3px; min-height: 40px; } .pyn-nk__stop b { font-size: 17px; }
+  /* the first two sit so close on her that their labels would touch: they step up a little, and their threads stay where they point */
+  .pyn-nk__stop:nth-child(1) { margin-top: -13px; } .pyn-nk__stop:nth-child(1)::after { top: calc(50% + 13px); } .pyn-nk__stop:nth-child(2) { margin-top: -5px; } .pyn-nk__stop:nth-child(2)::after { top: calc(50% + 5px); }
   .pyn-nk__tag .pyn-name { font-size: 17.5px; } .pyn-nk__tag .pyn-price { font-size: 17px; } .pyn-nk__see { font-size: 16px; }
   .pyn-nk__list { --pic: 74px; } .pyn-nk__pick { gap: 13px; padding: 7px 0; } .pyn-nk__txt .pyn-name { font-size: 17.5px; } .pyn-nk__fact { font-size: 15px; } .pyn-nk__txt .pyn-price { font-size: 16.5px; } .pyn-nk__it { gap: 4px; } .pyn-nk__sethead { font-size: 21px; } .pyn-nk__sethead span { font-size: 15px; }
   .pyn-nk__set[data-n="4"] .pyn-nk__list { --pic: 98px; } .pyn-nk__set[data-n="3"] .pyn-nk__list { --pic: 108px; } .pyn-nk__set:is([data-n="1"], [data-n="2"]) .pyn-nk__list { --pic: 116px; }

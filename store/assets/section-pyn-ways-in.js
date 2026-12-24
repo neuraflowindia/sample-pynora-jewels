@@ -1,5 +1,5 @@
 /* Section 2 · Shop by category (chunk 23c §5.2).
-   - The line "Pieces from ₹2,950." keeps true: the lowest price in the pieces' data, in Indian format.
+   - The line "Pieces from ₹…" is in the page as it is sent (tools/build.mjs; in Shopify the cheapest piece for sale).
    - Arrival (timeline): 1. the wall is there. 2. as the row's top passes 80 % of the view, the recesses light left to
      right, 70 ms apart, 500 ms each. 3. each piece rises 20 px and fades in as its recess lights. 4. each name
      slides up 8 px, 300 ms after its piece. 5. the glints start once the last recess is lit (about 0.85 s).
@@ -12,16 +12,6 @@
 (function () {
   "use strict";
   function $$(sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); }
-
-  function lowestPrice(sec) {
-    var line = sec.querySelector("[data-ways-from]"), el = document.getElementById("pyn-data");
-    if (!line || !el || !window.PynStore) return;
-    try {
-      var min = Infinity;
-      JSON.parse(el.textContent).pieces.forEach(function (p) { if (p.price > 0 && p.price < min) min = p.price; });
-      if (min < Infinity) line.textContent = "Pieces from " + window.PynStore.price(min) + ".";
-    } catch (e) {}
-  }
 
   /* The mirrors of the jaali, as the wall's tile lies (background-position 50% 0: the tiles are centred): every
      half-tile point is a mirror (eight-point stars at the crossings, small diamonds between). Minus everything that
@@ -58,7 +48,6 @@
   }
 
   function setup(sec) {
-    lowestPrice(sec);
     var row = sec.querySelector("[data-niches]"), canvas = sec.querySelector(".pyn-ways__glints"), lamp = sec.querySelector(".pyn-ways__lamp");
     var M = window.PynMotion, A = window.PynAmbient;
     if (!row || !M) return;

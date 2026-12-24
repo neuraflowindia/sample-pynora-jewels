@@ -85,6 +85,9 @@ body[data-no-askdivi] .pyn-askdivi { display: none !important; }
 
 /* thumbnails: a column (the film, when there is one, takes the first place), level with the picture's foot */
 .pyn-pp__thumbs { display: grid; gap: var(--tgap); margin: 0 0 var(--bw); padding: 0; list-style: none; }
+/* seven photographs or more: the column keeps the picture's height and slides; the half picture at its foot says there are more */
+.pyn-pp__thumbs:has(> li:nth-child(7)) { margin: 0 -8px calc(var(--bw) - 8px); padding: 8px; max-height: min(var(--ph), 5.5 * (var(--th) + var(--tgap))); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.pyn-pp__thumbs::-webkit-scrollbar { display: none; }
 .pyn-pp__thumb { appearance: none; position: relative; display: block; width: var(--tw); height: var(--th); padding: 2px; border: 0; border-radius: 10px; cursor: pointer;
   background: var(--pearl); box-shadow: 0 0 0 1px rgb(176 144 90 / .55), var(--sh-card); transition: box-shadow .2s var(--ease-out), translate .2s var(--ease-out); }
 .pyn-pp__thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
@@ -142,10 +145,10 @@ body[data-no-askdivi] .pyn-askdivi { display: none !important; }
 .pyn-pp__gap { display: block; flex: 1 1 0; min-height: 16px; max-height: 40px; }
 .pyn-pp__id, .pyn-pp__offer, .pyn-pp__do { display: grid; justify-items: start; }
 .pyn-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 500 var(--small)/1.3 var(--f-text); color: var(--ink-2); }
-.pyn-crumbs a { color: inherit; text-decoration: none; padding: 4px 0; }
+.pyn-crumbs a { color: inherit; text-decoration: none; padding: 13px 4px; margin: -9px -4px; }
 .pyn-crumbs a:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
 .pyn-pp__eyebrow { font-size: var(--eyebrow); margin-bottom: 10px; }
-.pyn-pp__name { font: 400 var(--h1)/1.12 var(--f-display); color: var(--ink); text-wrap: balance; margin: 0; }
+.pyn-pp__name { font: 400 var(--h1)/1.12 var(--f-display); color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
 .pyn-pp__rating { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 4px; font: 600 15px/1.3 var(--f-text); color: var(--ink-2); text-decoration: none; }
 .pyn-pp__rating:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
 .pyn-pp__stars { color: var(--gold); font-size: 17px; }
@@ -207,6 +210,7 @@ body[data-no-askdivi] .pyn-askdivi { display: none !important; }
 .pyn-pp__foryou a::after { content: ""; position: absolute; inset: -11px -8px; }
 @media (hover: hover) and (pointer: fine) { .pyn-pp__foryou a:hover { color: var(--crimson); text-decoration-color: currentColor; } }
 .pyn-pp__dlink { color: inherit; text-decoration: underline; text-decoration-color: rgb(176 144 90 / .7); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pyn-pp__delivery .pyn-pp__dlink { padding-block: 9px; margin-block: -9px; }   /* room for a thumb, which moves nothing */
 @media (hover: hover) and (pointer: fine) { .pyn-pp__dlink:hover { color: var(--crimson); text-decoration-color: currentColor; } }
 
 /* ---------- Arrival (once per visit; html.pp-play is set before the first paint) ---------- */
@@ -377,3 +381,5 @@ html.pp-play .pyn-pp__thumbs li .pyn-pp__thumb { animation: pp-shadow 500ms var(
   .pyn-pp-viewer[open] { animation: none; }
   .pyn-pp-viewer__zoom img, .pyn-pp__tile .pyn-pp__art, .pyn-pp__chev { transition: none; }
 }
+/* a control reached by keyboard is never left behind the bar held at the foot of the screen */
+@media (max-width: 899px) { html:has(.pyn-pp-bar) { scroll-padding-bottom: 84px; } }

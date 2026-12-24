@@ -24,7 +24,7 @@
   function welcome(sec) {
     var line = $("[data-vp-now]", sec), txt = $("[data-vp-now-text]", sec);
     if (line && txt && H) {
-      var tail = function (k) { return (line.getAttribute(k) || "").replace("{open}", H.label(H.open)).replace("{close}", H.label(H.close)); };
+      var tail = function (k) { return (line.getAttribute(k) || "").replace("every day", H.everyday).replace("{open}", H.label(H.open)).replace("{close}", H.label(H.close)); };
       H.watch(function (st) { txt.textContent = st.text + tail(st.open ? "data-open-tail" : "data-shut-tail"); line.classList.toggle("is-open", st.open); });
     }
 
